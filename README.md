@@ -4,6 +4,9 @@
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0_(zero--dependency)-1B365D)
 ![Audited Theorems](https://img.shields.io/badge/Audited_Theorems-58_(0_sorry)-1E6B7B)
 ![License](https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-4A607A)
+[![Interactive Article](https://img.shields.io/badge/Read_Online-Interactive_Article_%2B_Calculator-1E6B7B)](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
+
+> **Read the interactive overview & live Graph Lie Algebra calculator:** [rrtrytcg.github.io/dani-mainkar-graph-lie-algebras](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
 
 Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $\mathfrak{n}_G = V_k \oplus E_k$ associated with finite simple graphs $G = (V, E)$.
 

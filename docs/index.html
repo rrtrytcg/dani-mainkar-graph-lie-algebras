@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Graph Invariants, Three Cohomological Jobs — Dani–Mainkar Graph Lie Algebras in Lean 4</title>
+  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations of Dani–Mainkar 2-step nilpotent graph Lie algebras — formalized in 8,844 lines of zero-dependency Lean 4." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --soft: #f2f5f9;
+      --navy: #1b365d;
+      --slate: #4a607a;
+      --teal: #1e6b7b;
+      --crimson: #9e2a2b;
+      --border: #d4dce6;
+      --text: #1f2937;
+      --muted: #5b6778;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Georgia", "Cambria", "Times New Roman", serif;
+      line-height: 1.72;
+      font-size: 17.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.4rem 5rem;
+    }
+    header.hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.8rem;
+      margin-bottom: 2.4rem;
+    }
+    .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+      line-height: 1.2;
+      margin: 0 0 0.8rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--slate);
+      margin: 0 0 1.2rem;
+    }
+    .meta {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      background: var(--surface);
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn.primary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.48rem;
+      margin: 2.6rem 0 0.85rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    h3 {
+      color: var(--slate);
+      font-size: 1.12rem;
+      margin: 1.6rem 0 0.5rem;
+    }
+    p { margin: 0 0 1.1rem; }
+    a { color: var(--navy); text-underline-offset: 2px; }
+    a:hover { color: var(--teal); }
+    code {
+      font-family: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: #edf2f7;
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+      color: #1a2d4a;
+    }
+    pre {
+      background: #142238;
+      color: #e6edf6;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .callout {
+      background: var(--soft);
+      border-left: 4px solid var(--navy);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+    .callout strong { color: var(--navy); }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin: 1.4rem 0 1.8rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .card-tag {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+    .card h4 {
+      margin: 0 0 0.45rem;
+      color: var(--navy);
+      font-size: 1.02rem;
+    }
+    .card p {
+      font-size: 0.92rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+    .diagram-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin: 1.6rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-caption {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.3rem 0;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid #e6ebf2;
+      text-align: left;
+    }
+    th {
+      background: var(--soft);
+      color: var(--navy);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    /* Interactive Graph Explorer */
+    .explorer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 1.8rem 0;
+      box-shadow: 0 2px 10px rgba(27, 54, 93, 0.05);
+    }
+    .explorer-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .explorer-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .explorer-body {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 700px) {
+      .explorer-body { grid-template-columns: 1fr; }
+    }
+    .graph-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .graph-hint {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.55rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .metric {
+      background: var(--soft);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.48rem 0.65rem;
+    }
+    .metric-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: #e6f4f1;
+      color: #135361;
+      border: 1px solid #b5dce0;
+    }
+    .badge.warn {
+      background: #fdf2f2;
+      color: var(--crimson);
+      border-color: #f0c2c2;
+    }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Formalized Mathematics &middot; Lie &amp; Leibniz Cohomology &middot; Lean 4</div>
+      <h1>Three Graph Invariants, Three Cohomological Jobs</h1>
+      <p class="subtitle">
+        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations on Dani–Mainkar graph Lie algebras — verified end-to-end in 8,844 lines of zero-dependency Lean 4.
+      </p>
+      <div class="meta">
+        <strong>Julien Menet</strong> &middot; December 2026 &middot;
+        <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/actions/workflows/verify.yml">
+          <img src="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/actions/workflows/verify.yml/badge.svg" alt="CI Status" style="vertical-align: middle; height: 20px;" />
+        </a>
+      </div>
+      <div class="pill-row">
+        <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper1/paper/graph_lie_vicinal_preorder.pdf">Read Paper 1 (PDF)</a>
+        <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper2/paper/graph_leibniz_cohomology.pdf">Read Paper 2 (PDF)</a>
+        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras">GitHub Repository</a>
+        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases/tag/v1.0.0">Releases &amp; arXiv Tarballs</a>
+      </div>
+    </header>
+
+    <p>
+      Finite-dimensional semisimple Lie algebras are rigid and completely classified by Dynkin diagrams. Nilpotent Lie algebras are the exact opposite: starting in dimension $7$, continuous families of non-isomorphic nilpotent Lie algebras explode out of control.
+    </p>
+    <p>
+      To study nilpotent Lie algebras with clean combinatorial handles, S.&nbsp;G. Dani and M.&nbsp;G. Mainkar (2005) associated to every finite simple graph $G = (V, E)$ a $2$-step nilpotent Lie algebra
+      $$\mathfrak{n}_G = V_k \oplus E_k, \qquad [v_u, v_v] = \pm e_{uv} \;\; (\{u,v\} \in E), \qquad [E_k, \mathfrak{n}_G] = 0.$$
+      Because Mainkar (2015) proved that $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ if and only if $G_1 \cong G_2$, every Lie-theoretic or cohomological invariant of $\mathfrak{n}_G$ is secretly an exact graph invariant of $G$.
+    </p>
+    <p>
+      In two companion papers — both machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib — we work out the complete operator theory (Paper&nbsp;1) and degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2) of $\mathfrak{n}_G$. The punchline fits on one line:
+    </p>
+
+    <div class="callout">
+      <strong>One-line summary:</strong> For every finite simple graph $G$, <em>triangles</em> $t(G)$ control the extra coupled Leibniz deformations, <em>nontrivial connected components</em> $c_{\ge 2}(G)$ control the centroid and non-central equivariant symmetric maps, and the <em>vicinal preorder</em> $\preceq_G$ controls derivations, biderivations, and graded $2$-step Lie deformations.
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-tag">Invariant 1 &middot; char k &ne; 2</div>
+        <h4>Triangles $t(G)$</h4>
+        <p>
+          $\dim(S^2\mathfrak{n}_G^*)^{\mathfrak{n}_G} = \binom{n+1}{2} + t(G)$. Pirashvili's connecting map $\delta : H^0_{\mathrm{rel}} \to H^3_{\mathrm{CE}}$ vanishes identically for <em>every</em> graph $G$, and the Fialowski–Magnin–Mandal coupled-cocycle space vanishes iff $G$ is triangle-free.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Invariant 2 &middot; char k &ne; 2</div>
+        <h4>Components $c_{\ge 2}(G)$</h4>
+        <p>
+          The two-step tower $ZL^2_0 \subseteq H^0_{\mathrm{rel}} \subseteq \operatorname{Hom}_{\mathfrak{n}_G}(S^2\mathfrak{n}_G, \mathfrak{n}_G)$ peels off $t(G)\dim\mathfrak{z}$ then $n\cdot c_{\ge 2}(G)$ via $\kappa_{\lambda, C}(x, y) = \lambda(x)\pi_C(y) + \lambda(y)\pi_C(x)$, extending the small-centroid connectivity theorem to degree $2$.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Invariant 3 &middot; arbitrary field k</div>
+        <h4>Vicinal Preorder $\preceq_G$</h4>
+        <p>
+          Over <em>any</em> field (including $\operatorname{char} 2$), $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + |\preceq_G|$, $H^2_{\mathrm{CE}, -3} = 0$ universally, and $H^2_{\mathrm{CE}, -2} = 0$ whenever $(V, \preceq_G)$ is an antichain.
+        </p>
+      </div>
+    </div>
+
+    <h2>Interactive Graph Lie Algebra Explorer</h2>
+    <p>
+      Pick a preset graph below — or <strong>click any two vertices in the canvas</strong> to add or remove an edge — and watch every operator and cohomological invariant from Papers&nbsp;1 and&nbsp;2 update live.
+    </p>
+
+    <div class="explorer" id="explorer">
+      <div class="explorer-head">
+        <span class="explorer-title">Live Invariant Calculator for $\mathfrak{n}_G$</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">Exact closed-form theorems from Papers 1 &amp; 2</span>
+      </div>
+      <div class="preset-bar" id="preset-bar"></div>
+      <div class="explorer-body">
+        <div class="graph-box">
+          <svg id="graph-svg" width="248" height="248" viewBox="0 0 248 248"></svg>
+          <div class="graph-hint" id="graph-hint">Click a vertex, then another vertex, to toggle an edge.</div>
+        </div>
+        <div>
+          <div class="metrics-grid" id="metrics-grid"></div>
+          <div class="badges" id="badges"></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Why Pirashvili's Sequence Splits Universally on Every Graph</h2>
+    <p>
+      For any Lie algebra $\mathfrak{g}$ over a field of characteristic $\neq 2$, Pirashvili's exact sequence compares Chevalley–Eilenberg (Lie) cohomology with Leibniz cohomology:
+      $$0 \longrightarrow H^2_{\mathrm{CE}}(\mathfrak{g}, M) \longrightarrow HL^2(\mathfrak{g}, M) \longrightarrow H^0_{\mathrm{rel}}(\mathfrak{g}, M) \xrightarrow{\;\delta\;} H^3_{\mathrm{CE}}(\mathfrak{g}, M).$$
+      For a semisimple Lie algebra, the Killing form maps via Cartan's $3$-form $\langle [\cdot, \cdot], \cdot \rangle$ to a notoriously nonzero class in $H^3_{\mathrm{CE}}(\mathfrak{g}, k)$, obstructing lifting.
+    </p>
+    <p>
+      On a Dani–Mainkar graph Lie algebra $\mathfrak{n}_G$, invariant symmetric bilinear forms split as $(S^2 \mathfrak{n}_G^*)^{\mathfrak{n}_G} \cong S^2 V_k^* \oplus k^{T(G)}$, with one free scalar per triangle $T = \{u, v, w\}$ of $G$. The cochain-level Cartan–Koszul $3$-cocycle $\omega_T$ is nonzero whenever $G$ has a triangle — <em>yet it always dies in $H^3_{\mathrm{CE}}$!</em>
+    </p>
+    <p>
+      Why? Because $\mathfrak{n}_G$ has an explicit edge generator $e_{uv} = [v_u, v_v]$ in degree $2$ that primitives the wedge $v_u \wedge v_v$. The alternating $2$-cochain $e_{uv}^* \wedge v_w^*$ has Chevalley–Eilenberg coboundary $-v_u^* \wedge v_v^* \wedge v_w^*$, killing $\omega_T$ in cohomology. Summing over ordered triangles gives an explicit alternating lift $\eta = \operatorname{triangleLift}(\psi)$ satisfying $d^2_{\mathrm{CE}}(\eta) = d^2_{\mathrm{Leib}}(\psi)$, forcing $\delta \equiv 0$ for <em>every</em> finite simple graph $G$ (for both adjoint and trivial coefficients):
+      $$HL^2(\mathfrak{n}_G, \mathfrak{n}_G) \cong H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G) \oplus H^0_{\mathrm{rel}}(\mathfrak{n}_G, \mathfrak{n}_G), \qquad \dim H^0_{\mathrm{rel}}(\mathfrak{n}_G, \mathfrak{n}_G) = \Big(\binom{n+1}{2} + t(G)\Big)\dim\mathfrak{z}(\mathfrak{n}_G).$$
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 740 245" width="100%" style="max-width: 720px; height: auto; font-family: system-ui, sans-serif;">
+        <defs>
+          <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="#1b365d"/>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="#9e2a2b"/>
+          </marker>
+          <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 9 5 L 0 9 z" fill="#1e6b7b"/>
+          </marker>
+        </defs>
+        <!-- Top title -->
+        <text x="370" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1b365d">Universal Pirashvili Splitting (char k &ne; 2, all graphs G)</text>
+        <!-- Top boxes -->
+        <rect x="20" y="34" width="38" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="39" y="55" text-anchor="middle" font-size="13" fill="#1f2937">0</text>
+
+        <rect x="92" y="34" width="118" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="151" y="54" text-anchor="middle" font-size="12.5" fill="#1f2937">H&#xB2;<tspan baseline-shift="sub" font-size="9">CE</tspan>(n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <rect x="252" y="34" width="118" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="311" y="54" text-anchor="middle" font-size="12.5" fill="#1f2937">HL&#xB2;(n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <rect x="414" y="34" width="122" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="475" y="54" text-anchor="middle" font-size="12.5" fill="#1f2937">H&#x2070;<tspan baseline-shift="sub" font-size="9">rel</tspan>(n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <rect x="598" y="34" width="120" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="658" y="54" text-anchor="middle" font-size="12.5" fill="#1f2937">H&#xB3;<tspan baseline-shift="sub" font-size="9">CE</tspan>(n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <!-- Top arrows -->
+        <line x1="58" y1="50" x2="88" y2="50" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+        <line x1="210" y1="50" x2="248" y2="50" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+        <line x1="370" y1="50" x2="410" y2="50" stroke="#1b365d" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+        <line x1="536" y1="50" x2="594" y2="50" stroke="#9e2a2b" stroke-width="1.5" marker-end="url(#arr-red)"/>
+        <text x="565" y="43" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9e2a2b">&delta; &equiv; 0</text>
+        <!-- Splitting arrow -->
+        <path d="M 475 66 Q 393 102 315 69" fill="none" stroke="#1e6b7b" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+        <text x="395" y="102" text-anchor="middle" font-size="11" fill="#1e6b7b">&psi; &mapsto; [&psi; &minus; triangleLift(&psi;)]</text>
+
+        <!-- Bottom title -->
+        <text x="370" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#1b365d">The Two-Step Equivariant Symmetric Tower</text>
+        <!-- Bottom boxes -->
+        <rect x="52" y="148" width="136" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="120" y="168" text-anchor="middle" font-size="12.5" fill="#1f2937">ZL&#xB2;<tspan baseline-shift="sub" font-size="9">0</tspan>(n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <rect x="300" y="148" width="136" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="368" y="168" text-anchor="middle" font-size="12.5" fill="#1f2937">H&#x2070;<tspan baseline-shift="sub" font-size="9">rel</tspan>(n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <rect x="540" y="148" width="154" height="32" rx="4" fill="#f2f5f9" stroke="#1b365d" stroke-width="1.3"/>
+        <text x="617" y="168" text-anchor="middle" font-size="12.5" fill="#1f2937">Hom<tspan baseline-shift="sub" font-size="9">nG</tspan>(S&#xB2;n<tspan baseline-shift="sub" font-size="9">G</tspan>, n<tspan baseline-shift="sub" font-size="9">G</tspan>)</text>
+
+        <line x1="188" y1="164" x2="296" y2="164" stroke="#4a607a" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+        <text x="242" y="158" text-anchor="middle" font-size="11.5" fill="#4a607a">&sube;</text>
+        <line x1="436" y1="164" x2="536" y2="164" stroke="#4a607a" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+        <text x="486" y="158" text-anchor="middle" font-size="11.5" fill="#4a607a">&sube;</text>
+
+        <!-- Quotient boxes -->
+        <rect x="148" y="198" width="188" height="36" rx="4" fill="#ffffff" stroke="#1e6b7b" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <text x="242" y="213" text-anchor="middle" font-size="11" fill="#1e6b7b">1st Quotient &cong; k<tspan baseline-shift="super" font-size="8">T(G)</tspan> &otimes; z(n<tspan baseline-shift="sub" font-size="8">G</tspan>)</text>
+        <text x="242" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e6b7b">dim = t(G) &middot; dim z(n<tspan baseline-shift="sub" font-size="8">G</tspan>)</text>
+
+        <rect x="394" y="198" width="184" height="36" rx="4" fill="#ffffff" stroke="#1e6b7b" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <text x="486" y="213" text-anchor="middle" font-size="11" fill="#1e6b7b">2nd Quotient &cong; K(G)</text>
+        <text x="486" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e6b7b">dim = n &middot; c<tspan baseline-shift="sub" font-size="8">&ge;2</tspan>(G)</text>
+
+        <line x1="242" y1="168" x2="242" y2="194" stroke="#1e6b7b" stroke-dasharray="2 2" stroke-width="1.2" marker-end="url(#arr-teal)"/>
+        <line x1="486" y1="168" x2="486" y2="194" stroke="#1e6b7b" stroke-dasharray="2 2" stroke-width="1.2" marker-end="url(#arr-teal)"/>
+      </svg>
+      <div class="diagram-caption">
+        Every Cartan–Koszul $3$-cocycle is killed by <code>triangleLift</code>, while the full equivariant space peels off triangles and connected components in two crisp steps.
+      </div>
+    </div>
+
+    <h3>A 6-Dimensional Showdown: $K_3$ vs. $K_2 \sqcup K_2$</h3>
+    <p>
+      Both the triangle $K_3$ and the disjoint union of two edges $K_2 \sqcup K_2$ produce $6$-dimensional $2$-step nilpotent Lie algebras with identical adjoint Chevalley–Eilenberg cohomology $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G) = 30$. Yet the two-step tower separates them cleanly:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Graph $G$</th>
+          <th>$\dim \mathfrak{n}_G$</th>
+          <th>$t(G)$</th>
+          <th>$c_{\ge 2}$</th>
+          <th>$\dim H^2_{\mathrm{CE}}$</th>
+          <th>$\dim ZL^2_0$</th>
+          <th>$\dim H^0_{\mathrm{rel}}$</th>
+          <th>$\dim HL^2$</th>
+          <th>$\dim \operatorname{Hom}_{\mathfrak{n}_G}(S^2, \mathfrak{n}_G)$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>$K_3$</strong> (triangle)</td><td>6</td><td>1</td><td>1</td><td>30</td><td>18</td><td>21</td><td><strong>51</strong></td><td>24</td>
+        </tr>
+        <tr>
+          <td><strong>$K_2 \sqcup K_2$</strong> (2 edges)</td><td>6</td><td>0</td><td>2</td><td>30</td><td>20</td><td>20</td><td><strong>50</strong></td><td><strong>28</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Characteristic-Free Graded Deformations &amp; the 25-Dim Petersen Algebra</h2>
+    <p>
+      Drop $\operatorname{char}(k) \neq 2$ completely. Over <strong>any</strong> field $k$ (including $\mathbb{F}_2$), weight-$0$ $2$-cochains are automatically $2$-cocycles and $\ker(d^1_0) = \operatorname{Der}_0(\mathfrak{n}_G) \cong \operatorname{Inc}_k(V, \preceq_G)$, giving the exact $2$-step deformation dimension
+      $$\dim_k H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + |\preceq_G|$$
+      by a one-line rank–nullity calculation. In negative weights, $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0$ universally, and whenever $(V, \preceq_G)$ is an <strong>antichain</strong> (which automatically forces $\delta(G) \ge 2$ for $|V| \ge 2$ and holds for every graph of girth $\ge 5$ and $\delta \ge 2$), $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0$ over <em>every</em> field $k$.
+    </p>
+    <p>
+      For the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ ($10$ vertices, $15$ edges, girth $5$, connected) — deep inside the wild nilpotent regime — all of these invariants drop out instantaneously: $\dim \operatorname{Der}(\mathfrak{n}_{\mathcal{P}}) = 160$, $\dim \operatorname{Bider}(\mathfrak{n}_{\mathcal{P}}) = 1510$, $\dim H^0_{\mathrm{rel}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 825$, $\dim \operatorname{Hom}_{\mathfrak{n}_{\mathcal{P}}}(S^2, \mathfrak{n}_{\mathcal{P}}) = 835$, $\dim H^2_{\mathrm{CE}, 0}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 360$, and $H^2_{\mathrm{CE}, -2} = H^2_{\mathrm{CE}, -3} = 0$ in every characteristic.
+    </p>
+
+    <h2>8,844 Lines of Zero-Dependency Lean 4 (28-Second CI Build)</h2>
+    <p>
+      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (`GraphLie` for Paper&nbsp;1: 4,085 lines, 35 audited theorems; `GraphLeibniz` for Paper&nbsp;2: 4,759 lines, 23 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality.
+    </p>
+    <p>
+      Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_2$) takes under two minutes locally — and runs automatically on every commit in GitHub Actions:
+    </p>
+<pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
+cd dani-mainkar-graph-lie-algebras
+
+# Lean 4.36.0 clean build &amp; #print axioms audit (58 theorems, ~28s total)
+(cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLie/Verify.lean)
+(cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
+
+# Exact sparse Gaussian elimination cross-checks (zero external Python deps)
+python3 paper1/scripts/verify_dimensions.py
+python3 paper2/scripts/verify_cohomology.py</code></pre>
+
+    <footer>
+      <strong>Julien Menet</strong> &middot; Independent researcher, Singapore &middot;
+      <a href="mailto:julienmenet57@gmail.com">julienmenet57@gmail.com</a> &middot;
+      Code licensed <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/LICENSE">MIT</a>,
+      Manuscripts <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </footer>
+  </div>
+
+  <script>
+    // Presets with clean coordinates in [0, 248] x [0, 248]
+    function circleCoords(n, r = 84, cx = 124, cy = 124, offset = -Math.PI / 2) {
+      return Array.from({ length: n }, (_, i) => [
+        cx + r * Math.cos(offset + (2 * Math.PI * i) / n),
+        cy + r * Math.sin(offset + (2 * Math.PI * i) / n),
+      ]);
+    }
+    const PRESETS = [
+      { id: "K2", label: "K₂ (Heisenberg)", n: 2, edges: [[0,1]], pos: [[68,124],[180,124]] },
+      { id: "K3", label: "K₃ (Triangle)", n: 3, edges: [[0,1],[1,2],[0,2]], pos: circleCoords(3, 76) },
+      { id: "2K2", label: "K₂ ⊔ K₂", n: 4, edges: [[0,1],[2,3]], pos: [[64,66],[184,66],[184,182],[64,182]] },
+      { id: "P4", label: "P₄ (Path)", n: 4, edges: [[0,1],[1,2],[2,3]], pos: [[36,144],[94,104],[154,144],[212,104]] },
+      { id: "C4", label: "C₄ (4-cycle)", n: 4, edges: [[0,1],[1,2],[2,3],[3,0]], pos: circleCoords(4, 78, 124, 124, -Math.PI/4) },
+      { id: "K4", label: "K₄ (Free 2-step)", n: 4, edges: [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]], pos: circleCoords(4, 78, 124, 124, -Math.PI/4) },
+      { id: "C5", label: "C₅ (Girth 5)", n: 5, edges: [[0,1],[1,2],[2,3],[3,4],[4,0]], pos: circleCoords(5, 84) },
+      {
+        id: "Petersen", label: "Petersen (dim 25)", n: 10,
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,0],[5,7],[7,9],[9,6],[6,8],[8,5],[0,5],[1,6],[2,7],[3,8],[4,9]],
+        pos: [...circleCoords(5, 96), ...circleCoords(5, 48)]
+      }
+    ];
+
+    let state = { id: "K3", n: 3, edges: new Set(["0-1","1-2","0-2"]), pos: circleCoords(3, 76), selected: null };
+
+    function edgeKey(u, v) { return u < v ? `${u}-${v}` : `${v}-${u}`; }
+
+    function loadPreset(p) {
+      state.id = p.id;
+      state.n = p.n;
+      state.edges = new Set(p.edges.map(([u,v]) => edgeKey(u,v)));
+      state.pos = p.pos.map(([x,y]) => [x,y]);
+      state.selected = null;
+      renderAll();
+    }
+
+    function computeInvariants() {
+      const n = state.n;
+      const adj = Array.from({ length: n }, () => new Set());
+      const edges = [];
+      for (const k of state.edges) {
+        const [u, v] = k.split("-").map(Number);
+        adj[u].add(v); adj[v].add(u);
+        edges.push([u, v]);
+      }
+      const m = edges.length;
+      const iso = adj.filter(s => s.size === 0).length;
+      const dim = n + m;
+      const dimZ = iso + m;
+
+      // Triangles
+      let t = 0;
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++)
+          if (adj[i].has(j))
+            for (let k = j + 1; k < n; k++)
+              if (adj[i].has(k) && adj[j].has(k)) t++;
+
+      // Nontrivial components
+      const seen = new Array(n).fill(false);
+      let cGe2 = 0, totalComp = 0;
+      for (let i = 0; i < n; i++) {
+        if (seen[i]) continue;
+        totalComp++;
+        const stack = [i]; seen[i] = true;
+        let sz = 0;
+        while (stack.length) {
+          const x = stack.pop(); sz++;
+          for (const y of adj[x]) if (!seen[y]) { seen[y] = true; stack.push(y); }
+        }
+        if (sz >= 2) cGe2++;
+      }
+
+      // Vicinal preorder: w <= u iff N(w) subseteq N[u]
+      let vle = 0;
+      const upperSizes = new Array(n).fill(0);
+      let totalOrder = true;
+      for (let w = 0; w < n; w++) {
+        for (let u = 0; u < n; u++) {
+          let ok = true;
+          for (const x of adj[w]) if (x !== u && !adj[u].has(x)) { ok = false; break; }
+          if (ok) { vle++; upperSizes[w]++; }
+        }
+      }
+      for (let w = 0; w < n; w++) {
+        for (let u = w + 1; u < n; u++) {
+          let wu = true, uw = true;
+          for (const x of adj[w]) if (x !== u && !adj[u].has(x)) { wu = false; break; }
+          for (const x of adj[u]) if (x !== w && !adj[w].has(x)) { uw = false; break; }
+          if (!wu && !uw) totalOrder = false;
+        }
+      }
+
+      const sym = (n * (n + 1)) / 2 + t;
+      const zl20 = ((n * (n + 1)) / 2) * dimZ;
+      const h0rel = sym * dimZ;
+      const coupled = t * dimZ;
+      const homS2 = h0rel + n * cGe2;
+      const h20 = ((n * (n - 1)) / 2) * m - n * n - m * m + vle;
+      const der = vle + n * m;
+      const bider = upperSizes.reduce((a, b) => a + b * b, 0) + n * n * m;
+      const isAntichain = (vle === n);
+      const isConnected = (totalComp === 1 && n >= 1);
+
+      return { n, m, dim, dimZ, t, cGe2, vle, sym, zl20, h0rel, coupled, homS2, h20, der, bider, isAntichain, isThreshold: totalOrder, isConnected, iso };
+    }
+
+    function renderAll() {
+      // Preset buttons
+      const bar = document.getElementById("preset-bar");
+      bar.innerHTML = "";
+      for (const p of PRESETS) {
+        const b = document.createElement("button");
+        b.className = "preset-btn" + (state.id === p.id ? " active" : "");
+        b.textContent = p.label;
+        b.onclick = () => loadPreset(p);
+        bar.appendChild(b);
+      }
+
+      // SVG graph
+      const svg = document.getElementById("graph-svg");
+      svg.innerHTML = "";
+      for (const k of state.edges) {
+        const [u, v] = k.split("-").map(Number);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", state.pos[u][0]);
+        line.setAttribute("y1", state.pos[u][1]);
+        line.setAttribute("x2", state.pos[v][0]);
+        line.setAttribute("y2", state.pos[v][1]);
+        line.setAttribute("stroke", "#4a607a");
+        line.setAttribute("stroke-width", "2.2");
+        svg.appendChild(line);
+      }
+      for (let i = 0; i < state.n; i++) {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.style.cursor = "pointer";
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", state.pos[i][0]);
+        c.setAttribute("cy", state.pos[i][1]);
+        c.setAttribute("r", state.n >= 8 ? "11" : "13");
+        const isSel = state.selected === i;
+        c.setAttribute("fill", isSel ? "#1e6b7b" : "#1b365d");
+        c.setAttribute("stroke", isSel ? "#9e2a2b" : "#ffffff");
+        c.setAttribute("stroke-width", isSel ? "3" : "2");
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", state.pos[i][0]);
+        txt.setAttribute("y", state.pos[i][1] + 4);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("fill", "#ffffff");
+        txt.setAttribute("font-size", state.n >= 8 ? "10" : "11");
+        txt.setAttribute("font-family", "system-ui, sans-serif");
+        txt.setAttribute("font-weight", "700");
+        txt.textContent = i;
+        g.appendChild(c); g.appendChild(txt);
+        g.onclick = () => {
+          if (state.selected === null) {
+            state.selected = i;
+          } else if (state.selected === i) {
+            state.selected = null;
+          } else {
+            const k = edgeKey(state.selected, i);
+            if (state.edges.has(k)) state.edges.delete(k); else state.edges.add(k);
+            state.id = "custom";
+            state.selected = null;
+          }
+          renderAll();
+        };
+        svg.appendChild(g);
+      }
+
+      const inv = computeInvariants();
+      const items = [
+        ["dim n_G = |V|+|E|", `${inv.dim} (${inv.n}+${inv.m})`],
+        ["dim z(n_G)", inv.dimZ],
+        ["Triangles t(G)", inv.t],
+        ["Components c_≥2", inv.cGe2],
+        ["Vicinal |≼_G|", inv.vle],
+        ["dim Der(n_G)", inv.der],
+        ["dim Bider(n_G)", inv.bider],
+        ["dim (S² n_G*)^{n_G}", inv.sym],
+        ["dim H⁰_rel (HL²−H²)", inv.h0rel],
+        ["Coupled C(n_G)", inv.coupled],
+        ["dim Hom(S², n_G)", inv.homS2],
+        ["dim H²_{CE,0}", inv.h20],
+      ];
+      const grid = document.getElementById("metrics-grid");
+      grid.innerHTML = items.map(([l, v]) =>
+        `<div class="metric"><span class="metric-label">${l}</span><span class="metric-val">${v}</span></div>`
+      ).join("");
+
+      const badges = [];
+      if (inv.t === 0) badges.push(["Triangle-free ⇒ C(n_G) = 0", false]);
+      else badges.push([`${inv.t} triangle${inv.t>1?"s":""} ⇒ ${inv.coupled} coupled cocycles`, true]);
+      if (inv.isAntichain) badges.push(["Antichain ⇒ H²_{CE,−2} = 0 (all char)", false]);
+      if (inv.isThreshold) badges.push(["Threshold ⇒ Der₀ parabolic", false]);
+      if (inv.isConnected && inv.iso === 0) badges.push(["Connected ⇒ all Hom(S²,n_G) standard", false]);
+      else if (inv.iso === 0 && inv.n >= 2) badges.push(["Disconnected ⇒ non-standard κ_{λ,C}", true]);
+
+      document.getElementById("badges").innerHTML = badges
+        .map(([text, warn]) => `<span class="badge${warn ? " warn" : ""}">${text}</span>`)
+        .join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPreset(PRESETS[1]); // Start on K_3!
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
