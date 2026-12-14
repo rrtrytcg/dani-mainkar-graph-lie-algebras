@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Three Graph Invariants, Three Cohomological Jobs — Dani–Mainkar Graph Lie Algebras in Lean 4</title>
-  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations of Dani–Mainkar 2-step nilpotent graph Lie algebras — formalized in 8,844 lines of zero-dependency Lean 4." />
+  <title>Three Graph Invariants, Three Cohomological Jobs: Dani–Mainkar Graph Lie Algebras in Lean 4</title>
+  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations of Dani–Mainkar 2-step nilpotent graph Lie algebras, formalized in 8,844 lines of zero-dependency Lean 4." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -336,7 +336,7 @@
       <div class="eyebrow">Formalized Mathematics &middot; Lie &amp; Leibniz Cohomology &middot; Lean 4</div>
       <h1>Three Graph Invariants, Three Cohomological Jobs</h1>
       <p class="subtitle">
-        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations on Dani–Mainkar graph Lie algebras — verified end-to-end in 8,844 lines of zero-dependency Lean 4.
+        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations on Dani–Mainkar graph Lie algebras, verified end-to-end in 8,844 lines of zero-dependency Lean 4.
       </p>
       <div class="meta">
         <strong>Julien Menet</strong> &middot; December 2026 &middot;
@@ -361,7 +361,7 @@
       Because Mainkar (2015) proved that $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ if and only if $G_1 \cong G_2$, every Lie-theoretic or cohomological invariant of $\mathfrak{n}_G$ is secretly an exact graph invariant of $G$.
     </p>
     <p>
-      In two companion papers — both machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib — we work out the complete operator theory (Paper&nbsp;1) and degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2) of $\mathfrak{n}_G$. The punchline fits on one line:
+      In two companion papers (both machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib), we work out the complete operator theory (Paper&nbsp;1) and degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2) of $\mathfrak{n}_G$. The punchline fits on one line:
     </p>
 
     <div class="callout">
@@ -394,7 +394,7 @@
 
     <h2>Interactive Graph Lie Algebra Explorer</h2>
     <p>
-      Pick a preset graph below — or <strong>click any two vertices in the canvas</strong> to add or remove an edge — and watch every operator and cohomological invariant from Papers&nbsp;1 and&nbsp;2 update live.
+      Pick a preset graph below, or <strong>click any two vertices in the canvas</strong> to add or remove an edge, and watch every operator and cohomological invariant from Papers&nbsp;1 and&nbsp;2 update live.
     </p>
 
     <div class="explorer" id="explorer">
@@ -422,7 +422,7 @@
       For a semisimple Lie algebra, the Killing form maps via Cartan's $3$-form $\langle [\cdot, \cdot], \cdot \rangle$ to a notoriously nonzero class in $H^3_{\mathrm{CE}}(\mathfrak{g}, k)$, obstructing lifting.
     </p>
     <p>
-      On a Dani–Mainkar graph Lie algebra $\mathfrak{n}_G$, invariant symmetric bilinear forms split as $(S^2 \mathfrak{n}_G^*)^{\mathfrak{n}_G} \cong S^2 V_k^* \oplus k^{T(G)}$, with one free scalar per triangle $T = \{u, v, w\}$ of $G$. The cochain-level Cartan–Koszul $3$-cocycle $\omega_T$ is nonzero whenever $G$ has a triangle — <em>yet it always dies in $H^3_{\mathrm{CE}}$!</em>
+      On a Dani–Mainkar graph Lie algebra $\mathfrak{n}_G$, invariant symmetric bilinear forms split as $(S^2 \mathfrak{n}_G^*)^{\mathfrak{n}_G} \cong S^2 V_k^* \oplus k^{T(G)}$, with one free scalar per triangle $T = \{u, v, w\}$ of $G$. The cochain-level Cartan–Koszul $3$-cocycle $\omega_T$ is nonzero whenever $G$ has a triangle, <em>yet it always dies in $H^3_{\mathrm{CE}}$!</em>
     </p>
     <p>
       Why? Because $\mathfrak{n}_G$ has an explicit edge generator $e_{uv} = [v_u, v_v]$ in degree $2$ that primitives the wedge $v_u \wedge v_v$. The alternating $2$-cochain $e_{uv}^* \wedge v_w^*$ has Chevalley–Eilenberg coboundary $-v_u^* \wedge v_v^* \wedge v_w^*$, killing $\omega_T$ in cohomology. Summing over ordered triangles gives an explicit alternating lift $\eta = \operatorname{triangleLift}(\psi)$ satisfying $d^2_{\mathrm{CE}}(\eta) = d^2_{\mathrm{Leib}}(\psi)$, forcing $\delta \equiv 0$ for <em>every</em> finite simple graph $G$ (for both adjoint and trivial coefficients):
@@ -539,15 +539,15 @@
       by a one-line rank–nullity calculation. In negative weights, $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0$ universally, and whenever $(V, \preceq_G)$ is an <strong>antichain</strong> (which automatically forces $\delta(G) \ge 2$ for $|V| \ge 2$ and holds for every graph of girth $\ge 5$ and $\delta \ge 2$), $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0$ over <em>every</em> field $k$.
     </p>
     <p>
-      For the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ ($10$ vertices, $15$ edges, girth $5$, connected) — deep inside the wild nilpotent regime — all of these invariants drop out instantaneously: $\dim \operatorname{Der}(\mathfrak{n}_{\mathcal{P}}) = 160$, $\dim \operatorname{Bider}(\mathfrak{n}_{\mathcal{P}}) = 1510$, $\dim H^0_{\mathrm{rel}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 825$, $\dim \operatorname{Hom}_{\mathfrak{n}_{\mathcal{P}}}(S^2, \mathfrak{n}_{\mathcal{P}}) = 835$, $\dim H^2_{\mathrm{CE}, 0}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 360$, and $H^2_{\mathrm{CE}, -2} = H^2_{\mathrm{CE}, -3} = 0$ in every characteristic.
+      For the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ ($10$ vertices, $15$ edges, girth $5$, connected), deep inside the wild nilpotent regime, all of these invariants drop out instantaneously: $\dim \operatorname{Der}(\mathfrak{n}_{\mathcal{P}}) = 160$, $\dim \operatorname{Bider}(\mathfrak{n}_{\mathcal{P}}) = 1510$, $\dim H^0_{\mathrm{rel}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 825$, $\dim \operatorname{Hom}_{\mathfrak{n}_{\mathcal{P}}}(S^2, \mathfrak{n}_{\mathcal{P}}) = 835$, $\dim H^2_{\mathrm{CE}, 0}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 360$, and $H^2_{\mathrm{CE}, -2} = H^2_{\mathrm{CE}, -3} = 0$ in every characteristic.
     </p>
 
     <h2>8,844 Lines of Zero-Dependency Lean 4 (28-Second CI Build)</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (`GraphLie` for Paper&nbsp;1: 4,085 lines, 35 audited theorems; `GraphLeibniz` for Paper&nbsp;2: 4,759 lines, 23 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality.
+      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 4,759 lines, 23 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality.
     </p>
     <p>
-      Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_2$) takes under two minutes locally — and runs automatically on every commit in GitHub Actions:
+      Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_2$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
     </p>
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
