@@ -1,0 +1,741 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=slate,urlcolor=navy]{hyperref}
+
+% Refined academic color palette
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{4A607A}
+\definecolor{softbg}{HTML}{F5F7FA}
+\definecolor{bordergray}{HTML}{C8D2DE}
+\definecolor{accentred}{HTML}{9E2A2B}
+\definecolor{accentteal}{HTML}{1E6B7B}
+
+% Section title formatting
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{\thesubsection.}{0.5em}{}
+
+% Header / Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\itshape Vicinal Preorders and Dani--Mainkar Graph Lie Algebras}
+\fancyhead[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Mathematical operators & shortcuts
+\newcommand{\nG}{\mathfrak{n}_G}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\slalg}{\mathfrak{sl}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\QDer}{\operatorname{QDer}}
+\newcommand{\GDer}{\operatorname{GDer}}
+\newcommand{\Bider}{\operatorname{Bider}}
+\newcommand{\Cent}{\operatorname{Cent}}
+\newcommand{\QCent}{\operatorname{QCent}}
+\newcommand{\Comm}{\operatorname{Comm}}
+\newcommand{\Inc}{\operatorname{Inc}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Bil}{\operatorname{Bil}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\charac}{\operatorname{char}}
+\newcommand{\vle}{\preceq_G}
+\newcommand{\nvle}{\not\preceq_G}
+\newcommand{\vsim}{\sim_G}
+
+% Subtle callout box
+\tcbset{
+  mainbox/.style={
+    colback=softbg,
+    colframe=navy,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=10pt,right=10pt,top=8pt,bottom=8pt
+  }
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% Title Block
+\begin{center}
+  {\LARGE\bfseries\color{navy} The Vicinal Preorder Dictionary for Dani--Mainkar Graph Lie Algebras:\\[4pt]
+  Derivations, Biderivations, and the Leger--Luks Tower}\\[12pt]
+  {\large\bfseries Julien Menet}\\[3pt]
+  {\small Independent researcher, Singapore}\\
+  {\small\texttt{\href{mailto:julienmenet57@gmail.com}{julienmenet57@gmail.com}}}\\[8pt]
+  {\small\color{slate} December 2026}
+\end{center}
+
+\vspace{6pt}
+
+\begin{tcolorbox}[mainbox]
+\textbf{\color{navy}Abstract.}
+While finite-dimensional semisimple Lie algebras are rigid and completely classified, nilpotent Lie algebras exhibit wild moduli past dimension~$7$. The Dani--Mainkar construction associates to every finite simple graph $G = (V, E)$ a $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$ over an arbitrary field $k$ whose isomorphism type faithfully encodes $G$. Starting from a direct, characteristic-free recovery of the derivation algebra $\Der(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}} \ltimes \Hom_k(V_k, E_k)$—the differentiated form of the neighborhood-preorder description of $\operatorname{Aut}(\nG)$ due to Dani--Mainkar and Der\'e--Mainkar--Witdouck, organized by the \emph{vicinal preorder} $w \vle u \iff N_G(w) \subseteq N_G[u]$—we establish a unified combinatorial--algebraic dictionary for the higher-order and generalized operator spaces of $\nG$:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
+  \item \textbf{Biderivations \& Rigidity:} Over any field $k$, $\Bider(\nG) \cong \Inc_k^{(2)}(V, \vle) \oplus \Bil_k(V_k, V_k; E_k)$ with $\delta(E_k, E_k) = 0$ and $\dim_k \Bider(\nG) = \sum_{w} |U_G(w)|^2 + |V|^2|E|$. When $\charac(k) \neq 2$, we obtain exact dimensions for $\Bider^\pm(\nG)$ and prove that every skew-symmetric biderivation maps into $[\nG, \nG] = E_k$ if and only if $(V, \vle)$ is an \emph{antichain}—which holds for every graph of girth $\ge 5$ and minimum degree $\ge 2$ (such as cycles $C_n$, $n \ge 5$, and the Petersen graph).
+  \item \textbf{Leger--Luks Tower \& Connectivity:} Over any field $k$, we characterize $\QDer(\nG)$; when $\charac(k) \neq 2$, we prove $\QCent(\nG) \subseteq \QDer(\nG)$, collapsing the Leger--Luks decomposition $\GDer = \QDer + \QCent$ to $\GDer(\nG) = \QDer(\nG)$, together with $\QCent(\nG) = \Comm(\nG)$ and exact block decompositions and dimensions for all graphs $G$. For graphs without isolated vertices, $G$ is connected if and only if $\nG$ has small centroid, if and only if every linear commuting map is standard.
+  \item \textbf{Basis-Free Parabolicity \& Threshold Graphs:} Over any field $k$, $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is a \emph{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{any} basis) if and only if $G$ is a \emph{threshold graph} (free of induced $P_4, C_4, 2K_2$); and $\Der_0(\nG)$ is abelian if and only if $(V, \vle)$ is an antichain.
+\end{enumerate}
+All structural characterizations in this paper (except the characteristic-$0$ Levi decomposition in Corollary~\ref{cor:der-dict}(1)) are formally machine-checked in a zero-dependency Lean~4.36.0 library ($35$ audited theorems, zero \texttt{sorry}s, zero custom axioms).
+\end{tcolorbox}
+
+\vspace{4pt}
+\noindent{\small\textbf{MSC 2020:} 17B30 (Solvable, nilpotent Lie algebras), 17B40 (Automorphisms, derivations, other operators), 05C25 (Graphs and abstract algebra), 05C75 (Structural characterization of families of graphs), 68V20 (Formalization of mathematics).}\\
+{\small\textbf{Keywords:} $2$-step nilpotent Lie algebras, Dani--Mainkar graph Lie algebras, vicinal preorder, threshold graphs, derivations, biderivations, centroid, linear commuting maps, Leger--Luks tower, Lean~4.}
+
+\vspace{6pt}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+The structural theory of finite-dimensional Lie algebras exhibits a sharp dichotomy. Semisimple Lie algebras over algebraically closed fields of characteristic zero are rigid, completely classified by Dynkin diagrams, and have derivation algebras consisting solely of inner derivations. Nilpotent Lie algebras lie at the opposite extreme: beginning in dimension~$7$, continuous families of non-isomorphic nilpotent Lie algebras proliferate, rendering a uniform classification infeasible.
+
+To bring combinatorial control to this wild landscape, S.~G.~Dani and M.~G.~Mainkar~\cite{DaniMainkar2005} introduced a functorial construction assigning to every finite simple graph $G = (V, E)$ a $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$, originally motivated by the search for compact nilmanifolds admitting Anosov diffeomorphisms. Mainkar~\cite{Mainkar2015} proved a landmark rigidity theorem: $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ as Lie algebras if and only if $G_1 \cong G_2$ as graphs. Consequently, every Lie-theoretic invariant of $\nG$ is a graph invariant of $G$, and Dani--Mainkar algebras have become a fertile testbed for symplectic structures~\cite{PouseeleTirao2009}, almost inner derivations~\cite{BurdeDekimpeVerbeke2018}, automorphism groups~\cite{ChakrabartiMainkarSwiatlowski2020}, rational forms~\cite{DereWitdouck2023}, Lie algebra cohomology~\cite{AldiEtAl2024}, and graded derivations~\cite{GodoyMolinaLagos2024}.
+
+In their foundational work, Dani and Mainkar~\cite{DaniMainkar2005} explicitly determined the Lie automorphism group $\operatorname{Aut}(\nG)$ in terms of vertex neighborhoods, and Der\'e--Mainkar~\cite{DereMainkar2020} and Der\'e--Witdouck~\cite{DereWitdouck2023} exploited the resulting neighborhood preorder on $V$ (including its twin-class $\mathrm{GL}$ factors) to study $\operatorname{Aut}(\nG)$, infra-nilmanifolds, and $K$-forms of graph Lie algebras; more recently, Godoy Molina and Lagos~\cite{GodoyMolinaLagos2024} computed the strata-preserving (graded) derivations for labeled complete bipartite graphs $K_{m,n}$. In characteristic~$0$, the description of $\Der(\nG)$ as the semidirect product of the vicinal incidence algebra with $\Hom_k(V_k, E_k)$ is the differentiated form of the Dani--Mainkar automorphism theorem.
+
+What has not previously been investigated for general graphs is the rich ecosystem of \emph{higher-order and generalized operator spaces} on $\nG$—biderivations $\Bider(\nG)$, quasiderivations $\QDer(\nG)$, generalized derivations $\GDer(\nG)$, the centroid $\Cent(\nG)$, the quasicentroid $\QCent(\nG)$, and linear commuting maps $\Comm(\nG)$ in the sense of Leger--Luks~\cite{LegerLuks2000} and Bre\v{s}ar--Zhao~\cite{BresarZhao2018}—nor the basis-free Lie-theoretic characterization of classical graph families such as \emph{threshold graphs} and \emph{girth-$\ge 5$ graphs} inside $\Der_0(\nG)$ and $\Bider^-(\nG)$.
+
+\subsection{Summary of Main Results}
+
+Throughout this paper, $k$ denotes an arbitrary field and $G = (V, E)$ a finite simple graph; results requiring $\charac(k) \neq 2$ (symmetric/skew biderivation splitting and the quasicentroid/generalized-derivation results of Section~5) state that hypothesis explicitly. Define the \emph{vicinal preorder} $\vle$ on $V$ by
+\[
+  w \vle u \iff N_G(w) \subseteq N_G[u],
+\]
+where $N_G(w) = \{x \in V : \{w, x\} \in E\}$ is the open neighborhood of $w$ and $N_G[u] = N_G(u) \cup \{u\}$ is the closed neighborhood of $u$. Our main results show that the entire derivation and operator theory of $\nG$ is governed with complete precision by $(V, \vle)$ and the connected components of $G$.
+
+\begin{table}[ht]
+\centering
+\caption{The Combinatorial--Algebraic Dictionary for Dani--Mainkar Graph Lie Algebras $\nG$.}
+\label{tab:dictionary}
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{@{}p{0.44\textwidth}p{0.51\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Graph-Theoretic Property of $G = (V, E)$} & \textbf{\color{navy}Exact Lie-Theoretic Property of $\nG$} \\
+\midrule
+Vicinal preorder $(V, \vle)$ & $\Der(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}} \ltimes \Hom_k(V_k, E_k)$ \\
+$G$ is a \textbf{threshold graph} (no induced $P_4, C_4, 2K_2$) & $\Der_0(\nG)$ is a \textbf{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{any} basis) \\
+$G$ is \textbf{twin-free} (no true or false twins) & $\Der(\nG)$ has trivial Levi factor (solvable in $\charac 0$) \\
+$(V, \vle)$ is an \textbf{antichain} (e.g., girth $\ge 5$, $\delta \ge 2$) & $\Der_0(\nG)$ is \textbf{abelian} (diagonal) $\iff$ every skew-symmetric biderivation of $\nG$ maps into $[\nG, \nG]$ \\
+$G \cong K_n$ or $G \cong \overline{K_n}$ & $\Der_0(\nG) = \gl(V_k)$ (maximal graded derivations) \\
+$G$ is \textbf{connected} ($|V| \ge 2$, no isolated vertices) & $\nG$ has \textbf{small centroid} $\iff$ every linear commuting map on $\nG$ is standard \\
+Upper-set sizes $|U_G(w)| = |\{u : w \vle u\}|$ & $\dim_k \Bider(\nG) = \sum_{w \in V} |U_G(w)|^2 + |V|^2 |E|$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:dictionary} summarizes the dictionary established in Sections~3--5. All structural characterizations in Sections~2--5 have been formally verified in Lean~4.36.0 (Section~\ref{sec:lean}), and all dimension formulas have been additionally cross-checked computationally against brute-force linear algebra on small graphs.
+
+%======================================================================
+\section{Preliminaries: Graph Lie Algebras and the Vicinal Preorder}
+%======================================================================
+
+\subsection{The Dani--Mainkar Construction}
+
+Let $G = (V, E)$ be a finite simple graph (undirected, without loops or multiple edges), and fix an arbitrary linear order $<$ on $V$ to canonically orient the edges:
+\[
+  \vec{E} = \{ (u, v) \in V \times V : u < v \text{ and } \{u, v\} \in E \}.
+\]
+Let $V_k = \operatorname{span}_k \{ v : v \in V \}$ and $E_k = \operatorname{span}_k \{ e_{uv} : (u, v) \in \vec{E} \}$ be the $k$-vector spaces with bases $V$ and $\vec{E}$, respectively.
+
+\begin{definition}[Dani--Mainkar Graph Lie Algebra~\cite{DaniMainkar2005}]
+The \emph{Dani--Mainkar graph Lie algebra} associated with $G$ over $k$ is the vector space direct sum $\nG = V_k \oplus E_k$ equipped with the bilinear bracket $[\cdot, \cdot] : \nG \times \nG \to \nG$ defined on basis elements by
+\[
+  [u, v] = \begin{cases}
+    e_{uv} & \text{if } \{u, v\} \in E \text{ and } u < v, \\
+    -e_{vu} & \text{if } \{u, v\} \in E \text{ and } v < u, \\
+    0 & \text{if } \{u, v\} \notin E,
+  \end{cases}
+\]
+and $[x, e] = [e, x] = 0$ for all $x \in \nG$ and $e \in E_k$.
+\end{definition}
+
+Equivalently, in coordinates $x = (x_V, x_E) \in k^V \oplus k^{\vec{E}}$, the bracket is given by $[x, y]_V = 0$ and
+\begin{equation}\label{eq:coord-bracket}
+  [x, y]_{e_{uv}} = x_u y_v - x_v y_u \qquad \text{for all } (u, v) \in \vec{E}.
+\end{equation}
+From~\eqref{eq:coord-bracket} it is immediate that $[\cdot, \cdot]$ is bilinear, alternating ($[x, x] = 0$), skew-symmetric, and $2$-step nilpotent ($[[x, y], z] = 0$ for all $x, y, z \in \nG$), so the Jacobi identity holds trivially. Changing the ordering $<$ on $V$ only flips signs of basis vectors in $E_k$, yielding a canonically isomorphic Lie algebra.
+
+Let $V^{\mathrm{iso}} = \{ u \in V : N_G(u) = \emptyset \}$ denote the set of isolated vertices of $G$, and $V_k^{\mathrm{iso}} = \operatorname{span}_k(V^{\mathrm{iso}}) \subseteq V_k$.
+
+\begin{proposition}[Derived Subalgebra and Center]\label{prop:center}
+For any finite simple graph $G = (V, E)$,
+\[
+  [\nG, \nG] = E_k \qquad \text{and} \qquad \mathfrak{z}(\nG) = V_k^{\mathrm{iso}} \oplus E_k.
+\]
+\end{proposition}
+
+\begin{proof}
+Every edge basis vector satisfies $e_{uv} = [u, v] \in [\nG, \nG]$, and by~\eqref{eq:coord-bracket} every bracket lies in $E_k$, so $[\nG, \nG] = E_k$. For $x \in \nG$, we have $[x, y] = 0$ for all $y \in \nG$ if and only if for every $u \in V$ having a neighbor $v \in N_G(u)$, the $e_{\{u,v\}}$-coordinate of $[x, v]$ vanishes—which equals $\pm x_u$. Thus $x \in \mathfrak{z}(\nG)$ if and only if $x_u = 0$ for all $u \notin V^{\mathrm{iso}}$.
+\end{proof}
+
+\subsection{The Vicinal Preorder and Threshold Graphs}
+
+\begin{definition}[Vicinal Preorder and Twins]
+For a finite simple graph $G = (V, E)$, define a binary relation $\vle$ on $V$ by
+\[
+  w \vle u \iff N_G(w) \subseteq N_G[u].
+\]
+Two vertices $w, u \in V$ are called \emph{twins} (written $w \vsim u$) if $w \vle u$ and $u \vle w$. A graph $G$ is \emph{twin-free} if $w \vsim u \implies w = u$.
+\end{definition}
+
+\begin{lemma}[Preorder Property]\label{lem:vicinal-preorder}
+For every finite simple graph $G = (V, E)$, the relation $\vle$ is a preorder (reflexive and transitive) on $V$. Moreover, $w \vsim u$ holds if and only if $w$ and $u$ are either \emph{true twins} ($\{w, u\} \in E$ and $N_G[w] = N_G[u]$) or \emph{false twins} ($\{w, u\} \notin E$ and $N_G(w) = N_G(u)$).
+\end{lemma}
+
+\begin{proof}
+Reflexivity is immediate since $N_G(w) \subseteq N_G(w) \cup \{w\} = N_G[w]$. For transitivity, suppose $x \vle y$ and $y \vle z$, and let $v \in N_G(x)$. Then $v \in N_G[y]$. If $v \in N_G(y)$, then $v \in N_G[z]$ and we are done. Otherwise $v = y$, so $\{x, y\} \in E$, hence $x \in N_G(y) \subseteq N_G[z]$.
+\begin{itemize}[nosep,leftmargin=1.5em]
+  \item If $x = z$, then $v = y \in N_G(x) = N_G(z) \subseteq N_G[z]$.
+  \item If $x \neq z$, then $x \in N_G(z)$, so $z \in N_G(x) \subseteq N_G[y]$. If $z = y$, then $v = y = z \in N_G[z]$; if $z \neq y$, then $z \in N_G(y)$, so $y \in N_G(z)$, hence $v = y \in N_G[z]$.
+\end{itemize}
+Thus $N_G(x) \subseteq N_G[z]$, proving $x \vle z$. The characterization of $w \vsim u$ follows by splitting on whether $\{w, u\} \in E$: if $\{w, u\} \in E$, then $w \in N_G(u)$ and $u \in N_G(w)$, so $N_G(w) \subseteq N_G[u] \iff N_G[w] \subseteq N_G[u]$; if $\{w, u\} \notin E$, then $u \notin N_G(w)$, so $N_G(w) \subseteq N_G[u] \iff N_G(w) \subseteq N_G(u)$.
+\end{proof}
+
+Recall that a finite simple graph $G$ is a \emph{threshold graph} if it contains no induced subgraph isomorphic to the $4$-vertex path $P_4$, the $4$-cycle $C_4$, or the matching $2K_2$. The following characterization is classical (Chv\'atal--Hammer~\cite{ChvatalHammer1977}; Mahadev--Peled~\cite{MahadevPeled1995}); we include its short proof for completeness and because it forms part of our Lean~4 formalization.
+
+\begin{lemma}[Vicinal Characterization of Threshold Graphs~\cite{ChvatalHammer1977,MahadevPeled1995}]\label{lem:threshold-total}
+A finite simple graph $G$ is a threshold graph (no induced $P_4, C_4, 2K_2$) if and only if its vicinal preorder $(V, \vle)$ is total (i.e., $u \vle v$ or $v \vle u$ for all $u, v \in V$).
+\end{lemma}
+
+\begin{proof}
+Suppose $u, v \in V$ are incomparable under $\vle$. Then $u \not\vle v$ yields $x \in N_G(u) \setminus N_G[v]$, and $v \not\vle u$ yields $y \in N_G(v) \setminus N_G[u]$. Since $x \in N_G(u)$ and $y \notin N_G(u)$, we have $x \neq y$, so $\{x, u, v, y\}$ are four distinct vertices with $\{x, u\}, \{v, y\} \in E$ and $\{x, v\}, \{u, y\} \notin E$. Depending on the presence of the remaining two pairs $\{u, v\}$ and $\{x, y\}$, the induced subgraph on $\{x, u, v, y\}$ is $2K_2$ (neither), $P_4$ (exactly one), or $C_4$ (both).
+
+Conversely, in an induced $P_4$ ($a{-}b{-}c{-}d$) the vertices $b, c$ are incomparable; in an induced $C_4$ ($a{-}b{-}c{-}d{-}a$) the vertices $a, b$ are incomparable; and in an induced $2K_2$ ($a{-}b$, $c{-}d$) the vertices $a, c$ are incomparable.
+\end{proof}
+
+At the opposite extreme from total preorders are \emph{antichains}, where $w \vle u \implies w = u$.
+
+\begin{proposition}[Girth $\ge 5$ Antichain Criterion]\label{prop:girth5}
+Let $G = (V, E)$ be a finite simple graph that is triangle-free, $C_4$-free (not necessarily induced), and has minimum degree $\delta(G) \ge 2$. Then $(V, \vle)$ is an antichain.
+\end{proposition}
+
+\begin{proof}
+Suppose $w \vle u$ with $w \neq u$. Since $\delta(G) \ge 2$, $w$ has two distinct neighbors $x, y \in N_G(w)$.
+If $\{w, u\} \in E$, at least one of $x, y$—say $x$—differs from $u$. Since $x \in N_G(w) \subseteq N_G[u]$ and $x \neq u$, we get $x \in N_G(u)$, forming a triangle $w{-}u{-}x{-}w$, a contradiction.
+If $\{w, u\} \notin E$, then neither $x$ nor $y$ equals $u$, so $x, y \in N_G(w) \subseteq N_G[u]$ forces $x, y \in N_G(u)$, forming a $4$-cycle $w{-}x{-}u{-}y{-}w$, a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  vtx/.style={circle,draw=navy,fill=navy!12,inner sep=1.8pt,minimum size=6pt,font=\scriptsize},
+  edg/.style={thick,navy!80},
+  lbl/.style={font=\footnotesize\bfseries\color{navy}},
+  sublbl/.style={font=\scriptsize\color{slate}}
+]
+  % Panel 1: Forbidden subgraphs P4, C4, 2K2
+  \begin{scope}[xshift=0cm]
+    \node[lbl] at (1.5, 2.05) {Forbidden for Threshold};
+    % P4
+    \node[vtx] (p1) at (0, 1.35) {};
+    \node[vtx] (p2) at (0.7, 1.35) {};
+    \node[vtx] (p3) at (1.4, 1.35) {};
+    \node[vtx] (p4) at (2.1, 1.35) {};
+    \draw[edg] (p1)--(p2)--(p3)--(p4);
+    \node[sublbl] at (2.65, 1.35) {$P_4$};
+    % C4
+    \node[vtx] (c1) at (0.35, 0.75) {};
+    \node[vtx] (c2) at (1.15, 0.75) {};
+    \node[vtx] (c3) at (1.15, 0.1) {};
+    \node[vtx] (c4) at (0.35, 0.1) {};
+    \draw[edg] (c1)--(c2)--(c3)--(c4)--(c1);
+    \node[sublbl] at (0.75, -0.28) {$C_4$};
+    % 2K2
+    \node[vtx] (k1) at (1.95, 0.75) {};
+    \node[vtx] (k2) at (2.75, 0.75) {};
+    \node[vtx] (k3) at (1.95, 0.1) {};
+    \node[vtx] (k4) at (2.75, 0.1) {};
+    \draw[edg] (k1)--(k2) (k3)--(k4);
+    \node[sublbl] at (2.35, -0.28) {$2K_2$};
+  \end{scope}
+
+  % Panel 2: Threshold graph S_3 = K_{1,3} and its total vicinal preorder
+  \begin{scope}[xshift=5.2cm]
+    \node[lbl] at (1.3, 2.05) {Threshold ($S_3$): Total $\vle$};
+    \node[vtx,fill=accentteal!25,draw=accentteal] (s0) at (0.8, 1.1) {$c$};
+    \node[vtx] (s1) at (0.0, 0.25) {$1$};
+    \node[vtx] (s2) at (0.8, 0.1) {$2$};
+    \node[vtx] (s3) at (1.6, 0.25) {$3$};
+    \draw[edg] (s0)--(s1) (s0)--(s2) (s0)--(s3);
+    % Hasse diagram
+    \node[sublbl] at (2.55, 1.35) {$\{c\}$};
+    \node[sublbl] at (2.55, 0.35) {$\{1,2,3\}$};
+    \draw[-{Stealth[length=4pt]},thick,accentteal] (2.55, 0.55) -- (2.55, 1.15);
+    \node[sublbl] at (1.3, -0.28) {$\Der_0$ parabolic in $\gl_4$};
+  \end{scope}
+
+  % Panel 3: C_5 (girth 5 -> antichain)
+  \begin{scope}[xshift=10.3cm]
+    \node[lbl] at (1.1, 2.05) {Girth $\ge 5$ ($C_5$): Antichain};
+    \foreach \i in {0,...,4} {
+      \node[vtx,fill=accentred!18,draw=accentred] (v\i) at ({1.1 + 0.75*cos(90 + 72*\i)}, {0.72 + 0.75*sin(90 + 72*\i)}) {};
+    }
+    \draw[edg,accentred!85] (v0)--(v1)--(v2)--(v3)--(v4)--(v0);
+    \node[sublbl] at (1.1, -0.28) {$\Der_0 \cong k^5$ abelian, $\Bider^-$ rigid};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two extremes of the vicinal preorder $(V, \vle)$: threshold graphs (total preorder, parabolic $\Der_0$) versus girth $\ge 5$ graphs with $\delta \ge 2$ (antichain, diagonal $\Der_0$ and central $\Bider^-$).}
+\label{fig:extremes}
+\end{figure}
+
+%======================================================================
+\section{The Full Derivation Algebra and Parabolicity}
+%======================================================================
+
+Write any $k$-linear endomorphism $D \in \End_k(\nG)$ in block matrix form with respect to the decomposition $\nG = V_k \oplus E_k$:
+\begin{equation}\label{eq:block-form}
+  D = \begin{pmatrix} A & C \\ B & F \end{pmatrix},
+  \quad A \in \End_k(V_k),\; B \in \Hom_k(V_k, E_k),\; C \in \Hom_k(E_k, V_k),\; F \in \End_k(E_k).
+\end{equation}
+We write $A = (A_{w,u})_{w,u \in V}$ in the vertex basis, so $A(u) = \sum_{w \in V} A_{w,u}\, w$.
+
+\begin{definition}[Vicinal Incidence Algebra]
+The \emph{vicinal incidence algebra} of $G$ over $k$ is the subspace of $\End_k(V_k)$ defined by
+\[
+  \Inc_k(V, \vle) = \bigl\{\, A \in \End_k(V_k) : A_{w,u} = 0 \text{ whenever } w \nvle u \,\bigr\}.
+\]
+\end{definition}
+
+Because $\vle$ is reflexive and transitive (Lemma~\ref{lem:vicinal-preorder}), $\Inc_k(V, \vle)$ is a unital associative subalgebra of $\End_k(V_k)$ (if $(AB)_{w,u} = \sum_{x \in V} A_{w,x} B_{x,u} \neq 0$, then some $x$ satisfies $w \vle x$ and $x \vle u$, hence $w \vle u$), and therefore a Lie subalgebra $\Inc_k(V, \vle)_{\mathrm{Lie}} \subseteq \gl(V_k)$ under the commutator $[A_1, A_2] = A_1 A_2 - A_2 A_1$.
+
+For any $A \in \End_k(V_k)$, define its induced edge-space operator $\widehat{A} \in \End_k(E_k)$ on basis edges $(u, v) \in \vec{E}$ by
+\begin{equation}\label{eq:induced-edge}
+  \widehat{A}(e_{uv}) = [A(u), v] + [u, A(v)].
+\end{equation}
+
+\begin{theorem}[Derivation Algebra $\Der(\nG)$; direct characteristic-free recovery]\label{thm:der}
+Let $G = (V, E)$ be a finite simple graph and $k$ an arbitrary field. A linear map $D = \bigl(\begin{smallmatrix} A & C \\ B & F \end{smallmatrix}\bigr) \in \End_k(\nG)$ is a derivation of $\nG$ if and only if:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item $C = 0$,
+  \item $A \in \Inc_k(V, \vle)$,
+  \item $F = \widehat{A}$,
+\end{enumerate}
+with $B \in \Hom_k(V_k, E_k)$ completely arbitrary. Moreover, the map $(A, B) \mapsto \bigl(\begin{smallmatrix} A & 0 \\ B & \widehat{A} \end{smallmatrix}\bigr)$ is a Lie algebra isomorphism
+\[
+  \Der(\nG) \;\cong\; \Inc_k(V, \vle)_{\mathrm{Lie}} \ltimes \Hom_k(V_k, E_k),
+\]
+where $\Inc_k(V, \vle)_{\mathrm{Lie}}$ acts on the abelian ideal $\Hom_k(V_k, E_k)$ via $A \cdot B = \widehat{A} \circ B - B \circ A$. In particular,
+\[
+  \dim_k \Der(\nG) = \bigl|\{(w, u) \in V \times V : N_G(w) \subseteq N_G[u]\}\bigr| + |V|\cdot |E|.
+\]
+\end{theorem}
+
+\begin{proof}
+$(\Rightarrow)$ Suppose $D \in \Der(\nG)$. For every oriented edge $(u, v) \in \vec{E}$, we have
+\[
+  D(e_{uv}) = D([u, v]) = [D(u), v] + [u, D(v)] \in [\nG, \nG] = E_k.
+\]
+Hence the $V_k$-component of $D(e_{uv})$ vanishes for every basis edge, giving $C = 0$, and the $E_k$-component gives $F(e_{uv}) = [A(u), v] + [u, A(v)] = \widehat{A}(e_{uv})$ (since $B(V_k) \subseteq E_k$ is central), so $F = \widehat{A}$.
+
+Now let $w, u \in V$ with $w \nvle u$. Then there exists $v \in N_G(w) \setminus N_G[u]$; in particular, $v \neq u$, $\{u, v\} \notin E$, and $\{w, v\} \in E$. Because $\{u, v\} \notin E$, we have $[u, v] = 0$, so
+\[
+  0 = D([u, v]) = [A(u), v] + [u, A(v)].
+\]
+Let $e = e_{\{w, v\}} \in \vec{E}$. Because $u \neq v$ and $u \neq w$ (as $\{w, v\} \in E$ and $\{u, v\} \notin E$), the vertex $u$ is not an endpoint of $e$, so the $e$-coordinate of $[u, A(v)]$ is $0$. Meanwhile, the $e$-coordinate of $[A(u), v]$ is $\pm A_{w, u}$. Hence $A_{w, u} = 0$, proving $A \in \Inc_k(V, \vle)$.
+
+$(\Leftarrow)$ Conversely, suppose $C = 0$, $A \in \Inc_k(V, \vle)$, and $F = \widehat{A}$. By bilinearity and centrality of $E_k$, it suffices to check $D([u, v]) = [A(u), v] + [u, A(v)]$ on vertex basis pairs $u, v \in V$. For $\{u, v\} \in E$, this holds by definition of $F = \widehat{A}$. For $\{u, v\} \notin E$, we have $[u, v] = 0$, while for every oriented edge $e' = (a, b) \in \vec{E}$, the $e'$-coordinate of $[A(u), v] + [u, A(v)]$ is
+\[
+  (A_{a, u} \delta_{v, b} - A_{b, u} \delta_{v, a}) + (\delta_{u, a} A_{b, v} - \delta_{u, b} A_{a, v}).
+\]
+If $v = b$, then $a \in N_G(v)$ and $a \neq u$; since $\{u, v\} \notin E$ and $v \neq u$, we have $v \in N_G(a) \setminus N_G[u]$, so $a \nvle u$ and $A_{a, u} = 0$. The other three terms vanish by the exact same argument, so $[A(u), v] + [u, A(v)] = 0 = D([u, v])$.
+
+Finally, for two derivations $D_i = \bigl(\begin{smallmatrix} A_i & 0 \\ B_i & \widehat{A_i} \end{smallmatrix}\bigr)$, the commutator $[D_1, D_2]$ is again a derivation with $V_k$-block $[A_1, A_2]$ and $(V_k \to E_k)$-block $\widehat{A_1} B_2 - \widehat{A_2} B_1 + B_1 A_2 - B_2 A_1 = (A_1 \cdot B_2) - (A_2 \cdot B_1)$, and by uniqueness of $F$ we have $\widehat{[A_1, A_2]} = [\widehat{A_1}, \widehat{A_2}]$. Thus $(A, B) \mapsto \bigl(\begin{smallmatrix} A & 0 \\ B & \widehat{A} \end{smallmatrix}\bigr)$ is a Lie algebra isomorphism, and the dimension formula follows by counting free entries.
+\end{proof}
+
+Let $\Der_0(\nG) = \{ D \in \Der(\nG) : D(V_k) \subseteq V_k,\, D(E_k) \subseteq E_k \} \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ denote the subalgebra of \emph{graded} (strata-preserving) derivations of $\nG$.
+
+\begin{corollary}[Levi Decomposition, Solvability, Abelianity, and Maximality]\label{cor:der-dict}
+Let $C_1, \dots, C_r$ be the twin equivalence classes of $(V, \vle)$, with cardinalities $n_i = |C_i|$.
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item In characteristic $0$, the Levi factor of $\Der(\nG)$ is $\bigoplus_{i=1}^r \slalg_{n_i}(k)$. Consequently, $\Der(\nG)$ is solvable if and only if $G$ is \emph{twin-free} ($n_i = 1$ for all $i$).
+  \item $\Der_0(\nG)$ is abelian (consisting solely of diagonal matrices in the vertex basis) if and only if $(V, \vle)$ is an \emph{antichain}.
+  \item $\Der_0(\nG) = \gl(V_k)$ if and only if $G$ is either the complete graph $K_n$ or the empty graph $\overline{K_n}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Partitioning $V$ into twin classes $C_1, \dots, C_r$ and ordering the quotient poset $(V/{\vsim}, \le)$ linearly puts every matrix $A \in \Inc_k(V, \vle)$ into block upper-triangular form with diagonal blocks $\gl_{n_1}(k) \oplus \dots \oplus \gl_{n_r}(k)$ and strictly block upper-triangular nilpotent radical. In characteristic $0$, the semisimple Levi factor of $\Inc_k(V, \vle)_{\mathrm{Lie}} \ltimes \Hom_k(V_k, E_k)$ is therefore $\bigoplus_{i=1}^r \slalg_{n_i}(k)$, which vanishes iff $n_i = 1$ for all $i$.
+
+(2) The elementary matrix unit $E_{w, u}$ lies in $\Inc_k(V, \vle)$ iff $w \vle u$. Thus $\Inc_k(V, \vle)$ is purely diagonal iff $w \vle u \implies w = u$, i.e., $(V, \vle)$ is an antichain. (Conversely, if $w \vle u$ with $w \neq u$, then $[E_{w, w}, E_{w, u}] = E_{w, u} \neq 0$, so $\Inc_k(V, \vle)_{\mathrm{Lie}}$ is non-abelian.)
+
+(3) $\Inc_k(V, \vle) = \gl(V_k)$ iff $w \vle u$ for all $w, u \in V$. This clearly holds for $K_n$ and $\overline{K_n}$. Conversely, if $G$ has a non-edge $\{a, b\}$ ($a \neq b$) and an edge $\{x, y\}$, then $x \vle a$ gives $y \in N_G[a]$: if $y \in N_G(a)$, then $a \in N_G(y)$ and $y \vle b$ forces $a \in N_G[b]$, contradicting $\{a, b\} \notin E$; if $y = a$, then $x \vle b$ with $y \in N_G(x)$ forces $a \in N_G[b]$, again a contradiction.
+\end{proof}
+
+\begin{remark}[Relation to $\operatorname{Aut}(\nG)$ in the Literature]
+In characteristic~$0$, Theorem~\ref{thm:der} and the twin-class $\gl_{n_i}$ diagonal blocks in Corollary~\ref{cor:der-dict}(1) recover the differentiated form of the neighborhood-preorder description of $\operatorname{Aut}(\nG)$ due to Dani--Mainkar~\cite{DaniMainkar2005}, Der\'e--Mainkar~\cite{DereMainkar2020}, and Der\'e--Witdouck~\cite{DereWitdouck2023}. The direct linear-algebraic proof above is completely characteristic-free (working over every field $k$, including $\charac(k) = 2$) and supplies the exact block characterization needed for biderivations and the Leger--Luks tower in Sections~4--5.
+\end{remark}
+
+\begin{theorem}[Basis-Free Threshold Graph--Parabolic Derivation Theorem]\label{thm:threshold-parabolic}
+A finite simple graph $G = (V, E)$ is a \emph{threshold graph} (contains no induced $P_4$, $C_4$, or $2K_2$) if and only if $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is a \emph{parabolic subalgebra} of $\gl(V_k)$—that is, there exists an invertible change of basis $P \in \mathrm{GL}(V_k)$ such that $P\, \mathfrak{b}_{\mathrm{std}}\, P^{-1} \subseteq \Inc_k(V, \vle)$, where $\mathfrak{b}_{\mathrm{std}}$ is the split Borel subalgebra of upper-triangular matrices.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:threshold-total}, $G$ is a threshold graph iff $(V, \vle)$ is a total preorder.
+
+$(\Rightarrow)$ If $(V, \vle)$ is a total preorder, sorting $V$ with respect to $\vle$ produces a bijection $\pi : \{1, \dots, n\} \to V$ such that $i < j \implies \pi(i) \vle \pi(j)$. Let $P \in \mathrm{GL}(V_k)$ be the permutation matrix $P_{w, i} = \delta_{w, \pi(i)}$. For every upper-triangular matrix $U \in \mathfrak{b}_{\mathrm{std}}$, the conjugate $A = P U P^{-1}$ satisfies $A_{\pi(i), \pi(j)} = U_{i, j}$. Whenever $\pi(i) \nvle \pi(j)$, we must have $i > j$ (as $i = j$ holds by reflexivity and $i < j$ implies $\pi(i) \vle \pi(j)$), hence $A_{\pi(i), \pi(j)} = U_{i, j} = 0$. Thus $P\, \mathfrak{b}_{\mathrm{std}}\, P^{-1} \subseteq \Inc_k(V, \vle)$.
+
+$(\Leftarrow)$ Conversely, suppose $P \in \mathrm{GL}(V_k)$ satisfies $P U P^{-1} \in \Inc_k(V, \vle)$ for every $U \in \mathfrak{b}_{\mathrm{std}}$. (Conceptually, the principal down-sets of $\vle$ span $\Inc_k(V, \vle)$-invariant—hence Borel-invariant—subspaces of $V_k$, which must all belong to the unique complete flag stabilized by $P\mathfrak{b}_{\mathrm{std}}P^{-1}$ and therefore form a chain.) Directly in matrices: for any $1 \le a \le b \le n$, the elementary matrix $E_{a, b}$ lies in $\mathfrak{b}_{\mathrm{std}}$, so $(P E_{a, b} P^{-1})_{w, u} = P_{w, a} (P^{-1})_{b, u}$ vanishes whenever $w \nvle u$:
+\begin{equation}\label{eq:borel-key}
+  a \le b \text{ and } w \nvle u \implies P_{w, a}\, (P^{-1})_{b, u} = 0.
+\end{equation}
+For each vertex $u \in V$, since $\sum_{b=1}^n P_{u, b} (P^{-1})_{b, u} = (P P^{-1})_{u, u} = 1 \neq 0$, the set $\{b : (P^{-1})_{b, u} \neq 0\}$ is nonempty; let $r(u)$ be its maximum element. Given any $u, v \in V$, without loss of generality $r(u) \le r(v)$. Suppose for contradiction that $u \nvle v$. Then for every $a \le r(u)$, we have $a \le r(v)$, so~\eqref{eq:borel-key} gives $P_{u, a} (P^{-1})_{r(v), v} = 0$ and hence $P_{u, a} = 0$ (since $(P^{-1})_{r(v), v} \neq 0$ and $k$ is a field). For every $a > r(u)$, maximality of $r(u)$ gives $(P^{-1})_{a, u} = 0$. Therefore $P_{u, a} (P^{-1})_{a, u} = 0$ for all $1 \le a \le n$, contradicting $\sum_{a=1}^n P_{u, a} (P^{-1})_{a, u} = 1$. Hence $u \vle v$, so $(V, \vle)$ is total and $G$ is a threshold graph.
+\end{proof}
+
+%======================================================================
+\section{Biderivations and Skew-Symmetric Rigidity}
+%======================================================================
+
+A bilinear map $\delta : \nG \times \nG \to \nG$ is a \emph{biderivation} of $\nG$ if for every $x, y \in \nG$, both $a \mapsto \delta(a, y)$ and $b \mapsto \delta(x, b)$ belong to $\Der(\nG)$. When $\charac(k) \neq 2$, the space $\Bider(\nG)$ splits as $\Bider^+(\nG) \oplus \Bider^-(\nG)$ into symmetric ($\delta(x, y) = \delta(y, x)$) and skew-symmetric ($\delta(x, y) = -\delta(y, x)$) biderivations.
+
+\begin{definition}[Second-Order Vicinal Incidence Space]
+Define the space of $3$-tensors supported on common lower bounds in $(V, \vle)$ by
+\[
+  \Inc_k^{(2)}(V, \vle) = \bigl\{\, T : V \times V \to V_k : T(u, v)_w = 0 \text{ whenever } w \nvle u \text{ or } w \nvle v \,\bigr\}.
+\]
+For each $w \in V$, let $U_G(w) = \{ u \in V : w \vle u \}$ be the principal upper set of $w$ in $(V, \vle)$.
+\end{definition}
+
+\begin{theorem}[Complete Characterization of $\Bider(\nG)$]\label{thm:bider}
+Let $G = (V, E)$ be a finite simple graph and $k$ an arbitrary field. For every pair $(T, \beta) \in \Inc_k^{(2)}(V, \vle) \times \Bil_k(V_k, V_k; E_k)$, the bilinear map $\delta_{T, \beta} : \nG \times \nG \to \nG$ defined on basis elements by
+\begin{align*}
+  \delta_{T, \beta}(u, v) &= T(u, v) + \beta(u, v) && (u, v \in V), \\
+  \delta_{T, \beta}(e_{ab}, v) &= [T(a, v), b] + [a, T(b, v)] && ((a, b) \in \vec{E},\; v \in V), \\
+  \delta_{T, \beta}(u, e_{cd}) &= [T(u, c), d] + [c, T(u, d)] && (u \in V,\; (c, d) \in \vec{E}), \\
+  \delta_{T, \beta}(e_1, e_2) &= 0 && (e_1, e_2 \in \vec{E}),
+\end{align*}
+is a biderivation of $\nG$. Moreover, $(T, \beta) \mapsto \delta_{T, \beta}$ is a $k$-linear isomorphism
+\[
+  \Bider(\nG) \;\cong\; \Inc_k^{(2)}(V, \vle) \oplus \Bil_k(V_k, V_k; E_k),
+\]
+so $\dim_k \Bider(\nG) = \sum_{w \in V} |U_G(w)|^2 + |V|^2 |E|$. When $\charac(k) \neq 2$, $\Bider(\nG) = \Bider^+(\nG) \oplus \Bider^-(\nG)$ with
+\begin{align*}
+  \dim_k \Bider^+(\nG) &= \sum_{w \in V} \binom{|U_G(w)| + 1}{2} + \binom{|V| + 1}{2} |E|, \\
+  \dim_k \Bider^-(\nG) &= \sum_{w \in V} \binom{|U_G(w)|}{2} + \binom{|V|}{2} |E|.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Let $\delta \in \Bider(\nG)$, and define $T(u, v) = \pi_V(\delta(u, v))$ and $\beta(u, v) = \pi_E(\delta(u, v))$ for $u, v \in V$.
+For each fixed $v \in V$, the map $u \mapsto \delta(u, v)$ is a derivation of $\nG$, so by Theorem~\ref{thm:der} its $V_k$-block $u \mapsto T(u, v)$ lies in $\Inc_k(V, \vle)$; hence $T(u, v)_w = 0$ whenever $w \nvle u$. Symmetrically, fixing $u \in V$ gives $T(u, v)_w = 0$ whenever $w \nvle v$. Thus $T \in \Inc_k^{(2)}(V, \vle)$.
+
+For any $(a, b) \in \vec{E}$ and $v \in V$, the derivation property in the first slot yields
+\[
+  \delta(e_{ab}, v) = \delta([a, b], v) = [\delta(a, v), b] + [a, \delta(b, v)] = [T(a, v), b] + [a, T(b, v)] \in E_k,
+\]
+and symmetrically $\delta(u, e_{cd}) = [T(u, c), d] + [c, T(u, d)] \in E_k$. In particular, for any $e_1 = [a, b]$ and $e_2 \in \vec{E}$, both $\delta(a, e_2)$ and $\delta(b, e_2)$ lie in $E_k \subseteq \mathfrak{z}(\nG)$, so
+\[
+  \delta(e_1, e_2) = [\delta(a, e_2), b] + [a, \delta(b, e_2)] = 0.
+\]
+Thus $\delta = \delta_{T, \beta}$.
+
+Conversely, given $T \in \Inc_k^{(2)}(V, \vle)$ and $\beta \in \Bil_k(V_k, V_k; E_k)$, fix $y = \sum_{v \in V} y_v v + y_E \in \nG$. The map $D_y(x) = \delta_{T, \beta}(x, y)$ has $C$-block $0$ (since $\delta_{T, \beta}(E_k, \nG) \subseteq E_k$), $A$-block $A_y(u) = \sum_{v \in V} y_v T(u, v) \in \Inc_k(V, \vle)$, and edge block $F_y(e_{ab}) = \sum_{v \in V} y_v ([T(a, v), b] + [a, T(b, v)]) = \widehat{A_y}(e_{ab})$. By Theorem~\ref{thm:der}, $D_y \in \Der(\nG)$. By symmetry, $y \mapsto \delta_{T, \beta}(x, y)$ is also a derivation for every $x \in \nG$. Hence $\delta_{T, \beta} \in \Bider(\nG)$.
+
+For the dimension formulas, note that for each fixed $w \in V$, the free entries $T(u, v)_w$ are indexed by $(u, v) \in U_G(w) \times U_G(w)$, giving $|U_G(w)|^2$ parameters in general, $\binom{|U_G(w)|+1}{2}$ symmetric parameters, and $\binom{|U_G(w)|}{2}$ skew-symmetric parameters (and similarly for $\beta \in \Bil_k(V_k, V_k; E_k)$).
+\end{proof}
+
+\begin{theorem}[Skew-Symmetric Biderivation Rigidity]\label{thm:skew-bider}
+Assume $\charac(k) \neq 2$. Every skew-symmetric biderivation $\delta \in \Bider^-(\nG)$ takes values in the derived subalgebra $[\nG, \nG] = E_k$ (equivalently, in $\mathfrak{z}(\nG)$ whenever $G$ has no isolated vertices) if and only if $(V, \vle)$ is an \emph{antichain}—equivalently, if and only if $\Der_0(\nG)$ is abelian.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:bider}, $\delta \in \Bider^-(\nG)$ maps into $E_k$ iff $T = 0$.
+$(\Leftarrow)$ If $(V, \vle)$ is an antichain, then $T(u, v)_w$ can be nonzero only when $w = u$ and $w = v$, i.e., $u = v = w$. Since $\delta$ is skew-symmetric and $\charac(k) \neq 2$, $\delta(w, w) = -\delta(w, w)$ forces $T(w, w)_w = 0$. Hence $T = 0$.
+
+$(\Rightarrow)$ Suppose $w \vle u$ with $w \neq u$. Define $T \in \Inc_k^{(2)}(V, \vle)$ by
+\[
+  T(a, b)_{w'} = \delta_{w', w}\bigl(\delta_{a, w} \delta_{b, u} - \delta_{a, u} \delta_{b, w}\bigr).
+\]
+Since $w \vle w$ and $w \vle u$, we have $T \in \Inc_k^{(2)}(V, \vle)$ and $T(a, b) = -T(b, a)$. Thus $\delta_{T, 0} \in \Bider^-(\nG)$ satisfies $\delta_{T, 0}(w, u)_w = 1 \neq 0$, so its image is not contained in $E_k$.
+\end{proof}
+
+Combining Theorem~\ref{thm:skew-bider} with Proposition~\ref{prop:girth5} yields an immediate combinatorial rigidity theorem:
+
+\begin{corollary}[Girth $\ge 5$ Rigidity]\label{cor:girth5-rigidity}
+Assume $\charac(k) \neq 2$. For every finite simple graph $G$ of girth $\ge 5$ and minimum degree $\delta(G) \ge 2$, the graded derivation algebra $\Der_0(\nG) \cong k^{|V|}$ is abelian and every skew-symmetric biderivation of $\nG$ is central (with $\dim_k \Bider^-(\nG) = \binom{|V|}{2}|E|$).
+\end{corollary}
+
+%======================================================================
+\section{The Leger--Luks Tower, Centroid, and Commuting Maps}
+%======================================================================
+
+Following Leger and Luks~\cite{LegerLuks2000} and Bre\v{s}ar--Zhao~\cite{BresarZhao2018}, we recall five fundamental operator spaces attached to any Lie algebra $\mathfrak{g}$:
+\begin{align*}
+  \QDer(\mathfrak{g}) &= \{\, D \in \End_k(\mathfrak{g}) : \exists D' \in \End_k(\mathfrak{g}),\; D'([x, y]) = [Dx, y] + [x, Dy] \,\}, \\
+  \GDer(\mathfrak{g}) &= \{\, D \in \End_k(\mathfrak{g}) : \exists D', D'' \in \End_k(\mathfrak{g}),\; D''([x, y]) = [Dx, y] + [x, D'y] \,\}, \\
+  \Cent(\mathfrak{g}) &= \{\, \phi \in \End_k(\mathfrak{g}) : \phi([x, y]) = [\phi(x), y] = [x, \phi(y)] \,\}, \\
+  \QCent(\mathfrak{g}) &= \{\, \phi \in \End_k(\mathfrak{g}) : [\phi(x), y] = [x, \phi(y)] \,\}, \\
+  \Comm(\mathfrak{g}) &= \{\, \psi \in \End_k(\mathfrak{g}) : [\psi(x), x] = 0 \,\}.
+\end{align*}
+Let $c_{\ge 2}(G)$ denote the number of connected components of $G$ having at least $2$ vertices.
+
+\begin{theorem}[Quasiderivations and Collapse of $\GDer(\nG)$]\label{thm:qder-gder}
+Let $G = (V, E)$ be a finite simple graph.
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item Over any field $k$, a linear map $D = \bigl(\begin{smallmatrix} A & C \\ B & F \end{smallmatrix}\bigr) \in \End_k(\nG)$ lies in $\QDer(\nG)$ if and only if $C(E_k) \subseteq V_k^{\mathrm{iso}}$ and $A \in \Inc_k(V, \vle)$, with $B \in \Hom_k(V_k, E_k)$ and $F \in \End_k(E_k)$ completely arbitrary. In particular, $\dim_k \QDer(\nG) = |{\vle}| + |V||E| + |E|^2 + |V^{\mathrm{iso}}||E|$.
+  \item When $\charac(k) \neq 2$, every generalized derivation of $\nG$ is a quasiderivation: $\GDer(\nG) = \QDer(\nG)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $D'([x, y]) = [Dx, y] + [x, Dy]$, testing $x = e \in \vec{E}$ and $y = v \in N_G(w)$ (for non-isolated $w$) gives $0 = [C(e), v]$, forcing $C_{w, e} = 0$, so $C(E_k) \subseteq V_k^{\mathrm{iso}}$. Testing non-edges $\{u, v\} \notin E$ yields $A \in \Inc_k(V, \vle)$ by the same argument as in Theorem~\ref{thm:der}. Conversely, if $C(E_k) \subseteq V_k^{\mathrm{iso}}$ and $A \in \Inc_k(V, \vle)$, then $D' = \bigl(\begin{smallmatrix} A & 0 \\ 0 & \widehat{A} \end{smallmatrix}\bigr) \in \Der(\nG)$ satisfies $D'([x, y]) = [Dx, y] + [x, Dy]$ because $C(E_k)$ and $E_k$ are central.
+
+(2) By Leger--Luks~\cite[Proposition~3.3]{LegerLuks2000} (for any Lie algebra over a field of characteristic $\neq 2$), $\GDer(\nG) = \QDer(\nG) + \QCent(\nG)$: explicitly, if $D \in \GDer(\nG)$ with witnesses $D', D''$, then skew-symmetry yields $D''([x, y]) = [D'x, y] + [x, Dy]$, so $D + D' \in \QDer(\nG)$ (witness $2D''$) and $D - D' \in \QCent(\nG)$. Our key structural fact for graph Lie algebras is the inclusion $\QCent(\nG) \subseteq \QDer(\nG)$: by Theorem~\ref{thm:cent-comm}(1) below, every $\phi \in \QCent(\nG)$ satisfies $C(E_k) \subseteq V_k^{\mathrm{iso}}$ and $A_{w, u} = 0$ for $w \notin V^{\mathrm{iso}}, w \neq u$, which implies $A \in \Inc_k(V, \vle)$ and hence $\phi \in \QDer(\nG)$. Since $\charac(k) \neq 2$, $D = \frac{1}{2}(D + D') + \frac{1}{2}(D - D') \in \QDer(\nG)$.
+\end{proof}
+
+\begin{theorem}[Centroid, Quasicentroid, and Linear Commuting Maps]\label{thm:cent-comm}
+Let $G = (V, E)$ be a finite simple graph and $\charac(k) \neq 2$.
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item $\Comm(\nG) = \QCent(\nG)$. A linear map $\psi = \bigl(\begin{smallmatrix} A & C \\ B & F \end{smallmatrix}\bigr)$ belongs to $\Comm(\nG) = \QCent(\nG)$ if and only if:
+  \begin{enumerate}[label=(\alph*),nosep]
+    \item $C(E_k) \subseteq V_k^{\mathrm{iso}}$,
+    \item $A_{w, u} = 0$ for all $w \notin V^{\mathrm{iso}}$ and $u \neq w$, and
+    \item $A_{u, u} = A_{v, v}$ for every edge $\{u, v\} \in E$,
+  \end{enumerate}
+  with $B \in \Hom_k(V_k, E_k)$ and $F \in \End_k(E_k)$ arbitrary.
+  \item $\phi = \bigl(\begin{smallmatrix} A & C \\ B & F \end{smallmatrix}\bigr) \in \Cent(\nG)$ if and only if $C = 0$, conditions~(b)--(c) above hold, and $F(e_{uv}) = A_{u, u}\, e_{uv}$ for every $(u, v) \in \vec{E}$, with $B \in \Hom_k(V_k, E_k)$ arbitrary.
+  \item Consequently,
+  \begin{align*}
+    \dim_k \Cent(\nG) &= c_{\ge 2}(G) + |V^{\mathrm{iso}}|\cdot |V| + |V|\cdot |E|, \\
+    \dim_k \Comm(\nG) = \dim_k \QCent(\nG) &= c_{\ge 2}(G) + |V^{\mathrm{iso}}|\cdot (|V| + |E|) + |V|\cdot |E| + |E|^2.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Linearizing $[\psi(x + y), x + y] = 0$ gives $[\psi(x), y] + [\psi(y), x] = 0 \iff [\psi(x), y] = [x, \psi(y)]$, while setting $y = x$ in $[\psi(x), y] = [x, \psi(y)] = -[\psi(y), x]$ yields $2[\psi(x), x] = 0$, hence $[\psi(x), x] = 0$ since $\charac(k) \neq 2$. Thus $\Comm(\nG) = \QCent(\nG)$.
+
+Now let $\psi \in \QCent(\nG)$. Testing $x = e \in \vec{E}$ against $y \in N_G(w)$ yields $C(E_k) \subseteq V_k^{\mathrm{iso}}$. Let $w \notin V^{\mathrm{iso}}$ and $u \neq w$, and pick $v \in N_G(w)$. If $u = v$, then $0 = [\psi(u), u]_{e_{\{w,u\}}} = \pm A_{w, u}$; if $u \neq v$, then $u$ is not an endpoint of $e = e_{\{w, v\}}$, so $[\psi(u), v]_e = [u, \psi(v)]_e = 0$ gives $\pm A_{w, u} = 0$. Finally, for any edge $\{u, v\} \in E$, comparing the $e_{\{u, v\}}$-coordinates of $[\psi(u), v]$ and $[u, \psi(v)]$ gives $A_{u, u} = A_{v, v}$. The converse is a direct check using~\eqref{eq:coord-bracket}.
+
+(2) Since $\Cent(\nG) \subseteq \QCent(\nG)$, conditions~(b)--(c) hold. Testing $\phi([u, v]) = [\phi(u), v]$ on $(u, v) \in \vec{E}$ gives $C = 0$ (as $[\phi(u), v] \in E_k$) and $F(e_{uv}) = A_{u, u}\, e_{uv}$ (since $A_{w, u} = 0$ for all non-isolated $w \neq u$). The dimension formulas follow because condition~(c) forces $A_{u, u}$ to be constant on each connected component of $G$ of size $\ge 2$, while for each $w \in V^{\mathrm{iso}}$ the entire row $(A_{w, u})_{u \in V}$ (and $(C_{w, e})_{e \in \vec{E}}$ in $\QCent$) is free.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  scale=0.92, transform shape,
+  box/.style={draw=navy,fill=softbg,rounded corners=2.5pt,inner sep=5pt,align=center,font=\small},
+  hl/.style={draw=accentteal,fill=accentteal!8,rounded corners=2.5pt,inner sep=5pt,align=center,font=\small},
+  arr/.style={-{Stealth[length=5pt]},thick,slate}
+]
+  \node[box] (ad) at (0, 0) {$\ad(\nG)$\\{\scriptsize $\dim = |V| - |V^{\mathrm{iso}}|$}};
+  \node[box] (der) at (4.3, 1.15) {$\Der(\nG)$\\{\scriptsize $|{\vle}| + |V||E|$}};
+  \node[box] (cent) at (4.3, -1.15) {$\Cent(\nG)$\\{\scriptsize $c_{\ge 2} + |V^{\mathrm{iso}}||V| + |V||E|$}};
+  \node[box] (qcent) at (10.3, -1.15) {$\QCent(\nG) = \Comm(\nG)$\\{\scriptsize $c_{\ge 2} + |V^{\mathrm{iso}}|(|V|{+}|E|) + |V||E| + |E|^2$}};
+  \node[hl] (qder) at (11.4, 1.15) {$\QDer(\nG) = \GDer(\nG)$\\{\scriptsize $|{\vle}| + |V||E| + |E|^2 + |V^{\mathrm{iso}}||E|$}};
+
+  \draw[arr] (ad) -- (der);
+  \draw[arr] (der) -- (qder);
+  \draw[arr] (cent) -- (qcent);
+  \draw[arr] (qcent) -- (qder);
+\end{tikzpicture}
+\caption{The complete Leger--Luks inclusion lattice for any Dani--Mainkar graph Lie algebra $\nG$ over a field of characteristic $\neq 2$, with exact closed-form dimensions.}
+\label{fig:leger-luks}
+\end{figure}
+
+Recall that a Lie algebra $\mathfrak{g}$ has \emph{small centroid} if $\Cent(\mathfrak{g}) = k \cdot \id_{\mathfrak{g}} \oplus \Hom_k(\mathfrak{g}/[\mathfrak{g},\mathfrak{g}], \mathfrak{z}(\mathfrak{g}))$, and a linear commuting map $\psi \in \Comm(\mathfrak{g})$ is called \emph{standard} if there exists $c \in k$ such that $\psi(x) - c\, x \in \mathfrak{z}(\mathfrak{g})$ for all $x \in \mathfrak{g}$.
+
+\begin{theorem}[Connectivity--Small Centroid--Standard Commuting Map Theorem]\label{thm:connected}
+Assume $\charac(k) \neq 2$, and let $G = (V, E)$ be a finite simple graph with $|V| \ge 2$ and no isolated vertices ($V^{\mathrm{iso}} = \emptyset$). The following are equivalent:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item $G$ is connected;
+  \item $\nG$ has small centroid: $\Cent(\nG) = k \cdot \id_{\nG} \oplus \Hom_k(V_k, E_k)$;
+  \item Every linear commuting map on $\nG$ is standard.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(1) \Rightarrow (3)$: If $G$ is connected and $\psi \in \Comm(\nG)$, then by Theorem~\ref{thm:cent-comm}(1) and $V^{\mathrm{iso}} = \emptyset$, $C = 0$, $A$ is diagonal, and $A_{u, u} = c$ is constant across all vertices $u \in V$. Hence $(\psi(x) - c\, x)_V = 0$, so $\psi(x) - c\, x \in E_k = \mathfrak{z}(\nG)$.
+
+$(3) \Rightarrow (2)$: Every $\phi \in \Cent(\nG)$ lies in $\QCent(\nG) = \Comm(\nG)$, so by~(3) there is $c \in k$ with $(\phi(x) - c\, x)_V = 0$ for all $x \in \nG$, forcing $A = c\, I_V$ and $F = c\, I_E$ by Theorem~\ref{thm:cent-comm}(2).
+
+$(2) \Rightarrow (1)$: Suppose $G$ is disconnected, and choose vertices $u, v$ in distinct connected components. Define $\phi \in \End_k(\nG)$ by $\phi(w) = w$ and $\phi(e) = e$ on the connected component of $u$, and $\phi = 0$ on all other components. By Theorem~\ref{thm:cent-comm}(2), $\phi \in \Cent(\nG)$, yet $\phi_{u, u} = 1 \neq 0 = \phi_{v, v}$, contradicting~(2).
+\end{proof}
+
+%======================================================================
+\section{Explicit Computations on Classical Graph Families}
+%======================================================================
+
+Table~\ref{tab:families} applies Theorems~\ref{thm:der}--\ref{thm:connected} to seven fundamental families of graphs. In particular, for the complete bipartite graph $K_{m,n}$ ($m, n \ge 2$), the two parts form two incomparable false-twin classes, giving $\Der_0(\mathfrak{n}_{K_{m,n}}) \cong \gl_m(k) \oplus \gl_n(k)$ of dimension $m^2 + n^2$—recovering the main computation of Godoy Molina and Lagos~\cite[Section~5]{GodoyMolinaLagos2024} as a one-line specialization, while simultaneously obtaining the full derivation algebra, biderivations, and Leger--Luks tower.
+
+\begin{table}[ht]
+\centering
+\caption{Exact algebraic invariants of $\nG$ for classical graph families ($\charac k = 0$). Here $\overline{K_n}$ is empty, $S_n = K_{1,n}$ is the star on $n+1$ vertices, $P_n$ the path, $C_n$ the cycle, and $\mathcal{P}$ the Petersen graph.}
+\label{tab:families}
+\renewcommand{\arraystretch}{1.28}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{\color{navy}Graph $G$} & $\dim \nG$ & $|{\vle}|$ & $\dim \Der(\nG)$ & $\dim \Bider^-(\nG)$ & $\dim \Cent(\nG)$ & \textbf{\color{navy}Levi} & \textbf{\color{navy}Class} \\
+\midrule
+$K_n$ ($n \ge 2$) & $n{+}\binom{n}{2}$ & $n^2$ & $n^2{+}n\binom{n}{2}$ & $n\binom{n}{2}{+}\binom{n}{2}^2$ & $1{+}n\binom{n}{2}$ & $\slalg_n$ & Threshold \\
+$\overline{K_n}$ ($n \ge 1$) & $n$ & $n^2$ & $n^2$ & $n\binom{n}{2}$ & $n^2$ & $\slalg_n$ & Threshold \\
+$K_{m,n}$ ($m,n \ge 2$) & $m{+}n{+}mn$ & $m^2{+}n^2$ & $m^2{+}n^2{+}(m{+}n)mn$ & $m\binom{m}{2}{+}n\binom{n}{2}{+}\binom{m+n}{2}mn$ & $1{+}(m{+}n)mn$ & $\slalg_m{\oplus}\slalg_n$ & Bipartite \\
+$S_n$ ($n \ge 2$) & $2n{+}1$ & $n^2{+}n{+}1$ & $2n^2{+}2n{+}1$ & $n^2(n{+}1)$ & $n^2{+}n{+}1$ & $\slalg_n$ & Threshold \\
+$P_n$ ($n \ge 4$) & $2n{-}1$ & $n{+}4$ & $n^2{+}4$ & $6{+}(n{-}1)\binom{n}{2}$ & $n^2{-}n{+}1$ & $0$ & Twin-free \\
+$C_n$ ($n \ge 5$) & $2n$ & $n$ & $n^2{+}n$ & $n\binom{n}{2}$ & $n^2{+}1$ & $0$ & Antichain \\
+Petersen $\mathcal{P}$ & $25$ & $10$ & $160$ & $675$ & $151$ & $0$ & Antichain \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[The $25$-Dimensional Petersen Graph Lie Algebra $\mathfrak{n}_{\mathcal{P}}$]
+The Petersen graph $\mathcal{P}$ has $|V| = 10$ vertices, $|E| = 15$ edges, girth~$5$, minimum degree $\delta(\mathcal{P}) = 3$, and is connected. Thus $\mathfrak{n}_{\mathcal{P}}$ is a $25$-dimensional $2$-step nilpotent Lie algebra lying far inside the wild regime ($\dim \ge 7$). Yet our dictionary determines all of its operator spaces instantaneously:
+\begin{itemize}[nosep,leftmargin=1.5em]
+  \item By Proposition~\ref{prop:girth5}, $(V(\mathcal{P}), \preceq_{\mathcal{P}})$ is an antichain ($|\preceq_{\mathcal{P}}| = 10$, $|U_{\mathcal{P}}(w)| = 1$ for all $w$).
+  \item By Theorem~\ref{thm:der} and Corollary~\ref{cor:der-dict}, $\Der(\mathfrak{n}_{\mathcal{P}}) \cong k^{10} \ltimes \Hom_k(k^{10}, k^{15})$ is a $160$-dimensional solvable Lie algebra with purely diagonal (abelian) graded part $\Der_0(\mathfrak{n}_{\mathcal{P}}) \cong k^{10}$.
+  \item By Theorems~\ref{thm:bider} and~\ref{thm:skew-bider}, $\dim_k \Bider(\mathfrak{n}_{\mathcal{P}}) = 10 + 1500 = 1510$, and every skew-symmetric biderivation is central ($\dim_k \Bider^-(\mathfrak{n}_{\mathcal{P}}) = 675$).
+  \item By Theorems~\ref{thm:qder-gder}--\ref{thm:connected}, $\dim_k \GDer(\mathfrak{n}_{\mathcal{P}}) = \dim_k \QDer(\mathfrak{n}_{\mathcal{P}}) = 160 + 225 = 385$, $\mathfrak{n}_{\mathcal{P}}$ has small centroid ($\dim_k \Cent(\mathfrak{n}_{\mathcal{P}}) = 151$), and every linear commuting map on $\mathfrak{n}_{\mathcal{P}}$ is standard ($\dim_k \Comm(\mathfrak{n}_{\mathcal{P}}) = 376$).
+\end{itemize}
+\end{example}
+
+\begin{remark}[Higher-Step Extensions]
+A natural sequel to this work is to examine how the vicinal preorder dictionary behaves for the $3$-step nilpotent Lie algebras constructed from graphs by Gallo and Videla~\cite{GalloVidela2026}, whose basis is indexed by vertices, edges, and paths of length two. Determining whether $\Der$ and $\Bider$ remain controlled by the $1$-hop vicinal preorder $\vle$, or whether genuinely new $2$-hop path-neighborhood preorders emerge, is an intriguing open direction.
+\end{remark}
+
+%======================================================================
+\section{Formal Verification in Lean~4}\label{sec:lean}
+%======================================================================
+
+All structural characterizations in Sections~2--5 (except the characteristic-$0$ Levi decomposition in Corollary~\ref{cor:der-dict}(1)) have been formally verified in Lean~4.36.0 inside a self-contained, zero-dependency library \texttt{GraphLie} (requiring no external packages or Mathlib downloads; \texttt{lake build} compiles from scratch in under $5$~seconds, provided alongside this paper in the arXiv ancillary directory \texttt{anc/lean/}). The library distinguishes two abstract field typeclasses: \texttt{CommField K} (arbitrary characteristic, including $\charac(K) = 2$) for the Lie algebra axioms, $\Der$, basis-free parabolicity, $\Bider$, and $\QDer$; and \texttt{FieldNotTwo K} (extending \texttt{CommField K} with $1 + 1 \neq 0$) for skew-symmetric biderivation rigidity and the remaining Leger--Luks results. Working over arbitrary finite simple graphs \texttt{SimpleGraph n} on \texttt{Fin n}, the formalization proves all results for \emph{all} $n \in \mathbb{N}$ and \emph{all} such fields simultaneously.
+
+\paragraph{Exact Scope of Formalization and Computational Cross-Check.}
+The Lean~4 library formally verifies every algebraic and graph-theoretic characterization listed in Table~\ref{tab:lean}—including the Lie algebra axioms, center, vicinal preorder, threshold characterization, basis-free parabolicity (Theorem~\ref{thm:threshold-parabolic}), full block characterizations of $\Der$, $\Bider$, $\QDer$, $\GDer$, $\Cent$, $\QCent$, $\Comm$, skew-symmetric biderivation rigidity, girth-$\ge 5$ rigidity (Corollary~\ref{cor:girth5-rigidity}), and the connectivity equivalences. The characteristic-$0$ Levi decomposition (Corollary~\ref{cor:der-dict}(1)) and the explicit finite-dimensional cardinality formulas $\dim_k(\cdot)$ are not formalized in Lean; they follow directly by counting free parameters in the formally verified block parameterizations. As an independent check, the accompanying ancillary Python script \texttt{anc/scripts/verify\_dimensions.py} verifies the dimension formulas by exact sparse Gaussian elimination: over $\mathbb{F}_{10007}$ for $\Der$, $\QDer$, $\Cent$, $\QCent$, and $\Comm$ on all $208$ non-isomorphic graphs with $1 \le |V| \le 6$ and for $\Bider$, $\Bider^+$, $\Bider^-$ on all $52$ non-isomorphic graphs with $1 \le |V| \le 5$, as well as over $\mathbb{F}_2$ (characteristic~$2$) for $\Der$ and $\QDer$ on all $208$ graphs with $|V| \le 6$ and $\Bider$ on all $52$ graphs with $|V| \le 5$.
+
+\begin{table}[ht]
+\centering
+\caption{Principal results in this paper and their formally verified Lean~4.36.0 declarations in \texttt{GraphLie}. The audit script \texttt{GraphLie/Verify.lean} runs \texttt{\#print axioms} on $35$ declarations (the $26$ principal theorems below together with $9$ supporting Lie-axiom, closure, and round-trip lemmas); all $35$ depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx} and zero custom axioms.}
+\label{tab:lean}
+\renewcommand{\arraystretch}{1.2}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Paper Result} & \textbf{\color{navy}Lean~4 Module} & \textbf{\color{navy}Verified Declaration(s)} \\
+\midrule
+Prop.~\ref{prop:center} (Lie axioms \& center) & \texttt{GraphLie.LieAlgebra} & \texttt{bracket\_two\_step}, \texttt{bracket\_jacobi}, \texttt{isCentral\_iff} \\
+Lemma~\ref{lem:vicinal-preorder} (Vicinal preorder) & \texttt{GraphLie.Basic} & \texttt{vicinalLe\_refl}, \texttt{vicinalLe\_trans}, \texttt{isTwin\_iff\_true\_or\_false\_twin} \\
+Lemma~\ref{lem:threshold-total} (Threshold graphs) & \texttt{GraphLie.Basic} & \texttt{isThreshold\_iff\_vicinalTotal} \\
+Prop.~\ref{prop:girth5} (Girth $\ge 5$ antichain) & \texttt{GraphLie.Basic} & \texttt{girth\_ge\_five\_vicinal\_antichain} \\
+Thm.~\ref{thm:der} (Full $\Der(\nG)$) & \texttt{GraphLie.Derivations} & \texttt{isDerivation\_iff}, \texttt{mkDerivation\_isDerivation}, \texttt{comm\_matA\_of\_isDerivation} \\
+Cor.~\ref{cor:der-dict}(2)--(3) (Antichain / maximal) & \texttt{GraphLie.Derivations} & \texttt{isAntichain\_iff\_vicinalInc\_diagonal}, \texttt{isComplete\_or\_empty\_iff\_vicinalInc\_all} \\
+Thm.~\ref{thm:threshold-parabolic} (Basis-free parabolic) & \texttt{GraphLie.Derivations} & \texttt{isThreshold\_iff\_contains\_split\_borel}, \texttt{isThreshold\_iff\_parabolic\_vicinalInc} \\
+Thm.~\ref{thm:bider} (Full $\Bider(\nG)$) & \texttt{GraphLie.Biderivations} & \texttt{mkBiderivation\_isBiderivation}, \texttt{eq\_mkBiderivation\_of\_isBiderivation} \\
+Thm.~\ref{thm:skew-bider} (Skew bider.\ rigidity) & \texttt{GraphLie.Biderivations} & \texttt{skewBider\_derived\_iff\_antichain} \\
+Cor.~\ref{cor:girth5-rigidity} (Girth $\ge 5$ rigidity) & \texttt{GraphLie.Biderivations} & \texttt{girth\_ge\_five\_rigidity} \\
+Thm.~\ref{thm:qder-gder} ($\GDer = \QDer$) & \texttt{GraphLie.CentroidAndGeneralized} & \texttt{isQuasiDerivation\_iff}, \texttt{isGeneralizedDerivation\_iff\_isQuasiDerivation} \\
+Thm.~\ref{thm:cent-comm} ($\Cent$, $\QCent = \Comm$) & \texttt{GraphLie.CentroidAndGeneralized} & \texttt{isCentroid\_iff}, \texttt{isCommutingMap\_iff\_isQuasiCentroid}, \texttt{isQuasiCentroid\_iff} \\
+Thm.~\ref{thm:connected} (Connectivity equiv.) & \texttt{GraphLie.CentroidAndGeneralized} & \texttt{isConnected\_iff\_small\_centroid}, \texttt{isConnected\_iff\_standard\_commuting} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{AI Assistance Disclosure.}
+AI-assisted tools were used during the preparation of this manuscript for literature search, exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
+
+%======================================================================
+\begin{thebibliography}{13}
+\small
+
+\bibitem{AldiEtAl2024}
+M.~Aldi, A.~Butler, J.~Gardiner, D.~Grandini, M.~Lichtenwalner, and K.~Pan,
+\emph{On the cohomology of Lie algebras associated with graphs},
+J.~Pure Appl.~Algebra \textbf{229} (2025), no.~1, 107838, arXiv:2402.14188.
+
+\bibitem{BresarZhao2018}
+M.~Bre\v{s}ar and K.~Zhao,
+\emph{Biderivations and commuting linear maps on Lie algebras},
+J.~Lie Theory \textbf{28} (2018), no.~3, 885--900, arXiv:1801.01109.
+
+\bibitem{BurdeDekimpeVerbeke2018}
+D.~Burde, K.~Dekimpe, and B.~Verbeke,
+\emph{Almost inner derivations of Lie algebras},
+J.~Algebra Appl.\ \textbf{17} (2018), no.~11, 1850214, arXiv:1704.06159.
+
+\bibitem{ChakrabartiMainkarSwiatlowski2020}
+D.~Chakrabarti, M.~G.~Mainkar, and S.~Swiatlowski,
+\emph{Automorphism groups of nilpotent Lie algebras associated to certain graphs},
+Comm.\ Algebra \textbf{48} (2020), no.~1, 263--273, arXiv:1812.09439.
+
+\bibitem{ChvatalHammer1977}
+V.~Chv\'atal and P.~L.~Hammer,
+\emph{Aggregation of inequalities in integer programming},
+Ann.\ Discrete Math.\ \textbf{1} (1977), 145--162.
+
+\bibitem{DaniMainkar2005}
+S.~G.~Dani and M.~G.~Mainkar,
+\emph{Anosov automorphisms on compact nilmanifolds associated with graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), no.~6, 2235--2251.
+
+\bibitem{DereMainkar2020}
+J.~Der\'e and M.~G.~Mainkar,
+\emph{Anosov diffeomorphisms on infra-nilmanifolds associated to graphs},
+Math.\ Nachr.\ \textbf{296} (2023), no.~2, 610--629, doi:10.1002/mana.202000412, arXiv:2008.09717.
+
+\bibitem{DereWitdouck2023}
+J.~Der\'e and T.~Witdouck,
+\emph{Classification of $K$-forms in nilpotent Lie algebras associated to graphs},
+Comm.\ Algebra \textbf{51} (2023), no.~12, 5209--5234, arXiv:2201.13385.
+
+\bibitem{GalloVidela2026}
+A.~L.~Gallo and D.~E.~Videla,
+\emph{Nilpotent Lie algebras of nilpotence class at most three via graphs},
+arXiv:2610.33963 (2026).
+
+\bibitem{GodoyMolinaLagos2024}
+M.~Godoy Molina and D.~Lagos,
+\emph{Lie algebras associated with labeled directed graphs},
+Comm.\ Algebra \textbf{52} (2024), no.~7, 3115--3125, doi:10.1080/00927872.2024.2315306, arXiv:2308.00272.
+
+\bibitem{LegerLuks2000}
+G.~F.~Leger and E.~M.~Luks,
+\emph{Generalized derivations of Lie algebras},
+J.~Algebra \textbf{228} (2000), no.~1, 165--203.
+
+\bibitem{MahadevPeled1995}
+N.~V.~R.~Mahadev and U.~N.~Peled,
+\emph{Threshold Graphs and Related Topics},
+Annals of Discrete Mathematics, vol.~56, North-Holland, Amsterdam, 1995.
+
+\bibitem{Mainkar2015}
+M.~G.~Mainkar,
+\emph{Graphs and two-step nilpotent Lie algebras},
+Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65, arXiv:1310.3414.
+
+\bibitem{PouseeleTirao2009}
+H.~Pouseele and P.~Tirao,
+\emph{Compact symplectic nilmanifolds associated with graphs},
+J.~Pure Appl.\ Algebra \textbf{213} (2009), no.~9, 1788--1794.
+
+\end{thebibliography}
+
+\end{document}

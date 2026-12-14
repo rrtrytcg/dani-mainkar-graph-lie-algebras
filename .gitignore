@@ -1,0 +1,26 @@
+# Lean 4 build artifacts
+.lake/
+lake-manifest.json
+
+# Packaging / staging directories (published as GitHub Release assets)
+arxiv_submission/
+*.tar.gz
+
+# LaTeX build intermediates (keep compiled PDFs tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,6 @@
+name = "GraphLeibniz"
+version = "0.1.0"
+defaultTargets = ["GraphLeibniz"]
+
+[[lean_lib]]
+name = "GraphLeibniz"

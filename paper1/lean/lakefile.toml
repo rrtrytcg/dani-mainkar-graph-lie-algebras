@@ -1,0 +1,6 @@
+name = "GraphLie"
+version = "0.1.0"
+defaultTargets = ["GraphLie"]
+
+[[lean_lib]]
+name = "GraphLie"
