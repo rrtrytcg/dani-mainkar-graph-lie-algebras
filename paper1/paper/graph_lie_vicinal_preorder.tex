@@ -100,7 +100,7 @@ While finite-dimensional semisimple Lie algebras are rigid and completely classi
 \begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
   \item \textbf{Biderivations \& Rigidity:} Over any field $k$, $\Bider(\nG) \cong \Inc_k^{(2)}(V, \vle) \oplus \Bil_k(V_k, V_k; E_k)$ with $\delta(E_k, E_k) = 0$ and $\dim_k \Bider(\nG) = \sum_{w} |U_G(w)|^2 + |V|^2|E|$. When $\charac(k) \neq 2$, we obtain exact dimensions for $\Bider^\pm(\nG)$ and prove that every skew-symmetric biderivation maps into $[\nG, \nG] = E_k$ if and only if $(V, \vle)$ is an \emph{antichain}—which holds for every graph of girth $\ge 5$ and minimum degree $\ge 2$ (such as cycles $C_n$, $n \ge 5$, and the Petersen graph).
   \item \textbf{Leger--Luks Tower \& Connectivity:} Over any field $k$, we characterize $\QDer(\nG)$; when $\charac(k) \neq 2$, we prove $\QCent(\nG) \subseteq \QDer(\nG)$, collapsing the Leger--Luks decomposition $\GDer = \QDer + \QCent$ to $\GDer(\nG) = \QDer(\nG)$, together with $\QCent(\nG) = \Comm(\nG)$ and exact block decompositions and dimensions for all graphs $G$. For graphs without isolated vertices, $G$ is connected if and only if $\nG$ has small centroid, if and only if every linear commuting map is standard.
-  \item \textbf{Basis-Free Parabolicity \& Threshold Graphs:} Over any field $k$, $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is a \emph{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{any} basis) if and only if $G$ is a \emph{threshold graph} (free of induced $P_4, C_4, 2K_2$); and $\Der_0(\nG)$ is abelian if and only if $(V, \vle)$ is an antichain.
+  \item \textbf{Basis-Free Parabolicity \& Threshold Graphs:} Over any field $k$, $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is a \emph{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{some} basis of $V_k$) if and only if $G$ is a \emph{threshold graph} (free of induced $P_4, C_4, 2K_2$); and $\Der_0(\nG)$ is abelian if and only if $(V, \vle)$ is an antichain.
 \end{enumerate}
 All structural characterizations in this paper (except the characteristic-$0$ Levi decomposition in Corollary~\ref{cor:der-dict}(1)) are formally machine-checked in a zero-dependency Lean~4.36.0 library ($35$ audited theorems, zero \texttt{sorry}s, zero custom axioms).
 \end{tcolorbox}
@@ -142,7 +142,7 @@ where $N_G(w) = \{x \in V : \{w, x\} \in E\}$ is the open neighborhood of $w$ an
 \textbf{\color{navy}Graph-Theoretic Property of $G = (V, E)$} & \textbf{\color{navy}Exact Lie-Theoretic Property of $\nG$} \\
 \midrule
 Vicinal preorder $(V, \vle)$ & $\Der(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}} \ltimes \Hom_k(V_k, E_k)$ \\
-$G$ is a \textbf{threshold graph} (no induced $P_4, C_4, 2K_2$) & $\Der_0(\nG)$ is a \textbf{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{any} basis) \\
+$G$ is a \textbf{threshold graph} (no induced $P_4, C_4, 2K_2$) & $\Der_0(\nG)$ is a \textbf{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{some} basis of $V_k$) \\
 $G$ is \textbf{twin-free} (no true or false twins) & $\Der(\nG)$ has trivial Levi factor (solvable in $\charac 0$) \\
 $(V, \vle)$ is an \textbf{antichain} (e.g., girth $\ge 5$, $\delta \ge 2$) & $\Der_0(\nG)$ is \textbf{abelian} (diagonal) $\iff$ every skew-symmetric biderivation of $\nG$ maps into $[\nG, \nG]$ \\
 $G \cong K_n$ or $G \cong \overline{K_n}$ & $\Der_0(\nG) = \gl(V_k)$ (maximal graded derivations) \\
