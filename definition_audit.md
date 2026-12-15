@@ -1,11 +1,12 @@
 # Lean 4 to LaTeX Definition & Theorem Statement Audit (Carbon Pass)
 
-This audit compares every core Lean 4.36.0 definition and every `#print axioms`-audited top-level theorem in **`GraphLie`** (Paper 1, 35 declarations) and **`GraphLeibniz`** (Paper 2, 31 declarations) against the exact mathematical definitions and theorem statements in:
+This audit compares every core Lean 4.36.0 definition and every `#print axioms`-audited top-level theorem in **`GraphLie`** (Paper 1, 35 declarations), **`GraphLeibniz`** (Paper 2, 31 declarations), and **`GraphDeformations`** (Paper 3, 35 declarations) against the exact mathematical definitions and theorem statements in:
 
 - **Paper 1:** [`paper1/paper/graph_lie_vicinal_preorder.tex`](paper1/paper/graph_lie_vicinal_preorder.tex) (`GraphLie`, [`paper1/lean/GraphLie/Verify.lean`](paper1/lean/GraphLie/Verify.lean))
 - **Paper 2:** [`paper2/paper/graph_leibniz_cohomology.tex`](paper2/paper/graph_leibniz_cohomology.tex) (`GraphLeibniz`, [`paper2/lean/GraphLeibniz/Verify.lean`](paper2/lean/GraphLeibniz/Verify.lean))
+- **Paper 3:** [`paper3/paper/graph_adjoint_deformations.tex`](paper3/paper/graph_adjoint_deformations.tex) (`GraphDeformations`, [`paper3/lean/GraphDeformations/Verify.lean`](paper3/lean/GraphDeformations/Verify.lean))
 
-All 66 Lean theorem signatures below were extracted directly from the Lean 4.36.0 type-checker (`#check @...`) and verified against `lake clean && lake build` + `Verify.lean` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms).
+All 101 Lean theorem signatures below were extracted directly from the Lean 4.36.0 type-checker (`#check @...`) and verified against `lake clean && lake build` + `Verify.lean` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms).
 
 ---
 
@@ -14,18 +15,19 @@ All 66 Lean theorem signatures below were extracted directly from the Lean 4.36.
 | Audit Criterion | Result | Notes |
 |---|---|---|
 | **Edge orientation** | **EXACT MATCH** | Both libraries orient undirected edges via `Edge G := { p : Fin n × Fin n // p.1 < p.2 ∧ G.adj p.1 p.2 }`, matching Paper 1 Def. 2.1 and Paper 2 Def. 2.1 (`bracket`, `inducedEdgeMat`, `triCoeff`, `triangleLift`, `triangleLiftTriv`). |
-| **Field characteristic (`CommField` vs. `FieldNotTwo`)** | **EXACT MATCH** | Every theorem claimed over an arbitrary field $k$ (including $\mathrm{char}(k)=2$) uses `[CommField K]` in Lean; every theorem requiring $\mathrm{char}(k) \neq 2$ uses `[FieldNotTwo K]` (`1 + 1 ≠ 0`). Characteristic-free alternating 2-cochains in Paper 2 Sec. 6 use strict alternation `φ(x, x) = 0` (`IsAltBilinCF`), not antisymmetry. |
+| **Field characteristic (`CommField`, `FieldNotTwo`, `CharTwo`, `CharThree`)** | **EXACT MATCH** | Every theorem claimed over an arbitrary field $k$ (including $\mathrm{char}(k) \in \{2, 3\}$) uses `[CommField K]` in Lean; every theorem requiring $\mathrm{char}(k) \neq 2$ uses `[FieldNotTwo K]` (`1 + 1 ≠ 0`); Paper 3's modular anomalies use `[CharTwo K]` (`1 + 1 = 0`) and `[CharThree K]` (`1 + 1 + 1 = 0`). Characteristic-free alternating 2-cochains use strict alternation `φ(x, x) = 0`. |
 | **Hidden extra hypotheses** | **NONE FOUND** | Zero audited theorems carry undisclosed hypotheses beyond the corresponding paper statements. |
-| **Isolated vertices & vacuous edge cases ($n = 0, 1$, $E = \emptyset$)** | **VERIFIED (4 transparent remarks)** | See **Boundary & Scope Notes** below (all minor, non-bug precision notes; zero mathematical discrepancies). |
+| **Isolated vertices & vacuous edge cases ($n = 0, 1$, $E = \emptyset$)** | **VERIFIED (5 transparent remarks)** | See **Boundary & Scope Notes** below (all minor, non-bug precision notes; zero mathematical discrepancies). |
 
 ---
 
-## 1. Core Structures (Shared Across `GraphLie` and `GraphLeibniz`)
+## 1. Core Structures (Shared Across `GraphLie`, `GraphLeibniz`, and `GraphDeformations`)
 
 | Lean 4 Declaration | Module(s) | Lean 4 Definition | LaTeX Counterpart | Status |
 |---|---|---|---|---|
-| `CommField K` | `Basic.lean` (both) | Commutative field axioms (`one_ne_zero`, `mul_inv_cancel`), no assumption on $1+1$ | Arbitrary field $k$ (including $\mathrm{char}(k) = 2$) | **Exact match** |
-| `FieldNotTwo K` | `Basic.lean` (both) | Extends `CommField K` with `two_ne_zero : (1 : K) + 1 ≠ 0` | Field $k$ with $\mathrm{char}(k) \neq 2$ | **Exact match** |
+| `CommField K` | `Basic.lean` (all 3) | Commutative field axioms (`one_ne_zero`, `mul_inv_cancel`), no assumption on $1+1$ or $1+1+1$ | Arbitrary field $k$ (including $\mathrm{char}(k) \in \{2, 3\}$) | **Exact match** |
+| `FieldNotTwo K` | `Basic.lean` (Papers 1–2) | Extends `CommField K` with `two_ne_zero : (1 : K) + 1 ≠ 0` | Field $k$ with $\mathrm{char}(k) \neq 2$ | **Exact match** |
+| `CharTwo K` / `CharThree K` | `GraphDeformations/Basic.lean` | Extends `CommField K` with `char_two : (1 : K) + 1 = 0` / `char_three : (1 : K) + 1 + 1 = 0` | Field $k$ with $\mathrm{char}(k) = 2$ / $\mathrm{char}(k) = 3$ (Paper 3 Sec. 6) | **Exact match** |
 | `SimpleGraph n` | `Basic.lean` (both) | `adj : Fin n → Fin n → Prop`, `symm`, `loopless`, `decAdj : DecidableRel adj` | Finite simple undirected graph $G = (V, E)$ with $V = \{0, \dots, n-1\}$ | **Exact match** |
 | `Edge G` | `LieAlgebra.lean` (both) | `{ p : Fin n × Fin n // p.1 < p.2 ∧ G.adj p.1 p.2 }` with `e.u := e.val.1`, `e.v := e.val.2` | Oriented edge set $`\vec{E} = \{(u,v) \in V^2 : u < v, \{u,v\} \in E\}`$ (Paper 1 Def. 2.1; Paper 2 Def. 2.1) | **Exact match** |
 | `GraphLieAlg G K` | `LieAlgebra.lean` (both) | `vert : Fin n → K`, `edge : Edge G → K` | $`\mathfrak{n}_G = V_k \oplus E_k \cong k^V \oplus k^{\vec{E}}`$ | **Exact match** |
@@ -162,7 +164,51 @@ All 66 Lean theorem signatures below were extracted directly from the Lean 4.36.
 
 ---
 
-## 4. Boundary & Scope Notes (Transparent Audit Remarks)
+## 4. Paper 3 (`GraphDeformations`): Deformation Definitions & 35 Audited Theorems
+
+All 35 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](paper3/lean/GraphDeformations/Verify.lean) (spanning `Basic.lean`, `LieAlgebra.lean`, `WeightNegOne.lean`, `Integrability.lean`, and `WeightNegTwoModular.lean`) were audited via `#check @...` and `#print axioms`:
+
+| # | Lean 4 Theorem | Field Class | Paper 3 Result | Audit Status |
+|---|---|---|---|---|
+| 1 | `SimpleGraph.vicinalLe_compl_iff` | Combinatorial | Thm. 3.1(i) ($`u \preceq_{\overline{G}} w \iff w \preceq_G u`$) | **Exact match** |
+| 2 | `SimpleGraph.edgeCount_compl_add` | Combinatorial | Sec. 3 ($`\bar{m} + m = \binom{n}{2}`$) | **Exact match** |
+| 3 | `SimpleGraph.vicinalCount_compl` | Combinatorial | Thm. 3.1(i) ($`\lvert \preceq_{\overline{G}} \rvert = \lvert \preceq_G \rvert`$) | **Exact match** |
+| 4 | `SimpleGraph.weightZero_dim_compl` | Combinatorial | Thm. 3.3 ($`\dim H^2_{\mathrm{CE}, 0}(\overline{G}) = \dim H^2_{\mathrm{CE}, 0}(G)`$) | **Exact match** |
+| 5 | `SimpleGraph.graded_two_step_rigid_iff_of_ge_five` | Combinatorial | Thm. 4.1 (complete classification for $n \ge 5$; $n \le 4$ checked directly) | **Exact match (Note 5)** |
+| 6 | `SimpleGraph.two_mul_nonEdgeCount_le_disjVicinalCount` | Combinatorial | Thm. 4.3(i) ($`2\bar{m} \le \lvert \preceq^\cup_G \rvert`$) | **Exact match** |
+| 7 | `SimpleGraph.disjVicinalCount_le_n_mul_nonEdgeCount` | Combinatorial | Thm. 4.3(i) ($`\lvert \preceq^\cup_G \rvert \le n\bar{m}`$) | **Exact match** |
+| 8 | `SimpleGraph.disjVicinalCount_zero_iff_complete` | Combinatorial | Thm. 4.3(ii) ($`\lvert \preceq^\cup_G \rvert = 0 \iff G \cong K_n`$) | **Exact match** |
+| 9 | `SimpleGraph.disjVicinalLe_all_iff_indepTriple_isolated` | Combinatorial | Thm. 4.3(iv) (upper-bound extremality characterization) | **Exact match** |
+| 10 | `SimpleGraph.isDisjVicinalAntichain_of_girth5_minDeg3` | Combinatorial | Thm. 4.3(iii) (girth $\ge 5$, $\delta \ge 3$ criterion) | **Exact match** |
+| 11 | `SimpleGraph.disjVicinalCount_eq_two_mul_of_antichain` | Combinatorial | Thm. 4.3(iii) ($`\lvert \preceq^\cup_G \rvert = 2\bar{m}`$ on disjunctive antichains) | **Exact match** |
+| 12 | `bracket_self` | `CommField` | Def. 2.1 (strict alternation $`[x, x] = 0`$) | **Exact match** |
+| 13 | `bracket_antisymm` | `CommField` | Def. 2.1 (skew-symmetry) | **Exact match** |
+| 14 | `bracket_jacobi` | `CommField` | Def. 2.1 (Jacobi identity) | **Exact match** |
+| 15 | `inVicinalInc_compl_negTranspose_iff` | `CommField` | Thm. 3.1(ii) ($`A \mapsto -A^\top`$ maps $`\mathrm{Inc}_k(G) \xrightarrow{\sim} \mathrm{Inc}_k(\overline{G})`$) | **Exact match** |
+| 16 | `negTranspose_matComm` | `CommField` | Thm. 3.1(ii) ($`-[A, B]^\top = [-A^\top, -B^\top]`$) | **Exact match** |
+| 17 | `d1CE_weightZero_nonEdge` | `CommField` | Prop. 3.2 (Eq. (6) orbit-tangent formula on $`\overline{E}`$) | **Exact match** |
+| 18 | `d1CE_weightZero_edge_of_B` | `CommField` | Prop. 3.2 ($`d^1_0(0, B)`$ kills edge components freely) | **Exact match** |
+| 19 | `complTranspose_orbitTangent` | `CommField` | Thm. 3.3 (Eq. (7) $`\Phi(A \cdot K_G) = A^\top \cdot K_{\overline{G}}`$) | **Exact match** |
+| 20 | `complTranspose_inOrbitTangent_iff` | `CommField` | Thm. 3.3 (Eq. (8) descent to $`H^2_{\mathrm{CE}, 0}(G) \xrightarrow{\sim} H^2_{\mathrm{CE}, 0}(\overline{G})`$) | **Exact match** |
+| 21 | `orbitTangent_eq_zero_of_inVicinalInc` | `CommField` | Prop. 3.2 ($`\mathrm{Inc}_k(G)`$ stabilizes $`K_G`$) | **Exact match** |
+| 22 | `d1NegOne_injective` | `CommField` | Sec. 4 (self-contained weight-$-1$ $`d^1_{-1}`$ injectivity) | **Exact match** |
+| 23 | `gaugeShiftAlpha_vanishes_on_edges` | `CommField` | Sec. 4 (weight-$-1$ gauge fixing $`\alpha\vert_E = 0`$) | **Exact match** |
+| 24 | `d2CE_weightNegOne_vBasis` | `CommField` | Sec. 4 (basis formula for $`d^2_{-1}`$) | **Exact match** |
+| 25 | `weightNegOne_alpha_in_disjVicinalInc` | `CommField` | Sec. 4 (necessity of $`\mathrm{Inc}_k^\cup(G)`$) | **Exact match** |
+| 26 | `weightNegOne_pureBeta_iff` | `CommField` | Sec. 4 (pure-$\beta$ kernel $`Z^2_{\mathrm{triv}}(G) \otimes E_k`$) | **Exact match** |
+| 27 | `liftNegOne_isCocycle` | `CommField` | Sec. 4 (explicit characteristic-free right inverse) | **Exact match** |
+| 28 | `weightZero_exact_deformation` | `CommField` | Thm. 5.1 (unobstructed linear integrability in weight $0$) | **Exact match** |
+| 29 | `pureBeta_commuting_exact_deformation` | `CommField` | Thm. 5.2 (linear integrability of commuting pure-$\beta$ cocycles) | **Exact match** |
+| 30 | `explicit_non_nilpotent_deformation` | `CommField` | Thm. 5.3 (exact $2$-step solvable non-nilpotent deformation, $`\mathrm{ad}_{\mu_t}(v_{u_0})^r(e_0) = t^r e_0`$) | **Exact match** |
+| 31 | `weightNegTwo_isolated_block_decouples` | `CommField` | Thm. 6.1 (decoupled $`Z^2_{\mathrm{triv}}(G) \otimes V^{\mathrm{iso}}_k`$ summand) | **Exact match** |
+| 32 | `weightNegTwo_component_block_diagonal` | `CommField` | Thm. 6.1 (cross-component vanishing of $\gamma, \delta$) | **Exact match (Note 5)** |
+| 33 | `complete_symForm_weightNegTwo_isCocycle` | `CommField` | Thm. 6.2 (universal $`\mathrm{Sym}^2(V_k^*)`$ family on $`K_n`$) | **Exact match** |
+| 34 | `charThree_triangle_weightNegTwo_isCocycle` | `CharThree` | Thm. 6.3 ($\mathrm{char}(k) = 3$ triangle $3$-form anomaly) | **Exact match** |
+| 35 | `charTwo_leaf_weightNegTwo_isCocycle` | `CharTwo` | Thm. 6.5 ($\mathrm{char}(k) = 2$ leaf-cherry anomaly) | **Exact match** |
+
+---
+
+## 5. Boundary & Scope Notes (Transparent Audit Remarks)
 
 1. **`SimpleGraph.IsConnected` at $n = 0$ (null graph):**
    Both libraries define `IsConnected` as pairwise reachability `∀ u v : Fin n, G.Reachable u v`, which is vacuously `True` for $n = 0$.
@@ -175,5 +221,9 @@ All 66 Lean theorem signatures below were extracted directly from the Lean 4.36.
 3. **Extra generality of `weightZero_every_cochain_is_cocycle` (Paper 2 Thm. 6.1(i)):**
    Lean's `weightZero_every_cochain_is_cocycle` proves `d2CE φ x y z = 0` for *every* weight-$0$ bilinear map `IsWeightZeroBilin φ`, without requiring `IsAltBilinCF φ`. This is strictly stronger than Paper 2 Theorem 6.1(i), which restricts to alternating $2$-cochains $`\varphi \in C^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0`$.
 
-4. **Cochain-level vs. quotient-cohomology & dimension scope (explicitly disclosed in both papers):**
-   As stated in Paper 1 Section 7 and Paper 2 Section 8, neither zero-dependency Lean library constructs quotient cohomology vector spaces ($`H^p_{\mathrm{CE}}, HL^2`$), characteristic-$0$ Levi decompositions (Paper 1 Cor. 3.3(1)), or finite-dimensional vector-space cardinality formulas $`\dim_k(\cdot)`$. Instead, Lean formally machine-checks every underlying cochain/operator characterization, block reconstruction, kernel equivalence, vanishing theorem, and explicit cochain-level Pirashvili splitting (`d2Leibniz (ψ - triangleLift ψ) = 0` with `triangleLift ψ` alternating), while the zero-dependency Python scripts [`paper1/scripts/verify_dimensions.py`](paper1/scripts/verify_dimensions.py) and [`paper2/scripts/verify_cohomology.py`](paper2/scripts/verify_cohomology.py) independently confirm every closed-form dimension formula by exact sparse Gaussian elimination over $`\mathbb{F}_{10007}`$ and $`\mathbb{F}_2`$.
+4. **Cochain-level vs. quotient-cohomology & dimension scope (explicitly disclosed in all three papers):**
+   As stated in Paper 1 Section 7, Paper 2 Section 8, and Paper 3 Section 8, none of the three zero-dependency Lean libraries constructs quotient cohomology vector spaces ($`H^p_{\mathrm{CE}}, HL^2`$), characteristic-$0$ Levi decompositions (Paper 1 Cor. 3.3(1)), or finite-dimensional vector-space cardinality formulas $`\dim_k(\cdot)`$. Instead, Lean formally machine-checks every underlying cochain/operator characterization, block reconstruction, orbit-tangent intertwining identity, exact finite-parameter Lie bracket deformation, modular cocycle construction, and combinatorial count theorem, while the zero-dependency Python scripts [`paper1/scripts/verify_dimensions.py`](paper1/scripts/verify_dimensions.py), [`paper2/scripts/verify_cohomology.py`](paper2/scripts/verify_cohomology.py), and [`paper3/scripts/verify_deformations.py`](paper3/scripts/verify_deformations.py) independently confirm every closed-form dimension formula and modular anomaly census by exact sparse Gaussian elimination over $`\mathbb{F}_{10007}`$, $`\mathbb{F}_2`$, $`\mathbb{F}_3`$, $`\mathbb{F}_5`$, and $`\mathbb{F}_7`$.
+
+5. **Paper 3 scope precision (`graded_two_step_rigid_iff_of_ge_five` and `weightNegTwo_component_block_diagonal`):**
+   - `graded_two_step_rigid_iff_of_ge_five` formally proves the infinite classification ($`H^2_{\mathrm{CE}, 0} = 0 \iff m \in \{0, \binom{n}{2}\}`$) for all $n \ge 5$; the finite check across the 18 non-isomorphic graphs on $1 \le n \le 4$ (identifying the 4 sporadic rigid exceptions $`K_2 \sqcup K_1, P_3, 2K_2, C_4`$) is carried out explicitly in Paper 3 Theorem 4.1 and verified exhaustively in [`paper3/scripts/verify_deformations.py`](paper3/scripts/verify_deformations.py).
+   - `weightNegTwo_isolated_block_decouples` and `weightNegTwo_component_block_diagonal` formally verify the isolated-vertex decoupling and the cross-component vanishing ($`\gamma(v_u, e)_w = 0`$ whenever $w$ is non-isolated and in a different component from $e$, and $`\delta(e_1, e_2) = 0`$ for edges in different components); the remaining single-component restriction ($`\gamma(v_u, e)_w = 0`$ when $w, e \in C_i$ and $u \notin C_i$, immediate from Eq. (10) on $`(u, e_1, e_2)`$) and the resulting direct-sum isomorphism are proved in Paper 3 Theorem 6.1 and cross-checked on all 208 graphs ($|V| \le 6$) over $`\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3`$.

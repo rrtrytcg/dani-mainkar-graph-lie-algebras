@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these papers, Lean 4 formalizations, or verification scripts, please cite the relevant manuscript(s) below."
-title: "Dani–Mainkar Graph Lie Algebras: Operator Theory, Leibniz Cohomology, and Lean 4 Formalizations"
+title: "Dani–Mainkar Graph Lie Algebras: Operator Theory, Cohomology, Deformations, and Lean 4 Formalizations"
 type: software
 authors:
   - family-names: Menet
@@ -10,13 +10,16 @@ authors:
 repository-code: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 license: MIT
-date-released: "2026-12-14"
+date-released: "2026-12-15"
 keywords:
   - "Dani-Mainkar graph Lie algebras"
   - "2-step nilpotent Lie algebras"
   - "vicinal preorder"
   - "Leibniz cohomology"
   - "Pirashvili exact sequence"
+  - "Lie algebra deformations"
+  - "complement duality"
+  - "modular cohomology"
   - "biderivations"
   - "Leger-Luks tower"
   - "threshold graphs"
@@ -38,3 +41,11 @@ references:
     year: 2026
     month: 12
     url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper2"
+  - type: article
+    title: "Complement Duality, Rigidity, Exact Integrability, and Modular Anomalies in Deformations of Graph Lie Algebras"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2026
+    month: 12
+    url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper3"

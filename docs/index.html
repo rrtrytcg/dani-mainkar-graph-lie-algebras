@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Three Graph Invariants, Three Cohomological Jobs: Dani–Mainkar Graph Lie Algebras in Lean 4</title>
-  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations of Dani–Mainkar 2-step nilpotent graph Lie algebras, formalized in 8,844 lines of zero-dependency Lean 4." />
+  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies of Dani-Mainkar 2-step nilpotent graph Lie algebras, formalized in 14,963 lines of zero-dependency Lean 4." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -336,7 +336,7 @@
       <div class="eyebrow">Formalized Mathematics &middot; Lie &amp; Leibniz Cohomology &middot; Lean 4</div>
       <h1>Three Graph Invariants, Three Cohomological Jobs</h1>
       <p class="subtitle">
-        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, and graded deformations on Dani–Mainkar graph Lie algebras, verified end-to-end in 8,844 lines of zero-dependency Lean 4.
+        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies on Dani–Mainkar graph Lie algebras, verified end-to-end in 14,963 lines of zero-dependency Lean 4.
       </p>
       <div class="meta">
         <strong>Julien Menet</strong> &middot; December 2026 &middot;
@@ -347,9 +347,10 @@
       <div class="pill-row">
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper1/paper/graph_lie_vicinal_preorder.pdf">Read Paper 1 (PDF)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper2/paper/graph_leibniz_cohomology.pdf">Read Paper 2 (PDF)</a>
+        <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper3/paper/graph_adjoint_deformations.pdf">Read Paper 3 (PDF)</a>
         <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras">GitHub Repository</a>
         <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Audit</a>
-        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases/tag/v1.0.0">Releases &amp; arXiv Tarballs</a>
+        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases">Releases &amp; arXiv Tarballs</a>
       </div>
     </header>
 
@@ -362,7 +363,7 @@
       Because Mainkar (2015) proved that $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ if and only if $G_1 \cong G_2$, every Lie-theoretic or cohomological invariant of $\mathfrak{n}_G$ is secretly an exact graph invariant of $G$.
     </p>
     <p>
-      In two companion papers (both machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib), we work out the complete operator theory (Paper&nbsp;1) and degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2) of $\mathfrak{n}_G$. The punchline fits on one line:
+      In three companion papers (all machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib), we work out the complete operator theory (Paper&nbsp;1), degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2), and deformation geometry, rigidity, exact integrability, and modular anomalies (Paper&nbsp;3) of $\mathfrak{n}_G$. The punchline fits on one line:
     </p>
 
     <div class="callout">
@@ -395,13 +396,13 @@
 
     <h2>Interactive Graph Lie Algebra Explorer</h2>
     <p>
-      Pick a preset graph below, or <strong>click any two vertices in the canvas</strong> to add or remove an edge, and watch every operator and cohomological invariant from Papers&nbsp;1 and&nbsp;2 update live.
+      Pick a preset graph below, click <strong>Complement $G \leftrightarrow \overline{G}$</strong> to watch $\lvert\preceq_G\rvert$ and $H^2_{\mathrm{CE},0}$ stay invariant while $H^2_{\mathrm{CE},-1}$ swings between extremes, or <strong>click any two vertices</strong> to toggle an edge.
     </p>
 
     <div class="explorer" id="explorer">
       <div class="explorer-head">
         <span class="explorer-title">Live Invariant Calculator for $\mathfrak{n}_G$</span>
-        <span style="font-size: 0.8rem; color: var(--muted);">Exact closed-form theorems from Papers 1 &amp; 2</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">Exact closed-form theorems from Papers 1, 2 &amp; 3</span>
       </div>
       <div class="preset-bar" id="preset-bar"></div>
       <div class="explorer-body">
@@ -542,24 +543,29 @@
     <p>
       For the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ ($10$ vertices, $15$ edges, girth $5$, $\delta = 3$, connected), deep inside the wild nilpotent regime, <em>every</em> degree-$2$ invariant drops out in closed form: $\dim \operatorname{Der}(\mathfrak{n}_{\mathcal{P}}) = 160$, $\dim \operatorname{Bider}(\mathfrak{n}_{\mathcal{P}}) = 1510$, $\dim H^0_{\mathrm{rel}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 825$, $\dim \operatorname{Hom}_{\mathfrak{n}_{\mathcal{P}}}(S^2, \mathfrak{n}_{\mathcal{P}}) = 835$, $\dim H^2_{\mathrm{CE}, 0} = 360$, $\dim H^2_{\mathrm{CE}, -1} = 960$, and $H^2_{\mathrm{CE}, -2} = H^2_{\mathrm{CE}, -3} = 0$, giving complete adjoint cohomology $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 1320$ (every characteristic) and $\dim HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ ($\operatorname{char}(k) \neq 2$).
     </p>
-
-    <h2>10,129 Lines of Zero-Dependency Lean 4 (30-Second CI Build)</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 66 kernel-checked declarations alongside explicit boundary and scope notes (null-graph connectivity at $n=0$, isolated-vertex normalization in <code>equivariantSym_decomp</code>, and cochain-level vs. quotient-cohomology scope).
+      In Paper&nbsp;3, graph complementation reveals a universal self-duality: $(V, \preceq_{\overline{G}}) = (V, \preceq_G)^{\mathrm{op}}$ induces $\operatorname{Der}_0(\mathfrak{n}_G) \xrightarrow{\sim} \operatorname{Der}_0(\mathfrak{n}_{\overline{G}})$ via $A \mapsto -A^\top$ and a direct Grassmannian transposition isomorphism $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 \xrightarrow{\sim} H^2_{\mathrm{CE}}(\mathfrak{n}_{\overline{G}}, \mathfrak{n}_{\overline{G}})_0$ over every field $k$. Thus Petersen $\mathcal{P}$ and its complement $L(K_5) = \overline{\mathcal{P}}$ share $\dim H^2_{\mathrm{CE},0} = 360$ and $H^2_{\mathrm{CE},-2} = 0$, yet sit at opposite universal extremes of weight $-1$ ($|\preceq^\cup_{\mathcal{P}}| = 2\bar{m} = 60$ with $\dim H^2_{\mathrm{CE},-1} = 960$, versus $|\preceq^\cup_{\overline{\mathcal{P}}}| = n\bar{m} = 150$ with $\dim H^2_{\mathrm{CE},-1} = 5550$). Paper&nbsp;3 also classifies graded $2$-step rigidity ($K_n, \overline{K_n}$, and the two complement pairs $K_2 \sqcup K_1 \leftrightarrow P_3$ and $2K_2 \leftrightarrow C_4$), proves exact linear integrability and constructive non-nilpotent solvable deformations for all $m \ge 1$, and uncovers explicit modular cohomology jumps in $H^2_{\mathrm{CE},-2}$ in characteristics $2$ and $3$.
+    </p>
+
+    <h2>14,963 Lines of Zero-Dependency Lean 4 (40-Second CI Build)</h2>
+    <p>
+      Instead of pulling in gigabytes of Mathlib dependencies, all three Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited theorems; <code>GraphDeformations</code> for Paper&nbsp;3: 4,834 lines, 35 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic), <code>FieldNotTwo K</code> ($1 + 1 \neq 0$), <code>CharTwo K</code> ($1 + 1 = 0$), and <code>CharThree K</code> ($1 + 1 + 1 = 0$) so every characteristic-free and modular theorem is kernel-checked at exact generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 101 kernel-checked declarations alongside explicit boundary and scope notes.
     </p>
     <p>
-      Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_2$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
+      Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
     </p>
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
 
-# Lean 4.36.0 clean build &amp; #print axioms audit (66 theorems, ~30s total)
+# Lean 4.36.0 clean build &amp; #print axioms audit (101 theorems, ~40s total)
 (cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLie/Verify.lean)
 (cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
+(cd paper3/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphDeformations/Verify.lean)
 
 # Exact sparse Gaussian elimination cross-checks (zero external Python deps)
 python3 paper1/scripts/verify_dimensions.py
-python3 paper2/scripts/verify_cohomology.py</code></pre>
+python3 paper2/scripts/verify_cohomology.py
+python3 paper3/scripts/verify_deformations.py</code></pre>
 
     <footer>
       <strong>Julien Menet</strong> &middot; Independent researcher, Singapore &middot;
@@ -662,18 +668,56 @@ python3 paper2/scripts/verify_cohomology.py</code></pre>
         }
       }
 
+      // Independent triples i3(G) and disjunctive vicinal relation |<=^U_G|
+      let i3 = 0;
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++)
+          if (!adj[i].has(j))
+            for (let k = j + 1; k < n; k++)
+              if (!adj[i].has(k) && !adj[j].has(k)) i3++;
+
+      let disjVle = 0;
+      for (let b = 0; b < n; b++) {
+        for (let c = b + 1; c < n; c++) {
+          if (adj[b].has(c)) continue;
+          for (let w = 0; w < n; w++) {
+            let ok = true;
+            for (const x of adj[w]) {
+              if (x !== b && x !== c && !adj[b].has(x) && !adj[c].has(x)) { ok = false; break; }
+            }
+            if (ok) disjVle++;
+          }
+        }
+      }
+
       const sym = (n * (n + 1)) / 2 + t;
       const zl20 = ((n * (n + 1)) / 2) * dimZ;
       const h0rel = sym * dimZ;
       const coupled = t * dimZ;
       const homS2 = h0rel + n * cGe2;
       const h20 = ((n * (n - 1)) / 2) * m - n * n - m * m + vle;
+      const z2triv = n * m - (n * (n - 1) * (n - 2)) / 6 + i3;
+      const h2m1 = m * z2triv + disjVle;
       const der = vle + n * m;
       const bider = upperSizes.reduce((a, b) => a + b * b, 0) + n * n * m;
       const isAntichain = (vle === n);
       const isConnected = (totalComp === 1 && n >= 1);
 
-      return { n, m, dim, dimZ, t, cGe2, vle, sym, zl20, h0rel, coupled, homS2, h20, der, bider, isAntichain, isThreshold: totalOrder, isConnected, iso };
+      return { n, m, dim, dimZ, t, i3, cGe2, vle, disjVle, sym, zl20, h0rel, coupled, homS2, h20, h2m1, der, bider, isAntichain, isThreshold: totalOrder, isConnected, iso };
+    }
+
+    function toggleComplement() {
+      const next = new Set();
+      for (let u = 0; u < state.n; u++) {
+        for (let v = u + 1; v < state.n; v++) {
+          const k = edgeKey(u, v);
+          if (!state.edges.has(k)) next.add(k);
+        }
+      }
+      state.edges = next;
+      state.id = "custom";
+      state.selected = null;
+      renderAll();
     }
 
     function renderAll() {
@@ -687,6 +731,13 @@ python3 paper2/scripts/verify_cohomology.py</code></pre>
         b.onclick = () => loadPreset(p);
         bar.appendChild(b);
       }
+      const cb = document.createElement("button");
+      cb.className = "preset-btn";
+      cb.style.borderColor = "#1e6b7b";
+      cb.style.color = "#1e6b7b";
+      cb.textContent = "Complement G ↔ Ḡ";
+      cb.onclick = toggleComplement;
+      bar.appendChild(cb);
 
       // SVG graph
       const svg = document.getElementById("graph-svg");
@@ -753,6 +804,8 @@ python3 paper2/scripts/verify_cohomology.py</code></pre>
         ["Coupled C(n_G)", inv.coupled],
         ["dim Hom(S², n_G)", inv.homS2],
         ["dim H²_{CE,0}", inv.h20],
+        ["Disj. |≼∪_G|", inv.disjVle],
+        ["dim H²_{CE,−1}", inv.h2m1],
       ];
       const grid = document.getElementById("metrics-grid");
       grid.innerHTML = items.map(([l, v]) =>

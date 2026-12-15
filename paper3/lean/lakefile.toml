@@ -1,0 +1,6 @@
+name = "GraphDeformations"
+version = "0.1.0"
+defaultTargets = ["GraphDeformations"]
+
+[[lean_lib]]
+name = "GraphDeformations"

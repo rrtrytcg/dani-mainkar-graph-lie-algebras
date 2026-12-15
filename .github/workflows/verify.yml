@@ -32,7 +32,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build & audit Paper 2 (GraphLeibniz — 23 declarations)
+      - name: Build & audit Paper 2 (GraphLeibniz — 31 declarations)
         working-directory: paper2/lean
         run: |
           lake clean
@@ -41,6 +41,18 @@ jobs:
           echo "$OUT"
           if echo "$OUT" | grep -E "sorryAx|custom|error"; then
             echo "Axiom audit failed for Paper 2!"
+            exit 1
+          fi
+
+      - name: Build & audit Paper 3 (GraphDeformations — 35 declarations)
+        working-directory: paper3/lean
+        run: |
+          lake clean
+          lake build
+          OUT=$(lake env lean GraphDeformations/Verify.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -E "sorryAx|custom|error"; then
+            echo "Axiom audit failed for Paper 3!"
             exit 1
           fi
 
@@ -61,3 +73,6 @@ jobs:
 
       - name: Run Paper 2 cohomology verification
         run: python3 paper2/scripts/verify_cohomology.py
+
+      - name: Run Paper 3 deformation & modular verification
+        run: python3 paper3/scripts/verify_deformations.py
