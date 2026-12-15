@@ -5,7 +5,7 @@
 
 - **Read PDF:** [`paper/graph_lie_vicinal_preorder.pdf`](paper/graph_lie_vicinal_preorder.pdf)
 - **LaTeX Source:** [`paper/graph_lie_vicinal_preorder.tex`](paper/graph_lie_vicinal_preorder.tex)
-- **Lean 4.36.0 Library (`GraphLie`):** [`lean/`](lean/) — zero external dependencies, 35 audited theorems
+- **Lean 4.36.0 Library (`GraphLie`):** [`lean/`](lean/) — zero external dependencies, 35 audited theorems ([Lean-to-LaTeX Audit](../definition_audit.md))
 - **Python Cross-Check:** [`scripts/verify_dimensions.py`](scripts/verify_dimensions.py) — zero external dependencies
 
 ## Summary of Main Results

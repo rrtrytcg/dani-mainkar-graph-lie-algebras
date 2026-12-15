@@ -4,7 +4,7 @@
 
 - **Read PDF:** [`paper/graph_leibniz_cohomology.pdf`](paper/graph_leibniz_cohomology.pdf)
 - **LaTeX Source:** [`paper/graph_leibniz_cohomology.tex`](paper/graph_leibniz_cohomology.tex)
-- **Lean 4.36.0 Library (`GraphLeibniz`):** [`lean/`](lean/) — zero external dependencies, 4,759 lines, 189 theorems/lemmas, 23 `#print axioms`-audited top-level theorems
+- **Lean 4.36.0 Library (`GraphLeibniz`):** [`lean/`](lean/) — zero external dependencies, 4,759 lines, 189 theorems/lemmas, 23 `#print axioms`-audited top-level theorems ([Lean-to-LaTeX Audit](../definition_audit.md))
 - **Python Cross-Check:** [`scripts/verify_cohomology.py`](scripts/verify_cohomology.py) — zero external dependencies
 
 ## Summary of Main Results

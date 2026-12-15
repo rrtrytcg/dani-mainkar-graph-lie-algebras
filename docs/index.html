@@ -348,6 +348,7 @@
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper1/paper/graph_lie_vicinal_preorder.pdf">Read Paper 1 (PDF)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper2/paper/graph_leibniz_cohomology.pdf">Read Paper 2 (PDF)</a>
         <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras">GitHub Repository</a>
+        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Audit</a>
         <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases/tag/v1.0.0">Releases &amp; arXiv Tarballs</a>
       </div>
     </header>
@@ -544,7 +545,7 @@
 
     <h2>8,844 Lines of Zero-Dependency Lean 4 (28-Second CI Build)</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 4,759 lines, 23 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality.
+      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 4,759 lines, 23 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 58 kernel-checked declarations alongside explicit boundary and scope notes (null-graph connectivity at $n=0$, isolated-vertex normalization in <code>equivariantSym_decomp</code>, and cochain-level vs. quotient-cohomology scope).
     </p>
     <p>
       Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_2$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:

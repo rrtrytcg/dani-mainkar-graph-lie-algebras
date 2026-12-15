@@ -10,7 +10,7 @@
 
 Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $`\mathfrak{n}_G = V_k \oplus E_k`$ associated with finite simple graphs $G = (V, E)$.
 
-All 58 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLeibniz`) are automatically built and axiom-audited on every commit via GitHub Actions (zero errors, zero warnings, zero `sorryAx`, zero custom axioms).
+All 58 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLeibniz`) are automatically built and axiom-audited on every commit via GitHub Actions (zero errors, zero warnings, zero `sorryAx`, zero custom axioms). See [**`definition_audit.md`**](definition_audit.md) for the complete side-by-side Lean-to-LaTeX definition and theorem audit (58/58 declarations, plus explicit boundary and scope notes on $n=0$, isolated-vertex normalization, and cochain- vs. quotient-cohomology scope).
 
 ---
 
