@@ -10,6 +10,7 @@ authors:
 repository-code: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 license: MIT
+version: "1.1.0"
 date-released: "2026-12-15"
 keywords:
   - "Dani-Mainkar graph Lie algebras"
