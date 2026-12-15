@@ -15,6 +15,8 @@ exact sparse Gaussian elimination (zero external dependencies):
          (C(n+1,2) + t(G)) * dim z(n_G) + n * c_{>=2}(G)
      - Graded adjoint cohomology H^2_{CE,0}(n_G, n_G):
          C(n,2)*|E| - n^2 - |E|^2 + |<=_G|
+     - Graded adjoint cohomology H^2_{CE,-1}(n_G, n_G):
+         m*(n*m - C(n,3) + i_3(G)) + |<=^cup_G|
      - Graded adjoint cohomology H^2_{CE,-3}(n_G, n_G) = 0
      - Weight-(-2) rigidity: H^2_{CE,-2}(n_G, n_G) = 0 on all antichain graphs
        (verified directly against Z^2_{CE,-2}, along with delta(G) >= 2 for |V| >= 2)
@@ -27,11 +29,13 @@ exact sparse Gaussian elimination (zero external dependencies):
 
   3. Over F_2 (char = 2), across ALL 208 non-isomorphic graphs (1 <= |V| <= 6):
      - H^2_{CE,0}(n_G, n_G) = C(n,2)*|E| - n^2 - |E|^2 + |<=_G|
+     - H^2_{CE,-1}(n_G, n_G) = m*(n*m - C(n,3) + i_3(G)) + |<=^cup_G|
      - H^2_{CE,-3}(n_G, n_G) = 0
      - Weight-(-2) rigidity on all antichain graphs
 
   4. Explicit benchmark verification on classical families including C_5, C_6, C_7,
-     and the 25-dimensional Petersen graph Lie algebra n_P (both F_10007 and F_2).
+     and the 25-dimensional Petersen graph Lie algebra n_P (full H^2_CE = 1320
+     over both F_10007 and F_2, giving HL^2 = 2145 for char != 2).
 """
 
 from collections import defaultdict
@@ -128,6 +132,22 @@ class GraphLie:
             if v in self.adj[u] and w in self.adj[u] and w in self.adj[v]
         ]
         self.t = len(self.triangles)
+        self.i3 = sum(
+            1
+            for u, v, w in itertools.combinations(range(n), 3)
+            if v not in self.adj[u] and w not in self.adj[u] and w not in self.adj[v]
+        )
+        self.m_bar = n * (n - 1) // 2 - self.m
+        self.disj_vic_count = sum(
+            1
+            for b in range(n)
+            for c in range(b + 1, n)
+            if c not in self.adj[b]
+            for w in range(n)
+            if self.adj[w].issubset(self.adj[b] | {b} | self.adj[c] | {c})
+        )
+        self.z2_triv_neg3 = n * self.m - (n * (n - 1) * (n - 2) // 6) + self.i3
+        self.exp_w_neg1 = self.m * self.z2_triv_neg3 + self.disj_vic_count
 
         self.vic_count = sum(
             1
@@ -535,10 +555,13 @@ def main():
         assert dim_trivial_leibniz_gap(G, 10007) == exp_sym, f"triv gap fail {n} {edges}"
         assert dim_hom_g_S2(G, 10007) == exp_hom, f"Hom(S2) fail {n} {edges}"
         assert dim_H2_CE_weight(G, 0, 10007) == exp_w0, f"H2_0 F_10007 fail {n} {edges}"
+        assert dim_H2_CE_weight(G, -1, 10007) == G.exp_w_neg1, f"H2_-1 F_10007 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -3, 10007) == 0, f"H2_-3 F_10007 fail {n} {edges}"
+        assert G.disj_vic_count >= 2 * G.m_bar, f"disj vic lower bound fail {n} {edges}"
 
         # F_2
         assert dim_H2_CE_weight(G, 0, 2) == exp_w0, f"H2_0 F_2 fail {n} {edges}"
+        assert dim_H2_CE_weight(G, -1, 2) == G.exp_w_neg1, f"H2_-1 F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -3, 2) == 0, f"H2_-3 F_2 fail {n} {edges}"
 
         # Every antichain graph automatically has no isolated edges (and delta >= 2 for n >= 2),
@@ -553,8 +576,8 @@ def main():
 
     print(f"[PASS] All 208 graphs (1 <= |V| <= 6) verified in {time.time() - t1:.2f}s:")
     print("       - F_10007: (S^2 n_G^*)^{n_G}, trivial Pirashvili splitting, Hom_{n_G}(S^2 n_G, n_G),")
-    print("                  H^2_{CE,0}, H^2_{CE,-3}=0")
-    print("       - F_2:     H^2_{CE,0}, H^2_{CE,-3}=0")
+    print("                  H^2_{CE,0}, H^2_{CE,-1}, H^2_{CE,-3}=0")
+    print("       - F_2:     H^2_{CE,0}, H^2_{CE,-1}, H^2_{CE,-3}=0")
     print(f"       - Both F_10007 & F_2: H^2_{{CE,-2}}=0 (and no isolated edges) on all {antichain_count} antichain graphs")
 
     # 2. All 52 graphs (|V| <= 5) over F_10007: full adjoint Pirashvili splitting + H^0_rel
@@ -589,6 +612,8 @@ def main():
         assert dim_invariant_sym_forms(G, 10007) == exp_sym
         assert dim_H2_CE_weight(G, 0, 10007) == exp_w0
         assert dim_H2_CE_weight(G, 0, 2) == exp_w0
+        assert dim_H2_CE_weight(G, -1, 10007) == G.exp_w_neg1
+        assert dim_H2_CE_weight(G, -1, 2) == G.exp_w_neg1
         assert dim_H2_CE_weight(G, -2, 10007) == 0
         assert dim_H2_CE_weight(G, -2, 2) == 0
         assert dim_H2_CE_weight(G, -3, 10007) == 0
@@ -596,8 +621,15 @@ def main():
         # Also verify Hom_{n_G}(S^2, n_G) on C5, C6, C7 (fast) and Petersen!
         if G.n <= 7:
             assert dim_hom_g_S2(G, 10007) == exp_hom
+        if G.name == "Petersen":
+            assert G.disj_vic_count == 2 * G.m_bar == 60
+            assert exp_w0 + G.exp_w_neg1 == 1320
+            assert exp_w0 + G.exp_w_neg1 + exp_sym * G.dim_z == 2145
+        tot_hce = exp_w0 + G.exp_w_neg1
+        tot_hl2 = tot_hce + exp_sym * G.dim_z
         print(f"  [PASS] {G.name:<10} (dim={G.dim:2d}): sym={exp_sym}, H^0_rel={exp_sym*G.dim_z}, "
-              f"Hom(S^2)={exp_hom}, H^2_0={exp_w0}, H^2_-2=0, H^2_-3=0 (F_10007 & F_2)")
+              f"Hom(S^2)={exp_hom}, H^2_0={exp_w0}, H^2_-1={G.exp_w_neg1}, H^2_-2=0, H^2_-3=0, "
+              f"H^2_CE={tot_hce}, HL^2={tot_hl2} (F_10007 & F_2)")
     print(f"Benchmarks finished in {time.time() - t3:.2f}s. Total runtime: {time.time() - t0:.2f}s.")
 
 

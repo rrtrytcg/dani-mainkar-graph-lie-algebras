@@ -2,7 +2,7 @@
 
 [![Verify Lean 4 Proofs & Python Cross-Checks](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/actions/workflows/verify.yml/badge.svg)](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/actions/workflows/verify.yml)
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0_(zero--dependency)-1B365D)
-![Audited Theorems](https://img.shields.io/badge/Audited_Theorems-58_(0_sorry)-1E6B7B)
+![Audited Theorems](https://img.shields.io/badge/Audited_Theorems-66_(0_sorry)-1E6B7B)
 ![License](https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-4A607A)
 [![Interactive Article](https://img.shields.io/badge/Read_Online-Interactive_Article_%2B_Calculator-1E6B7B)](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
 
@@ -10,7 +10,7 @@
 
 Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $`\mathfrak{n}_G = V_k \oplus E_k`$ associated with finite simple graphs $G = (V, E)$.
 
-All 58 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLeibniz`) are automatically built and axiom-audited on every commit via GitHub Actions (zero errors, zero warnings, zero `sorryAx`, zero custom axioms). See [**`definition_audit.md`**](definition_audit.md) for the complete side-by-side Lean-to-LaTeX definition and theorem audit (58/58 declarations, plus explicit boundary and scope notes on $n=0$, isolated-vertex normalization, and cochain- vs. quotient-cohomology scope).
+All 66 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLeibniz`) are automatically built and axiom-audited on every commit via GitHub Actions (zero errors, zero warnings, zero `sorryAx`, zero custom axioms). See [**`definition_audit.md`**](definition_audit.md) for the complete side-by-side Lean-to-LaTeX definition and theorem audit (66/66 declarations, plus explicit boundary and scope notes on $n=0$, isolated-vertex normalization, and cochain- vs. quotient-cohomology scope).
 
 ---
 
@@ -19,7 +19,7 @@ All 58 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLei
 | # | Title | Read PDF | LaTeX | Lean 4 Library | Python Check |
 |---|-------|----------|-------|----------------|--------------|
 | **1** | **The Vicinal Preorder Dictionary for Dani–Mainkar Graph Lie Algebras:** *Derivations, Biderivations, and the Leger–Luks Tower* | [PDF](paper1/paper/graph_lie_vicinal_preorder.pdf) | [.tex](paper1/paper/graph_lie_vicinal_preorder.tex) | [`paper1/lean`](paper1/lean) (`GraphLie`, 35 audited theorems) | [`verify_dimensions.py`](paper1/scripts/verify_dimensions.py) |
-| **2** | **Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani–Mainkar Graph Lie Algebras** | [PDF](paper2/paper/graph_leibniz_cohomology.pdf) | [.tex](paper2/paper/graph_leibniz_cohomology.tex) | [`paper2/lean`](paper2/lean) (`GraphLeibniz`, 23 audited theorems) | [`verify_cohomology.py`](paper2/scripts/verify_cohomology.py) |
+| **2** | **Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani–Mainkar Graph Lie Algebras** | [PDF](paper2/paper/graph_leibniz_cohomology.pdf) | [.tex](paper2/paper/graph_leibniz_cohomology.tex) | [`paper2/lean`](paper2/lean) (`GraphLeibniz`, 31 audited theorems) | [`verify_cohomology.py`](paper2/scripts/verify_cohomology.py) |
 
 > **Pre-built arXiv submission tarballs & PDFs** are also attached to the [GitHub Releases](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases).
 
@@ -33,7 +33,7 @@ Three fundamental graph invariants of $G = (V, E)$ ($n = |V|$, $m = |E|$) govern
 |---|---|---|---|
 | **Vicinal preorder** $`w \preceq_G u \iff N_G(w) \subseteq N_G[u]`$ | Arbitrary $k$ | $`\mathrm{Der}(\mathfrak{n}_G) \cong \mathrm{Inc}_k(V, \preceq_G)_{\mathrm{Lie}} \ltimes \mathrm{Hom}_k(V_k, E_k)`$ and $`\dim \mathrm{Bider}(\mathfrak{n}_G) = \sum_w \lvert U_G(w)\rvert^2 + n^2 m`$ | [Paper 1](paper1/README.md) |
 | **$G$ is a threshold graph** (no induced $`P_4, C_4, 2K_2`$) | Arbitrary $k$ | $`\mathrm{Der}_0(\mathfrak{n}_G)`$ is a **parabolic** subalgebra of $`\mathfrak{gl}(V_k)`$ (contains a split Borel subalgebra in **some** basis of $`V_k`$) | [Paper 1](paper1/README.md) |
-| **Vicinal preorder** $`(V, \preceq_G)`$ in degree 2 | Arbitrary $k$ | $`\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + \lvert\preceq_G\rvert`$ and $`H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0`$ universally | [Paper 2](paper2/README.md) |
+| **Vicinal relations** $`(V, \preceq_G)`$ and $`\preceq^\cup_G`$ in degree 2 | Arbitrary $k$ | $`\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + \lvert\preceq_G\rvert`$, $`\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-1} = m\bigl(nm - \binom{n}{3} + i_3(G)\bigr) + \lvert\preceq^\cup_G\rvert`$, and $`H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0`$ universally | [Paper 2](paper2/README.md) |
 | **$`(V, \preceq_G)`$ is an antichain** (e.g., girth $\ge 5$, $\delta \ge 2$) | Arbitrary $k$ ($\mathrm{Bider}^-$: $\mathrm{char}\neq 2$) | $`\mathrm{Der}_0(\mathfrak{n}_G)`$ abelian $\iff$ every skew biderivation maps into $`[\mathfrak{n}_G, \mathfrak{n}_G]`$; and $`H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0`$ over **every** field $k$ | [Paper 1](paper1/README.md), [Paper 2](paper2/README.md) |
 | **Triangles** $t(G)$ | $\mathrm{char}(k) \neq 2$ | $`\dim (S^2\mathfrak{n}_G^*)^{\mathfrak{n}_G} = \binom{n+1}{2} + t(G)`$; **universal Pirashvili splitting** ($\delta \equiv 0$) for all graphs $G$ (adjoint & trivial); FMM coupled-cocycle space vanishes iff $G$ is triangle-free | [Paper 2](paper2/README.md) |
 | **Nontrivial connected components** $`c_{\ge 2}(G)`$ | $\mathrm{char}(k) \neq 2$ | $\mathrm{GDer} = \mathrm{QDer}$, $\mathrm{QCent} = \mathrm{Comm}$; two-step symmetric tower $`ZL^2_0 \subseteq H^0_{\mathrm{rel}} \subseteq \mathrm{Hom}_{\mathfrak{n}_G}(S^2\mathfrak{n}_G, \mathfrak{n}_G)`$ with second quotient of dimension $`n \cdot c_{\ge 2}(G)`$; connectivity $\iff$ small centroid $\iff$ standard commuting maps $\iff$ standard equivariant symmetric maps | [Paper 1](paper1/README.md), [Paper 2](paper2/README.md) |
@@ -51,7 +51,7 @@ Both Lean 4 libraries have **zero external dependencies** (no Mathlib download) 
 cd paper1/lean
 lake clean && lake build && lake env lean GraphLie/Verify.lean
 
-# Paper 2 (GraphLeibniz — 23 audited theorems)
+# Paper 2 (GraphLeibniz — 31 audited theorems)
 cd ../../paper2/lean
 lake clean && lake build && lake env lean GraphLeibniz/Verify.lean
 ```

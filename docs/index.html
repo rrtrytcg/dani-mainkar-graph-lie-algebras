@@ -386,9 +386,9 @@
       </div>
       <div class="card">
         <div class="card-tag">Invariant 3 &middot; arbitrary field k</div>
-        <h4>Vicinal Preorder $\preceq_G$</h4>
+        <h4>Vicinal Relations $\preceq_G$ &amp; $\preceq^\cup_G$</h4>
         <p>
-          Over <em>any</em> field (including $\operatorname{char} 2$), $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + |\preceq_G|$, $H^2_{\mathrm{CE}, -3} = 0$ universally, and $H^2_{\mathrm{CE}, -2} = 0$ whenever $(V, \preceq_G)$ is an antichain.
+          Over <em>any</em> field (including $\operatorname{char} 2$), $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + |\preceq_G|$, $\dim H^2_{\mathrm{CE},-1} = m(nm - \binom{n}{3} + i_3(G)) + |\preceq^\cup_G|$, $H^2_{\mathrm{CE}, -3} = 0$, and $H^2_{\mathrm{CE}, -2} = 0$ on antichains.
         </p>
       </div>
     </div>
@@ -535,17 +535,17 @@
 
     <h2>Characteristic-Free Graded Deformations &amp; the 25-Dim Petersen Algebra</h2>
     <p>
-      Drop $\operatorname{char}(k) \neq 2$ completely. Over <strong>any</strong> field $k$ (including $\mathbb{F}_2$), weight-$0$ $2$-cochains are automatically $2$-cocycles and $\ker(d^1_0) = \operatorname{Der}_0(\mathfrak{n}_G) \cong \operatorname{Inc}_k(V, \preceq_G)$, giving the exact $2$-step deformation dimension
-      $$\dim_k H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + |\preceq_G|$$
-      by a one-line rank–nullity calculation. In negative weights, $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0$ universally, and whenever $(V, \preceq_G)$ is an <strong>antichain</strong> (which automatically forces $\delta(G) \ge 2$ for $|V| \ge 2$ and holds for every graph of girth $\ge 5$ and $\delta \ge 2$), $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0$ over <em>every</em> field $k$.
+      Drop $\operatorname{char}(k) \neq 2$ completely. Over <strong>any</strong> field $k$ (including $\mathbb{F}_2$), weight-$0$ $2$-cochains are automatically $2$-cocycles and $\ker(d^1_0) = \operatorname{Der}_0(\mathfrak{n}_G) \cong \operatorname{Inc}_k(V, \preceq_G)$, giving $\dim_k H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + |\preceq_G|$, while weight $-1$ splits as $0 \to Z^2_{\mathrm{CE}}(\mathfrak{n}_G, k)_{-3} \otimes E_k \to H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-1} \to \operatorname{Inc}_k^\cup(G) \to 0$ with
+      $$\dim_k H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-1} = m\Bigl(nm - \binom{n}{3} + i_3(G)\Bigr) + |\preceq^\cup_G|.$$
+      In weights $-2$ and $-3$, $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0$ universally, and whenever $(V, \preceq_G)$ is an <strong>antichain</strong> (which holds for every graph of girth $\ge 5$ and $\delta \ge 2$), $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0$ over <em>every</em> field $k$.
     </p>
     <p>
-      For the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ ($10$ vertices, $15$ edges, girth $5$, connected), deep inside the wild nilpotent regime, all of these invariants drop out instantaneously: $\dim \operatorname{Der}(\mathfrak{n}_{\mathcal{P}}) = 160$, $\dim \operatorname{Bider}(\mathfrak{n}_{\mathcal{P}}) = 1510$, $\dim H^0_{\mathrm{rel}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 825$, $\dim \operatorname{Hom}_{\mathfrak{n}_{\mathcal{P}}}(S^2, \mathfrak{n}_{\mathcal{P}}) = 835$, $\dim H^2_{\mathrm{CE}, 0}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 360$, and $H^2_{\mathrm{CE}, -2} = H^2_{\mathrm{CE}, -3} = 0$ in every characteristic.
+      For the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ ($10$ vertices, $15$ edges, girth $5$, $\delta = 3$, connected), deep inside the wild nilpotent regime, <em>every</em> degree-$2$ invariant drops out in closed form: $\dim \operatorname{Der}(\mathfrak{n}_{\mathcal{P}}) = 160$, $\dim \operatorname{Bider}(\mathfrak{n}_{\mathcal{P}}) = 1510$, $\dim H^0_{\mathrm{rel}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 825$, $\dim \operatorname{Hom}_{\mathfrak{n}_{\mathcal{P}}}(S^2, \mathfrak{n}_{\mathcal{P}}) = 835$, $\dim H^2_{\mathrm{CE}, 0} = 360$, $\dim H^2_{\mathrm{CE}, -1} = 960$, and $H^2_{\mathrm{CE}, -2} = H^2_{\mathrm{CE}, -3} = 0$, giving complete adjoint cohomology $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 1320$ (every characteristic) and $\dim HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ ($\operatorname{char}(k) \neq 2$).
     </p>
 
-    <h2>8,844 Lines of Zero-Dependency Lean 4 (28-Second CI Build)</h2>
+    <h2>10,129 Lines of Zero-Dependency Lean 4 (30-Second CI Build)</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 4,759 lines, 23 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 58 kernel-checked declarations alongside explicit boundary and scope notes (null-graph connectivity at $n=0$, isolated-vertex normalization in <code>equivariantSym_decomp</code>, and cochain-level vs. quotient-cohomology scope).
+      Instead of pulling in gigabytes of Mathlib dependencies, both Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic, including $\operatorname{char} 2$) from <code>FieldNotTwo K</code> ($1 + 1 \neq 0$) so characteristic-free theorems are kernel-checked at full generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 66 kernel-checked declarations alongside explicit boundary and scope notes (null-graph connectivity at $n=0$, isolated-vertex normalization in <code>equivariantSym_decomp</code>, and cochain-level vs. quotient-cohomology scope).
     </p>
     <p>
       Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_2$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
@@ -553,7 +553,7 @@
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
 
-# Lean 4.36.0 clean build &amp; #print axioms audit (58 theorems, ~28s total)
+# Lean 4.36.0 clean build &amp; #print axioms audit (66 theorems, ~30s total)
 (cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLie/Verify.lean)
 (cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
 

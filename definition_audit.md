@@ -1,11 +1,11 @@
 # Lean 4 to LaTeX Definition & Theorem Statement Audit (Carbon Pass)
 
-This audit compares every core Lean 4.36.0 definition and every `#print axioms`-audited top-level theorem in **`GraphLie`** (Paper 1, 35 declarations) and **`GraphLeibniz`** (Paper 2, 23 declarations) against the exact mathematical definitions and theorem statements in:
+This audit compares every core Lean 4.36.0 definition and every `#print axioms`-audited top-level theorem in **`GraphLie`** (Paper 1, 35 declarations) and **`GraphLeibniz`** (Paper 2, 31 declarations) against the exact mathematical definitions and theorem statements in:
 
 - **Paper 1:** [`paper1/paper/graph_lie_vicinal_preorder.tex`](paper1/paper/graph_lie_vicinal_preorder.tex) (`GraphLie`, [`paper1/lean/GraphLie/Verify.lean`](paper1/lean/GraphLie/Verify.lean))
 - **Paper 2:** [`paper2/paper/graph_leibniz_cohomology.tex`](paper2/paper/graph_leibniz_cohomology.tex) (`GraphLeibniz`, [`paper2/lean/GraphLeibniz/Verify.lean`](paper2/lean/GraphLeibniz/Verify.lean))
 
-All 58 Lean theorem signatures below were extracted directly from the Lean 4.36.0 type-checker (`#check @...`) and verified against `lake clean && lake build` + `Verify.lean` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms).
+All 66 Lean theorem signatures below were extracted directly from the Lean 4.36.0 type-checker (`#check @...`) and verified against `lake clean && lake build` + `Verify.lean` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms).
 
 ---
 
@@ -35,7 +35,8 @@ All 58 Lean theorem signatures below were extracted directly from the Lean 4.36.
 | `SimpleGraph.VicinalLe` | `Basic.lean` (both) | `∀ x : Fin n, G.adj w x → G.adj u x ∨ x = u` | $`w \preceq_G u \iff N_G(w) \subseteq N_G[u]`$ (Paper 1 Def. 2.3; Paper 2 Sec. 2.1) | **Exact match** |
 | `SimpleGraph.IsTwin` / `IsVicinalAntichain` / `IsVicinalTotal` | `Basic.lean` | `VicinalLe w u ∧ VicinalLe u w`; `∀ w u, VicinalLe w u → w = u`; `∀ u v, VicinalLe u v ∨ VicinalLe v u` | Twins $`w \sim_G u`$, antichain, total preorder (Paper 1 Sec. 2.2; Paper 2 Sec. 2.1) | **Exact match** |
 | `SimpleGraph.IsThreshold` | `GraphLie/Basic.lean` | `¬ G.HasInducedP4 ∧ ¬ G.HasInducedC4 ∧ ¬ G.HasInduced2K2` (each requiring 4 pairwise distinct vertices and exact induced edge/non-edge predicates) | Threshold graph: no induced $`P_4, C_4, 2K_2`$ (Paper 1 Lemma 2.5) | **Exact match** |
-| `IsTriangleFree` / `IsC4Free` / `MinDegAtLeastTwo` | `Basic.lean` (both) | No $`K_3`$; no (not necessarily induced) $`C_4`$ (`a ≠ c`, `b ≠ d`); `∀ u, ∃ x y, x ≠ y ∧ adj u x ∧ adj u y` | Triangle-free, $`C_4`$-free (not necessarily induced), $\delta(G) \ge 2$ (Paper 1 Prop. 2.6; Paper 2 Lemma 2.2) | **Exact match** |
+| `IsTriangleFree` / `IsC4Free` / `MinDegAtLeastTwo` / `MinDegAtLeastThree` | `Basic.lean` (both; `MinDegAtLeastThree` in `GraphLeibniz`) | No $`K_3`$; no (not necessarily induced) $`C_4`$ (`a ≠ c`, `b ≠ d`); $\delta(G) \ge 2$; $\delta(G) \ge 3$ | Triangle-free, $`C_4`$-free, $\delta(G) \ge 2$, $\delta(G) \ge 3$ (Paper 1 Prop. 2.6; Paper 2 Lemma 2.2, Cor. 6.9) | **Exact match** |
+| `SimpleGraph.DisjVicinalLe` | `GraphLeibniz/Basic.lean` | `∀ x : Fin n, G.adj w x → G.adj b x ∨ x = b ∨ G.adj c x ∨ x = c` | $`w \preceq^\cup_G \{b, c\} \iff N_G(w) \subseteq N_G[b] \cup N_G[c]`$ (Paper 2 Def. 6.7) | **Exact match** |
 | `SimpleGraph.IsConnected` | `Basic.lean` (both) | `∀ u v : Fin n, G.Reachable u v` (inductive reflexive-transitive closure of `G.adj`) | Pairwise reachability on $V$ (coincides with standard connectivity for all nonempty graphs; see Note 1) | **Verified (Note 1)** |
 
 ---
@@ -101,7 +102,7 @@ All 58 Lean theorem signatures below were extracted directly from the Lean 4.36.
 
 ---
 
-## 3. Paper 2 (`GraphLeibniz`): Cohomology Definitions & 23 Audited Theorems
+## 3. Paper 2 (`GraphLeibniz`): Cohomology Definitions & 31 Audited Theorems
 
 ### 3.1 Core Cohomology & Equivariant Definitions
 
@@ -121,34 +122,43 @@ All 58 Lean theorem signatures below were extracted directly from the Lean 4.36.
 | `IsWeightZeroBilin` / `IsWeightZeroLin` | `GradedDeformations.lean` | `φ` maps $`V_k \times V_k \to E_k`$ (zero on $`E_k`$ and zero $`V_k`$-output); `f` preserves $`V_k`$ and $`E_k`$ | $`C^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0`$ and $`C^1_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0`$ (Sec. 6.1) | `CommField` | **Exact match** |
 | `IsWeightNegThreeBilin` | `GradedDeformations.lean` | `φ` maps $`E_k \times E_k \to V_k`$ (zero on $`V_k`$ and zero $`E_k`$-output) | $`C^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3}`$ (Sec. 6.2) | `CommField` | **Exact match** |
 | `IsWeightNegTwoBilin` / `negTwoMatA` | `GradedDeformations.lean` | `φ(V,V)=0`, `φ(V,E), φ(E,V) ⊆ V`, `φ(E,E) ⊆ E`; `(A_e)_{w,u} = φ(v_u, e)_w` | $`C^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2}`$ and $`A_e`$ (Sec. 6.3) | `CommField` | **Exact match** |
+| `weightNegOne1Cochain` / `weightNegOne2Cochain` / `InDisjVicinalInc` / `InZ2Triv` / `liftBeta` | `WeightNegOne.lean` | Weight-$-1$ `LinMap`/`BilinMap` blocks $(\alpha, \beta)$, $`\mathrm{Inc}_k^\cup(G)`$, $`Z^2_{\mathrm{CE}}(\mathfrak{n}_G, k)_{-3}`$, and characteristic-free right inverse `liftBeta` | Sec. 6.4 (Def. 6.7, Thm. 6.8) | `CommField` | **Exact match** |
 
-### 3.2 Complete Audit of All 23 Declarations in `GraphLeibniz/Verify.lean`
+### 3.2 Complete Audit of All 31 Declarations in `GraphLeibniz/Verify.lean`
 
 | # | Lean 4 Declaration | Field Class | Paper 2 Reference | Audit Verdict |
 |---|---|---|---|---|
 | 1 | `SimpleGraph.girth_ge_five_vicinal_antichain` | none | Lemma 2.2(ii) | **Exact match** |
 | 2 | `SimpleGraph.minDegAtLeastTwo_of_vicinalAntichain` | none | Lemma 2.2(i) (first clause, explicit `2 ≤ n` guard) | **Exact match** |
 | 3 | `SimpleGraph.hasNoIsolatedEdge_of_vicinalAntichain` | none | Lemma 2.2(i) (second clause, all $n \in \mathbb{N}$) | **Exact match** |
-| 4 | `GraphLieAlg.bracket_jacobi` | `CommField` | Def. 2.1 | **Exact match** |
-| 5 | `GraphLieAlg.isCentral_iff` | `CommField` | Sec. 2.1 ($`\mathfrak{z}(\mathfrak{n}_G) = I_k \oplus E_k`$) | **Exact match** |
-| 6 | `mkInvariantSymForm_isInvariant` | `FieldNotTwo` | Thm. 3.1 (forward direction) | **Exact match** |
-| 7 | `eq_mkInvariantSymForm` | `FieldNotTwo` | Thm. 3.1 (surjectivity / reconstruction) | **Exact match** |
-| 8 | `isTriangleFree_iff_cartanKoszul_zero` | `FieldNotTwo` | Thm. 3.3 | **Exact match** |
-| 9 | `isPirashviliRel0_iff_central_inv` | `FieldNotTwo` | Prop. 4.1(i) | **Exact match** |
-| 10 | `isSymLeibniz2Cocycle_iff` | `FieldNotTwo` | Prop. 4.1(ii) | **Exact match** |
-| 11 | `universal_pirashvili_splitting` | `FieldNotTwo` | Thm. 4.2(i) (cochain-level lift; see Note 4) | **Exact match** |
-| 12 | `triangleFree_iff_no_coupled_leibniz` | `FieldNotTwo` | Thm. 4.4(ii) | **Exact match** |
-| 13 | `universal_pirashvili_splitting_trivial` | `FieldNotTwo` | Thm. 4.2(ii) (cochain-level lift; see Note 4) | **Exact match** |
-| 14 | `mkKappa_isEquivariantSym` | `FieldNotTwo` | Thm. 5.1(i) | **Exact match** |
-| 15 | `equivariantSym_decomp` | `FieldNotTwo` | Thm. 5.1(ii) (existence; see Note 2) | **Verified (Note 2)** |
-| 16 | `isConnected_iff_standard_equivariantSym` | `FieldNotTwo` | Thm. 5.3 (see Note 1) | **Verified (Note 1)** |
-| 17 | `weightZero_every_cochain_is_cocycle` | `CommField` | Thm. 6.1(i) (strictly stronger; see Note 3) | **Verified (Note 3)** |
-| 18 | `weightZero_coboundary_ker_iff_der0` | `CommField` | Thm. 6.1(ii) | **Exact match** |
-| 19 | `weightNegThree_vanishing` | `CommField` | Thm. 6.3 | **Exact match** |
-| 20 | `weightNegTwo_inVicinalInc` | `CommField` | Thm. 6.4(i) | **Exact match** |
-| 21 | `weightNegTwo_edge_edge_eq` | `CommField` | Thm. 6.4(ii) (Eq. (13)) | **Exact match** |
-| 22 | `weightNegTwo_vanishing_of_antichain` | `CommField` | Thm. 6.4(iii) | **Exact match** |
-| 23 | `girth_ge_five_weightNegTwo_vanishing` | `CommField` | Cor. 6.5 | **Exact match** |
+| 4 | `SimpleGraph.girth_ge_five_minDeg3_disjVicinal_iff` | none | Cor. 6.9(ii) ($`w \preceq^\cup_G \{b, c\} \iff w \in \{b, c\}`$) | **Exact match** |
+| 5 | `GraphLieAlg.bracket_jacobi` | `CommField` | Def. 2.1 | **Exact match** |
+| 6 | `GraphLieAlg.isCentral_iff` | `CommField` | Sec. 2.1 ($`\mathfrak{z}(\mathfrak{n}_G) = I_k \oplus E_k`$) | **Exact match** |
+| 7 | `mkInvariantSymForm_isInvariant` | `FieldNotTwo` | Thm. 3.1 (forward direction) | **Exact match** |
+| 8 | `eq_mkInvariantSymForm` | `FieldNotTwo` | Thm. 3.1 (surjectivity / reconstruction) | **Exact match** |
+| 9 | `isTriangleFree_iff_cartanKoszul_zero` | `FieldNotTwo` | Thm. 3.3 | **Exact match** |
+| 10 | `isPirashviliRel0_iff_central_inv` | `FieldNotTwo` | Prop. 4.1(i) | **Exact match** |
+| 11 | `isSymLeibniz2Cocycle_iff` | `FieldNotTwo` | Prop. 4.1(ii) | **Exact match** |
+| 12 | `universal_pirashvili_splitting` | `FieldNotTwo` | Thm. 4.2(i) (cochain-level lift; see Note 4) | **Exact match** |
+| 13 | `triangleFree_iff_no_coupled_leibniz` | `FieldNotTwo` | Thm. 4.4(ii) | **Exact match** |
+| 14 | `universal_pirashvili_splitting_trivial` | `FieldNotTwo` | Thm. 4.2(ii) (cochain-level lift; see Note 4) | **Exact match** |
+| 15 | `mkKappa_isEquivariantSym` | `FieldNotTwo` | Thm. 5.1(i) | **Exact match** |
+| 16 | `equivariantSym_decomp` | `FieldNotTwo` | Thm. 5.1(ii) (existence; see Note 2) | **Verified (Note 2)** |
+| 17 | `isConnected_iff_standard_equivariantSym` | `FieldNotTwo` | Thm. 5.3 (see Note 1) | **Verified (Note 1)** |
+| 18 | `weightZero_every_cochain_is_cocycle` | `CommField` | Thm. 6.1(i) (strictly stronger; see Note 3) | **Verified (Note 3)** |
+| 19 | `weightZero_coboundary_ker_iff_der0` | `CommField` | Thm. 6.1(ii) | **Exact match** |
+| 20 | `weightNegThree_vanishing` | `CommField` | Thm. 6.3 | **Exact match** |
+| 21 | `weightNegTwo_inVicinalInc` | `CommField` | Thm. 6.4(i) | **Exact match** |
+| 22 | `weightNegTwo_edge_edge_eq` | `CommField` | Thm. 6.4(ii) (Eq. (13)) | **Exact match** |
+| 23 | `weightNegTwo_vanishing_of_antichain` | `CommField` | Thm. 6.4(iii) | **Exact match** |
+| 24 | `girth_ge_five_weightNegTwo_vanishing` | `CommField` | Cor. 6.5 | **Exact match** |
+| 25 | `d1NegOne_injective` | `CommField` | Thm. 6.8(i) (injectivity of $`d^1_{-1}`$) | **Exact match** |
+| 26 | `gaugeShiftAlpha_vanishes_on_edges` | `CommField` | Thm. 6.8(i) (gauge fixing $`\alpha\vert_E = 0`$) | **Exact match** |
+| 27 | `weightNegOne_gauge_shift_eq` | `CommField` | Thm. 6.8(i) (exact coboundary shift identity) | **Exact match** |
+| 28 | `weightNegOne_isLie2Cocycle_iff` | `CommField` | Thm. 6.8(ii) (Eq. (16) cocycle equivalence) | **Exact match** |
+| 29 | `weightNegOne_alpha_in_disjVicinalInc` | `CommField` | Thm. 6.8(ii) (necessity of $`\mathrm{Inc}_k^\cup(G)`$) | **Exact match** |
+| 30 | `weightNegOne_pureBeta_iff` | `CommField` | Thm. 6.8(ii) (pure-$\beta$ kernel $`Z^2_{\mathrm{CE}}(\mathfrak{n}_G, k)_{-3} \otimes E_k`$) | **Exact match** |
+| 31 | `liftNegOne_isLie2Cocycle` | `CommField` | Thm. 6.8(ii) (explicit characteristic-free right inverse) | **Exact match** |
 
 ---
 

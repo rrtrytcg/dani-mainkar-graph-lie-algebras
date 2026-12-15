@@ -470,6 +470,76 @@ theorem girth_ge_five_vicinal_antichain
       · exact False.elim (hadj hwy)
     exact hC4 w x u y hne hxy hwx (G.symm hux) huy (G.symm hwy)
 
+/-- Disjunctive vicinal relation `w ≼^∪_G (b, c)`: `N_G(w) ⊆ N_G[b] ∪ N_G[c]`. -/
+def DisjVicinalLe (w b c : Fin n) : Prop :=
+  ∀ x : Fin n, G.adj w x → G.adj b x ∨ x = b ∨ G.adj c x ∨ x = c
+
+theorem disjVicinalLe_left (b c : Fin n) : G.DisjVicinalLe b b c :=
+  fun _ hbx => Or.inl hbx
+
+theorem disjVicinalLe_right (b c : Fin n) : G.DisjVicinalLe c b c :=
+  fun _ hcx => Or.inr (Or.inr (Or.inl hcx))
+
+/-- Minimum degree `δ(G) ≥ 3`: every vertex has at least three pairwise distinct neighbors. -/
+def MinDegAtLeastThree : Prop :=
+  ∀ u : Fin n, ∃ x y z : Fin n,
+    x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ G.adj u x ∧ G.adj u y ∧ G.adj u z
+
+/-- In any graph of girth `≥ 5` and minimum degree `δ(G) ≥ 3`,
+`N_G(w) ⊆ N_G[b] ∪ N_G[c]` holds if and only if `w = b ∨ w = c`. -/
+theorem girth_ge_five_minDeg3_disjVicinal_iff
+    (hC3 : G.IsTriangleFree) (hC4 : G.IsC4Free) (hdeg3 : G.MinDegAtLeastThree)
+    (b c w : Fin n) :
+    G.DisjVicinalLe w b c ↔ w = b ∨ w = c := by
+  constructor
+  · intro hdisj
+    refine Classical.byContradiction fun hne => ?_
+    have hwb : w ≠ b := fun h => hne (Or.inl h)
+    have hwc : w ≠ c := fun h => hne (Or.inr h)
+    -- Helper: two distinct neighbors of `w` cannot both lie in `N_G[u]` when `w ≠ u`
+    have hno2 : ∀ {u p q : Fin n}, w ≠ u → p ≠ q →
+        G.adj w p → G.adj w q →
+        (G.adj u p ∨ p = u) → (G.adj u q ∨ q = u) → False := by
+      intro u p q hwu hpq hwp hwq hp hq
+      rcases hp with hup | rfl
+      · rcases hq with huq | rfl
+        · exact hC4 w p u q hwu hpq hwp (G.symm hup) huq (G.symm hwq)
+        · exact hC3 w q p hwq hup hwp
+      · rcases hq with huq | rfl
+        · exact hC3 w p q hwp huq hwq
+        · exact hpq rfl
+    rcases hdeg3 w with ⟨x, y, z, hxy, hxz, hyz, hwx, hwy, hwz⟩
+    have hx : (G.adj b x ∨ x = b) ∨ (G.adj c x ∨ x = c) := by
+      rcases hdisj x hwx with h1 | h2 | h3 | h4
+      · exact Or.inl (Or.inl h1)
+      · exact Or.inl (Or.inr h2)
+      · exact Or.inr (Or.inl h3)
+      · exact Or.inr (Or.inr h4)
+    have hy : (G.adj b y ∨ y = b) ∨ (G.adj c y ∨ y = c) := by
+      rcases hdisj y hwy with h1 | h2 | h3 | h4
+      · exact Or.inl (Or.inl h1)
+      · exact Or.inl (Or.inr h2)
+      · exact Or.inr (Or.inl h3)
+      · exact Or.inr (Or.inr h4)
+    have hz : (G.adj b z ∨ z = b) ∨ (G.adj c z ∨ z = c) := by
+      rcases hdisj z hwz with h1 | h2 | h3 | h4
+      · exact Or.inl (Or.inl h1)
+      · exact Or.inl (Or.inr h2)
+      · exact Or.inr (Or.inl h3)
+      · exact Or.inr (Or.inr h4)
+    rcases hx with hxb | hxc <;> rcases hy with hyb | hyc <;> rcases hz with hzb | hzc
+    · exact hno2 hwb hxy hwx hwy hxb hyb
+    · exact hno2 hwb hxy hwx hwy hxb hyb
+    · exact hno2 hwb hxz hwx hwz hxb hzb
+    · exact hno2 hwc hyz hwy hwz hyc hzc
+    · exact hno2 hwb hyz hwy hwz hyb hzb
+    · exact hno2 hwc hxz hwx hwz hxc hzc
+    · exact hno2 hwc hxy hwx hwy hxc hyc
+    · exact hno2 hwc hxy hwx hwy hxc hyc
+  · rintro (rfl | rfl)
+    · exact G.disjVicinalLe_left _ _
+    · exact G.disjVicinalLe_right _ _
+
 /-! ### Graph Connectivity -/
 
 inductive Reachable : Fin n → Fin n → Prop
