@@ -8,7 +8,7 @@
 
 > **Read the interactive overview & live Graph Lie Algebra calculator:** [rrtrytcg.github.io/dani-mainkar-graph-lie-algebras](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
 
-Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $\mathfrak{n}_G = V_k \oplus E_k$ associated with finite simple graphs $G = (V, E)$.
+Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $`\mathfrak{n}_G = V_k \oplus E_k`$ associated with finite simple graphs $G = (V, E)$.
 
 All 58 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLeibniz`) are automatically built and axiom-audited on every commit via GitHub Actions (zero errors, zero warnings, zero `sorryAx`, zero custom axioms).
 
@@ -27,16 +27,16 @@ All 58 top-level theorems across both Lean 4 libraries (`GraphLie` and `GraphLei
 
 ## The Combinatorial–Algebraic & Cohomological Dictionary
 
-Three fundamental graph invariants of $G = (V, E)$ ($n = |V|$, $m = |E|$) govern the operator theory, Leibniz cohomology, and graded deformations of $\mathfrak{n}_G$:
+Three fundamental graph invariants of $G = (V, E)$ ($n = |V|$, $m = |E|$) govern the operator theory, Leibniz cohomology, and graded deformations of $`\mathfrak{n}_G`$:
 
-| Graph Invariant / Property | Field Hypothesis | Exact Algebraic / Cohomological Counterpart in $\mathfrak{n}_G$ | Source |
+| Graph Invariant / Property | Field Hypothesis | Exact Algebraic / Cohomological Counterpart in $`\mathfrak{n}_G`$ | Source |
 |---|---|---|---|
-| **Vicinal preorder** $w \preceq_G u \iff N_G(w) \subseteq N_G[u]$ | Arbitrary $k$ | $\operatorname{Der}(\mathfrak{n}_G) \cong \operatorname{Inc}_k(V, \preceq_G)_{\mathrm{Lie}} \ltimes \operatorname{Hom}_k(V_k, E_k)$ and $\dim \operatorname{Bider}(\mathfrak{n}_G) = \sum_w \lvert U_G(w)\rvert^2 + n^2 m$ | [Paper 1](paper1/README.md) |
-| **$G$ is a threshold graph** (no induced $P_4, C_4, 2K_2$) | Arbitrary $k$ | $\operatorname{Der}_0(\mathfrak{n}_G)$ is a **parabolic** subalgebra of $\mathfrak{gl}(V_k)$ (contains a split Borel subalgebra in *some* basis of $V_k$) | [Paper 1](paper1/README.md) |
-| **Vicinal preorder** $(V, \preceq_G)$ in degree 2 | Arbitrary $k$ | $\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + \lvert\preceq_G\rvert$ and $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0$ universally | [Paper 2](paper2/README.md) |
-| **$(V, \preceq_G)$ is an antichain** (e.g., girth $\ge 5$, $\delta \ge 2$) | Arbitrary $k$ ($\operatorname{Bider}^-$: $\operatorname{char}\neq 2$) | $\operatorname{Der}_0(\mathfrak{n}_G)$ abelian $\iff$ every skew biderivation maps into $[\mathfrak{n}_G, \mathfrak{n}_G]$; and $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0$ over **every** field $k$ | [Paper 1](paper1/README.md), [Paper 2](paper2/README.md) |
-| **Triangles** $t(G)$ | $\operatorname{char}(k) \neq 2$ | $\dim (S^2\mathfrak{n}_G^*)^{\mathfrak{n}_G} = \binom{n+1}{2} + t(G)$; **universal Pirashvili splitting** ($\delta \equiv 0$) for all graphs $G$ (adjoint & trivial); FMM coupled-cocycle space vanishes iff $G$ is triangle-free | [Paper 2](paper2/README.md) |
-| **Nontrivial connected components** $c_{\ge 2}(G)$ | $\operatorname{char}(k) \neq 2$ | $\operatorname{GDer} = \operatorname{QDer}$, $\operatorname{QCent} = \operatorname{Comm}$; two-step symmetric tower $ZL^2_0 \subseteq H^0_{\mathrm{rel}} \subseteq \operatorname{Hom}_{\mathfrak{n}_G}(S^2\mathfrak{n}_G, \mathfrak{n}_G)$ with second quotient of dimension $n \cdot c_{\ge 2}(G)$; connectivity $\iff$ small centroid $\iff$ standard commuting maps $\iff$ standard equivariant symmetric maps | [Paper 1](paper1/README.md), [Paper 2](paper2/README.md) |
+| **Vicinal preorder** $`w \preceq_G u \iff N_G(w) \subseteq N_G[u]`$ | Arbitrary $k$ | $`\mathrm{Der}(\mathfrak{n}_G) \cong \mathrm{Inc}_k(V, \preceq_G)_{\mathrm{Lie}} \ltimes \mathrm{Hom}_k(V_k, E_k)`$ and $`\dim \mathrm{Bider}(\mathfrak{n}_G) = \sum_w \lvert U_G(w)\rvert^2 + n^2 m`$ | [Paper 1](paper1/README.md) |
+| **$G$ is a threshold graph** (no induced $`P_4, C_4, 2K_2`$) | Arbitrary $k$ | $`\mathrm{Der}_0(\mathfrak{n}_G)`$ is a **parabolic** subalgebra of $`\mathfrak{gl}(V_k)`$ (contains a split Borel subalgebra in **some** basis of $`V_k`$) | [Paper 1](paper1/README.md) |
+| **Vicinal preorder** $`(V, \preceq_G)`$ in degree 2 | Arbitrary $k$ | $`\dim H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 = \binom{n}{2}m - n^2 - m^2 + \lvert\preceq_G\rvert`$ and $`H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-3} = 0`$ universally | [Paper 2](paper2/README.md) |
+| **$`(V, \preceq_G)`$ is an antichain** (e.g., girth $\ge 5$, $\delta \ge 2$) | Arbitrary $k$ ($\mathrm{Bider}^-$: $\mathrm{char}\neq 2$) | $`\mathrm{Der}_0(\mathfrak{n}_G)`$ abelian $\iff$ every skew biderivation maps into $`[\mathfrak{n}_G, \mathfrak{n}_G]`$; and $`H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2} = 0`$ over **every** field $k$ | [Paper 1](paper1/README.md), [Paper 2](paper2/README.md) |
+| **Triangles** $t(G)$ | $\mathrm{char}(k) \neq 2$ | $`\dim (S^2\mathfrak{n}_G^*)^{\mathfrak{n}_G} = \binom{n+1}{2} + t(G)`$; **universal Pirashvili splitting** ($\delta \equiv 0$) for all graphs $G$ (adjoint & trivial); FMM coupled-cocycle space vanishes iff $G$ is triangle-free | [Paper 2](paper2/README.md) |
+| **Nontrivial connected components** $`c_{\ge 2}(G)`$ | $\mathrm{char}(k) \neq 2$ | $\mathrm{GDer} = \mathrm{QDer}$, $\mathrm{QCent} = \mathrm{Comm}$; two-step symmetric tower $`ZL^2_0 \subseteq H^0_{\mathrm{rel}} \subseteq \mathrm{Hom}_{\mathfrak{n}_G}(S^2\mathfrak{n}_G, \mathfrak{n}_G)`$ with second quotient of dimension $`n \cdot c_{\ge 2}(G)`$; connectivity $\iff$ small centroid $\iff$ standard commuting maps $\iff$ standard equivariant symmetric maps | [Paper 1](paper1/README.md), [Paper 2](paper2/README.md) |
 
 ---
 
