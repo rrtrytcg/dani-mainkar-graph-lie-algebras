@@ -95,10 +95,10 @@ Because $\nG = V_k \oplus E_k$ is positively graded in degrees $1$ and $2$, its 
 \end{equation}
 In our companion papers~\cite{Menet2026a,Menet2026b}, we showed that the vicinal preorder $w \vle u \iff N_G(w) \subseteq N_G[u]$ governs the graded derivation algebra $\Der_0(\nG) \cong \Inc_k(V, \vle)$~\cite{Menet2026a} as well as three of the four deformation sectors over \emph{every} field $k$~\cite{Menet2026b}:
 \begin{itemize}[nosep,leftmargin=1.5em]
-  \item \emph{Weight $-3$:} $\HCE^2(\nG, \nG)_{-3} = 0$ universally~\cite[Theorem~6.2]{Menet2026b}.
+  \item \emph{Weight $-3$:} $\HCE^2(\nG, \nG)_{-3} = 0$ universally~\cite[Theorem~6.3]{Menet2026b}.
   \item \emph{Weight $0$:} $\dim_k \HCE^2(\nG, \nG)_0 = m\bigl(\binom{n}{2} - m\bigr) - n^2 + |\vle|$~\cite[Theorem~6.1]{Menet2026b}.
-  \item \emph{Weight $-1$:} $\dim_k \HCE^2(\nG, \nG)_{-1} = m\bigl(nm - \binom{n}{3} + i_3(G)\bigr) + |\vlecup|$, where $i_3(G)$ counts independent triples and $\vlecup$ is the disjunctive vicinal relation $N_G(w) \subseteq N_G[b] \cup N_G[c]$ on $V \times \overline{E}$~\cite[Theorem~6.6]{Menet2026b}.
-  \item \emph{Weight $-2$ (antichain case):} $\HCE^2(\nG, \nG)_{-2} = 0$ whenever $(V, \vle)$ is a vicinal antichain (in particular, whenever $G$ has girth $\ge 5$ and $\delta(G) \ge 2$)~\cite[Theorem~6.3, Corollary~6.4]{Menet2026b}.
+  \item \emph{Weight $-1$:} $\dim_k \HCE^2(\nG, \nG)_{-1} = m\bigl(nm - \binom{n}{3} + i_3(G)\bigr) + |\vlecup|$, where $i_3(G)$ counts independent triples and $\vlecup$ is the disjunctive vicinal relation $N_G(w) \subseteq N_G[b] \cup N_G[c]$ on $V \times \overline{E}$~\cite[Theorem~6.8]{Menet2026b}.
+  \item \emph{Weight $-2$ (antichain case):} $\HCE^2(\nG, \nG)_{-2} = 0$ whenever $(V, \vle)$ is a vicinal antichain (in particular, whenever $G$ has girth $\ge 5$ and $\delta(G) \ge 2$)~\cite[Theorem~6.4, Corollary~6.5]{Menet2026b}.
 \end{itemize}
 
 This paper takes the next natural step: moving from cohomological dimension formulas to the \emph{geometry, rigidity, exact integrability, and modular arithmetic} of the deformation space $\HCE^2(\nG, \nG)$. Four striking phenomena emerge.
@@ -196,7 +196,7 @@ We also write $Z^2_{\mathrm{triv}}(G) = \ZCE^2(\nG, k)_{-3}$ for the space of sc
 \begin{equation}\label{eq:z2triv}
   \beta_0(v_c, [v_a, v_b]) - \beta_0(v_b, [v_a, v_c]) + \beta_0(v_a, [v_b, v_c]) = 0 \qquad (\forall\, a, b, c \in V).
 \end{equation}
-As proved in~\cite[Theorem~6.6]{Menet2026b}, $\dim_k Z^2_{\mathrm{triv}}(G) = nm - \binom{n}{3} + i_3(G) = 2m + \sum_{v \in V}\binom{\deg(v)}{2} - t(G)$ over every field $k$, where $i_3(G)$ and $t(G)$ denote the counts of independent triples ($\overline{K_3}$) and triangles ($K_3$) in $G$.
+As proved in~\cite[Theorem~6.8]{Menet2026b}, $\dim_k Z^2_{\mathrm{triv}}(G) = nm - \binom{n}{3} + i_3(G) = 2m + \sum_{v \in V}\binom{\deg(v)}{2} - t(G)$ over every field $k$, where $i_3(G)$ and $t(G)$ denote the counts of independent triples ($\overline{K_3}$) and triangles ($K_3$) in $G$.
 
 %======================================================================
 \section{Grassmannian Geometry and Complement Self-Duality}\label{sec:duality}
@@ -229,7 +229,7 @@ For (i), since $N_{\overline{G}}(u) = V \setminus N_G[u]$ and $N_{\overline{G}}[
 \end{align*}
 Consequently $|\vlebar| = |\vle|$, and antichain / totality properties are invariant under reversing a preorder.
 
-For (ii), by~\cite[Theorem~3.1]{Menet2026a}, $\Der_0(\nG) \cong \Inc_k(V, \vle)$ as Lie algebras over every field $k$ via projection onto $V_k$. By (i), $(-A^\top)_{uw} = -A_{wu}$ vanishes whenever $u \not\vlebar w$ if and only if $A_{wu} = 0$ whenever $w \not\vle u$, so $A \mapsto -A^\top$ is a linear involution mapping $\Inc_k(V, \vle)$ bijectively onto $\Inc_k(V, \vlebar)$. Finally, for all $A, B \in \gl(V_k)$,
+For (ii), by~\cite[Theorem~3.2]{Menet2026a}, $\Der_0(\nG) \cong \Inc_k(V, \vle)$ as Lie algebras over every field $k$ via projection onto $V_k$. By (i), $(-A^\top)_{uw} = -A_{wu}$ vanishes whenever $u \not\vlebar w$ if and only if $A_{wu} = 0$ whenever $w \not\vle u$, so $A \mapsto -A^\top$ is a linear involution mapping $\Inc_k(V, \vle)$ bijectively onto $\Inc_k(V, \vlebar)$. Finally, for all $A, B \in \gl(V_k)$,
 \[
   -[A, B]^\top = -(AB - BA)^\top = B^\top A^\top - A^\top B^\top = [-A^\top, -B^\top],
 \]
@@ -339,7 +339,7 @@ Thus $\dim_k \HCE^2(\nG, \nG)_0 > 0$ for every non-empty, non-complete graph on 
 The four sporadic rigid exceptions in Theorem~\ref{thm:graded-rigid} correspond precisely to classical open $\GL_n$-orbits in Grassmannians of skew-$2$-tensors: $K_2 \sqcup K_1 \leftrightarrow P_3$ sit in $\Gr(2, \Lambda^2 k^3) \leftrightarrow \Gr(1, \Lambda^2 k^3)$ (every nonzero $2$-form on $k^3$ has rank~$2$), and $2K_2 \leftrightarrow C_4$ sit in $\Gr(4, \Lambda^2 k^4) \leftrightarrow \Gr(2, \Lambda^2 k^4)$ (corresponding to pencils of skew $4 \times 4$ matrices with two distinct rank-$2$ degenerations).
 \end{remark}
 
-We now turn to the weight-$-1$ sector $\HCE^2(\nG, \nG)_{-1}$. Recall from~\cite[Theorem~6.6]{Menet2026b} that for every graph $G$ and every field $k$, there is an explicit split short exact sequence
+We now turn to the weight-$-1$ sector $\HCE^2(\nG, \nG)_{-1}$. Recall from~\cite[Theorem~6.8]{Menet2026b} that for every graph $G$ and every field $k$, there is an explicit split short exact sequence
 \begin{equation}\label{eq:wneg1-ses}
   0 \longrightarrow Z^2_{\mathrm{triv}}(G) \otimes E_k \longrightarrow \HCE^2(\nG, \nG)_{-1} \xrightarrow{\;\pi_\alpha\;} \Inc_k^{\cup}(G) \longrightarrow 0,
 \end{equation}
@@ -363,7 +363,7 @@ For (i), every non-edge $\{b, c\} \in \overline{E}$ tautologically satisfies $N_
 
 For (ii), by~\eqref{eq:wneg1-ses} the pure-$\beta$ summand exhausts $\HCE^2(\nG, \nG)_{-1}$ iff $|\vlecup| = 0$; by (i), $|\vlecup| = 0 \iff \bar{m} = 0 \iff G \cong K_n$.
 
-For (iii), the equivalence with $w \vlecup \{b, c\} \implies w \in \{b, c\}$ is immediate because $\{b, c\}$ always contributes $2$ per non-edge, and the girth-$\ge 5$, $\delta \ge 3$ criterion follows by pigeonhole (every neighbor $x$ of $w \notin \{b, c\}$ can meet each of $N_G[b]$ and $N_G[c]$ in at most one vertex without creating a $C_3$ or $C_4$, leaving at least one of the $\ge 3$ neighbors outside $N_G[b] \cup N_G[c]$; see also~\cite[Corollary~6.7]{Menet2026b}).
+For (iii), the equivalence with $w \vlecup \{b, c\} \implies w \in \{b, c\}$ is immediate because $\{b, c\}$ always contributes $2$ per non-edge, and the girth-$\ge 5$, $\delta \ge 3$ criterion follows by pigeonhole (every neighbor $x$ of $w \notin \{b, c\}$ can meet each of $N_G[b]$ and $N_G[c]$ in at most one vertex without creating a $C_3$ or $C_4$, leaving at least one of the $\ge 3$ neighbors outside $N_G[b] \cup N_G[c]$; see also~\cite[Corollary~6.9]{Menet2026b}).
 
 For (iv), $|\vlecup| = n\bar{m}$ fails if and only if there exist $\{b, c\} \in \overline{E}$ and $w \in V$ such that $N_G(w) \not\subseteq N_G[b] \cup N_G[c]$, i.e., there exists $a \in N_G(w) \setminus (N_G[b] \cup N_G[c])$. Such an $a$ is non-isolated (since $w \in N_G(a)$) and satisfies $a \notin \{b, c\}$, $\{a, b\} \notin E$, $\{a, c\} \notin E$, so $\{a, b, c\}$ is an independent triple containing a non-isolated vertex. Conversely, if $\{a, b, c\}$ is an independent triple with $a$ non-isolated, pick any $w \in N_G(a)$; then $a \in N_G(w) \setminus (N_G[b] \cup N_G[c])$, so $w \not\vlecup \{b, c\}$ and $|\vlecup| < n\bar{m}$.
 \end{proof}
@@ -691,13 +691,13 @@ Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65.
 
 \bibitem{Menet2026a}
 J.~Menet,
-\emph{Derivations, biderivations, centroids, and commuting maps of Dani--Mainkar graph Lie algebras via the vicinal preorder},
-preprint, 2026.
+\emph{The vicinal preorder dictionary for Dani--Mainkar graph Lie algebras: derivations, biderivations, and the Leger--Luks tower},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper1}.
 
 \bibitem{Menet2026b}
 J.~Menet,
-\emph{Leibniz cohomology, invariant bilinear forms, and graded deformations of graph Lie algebras},
-preprint, 2026.
+\emph{Adjoint Leibniz cohomology, Pirashvili splitting, and graded deformations of Dani--Mainkar graph Lie algebras},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper2}.
 
 \bibitem{NijenhuisRichardson1966}
 A.~Nijenhuis and R.~W.~Richardson, Jr.,
