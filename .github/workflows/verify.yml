@@ -44,7 +44,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build & audit Paper 3 (GraphDeformations — 35 declarations)
+      - name: Build & audit Paper 3 (GraphDeformations — 39 declarations)
         working-directory: paper3/lean
         run: |
           lake clean

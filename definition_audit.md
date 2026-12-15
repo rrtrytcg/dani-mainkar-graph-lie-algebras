@@ -1,12 +1,12 @@
 # Lean 4 to LaTeX Definition & Theorem Statement Audit (Carbon Pass)
 
-This audit compares every core Lean 4.36.0 definition and every `#print axioms`-audited top-level theorem in **`GraphLie`** (Paper 1, 35 declarations), **`GraphLeibniz`** (Paper 2, 31 declarations), and **`GraphDeformations`** (Paper 3, 35 declarations) against the exact mathematical definitions and theorem statements in:
+This audit compares every core Lean 4.36.0 definition and every `#print axioms`-audited top-level theorem in **`GraphLie`** (Paper 1, 35 declarations), **`GraphLeibniz`** (Paper 2, 31 declarations), and **`GraphDeformations`** (Paper 3, 39 declarations) against the exact mathematical definitions and theorem statements in:
 
 - **Paper 1:** [`paper1/paper/graph_lie_vicinal_preorder.tex`](paper1/paper/graph_lie_vicinal_preorder.tex) (`GraphLie`, [`paper1/lean/GraphLie/Verify.lean`](paper1/lean/GraphLie/Verify.lean))
 - **Paper 2:** [`paper2/paper/graph_leibniz_cohomology.tex`](paper2/paper/graph_leibniz_cohomology.tex) (`GraphLeibniz`, [`paper2/lean/GraphLeibniz/Verify.lean`](paper2/lean/GraphLeibniz/Verify.lean))
 - **Paper 3:** [`paper3/paper/graph_adjoint_deformations.tex`](paper3/paper/graph_adjoint_deformations.tex) (`GraphDeformations`, [`paper3/lean/GraphDeformations/Verify.lean`](paper3/lean/GraphDeformations/Verify.lean))
 
-All 101 Lean theorem signatures below were extracted directly from the Lean 4.36.0 type-checker (`#check @...`) and verified against `lake clean && lake build` + `Verify.lean` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms).
+All 105 Lean theorem signatures below were extracted directly from the Lean 4.36.0 type-checker (`#check @...`) and verified against `lake clean && lake build` + `Verify.lean` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms).
 
 ---
 
@@ -164,9 +164,9 @@ All 101 Lean theorem signatures below were extracted directly from the Lean 4.36
 
 ---
 
-## 4. Paper 3 (`GraphDeformations`): Deformation Definitions & 35 Audited Theorems
+## 4. Paper 3 (`GraphDeformations`): Deformation Definitions & 39 Audited Theorems
 
-All 35 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](paper3/lean/GraphDeformations/Verify.lean) (spanning `Basic.lean`, `LieAlgebra.lean`, `WeightNegOne.lean`, `Integrability.lean`, and `WeightNegTwoModular.lean`) were audited via `#check @...` and `#print axioms`:
+All 39 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](paper3/lean/GraphDeformations/Verify.lean) (spanning `Basic.lean`, `LieAlgebra.lean`, `WeightNegOne.lean`, `Integrability.lean`, `WeightNegTwoModular.lean`, and `WeightNegTwoComplete.lean`) were audited via `#check @...` and `#print axioms`:
 
 | # | Lean 4 Theorem | Field Class | Paper 3 Result | Audit Status |
 |---|---|---|---|---|
@@ -197,14 +197,18 @@ All 35 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](p
 | 25 | `weightNegOne_alpha_in_disjVicinalInc` | `CommField` | Sec. 4 (necessity of $`\mathrm{Inc}_k^\cup(G)`$) | **Exact match** |
 | 26 | `weightNegOne_pureBeta_iff` | `CommField` | Sec. 4 (pure-$\beta$ kernel $`Z^2_{\mathrm{triv}}(G) \otimes E_k`$) | **Exact match** |
 | 27 | `liftNegOne_isCocycle` | `CommField` | Sec. 4 (explicit characteristic-free right inverse) | **Exact match** |
-| 28 | `weightZero_exact_deformation` | `CommField` | Thm. 5.1 (unobstructed linear integrability in weight $0$) | **Exact match** |
+| 28 | `weightZero_exact_deformation` | `CommField` | Prop. 5.1 (linear integrability in weight $0$) | **Exact match** |
 | 29 | `pureBeta_commuting_exact_deformation` | `CommField` | Thm. 5.2 (linear integrability of commuting pure-$\beta$ cocycles) | **Exact match** |
 | 30 | `explicit_non_nilpotent_deformation` | `CommField` | Thm. 5.3 (exact $2$-step solvable non-nilpotent deformation, $`\mathrm{ad}_{\mu_t}(v_{u_0})^r(e_0) = t^r e_0`$) | **Exact match** |
 | 31 | `weightNegTwo_isolated_block_decouples` | `CommField` | Thm. 6.1 (decoupled $`Z^2_{\mathrm{triv}}(G) \otimes V^{\mathrm{iso}}_k`$ summand) | **Exact match** |
 | 32 | `weightNegTwo_component_block_diagonal` | `CommField` | Thm. 6.1 (cross-component vanishing of $\gamma, \delta$) | **Exact match (Note 5)** |
-| 33 | `complete_symForm_weightNegTwo_isCocycle` | `CommField` | Thm. 6.2 (universal $`\mathrm{Sym}^2(V_k^*)`$ family on $`K_n`$) | **Exact match** |
+| 33 | `complete_symForm_weightNegTwo_isCocycle` | `CommField` | Thm. 6.2(i) (universal $`\mathrm{Bil}_{\mathrm{sym}}(V_k)`$ family on $`K_n`$) | **Exact match** |
 | 34 | `charThree_triangle_weightNegTwo_isCocycle` | `CharThree` | Thm. 6.3 ($\mathrm{char}(k) = 3$ triangle $3$-form anomaly) | **Exact match** |
-| 35 | `charTwo_leaf_weightNegTwo_isCocycle` | `CharTwo` | Thm. 6.5 ($\mathrm{char}(k) = 2$ leaf-cherry anomaly) | **Exact match** |
+| 35 | `charTwo_leaf_weightNegTwo_isCocycle` | `CharTwo` | Thm. 6.6 ($\mathrm{char}(k) = 2$ single-leaf cherry anomaly) | **Exact match** |
+| 36 | `complete_weightNegTwo_exhaustion_charNeThree` | `CommField` (`1+1+1 ≠ 0`) | Thm. 6.2(ii) (complete $`K_n`$ exhaustion for $\mathrm{char}(k) \neq 3$, all $n \ge 2$) | **Exact match** |
+| 37 | `complete_weightNegTwo_exhaustion_of_ge_five` | `CommField` | Thm. 6.2(ii) (complete $`K_n`$ exhaustion for $n \ge 5$, all characteristics) | **Exact match** |
+| 38 | `charThree_K4_sym4Form_weightNegTwo_isCocycle` | `CharThree` | Thm. 6.4(ii) (full $10$-dim $\mathrm{char}(k) = 3$ symmetric $4$-form family on $`K_4`$) | **Exact match** |
+| 39 | `charTwo_genLeafCherry_weightNegTwo_isCocycle` | `CharTwo` | Thm. 6.6 (generalized $\mathrm{char}(k) = 2$ leaf-cherry anomaly for any leaf $`w_0`$ and non-adjacent $`a, b \in N_G(v)`$) | **Exact match** |
 
 ---
 

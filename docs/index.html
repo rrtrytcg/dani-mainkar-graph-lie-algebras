@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Three Graph Invariants, Three Cohomological Jobs: Dani–Mainkar Graph Lie Algebras in Lean 4</title>
-  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies of Dani-Mainkar 2-step nilpotent graph Lie algebras, formalized in 14,963 lines of zero-dependency Lean 4." />
+  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies of Dani-Mainkar 2-step nilpotent graph Lie algebras, formalized in 16,377 lines of zero-dependency Lean 4." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -336,7 +336,7 @@
       <div class="eyebrow">Formalized Mathematics &middot; Lie &amp; Leibniz Cohomology &middot; Lean 4</div>
       <h1>Three Graph Invariants, Three Cohomological Jobs</h1>
       <p class="subtitle">
-        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies on Dani–Mainkar graph Lie algebras, verified end-to-end in 14,963 lines of zero-dependency Lean 4.
+        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies on Dani–Mainkar graph Lie algebras, verified end-to-end in 16,377 lines of zero-dependency Lean 4.
       </p>
       <div class="meta">
         <strong>Julien Menet</strong> &middot; December 2026 &middot;
@@ -547,9 +547,9 @@
       In Paper&nbsp;3, graph complementation reveals a universal self-duality: $(V, \preceq_{\overline{G}}) = (V, \preceq_G)^{\mathrm{op}}$ induces $\operatorname{Der}_0(\mathfrak{n}_G) \xrightarrow{\sim} \operatorname{Der}_0(\mathfrak{n}_{\overline{G}})$ via $A \mapsto -A^\top$ and a direct Grassmannian transposition isomorphism $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 \xrightarrow{\sim} H^2_{\mathrm{CE}}(\mathfrak{n}_{\overline{G}}, \mathfrak{n}_{\overline{G}})_0$ over every field $k$. Thus Petersen $\mathcal{P}$ and its complement $L(K_5) = \overline{\mathcal{P}}$ share $\dim H^2_{\mathrm{CE},0} = 360$ and $H^2_{\mathrm{CE},-2} = 0$, yet sit at opposite universal extremes of weight $-1$ ($|\preceq^\cup_{\mathcal{P}}| = 2\bar{m} = 60$ with $\dim H^2_{\mathrm{CE},-1} = 960$, versus $|\preceq^\cup_{\overline{\mathcal{P}}}| = n\bar{m} = 150$ with $\dim H^2_{\mathrm{CE},-1} = 5550$). Paper&nbsp;3 also classifies graded $2$-step rigidity ($K_n, \overline{K_n}$, and the two complement pairs $K_2 \sqcup K_1 \leftrightarrow P_3$ and $2K_2 \leftrightarrow C_4$), proves exact linear integrability and constructive non-nilpotent solvable deformations for all $m \ge 1$, and uncovers explicit modular cohomology jumps in $H^2_{\mathrm{CE},-2}$ in characteristics $2$ and $3$.
     </p>
 
-    <h2>14,963 Lines of Zero-Dependency Lean 4 (40-Second CI Build)</h2>
+    <h2>16,377 Lines of Zero-Dependency Lean 4 (60-Second CI Build)</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, all three Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited theorems; <code>GraphDeformations</code> for Paper&nbsp;3: 4,834 lines, 35 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic), <code>FieldNotTwo K</code> ($1 + 1 \neq 0$), <code>CharTwo K</code> ($1 + 1 = 0$), and <code>CharThree K</code> ($1 + 1 + 1 = 0$) so every characteristic-free and modular theorem is kernel-checked at exact generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 101 kernel-checked declarations alongside explicit boundary and scope notes.
+      Instead of pulling in gigabytes of Mathlib dependencies, all three Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited theorems; <code>GraphDeformations</code> for Paper&nbsp;3: 6,248 lines, 39 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic), <code>FieldNotTwo K</code> ($1 + 1 \neq 0$), <code>CharTwo K</code> ($1 + 1 = 0$), and <code>CharThree K</code> ($1 + 1 + 1 = 0$) so every characteristic-free and modular theorem is kernel-checked at exact generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 105 kernel-checked declarations alongside explicit boundary and scope notes.
     </p>
     <p>
       Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
@@ -557,7 +557,7 @@
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
 
-# Lean 4.36.0 clean build &amp; #print axioms audit (101 theorems, ~40s total)
+# Lean 4.36.0 clean build &amp; #print axioms audit (105 theorems, ~60s total)
 (cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLie/Verify.lean)
 (cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
 (cd paper3/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphDeformations/Verify.lean)

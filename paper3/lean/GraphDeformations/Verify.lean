@@ -52,3 +52,9 @@ Expected axioms: only Lean 4's standard foundational axioms (`propext`, `Classic
 #print axioms GraphDeformations.complete_symForm_weightNegTwo_isCocycle
 #print axioms GraphDeformations.charThree_triangle_weightNegTwo_isCocycle
 #print axioms GraphDeformations.charTwo_leaf_weightNegTwo_isCocycle
+
+-- Module 6: WeightNegTwoComplete (Complete-Graph Exhaustion, K4 char-3 10-dim, Generalized char-2 Leaf-Cherry)
+#print axioms GraphDeformations.complete_weightNegTwo_exhaustion_charNeThree
+#print axioms GraphDeformations.complete_weightNegTwo_exhaustion_of_ge_five
+#print axioms GraphDeformations.charThree_K4_sym4Form_weightNegTwo_isCocycle
+#print axioms GraphDeformations.charTwo_genLeafCherry_weightNegTwo_isCocycle

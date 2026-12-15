@@ -387,7 +387,7 @@ def main():
 
     graphs = all_noniso_graphs(max_n=6)
     assert len(graphs) == 208, f"Expected 208 graphs on 1 <= |V| <= 6, got {len(graphs)}"
-    print(f"[1/5] Enumerated all {len(graphs)} non-isomorphic simple graphs on 1 <= |V| <= 6.")
+    print(f"[1/6] Enumerated all {len(graphs)} non-isomorphic simple graphs on 1 <= |V| <= 6.")
 
     # Cache connected-component H^2_{-2} values for fast decomposition check
     comp_cache = {}
@@ -468,7 +468,7 @@ def main():
         if h2_m2_7 != h2_m2_p:
             char7_jumps += 1
 
-    print("[2/5] All 208 graphs (1 <= |V| <= 6): 0 failures in weight 0, weight -1, "
+    print("[2/6] All 208 graphs (1 <= |V| <= 6): 0 failures in weight 0, weight -1, "
           "complement duality, disjunctive bounds, and weight -2 decomposition!")
 
     # Verify exact list of graded 2-step rigid graphs for 1 <= n <= 6:
@@ -477,10 +477,10 @@ def main():
     assert len(rigid_graphs) == 15, f"Expected 15 rigid graphs for n<=6, got {len(rigid_graphs)}"
     sporadic = [(n, m) for (n, m, _) in rigid_graphs if 0 < m < math.comb(n, 2)]
     assert sorted(sporadic) == [(3, 1), (3, 2), (4, 2), (4, 4)], f"Unexpected sporadic rigid: {sporadic}"
-    print(f"[3/5] Graded 2-step rigidity (1 <= |V| <= 6): {len(rigid_graphs)} total rigid graphs; "
+    print(f"[3/6] Graded 2-step rigidity (1 <= |V| <= 6): {len(rigid_graphs)} total rigid graphs; "
           f"exact 4 sporadic exceptions (n, m) = {sorted(sporadic)}.")
 
-    print(f"[4/5] Weight-(-2) modular anomaly counts across all 208 graphs:")
+    print(f"[4/6] Weight-(-2) modular anomaly counts across all 208 graphs:")
     print(f"      char = 2 jumps vs F_10007 : {char2_jumps}/208 (min-deg >= 2 examples: {len(delta2_char2_anomalies)})")
     print(f"      char = 3 jumps vs F_10007 : {char3_jumps}/208")
     print(f"      char = 5 jumps vs F_10007 : {char5_jumps}/208")
@@ -491,16 +491,18 @@ def main():
               f"dim(F_10007)={dp}, dim(F_2)={d2}, edges={dedges}")
 
     # 5. Benchmark families & large graphs (K_n, P_n, C_n, S_r, Petersen P, L(K_5) = Pbar)
-    print("[5/5] Benchmark families & Petersen / L(K_5) verification:")
+    print("[5/6] Benchmark families & Petersen / L(K_5) verification:")
     benchmarks = [
         ("K_3", 3, [(0, 1), (0, 2), (1, 2)]),
         ("K_4", 4, [(i, j) for i in range(4) for j in range(i + 1, 4)]),
         ("K_5", 5, [(i, j) for i in range(5) for j in range(i + 1, 5)]),
+        ("K_6", 6, [(i, j) for i in range(6) for j in range(i + 1, 6)]),
         ("P_4", 4, [(0, 1), (1, 2), (2, 3)]),
         ("P_5", 5, [(0, 1), (1, 2), (2, 3), (3, 4)]),
         ("P_6", 6, [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5)]),
         ("S_3=K_{1,3}", 4, [(0, 1), (0, 2), (0, 3)]),
         ("S_4=K_{1,4}", 5, [(0, 1), (0, 2), (0, 3), (0, 4)]),
+        ("S_5=K_{1,5}", 6, [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5)]),
         ("C_5", 5, [(i, (i + 1) % 5) for i in range(5)]),
         ("C_6", 6, [(i, (i + 1) % 6) for i in range(6)]),
         ("C_7", 7, [(i, (i + 1) % 7) for i in range(7)]),
@@ -554,6 +556,51 @@ def main():
     print(f"  {'L(K_5)=Pbar':<12} {pn:>2} {pbar_inv['m']:>2} {pbar_inv['vicinal']:>4} {pbar_inv['i3']:>3} "
           f"{pbar_inv['disj_vicinal']:>5} {pbar_h0:>5} {pbar_inv['h2_neg1_formula']:>6} "
           f"{'0 (thm)':>8} {'0':>5} {'0':>5}  [t=30, total H^2_CE=5910]")
+
+    # 6. Explicit modular classification checks: K_n (n=2..6), K_4 char-3 10+10=20, and S_r (r=2..5)
+    for kn in range(2, 7):
+        kedges = [(i, j) for i in range(kn) for j in range(i + 1, kn)]
+        expected = math.comb(kn + 1, 2)
+        assert exact_h2_weight_neg2(kn, kedges, 10007) == expected
+        assert exact_h2_weight_neg2(kn, kedges, 2) == expected
+        exp3 = 9 if kn == 3 else (20 if kn == 4 else expected)
+        assert exact_h2_weight_neg2(kn, kedges, 3) == exp3
+    # Verify K_4 char-3 20-dim span = Bil_sym (10) + Bil_sym^eps (10)
+    k4_edges = [(i, j) for i in range(4) for j in range(i + 1, 4)]
+    def eps4(a, b, c, d):
+        t = (a, b, c, d)
+        if len(set(t)) < 4:
+            return 0
+        inv = sum(1 for i in range(4) for j in range(i + 1, 4) if t[i] > t[j])
+        return 1 if inv % 2 == 0 else -1
+    k4_vecs = []
+    for p1 in range(4):
+        for q1 in range(p1, 4):
+            vec_b, vec_s = {}, {}
+            for u in range(4):
+                for ei, (a, b) in enumerate(k4_edges):
+                    b_ua = 1 if {u, a} == {p1, q1} else 0
+                    b_ub = 1 if {u, b} == {p1, q1} else 0
+                    if b_ua:
+                        k = (u * 6 + ei) * 4 + b
+                        vec_b[k] = (vec_b.get(k, 0) + b_ua) % 3
+                    if b_ub:
+                        k = (u * 6 + ei) * 4 + a
+                        vec_b[k] = (vec_b.get(k, 0) - b_ub) % 3
+                    for w in range(4):
+                        sv = sum(eps4(c, u, a, b) for c in range(4) if {c, w} == {p1, q1}) % 3
+                        if sv:
+                            vec_s[(u * 6 + ei) * 4 + w] = sv
+            k4_vecs.append({k: v for k, v in vec_b.items() if v})
+            k4_vecs.append({k: v for k, v in vec_s.items() if v})
+    assert sparse_rank_mod(k4_vecs, 3) == 20
+    # Verify S_r exact classification for r = 2..5
+    for r in range(2, 6):
+        sedges = [(0, i) for i in range(1, r + 1)]
+        assert exact_h2_weight_neg2(r + 1, sedges, 10007) == r * (r + 1)
+        assert exact_h2_weight_neg2(r + 1, sedges, 3) == r * (r + 1)
+        assert exact_h2_weight_neg2(r + 1, sedges, 2) == r * math.comb(r + 1, 2)
+    print("[6/6] Verified exact K_n (n=2..6), K_4 char-3 (10+10=20), and S_r (r=2..5) classifications!")
 
     print("=" * 78)
     print(f"ALL CHECKS PASSED in {time.time() - t0:.2f}s (0 failures).")
