@@ -549,7 +549,7 @@
 
     <h2>16,377 Lines of Zero-Dependency Lean 4 (60-Second CI Build)</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, all three Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited theorems; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited theorems; <code>GraphDeformations</code> for Paper&nbsp;3: 6,248 lines, 39 audited theorems) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic), <code>FieldNotTwo K</code> ($1 + 1 \neq 0$), <code>CharTwo K</code> ($1 + 1 = 0$), and <code>CharThree K</code> ($1 + 1 + 1 = 0$) so every characteristic-free and modular theorem is kernel-checked at exact generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 105 kernel-checked declarations alongside explicit boundary and scope notes.
+      Instead of pulling in gigabytes of Mathlib dependencies, all three Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited declarations; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited declarations; <code>GraphDeformations</code> for Paper&nbsp;3: 6,248 lines, 39 audited declarations) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic), <code>FieldNotTwo K</code> ($1 + 1 \neq 0$), <code>CharTwo K</code> ($1 + 1 = 0$), and <code>CharThree K</code> ($1 + 1 + 1 = 0$) so every characteristic-free and modular theorem is kernel-checked at exact generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 105 kernel-checked declarations alongside explicit boundary and scope notes.
     </p>
     <p>
       Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
@@ -557,7 +557,7 @@
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
 
-# Lean 4.36.0 clean build &amp; #print axioms audit (105 theorems, ~60s total)
+# Lean 4.36.0 clean build &amp; #print axioms audit (105 audited declarations, ~60s total)
 (cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLie/Verify.lean)
 (cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
 (cd paper3/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphDeformations/Verify.lean)

@@ -4,7 +4,7 @@
 
 - **Read PDF:** [`paper/graph_adjoint_deformations.pdf`](paper/graph_adjoint_deformations.pdf)
 - **LaTeX Source:** [`paper/graph_adjoint_deformations.tex`](paper/graph_adjoint_deformations.tex)
-- **Lean 4.36.0 Library (`GraphDeformations`):** [`lean/`](lean/) — zero external dependencies, 6,248 lines, 176 theorems/lemmas (including internal helpers), 39 `#print axioms`-audited top-level theorems ([Lean-to-LaTeX Audit](../definition_audit.md))
+- **Lean 4.36.0 Library (`GraphDeformations`):** [`lean/`](lean/) — zero external dependencies, 6,248 lines, 176 theorems/lemmas (including internal helpers), 39 `#print axioms`-audited top-level declarations ([Lean-to-LaTeX Audit](../definition_audit.md))
 - **Python Cross-Check:** [`scripts/verify_deformations.py`](scripts/verify_deformations.py) — zero external dependencies
 
 ## Summary of Main Results

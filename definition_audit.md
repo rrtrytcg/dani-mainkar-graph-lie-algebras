@@ -14,7 +14,7 @@ All 105 Lean theorem signatures below were extracted directly from the Lean 4.36
 
 | Audit Criterion | Result | Notes |
 |---|---|---|
-| **Edge orientation** | **EXACT MATCH** | Both libraries orient undirected edges via `Edge G := { p : Fin n × Fin n // p.1 < p.2 ∧ G.adj p.1 p.2 }`, matching Paper 1 Def. 2.1 and Paper 2 Def. 2.1 (`bracket`, `inducedEdgeMat`, `triCoeff`, `triangleLift`, `triangleLiftTriv`). |
+| **Edge orientation** | **EXACT MATCH** | All three libraries orient undirected edges via `Edge G := { p : Fin n × Fin n // p.1 < p.2 ∧ G.adj p.1 p.2 }`, matching Paper 1 Def. 2.1, Paper 2 Def. 2.1, and Paper 3 Def. 2.1 (`bracket`, `inducedEdgeMat`, `triCoeff`, `triangleLift`, `triangleLiftTriv`). |
 | **Field characteristic (`CommField`, `FieldNotTwo`, `CharTwo`, `CharThree`)** | **EXACT MATCH** | Every theorem claimed over an arbitrary field $k$ (including $\mathrm{char}(k) \in \{2, 3\}$) uses `[CommField K]` in Lean; every theorem requiring $\mathrm{char}(k) \neq 2$ uses `[FieldNotTwo K]` (`1 + 1 ≠ 0`); Paper 3's modular anomalies use `[CharTwo K]` (`1 + 1 = 0`) and `[CharThree K]` (`1 + 1 + 1 = 0`). Characteristic-free alternating 2-cochains use strict alternation `φ(x, x) = 0`. |
 | **Hidden extra hypotheses** | **NONE FOUND** | Zero audited theorems carry undisclosed hypotheses beyond the corresponding paper statements. |
 | **Isolated vertices & vacuous edge cases ($n = 0, 1$, $E = \emptyset$)** | **VERIFIED (5 transparent remarks)** | See **Boundary & Scope Notes** below (all minor, non-bug precision notes; zero mathematical discrepancies). |
@@ -43,7 +43,7 @@ All 105 Lean theorem signatures below were extracted directly from the Lean 4.36
 
 ---
 
-## 2. Paper 1 (`GraphLie`): Operator Definitions & 35 Audited Theorems
+## 2. Paper 1 (`GraphLie`): Operator Definitions & 35 Audited Declarations
 
 ### 2.1 Core Operator Definitions
 
@@ -104,7 +104,7 @@ All 105 Lean theorem signatures below were extracted directly from the Lean 4.36
 
 ---
 
-## 3. Paper 2 (`GraphLeibniz`): Cohomology Definitions & 31 Audited Theorems
+## 3. Paper 2 (`GraphLeibniz`): Cohomology Definitions & 31 Audited Declarations
 
 ### 3.1 Core Cohomology & Equivariant Definitions
 
@@ -164,7 +164,7 @@ All 105 Lean theorem signatures below were extracted directly from the Lean 4.36
 
 ---
 
-## 4. Paper 3 (`GraphDeformations`): Deformation Definitions & 39 Audited Theorems
+## 4. Paper 3 (`GraphDeformations`): Deformation Definitions & 39 Audited Declarations
 
 All 39 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](paper3/lean/GraphDeformations/Verify.lean) (spanning `Basic.lean`, `LieAlgebra.lean`, `WeightNegOne.lean`, `Integrability.lean`, `WeightNegTwoModular.lean`, and `WeightNegTwoComplete.lean`) were audited via `#check @...` and `#print axioms`:
 
@@ -175,12 +175,12 @@ All 39 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](p
 | 3 | `SimpleGraph.vicinalCount_compl` | Combinatorial | Thm. 3.1(i) ($`\lvert \preceq_{\overline{G}} \rvert = \lvert \preceq_G \rvert`$) | **Exact match** |
 | 4 | `SimpleGraph.weightZero_dim_compl` | Combinatorial | Thm. 3.3 ($`\dim H^2_{\mathrm{CE}, 0}(\overline{G}) = \dim H^2_{\mathrm{CE}, 0}(G)`$) | **Exact match** |
 | 5 | `SimpleGraph.graded_two_step_rigid_iff_of_ge_five` | Combinatorial | Thm. 4.1 (complete classification for $n \ge 5$; $n \le 4$ checked directly) | **Exact match (Note 5)** |
-| 6 | `SimpleGraph.two_mul_nonEdgeCount_le_disjVicinalCount` | Combinatorial | Thm. 4.3(i) ($`2\bar{m} \le \lvert \preceq^\cup_G \rvert`$) | **Exact match** |
-| 7 | `SimpleGraph.disjVicinalCount_le_n_mul_nonEdgeCount` | Combinatorial | Thm. 4.3(i) ($`\lvert \preceq^\cup_G \rvert \le n\bar{m}`$) | **Exact match** |
-| 8 | `SimpleGraph.disjVicinalCount_zero_iff_complete` | Combinatorial | Thm. 4.3(ii) ($`\lvert \preceq^\cup_G \rvert = 0 \iff G \cong K_n`$) | **Exact match** |
-| 9 | `SimpleGraph.disjVicinalLe_all_iff_indepTriple_isolated` | Combinatorial | Thm. 4.3(iv) (upper-bound extremality characterization) | **Exact match** |
-| 10 | `SimpleGraph.isDisjVicinalAntichain_of_girth5_minDeg3` | Combinatorial | Thm. 4.3(iii) (girth $\ge 5$, $\delta \ge 3$ criterion) | **Exact match** |
-| 11 | `SimpleGraph.disjVicinalCount_eq_two_mul_of_antichain` | Combinatorial | Thm. 4.3(iii) ($`\lvert \preceq^\cup_G \rvert = 2\bar{m}`$ on disjunctive antichains) | **Exact match** |
+| 6 | `SimpleGraph.two_mul_nonEdgeCount_le_disjVicinalCount` | Combinatorial | Thm. 4.4(i) ($`2\bar{m} \le \lvert \preceq^\cup_G \rvert`$) | **Exact match** |
+| 7 | `SimpleGraph.disjVicinalCount_le_n_mul_nonEdgeCount` | Combinatorial | Thm. 4.4(i) ($`\lvert \preceq^\cup_G \rvert \le n\bar{m}`$) | **Exact match** |
+| 8 | `SimpleGraph.disjVicinalCount_zero_iff_complete` | Combinatorial | Thm. 4.4(ii) ($`\lvert \preceq^\cup_G \rvert = 0 \iff G \cong K_n`$) | **Exact match** |
+| 9 | `SimpleGraph.disjVicinalLe_all_iff_indepTriple_isolated` | Combinatorial | Thm. 4.4(iv) (upper-bound extremality characterization) | **Exact match** |
+| 10 | `SimpleGraph.isDisjVicinalAntichain_of_girth5_minDeg3` | Combinatorial | Thm. 4.4(iii) (girth $\ge 5$, $\delta \ge 3$ criterion) | **Exact match** |
+| 11 | `SimpleGraph.disjVicinalCount_eq_two_mul_of_antichain` | Combinatorial | Thm. 4.4(iii) ($`\lvert \preceq^\cup_G \rvert = 2\bar{m}`$ on disjunctive antichains) | **Exact match** |
 | 12 | `bracket_self` | `CommField` | Def. 2.1 (strict alternation $`[x, x] = 0`$) | **Exact match** |
 | 13 | `bracket_antisymm` | `CommField` | Def. 2.1 (skew-symmetry) | **Exact match** |
 | 14 | `bracket_jacobi` | `CommField` | Def. 2.1 (Jacobi identity) | **Exact match** |
@@ -230,4 +230,4 @@ All 39 top-level declarations in [`paper3/lean/GraphDeformations/Verify.lean`](p
 
 5. **Paper 3 scope precision (`graded_two_step_rigid_iff_of_ge_five` and `weightNegTwo_component_block_diagonal`):**
    - `graded_two_step_rigid_iff_of_ge_five` formally proves the infinite classification ($`H^2_{\mathrm{CE}, 0} = 0 \iff m \in \{0, \binom{n}{2}\}`$) for all $n \ge 5$; the finite check across the 18 non-isomorphic graphs on $1 \le n \le 4$ (identifying the 4 sporadic rigid exceptions $`K_2 \sqcup K_1, P_3, 2K_2, C_4`$) is carried out explicitly in Paper 3 Theorem 4.1 and verified exhaustively in [`paper3/scripts/verify_deformations.py`](paper3/scripts/verify_deformations.py).
-   - `weightNegTwo_isolated_block_decouples` and `weightNegTwo_component_block_diagonal` formally verify the isolated-vertex decoupling and the cross-component vanishing ($`\gamma(v_u, e)_w = 0`$ whenever $w$ is non-isolated and in a different component from $e$, and $`\delta(e_1, e_2) = 0`$ for edges in different components); the remaining single-component restriction ($`\gamma(v_u, e)_w = 0`$ when $w, e \in C_i$ and $u \notin C_i$, immediate from Eq. (10) on $`(u, e_1, e_2)`$) and the resulting direct-sum isomorphism are proved in Paper 3 Theorem 6.1 and cross-checked on all 208 graphs ($|V| \le 6$) over $`\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3`$.
+   - `weightNegTwo_isolated_block_decouples` and `weightNegTwo_component_block_diagonal` formally verify the isolated-vertex decoupling and the cross-component vanishing ($`\gamma(v_u, e)_w = 0`$ whenever $w$ is non-isolated and in a different component from $e$, and $`\delta(e_1, e_2) = 0`$ for edges in different components); the remaining single-component restriction ($`\gamma(v_u, e)_w = 0`$ when $`w, e \in C_i`$ and $`u \notin C_i`$, immediate from Eq. (10) on $`(u, a, b)`$ for $`e = (a, b)`$) and the resulting direct-sum isomorphism are proved in Paper 3 Theorem 6.1 and cross-checked on all 208 graphs ($|V| \le 6$) over $`\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3`$.
