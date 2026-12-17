@@ -182,19 +182,19 @@ theorem intSum_ite_const {n : Nat} (P : Prop) [Decidable P] (f : Fin n → Int) 
 
 theorem intSum_two (f : Fin 2 → Int) :
     intSum f = f ⟨0, by decide⟩ + f ⟨1, by decide⟩ := by
-  simp [intSum]; rfl
+  simp [intSum]
 
 theorem intSum_three (f : Fin 3 → Int) :
     intSum f = f ⟨0, by decide⟩ + (f ⟨1, by decide⟩ + f ⟨2, by decide⟩) := by
-  simp [intSum]; rfl
+  simp [intSum]
 
 theorem intSum_four (f : Fin 4 → Int) :
     intSum f = f ⟨0, by decide⟩ + (f ⟨1, by decide⟩ + (f ⟨2, by decide⟩ + f ⟨3, by decide⟩)) := by
-  simp [intSum]; rfl
+  simp [intSum]
 
 theorem intSum_five (f : Fin 5 → Int) :
     intSum f = f ⟨0, by decide⟩ + (f ⟨1, by decide⟩ + (f ⟨2, by decide⟩ + (f ⟨3, by decide⟩ + f ⟨4, by decide⟩))) := by
-  simp [intSum]; rfl
+  simp [intSum]
 
 theorem intSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → Int) :
     intSum (fun i => if i = j then f i else 0) = f j := by
@@ -459,24 +459,27 @@ theorem matExt1_mul {n : Nat} (A B : IntMat n n) :
   rw [intSum_snoc]
   by_cases hi : i.val < n
   · by_cases hj : j.val < n
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_zero, Int.add_zero]
+    · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl,
+        Int.zero_mul, Int.mul_zero, Int.add_zero, intMatMul]
       apply intSum_congr; intro k
       have hk : k.castSucc.val < n := k.isLt
       simp only [hk, ↓reduceDIte]
       rfl
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
+    · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl,
+        Int.zero_mul, Int.mul_zero, Int.add_zero]
       exact intSum_eq_zero (fun k => by
         have hk : k.castSucc.val < n := k.isLt
         simp only [hk, ↓reduceDIte, Int.mul_zero])
   · by_cases hj : j.val < n
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
+    · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl,
+        Int.zero_mul, Int.mul_zero, Int.add_zero]
       exact intSum_eq_zero (fun k => by
         have hk : k.castSucc.val < n := k.isLt
-        simp only [hk, ↓reduceDIte, Int.zero_mul])
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_one]
+        simp only [hk, ↓reduceDIte, ↓reduceIte, Int.zero_mul])
+    · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl, Int.mul_one]
       rw [intSum_eq_zero (fun k => by
         have hk : k.castSucc.val < n := k.isLt
-        simp only [hk, ↓reduceDIte, Int.zero_mul]), Int.zero_add]
+        simp only [hk, ↓reduceDIte, ↓reduceIte, Int.zero_mul]), Int.zero_add]
 
 theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
   funext i j
@@ -486,7 +489,8 @@ theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
     · simp only [hi, hj, ↓reduceDIte]
       by_cases heq : i = j
       · subst heq; simp
-      · have hne : (⟨i.val, hi⟩ : Fin n) ≠ ⟨j.val, hj⟩ := fun h => heq (Fin.ext (congrArg Fin.val h))
+      · have hne : (⟨i.val, hi⟩ : Fin n) ≠ ⟨j.val, hj⟩ :=
+          fun h => heq (Fin.ext (congrArg (fun x : Fin n => x.val) h))
         simp [heq, hne]
     · have hne : i ≠ j := fun h => hj (h ▸ hi)
       simp [hi, hj, hne]
@@ -535,8 +539,8 @@ theorem matLast2_mul (n : Nat) (A B : IntMat 2 2) :
       rw [intSum_congr hterm, intSum_ite_eq i']
     have hne1 : i ≠ (Fin.last n).castSucc := fun h => by have := congrArg Fin.val h; simp at this; omega
     have hne2 : i ≠ Fin.last (n + 1) := fun h => by have := congrArg Fin.val h; simp at this; omega
-    simp only [matLast2, hi, ↓reduceDIte, hne1, hne2, Int.zero_mul, Int.add_zero]
-    exact h0
+    rw [h0]
+    simp only [matLast2, hi, ↓reduceDIte, hne1, hne2, ↓reduceIte, Int.zero_mul, Int.add_zero]
   · have hpref : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) = 0 :=
       intSum_eq_zero (fun k => by
         have hk : k.castSucc.castSucc.val < n := k.isLt
@@ -546,11 +550,10 @@ theorem matLast2_mul (n : Nat) (A B : IntMat 2 2) :
     · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
         Nat.lt_irrefl, show ¬(n + 1 < n) by omega, Int.mul_zero, Int.add_zero]
     · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
-        Nat.lt_irrefl, show ¬(n + 1 < n) by omega, intSum_two]
+        Nat.lt_irrefl, show ¬(n + 1 < n) by omega, intMatMul, intSum_two]
       have h0 : n - n = 0 := Nat.sub_self n
       have h1 : n + 1 - n = 1 := by omega
       simp only [h0, h1]
-      rfl
 
 theorem matLast2_id (n : Nat) : matLast2 n (intId 2) = intId (n + 2) := by
   funext i j
