@@ -460,19 +460,19 @@ theorem matExt1_mul {n : Nat} (A B : IntMat n n) :
   by_cases hi : i.val < n
   · by_cases hj : j.val < n
     · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl,
-        Int.zero_mul, Int.mul_zero, Int.add_zero, intMatMul]
+        Int.mul_zero, Int.add_zero, intMatMul]
       apply intSum_congr; intro k
       have hk : k.castSucc.val < n := k.isLt
       simp only [hk, ↓reduceDIte]
       rfl
     · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl,
-        Int.zero_mul, Int.mul_zero, Int.add_zero]
+        Int.zero_mul, Int.add_zero]
       exact intSum_eq_zero (fun k => by
         have hk : k.castSucc.val < n := k.isLt
         simp only [hk, ↓reduceDIte, Int.mul_zero])
   · by_cases hj : j.val < n
     · simp only [matExt1, hi, hj, ↓reduceDIte, ↓reduceIte, Fin.val_last, Nat.lt_irrefl,
-        Int.zero_mul, Int.mul_zero, Int.add_zero]
+        Int.mul_zero, Int.add_zero]
       exact intSum_eq_zero (fun k => by
         have hk : k.castSucc.val < n := k.isLt
         simp only [hk, ↓reduceDIte, ↓reduceIte, Int.zero_mul])
@@ -498,7 +498,7 @@ theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
     · have hne : i ≠ j := fun h => hi (h ▸ hj)
       simp [hi, hj, hne]
     · have heq : i = j := Fin.ext (by omega)
-      simp [hi, hj, heq]
+      simp [hi, heq]
 
 def GLZ.ext1 {n : Nat} (P : GLZ n) : GLZ (n + 1) where
   mat := matExt1 P.mat

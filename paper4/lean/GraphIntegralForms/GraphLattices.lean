@@ -178,12 +178,8 @@ theorem dm_F1_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
     simp only [hne1, ↓reduceIte, h2]
     by_cases hii' : i = i'
     · subst hii'
-      have hne_swap : ¬ (i = (edges (inc i)).val.1 ∧ (edges (inc i)).val.1 = i) := by
-        intro ⟨heq, _⟩; exact hne1 heq.symm
-      simp [hne_swap]
-    · have hne_both : ¬ (i = (edges (inc i')).val.1 ∧ (edges (inc i')).val.1 = i') := by
-        intro ⟨_, heq⟩; exact hne1 heq
-      simp [hii', hne_both]
+      simp [hne1.symm]
+    · simp [hii']
 
 /-- **Proposition 3.1 (Mode 2):** By skew-symmetry, `F_2(T_G)` also has an integer right inverse. -/
 theorem dm_F2_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
@@ -201,13 +197,13 @@ theorem dm_F2_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
     · have h2 : ¬ (j = (edges k).val.1 ∧ i = (edges k).val.2) := by
         intro ⟨ha, hb⟩; rw [h1.1] at hb; rw [h1.2] at ha; omega
       have h1' : j = (edges k).val.2 ∧ i = (edges k).val.1 := ⟨h1.2, h1.1⟩
-      simp [h1, h2, h1']; rfl
+      rw [if_pos h1, if_neg h2, if_pos h1']; rfl
     · by_cases h2 : i = (edges k).val.2 ∧ j = (edges k).val.1
       · have h2' : j = (edges k).val.1 ∧ i = (edges k).val.2 := ⟨h2.2, h2.1⟩
-        simp [h1, h2, h2']; rfl
+        rw [if_neg h1, if_pos h2, if_pos h2']; rfl
       · have h1' : ¬ (j = (edges k).val.1 ∧ i = (edges k).val.2) := fun ⟨a, b⟩ => h2 ⟨b, a⟩
         have h2' : ¬ (j = (edges k).val.2 ∧ i = (edges k).val.1) := fun ⟨a, b⟩ => h1 ⟨b, a⟩
-        simp [h1, h2, h1', h2']
+        rw [if_neg h1, if_neg h2, if_neg h1', if_neg h2']; rfl
   have hcongr : ∀ i : Fin n, ∀ k : Fin m,
       dmTensor edges i j k * (- W i k j') = dmTensor edges j i k * W i k j' := by
     intro i k
@@ -389,8 +385,7 @@ def graphLattice {n : Nat} (G : SimpleGraph n) : SatSublattice n where
           · subst ha1
             by_cases hb1 : b = j
             · subst hb1; simp [hij]
-            · have hne2 : ¬ (a = j ∧ b = a) := fun ⟨h, _⟩ => hij h
-              simp [hb1, hij, hne2]
+            · simp [hb1, hij]
           · by_cases ha2 : a = j
             · subst ha2
               by_cases hb2 : b = i
@@ -431,13 +426,13 @@ theorem graphLattice_ann_eq_compl {n : Nat} (G : SimpleGraph n) :
           by_cases h1 : a = i ∧ b = j
           · have h2 : ¬ (b = i ∧ a = j) := fun ⟨ha, _⟩ => hij (h1.2.symm.trans ha).symm
             have h1' : b = j ∧ a = i := ⟨h1.2, h1.1⟩
-            simp [h1, h2, h1']; rfl
+            rw [if_pos h1, if_neg h2, if_pos h1']; rfl
           · by_cases h2 : a = j ∧ b = i
             · have h2' : b = i ∧ a = j := ⟨h2.2, h2.1⟩
-              simp [h1, h2, h2']; rfl
+              rw [if_neg h1, if_pos h2, if_pos h2']; rfl
             · have h1' : ¬ (b = i ∧ a = j) := fun ⟨x, y⟩ => h2 ⟨y, x⟩
               have h2' : ¬ (b = j ∧ a = i) := fun ⟨x, y⟩ => h1 ⟨y, x⟩
-              simp [h1, h2, h1', h2']
+              rw [if_neg h1, if_neg h2, if_neg h1', if_neg h2']; rfl
         · intro a b hna; simp only [E]
           have h1 : ¬ (a = i ∧ b = j) := fun ⟨ha, hb⟩ => hna (ha.symm ▸ hb.symm ▸ hadj)
           have h2 : ¬ (a = j ∧ b = i) := fun ⟨ha, hb⟩ => hna (ha.symm ▸ hb.symm ▸ G.symm hadj)
@@ -785,21 +780,19 @@ theorem exists_glz_last_col_scaled :
             have hcongr : ∀ k : Fin (n + 1),
                 (if hk : k.castSucc.val < n + 1 then R1.inv ⟨r.val, hr⟩ ⟨k.castSucc.val, hk⟩ else 0) * v k.castSucc =
                 R1.inv ⟨r.val, hr⟩ k * vh k := fun k => by
-              have hk : k.castSucc.val < n + 1 := k.isLt
-              simp [hk, vh]
+              rw [dif_pos k.isLt]; rfl
             rw [intSum_congr hcongr]
             by_cases hrn : r.val < n
             · simp only [hrn, ↓reduceDIte]
               exact hR1_zero ⟨r.val, hrn⟩
             · have hreq : r.val = n := by omega
               have hfin : (⟨r.val, hr⟩ : Fin (n + 1)) = Fin.last n := Fin.ext hreq
-              simp only [hrn, ↓reduceDIte, hreq, Nat.lt_irrefl, ↓reduceIte, hfin]
+              rw [dif_neg hrn, if_pos hreq, hfin]
               exact hR1_last
-          · have hreq : r.val = n + 1 := by omega
-            have hrn : ¬ (r.val < n) := by omega
+          · have hrn : ¬ (r.val < n) := by omega
             have hrne : r.val ≠ n := by omega
             simp only [matExt1, hr, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.one_mul, hrn, hrne, ↓reduceIte]
-            rw [intSum_eq_zero (fun k => by have hk : k.castSucc.val < n + 1 := k.isLt; simp [hk]), Int.zero_add]
+            rw [intSum_eq_zero (fun k => by rw [dif_pos k.isLt, Int.zero_mul]), Int.zero_add]
         have hstep : ∀ row : Fin (n + 2),
             intSum (fun k => R.inv row k * v k) =
             intSum (fun t => (GLZ.last2 n M2_flip).inv row t * intSum (fun k => R1.ext1.inv t k * v k)) := by
@@ -820,9 +813,7 @@ theorem exists_glz_last_col_scaled :
             (GLZ.last2 n M2_flip).inv i.castSucc t.castSucc.castSucc *
             intSum (fun k => R1.ext1.inv t.castSucc.castSucc k * v k)) = 0 :=
           intSum_eq_zero (fun t => by
-            rw [hv1 t.castSucc.castSucc]
-            have ht : t.castSucc.castSucc.val < n := t.isLt
-            simp [ht])
+            rw [hv1 t.castSucc.castSucc, dif_pos t.isLt, Int.mul_zero])
         rw [hpref, Int.zero_add]
         rw [hv1 (Fin.last n).castSucc, hv1 (Fin.last (n + 1))]
         simp only [Fin.val_castSucc, Fin.val_last, Nat.lt_irrefl, ↓reduceDIte, ↓reduceIte,
@@ -853,18 +844,17 @@ theorem exists_glz_last_col_scaled :
             have hcongr : ∀ k : Fin (n + 1),
                 (if hk : k.castSucc.val < n + 1 then R1.inv ⟨r.val, hr⟩ ⟨k.castSucc.val, hk⟩ else 0) * v k.castSucc =
                 R1.inv ⟨r.val, hr⟩ k * vh k := fun k => by
-              have hk : k.castSucc.val < n + 1 := k.isLt
-              simp [hk, vh]
+              rw [dif_pos k.isLt]; rfl
             rw [intSum_congr hcongr]
             by_cases hrn : r.val < n
             · simp only [hrn, ↓reduceDIte]; exact hR1_zero ⟨r.val, hrn⟩
             · have hreq : r.val = n := by omega
               have hfin : (⟨r.val, hr⟩ : Fin (n + 1)) = Fin.last n := Fin.ext hreq
-              simp only [hrn, ↓reduceDIte, hreq, Nat.lt_irrefl, ↓reduceIte, hfin]; exact hR1_last
+              rw [dif_neg hrn, if_pos hreq, hfin]; exact hR1_last
           · have hrn : ¬ (r.val < n) := by omega
             have hrne : r.val ≠ n := by omega
             simp only [matExt1, hr, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.one_mul, hrn, hrne, ↓reduceIte]
-            rw [intSum_eq_zero (fun k => by have hk : k.castSucc.val < n + 1 := k.isLt; simp [hk]), Int.zero_add]
+            rw [intSum_eq_zero (fun k => by rw [dif_pos k.isLt, Int.zero_mul]), Int.zero_add]
         have hstep :
             intSum (fun k => R.inv (Fin.last (n + 1)) k * v k) =
             intSum (fun t => (GLZ.last2 n M2_flip).inv (Fin.last (n + 1)) t * intSum (fun k => R1.ext1.inv t k * v k)) := by
@@ -882,9 +872,7 @@ theorem exists_glz_last_col_scaled :
             (GLZ.last2 n M2_flip).inv (Fin.last (n + 1)) t.castSucc.castSucc *
             intSum (fun k => R1.ext1.inv t.castSucc.castSucc k * v k)) = 0 :=
           intSum_eq_zero (fun t => by
-            rw [hv1 t.castSucc.castSucc]
-            have ht : t.castSucc.castSucc.val < n := t.isLt
-            simp [ht])
+            rw [hv1 t.castSucc.castSucc, dif_pos t.isLt, Int.mul_zero])
         rw [hpref, Int.zero_add]
         rw [hv1 (Fin.last n).castSucc, hv1 (Fin.last (n + 1))]
         simp only [GLZ.last2, matLast2, M2_flip, Fin.val_castSucc, Fin.val_last,
@@ -1127,7 +1115,8 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
     · by_cases hj : j.val < n
       · have hi_eq : i = (⟨i.val, hi⟩ : Fin n).castSucc := rfl
         have hj_eq : j = (⟨j.val, hj⟩ : Fin n).castSucc := rfl
-        simp only [matPad0, hi, hj, ↓reduceDIte, matRestrict]
+        rw [hi_eq, hj_eq, matPad0_castSucc]
+        simp only [matRestrict]
         apply intSum_congr; intro a
         rw [intSum_snoc, matPad0_last_col, Int.zero_mul, Int.add_zero]
         congr 1; apply intSum_congr; intro b
@@ -1250,8 +1239,9 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
       have hext_inv_last : ∀ i : Fin n, R0.ext1.inv i.castSucc (Fin.last n) = 0 := fun i => by
         simp [GLZ.ext1, matExt1, i.isLt]
       have hpadX : matPad0 X = congAct R0.ext1.inv (matPad0 Y) := by
-        rw [hcong_pad R0.ext1.inv Y hext_inv_last]
-        congr 2; funext i j; simp [matRestrict, GLZ.ext1, matExt1, i.isLt, j.isLt]
+        have hrest : matRestrict R0.ext1.inv = R0.inv := by
+          funext i j; simp only [matRestrict, GLZ.ext1, matExt1, Fin.val_castSucc, i.isLt, j.isLt, ↓reduceDIte]
+        rw [hcong_pad R0.ext1.inv Y hext_inv_last, hrest]
       rw [hpadX, hpadY, congAct_comp, congAct_comp, ← intMatMul_assoc]
       have hid : intMatMul (intMatMul (R.mul R0.ext1).mat R0.ext1.inv) R.inv = intId (n + 1) := by
         calc intMatMul (intMatMul (intMatMul R.mat R0.ext1.mat) R0.ext1.inv) R.inv

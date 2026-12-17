@@ -98,21 +98,19 @@ def Q_C4 (d : Int) : IntMat 4 4 :=
 /-- **Lemma 4.1(1a):** Exact determinant formulas for `P_d` and `Q_d^{(G)}`. -/
 theorem P_d_det (d : Int) : det4Int (P_d d) = d * d := by
   simp only [det4Int, P_d, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
-    Int.add_zero, Int.zero_add, Int.sub_zero, Int.zero_sub, Int.neg_zero,
-    Int.neg_neg, Int.mul_neg, Int.neg_mul]
+    Int.add_zero, Int.zero_add, Int.sub_zero, Int.zero_sub, Int.neg_neg, Int.mul_neg, Int.neg_mul]
 
 theorem Q_2K2_det (d : Int) : det2Int (Q_2K2 d) = -(d * (d * d)) := by
   simp only [det2Int, Q_2K2, Int.mul_zero, Int.zero_sub]
 
 theorem Q_P4_det (d : Int) : det3Int (Q_P4 d) = d * (d * (d * d)) := by
   simp only [det3Int, Q_P4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.add_zero, Int.zero_add, Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg]
+    Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg]
   rw [Int.mul_assoc]
 
 theorem Q_C4_det (d : Int) : det4Int (Q_C4 d) = d * (d * (d * (d * d))) := by
   simp only [det4Int, Q_C4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.add_zero, Int.zero_add, Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg]
-  rw [Int.mul_assoc, Int.mul_assoc, Int.mul_assoc]
+    Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg]
 
 macro "simp_int4" : tactic =>
   `(tactic| (
@@ -184,25 +182,27 @@ def T_L_C4 (d : Int) : Tensor3 Int 4 4 4 :=
 theorem L_2K2_snf_trivial (d : Int) :
     HasMode1IntRightInv (T_L_2K2 d) ∧ HasMode2IntRightInv (T_L_2K2 d) ∧ HasMode3IntRightInv (T_L_2K2 d) := by
   have h1 : HasMode1IntRightInv (T_L_2K2 d) := by
-    refine ⟨fun j k i' => if k.val = 0 then - A2_4 j i' else 0, ?_⟩
+    refine ⟨fun j k i' => match k.val with | 0 => - A2_4 j i' | _ => 0, ?_⟩
     intro i i'; rcases i with ⟨i, hi⟩; rcases i' with ⟨i', hi'⟩
     match i, i' with
     | 0, 0 | 0, 1 | 0, 2 | 0, 3
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_two, T_L_2K2, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
+      simp only [intSum_four, intSum_two, Int.mul_zero, Int.add_zero]
+      simp only [T_L_2K2, intId, A2_4, Fin.mk.injEq]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h2 : HasMode2IntRightInv (T_L_2K2 d) := by
-    refine ⟨fun i k j' => if k.val = 0 then A2_4 i j' else 0, ?_⟩
+    refine ⟨fun i k j' => match k.val with | 0 => A2_4 i j' | _ => 0, ?_⟩
     intro j j'; rcases j with ⟨j, hj⟩; rcases j' with ⟨j', hj'⟩
     match j, j' with
     | 0, 0 | 0, 1 | 0, 2 | 0, 3
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_two, T_L_2K2, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
+      simp only [intSum_four, intSum_two, Int.mul_zero, Int.add_zero]
+      simp only [T_L_2K2, intId, A2_4, Fin.mk.injEq]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h3 : HasMode3IntRightInv (T_L_2K2 d) := by
@@ -214,35 +214,36 @@ theorem L_2K2_snf_trivial (d : Int) :
     intro k k'; rcases k with ⟨k, hk⟩; rcases k' with ⟨k', hk'⟩
     match k, k' with
     | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
-      simp only [intSum_four, T_L_2K2, intId, A2_4, B2_4,
-        Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
-      try decide
-      try omega
+      simp only [intSum_four, Int.mul_zero, Int.add_zero, Int.zero_add]
+      simp only [T_L_2K2, intId, A2_4, B2_4, Fin.mk.injEq]
+      decide
     | _ + 2, _ | _, _ + 2 => omega
   exact ⟨h1, h2, h3⟩
 
 theorem L_P4_snf_trivial (d : Int) :
     HasMode1IntRightInv (T_L_P4 d) ∧ HasMode2IntRightInv (T_L_P4 d) ∧ HasMode3IntRightInv (T_L_P4 d) := by
   have h1 : HasMode1IntRightInv (T_L_P4 d) := by
-    refine ⟨fun j k i' => if k.val = 0 then - A2_4 j i' else 0, ?_⟩
+    refine ⟨fun j k i' => match k.val with | 0 => - A2_4 j i' | _ => 0, ?_⟩
     intro i i'; rcases i with ⟨i, hi⟩; rcases i' with ⟨i', hi'⟩
     match i, i' with
     | 0, 0 | 0, 1 | 0, 2 | 0, 3
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_three, T_L_P4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
+      simp only [intSum_four, intSum_three, Int.mul_zero, Int.add_zero]
+      simp only [T_L_P4, intId, A2_4, Fin.mk.injEq]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h2 : HasMode2IntRightInv (T_L_P4 d) := by
-    refine ⟨fun i k j' => if k.val = 0 then A2_4 i j' else 0, ?_⟩
+    refine ⟨fun i k j' => match k.val with | 0 => A2_4 i j' | _ => 0, ?_⟩
     intro j j'; rcases j with ⟨j, hj⟩; rcases j' with ⟨j', hj'⟩
     match j, j' with
     | 0, 0 | 0, 1 | 0, 2 | 0, 3
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_three, T_L_P4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
+      simp only [intSum_four, intSum_three, Int.mul_zero, Int.add_zero]
+      simp only [T_L_P4, intId, A2_4, Fin.mk.injEq]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h3 : HasMode3IntRightInv (T_L_P4 d) := by
@@ -257,35 +258,36 @@ theorem L_P4_snf_trivial (d : Int) :
     | 0, 0 | 0, 1 | 0, 2
     | 1, 0 | 1, 1 | 1, 2
     | 2, 0 | 2, 1 | 2, 2 =>
-      simp only [intSum_four, T_L_P4, intId, A2_4, B2_4, C2_4,
-        Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
-      try decide
-      try omega
+      simp only [intSum_four, Int.mul_zero, Int.add_zero, Int.zero_add]
+      simp only [T_L_P4, intId, A2_4, B2_4, C2_4, Fin.mk.injEq]
+      decide
     | _ + 3, _ | _, _ + 3 => omega
   exact ⟨h1, h2, h3⟩
 
 theorem L_C4_snf_trivial (d : Int) :
     HasMode1IntRightInv (T_L_C4 d) ∧ HasMode2IntRightInv (T_L_C4 d) ∧ HasMode3IntRightInv (T_L_C4 d) := by
   have h1 : HasMode1IntRightInv (T_L_C4 d) := by
-    refine ⟨fun j k i' => if k.val = 0 then - A2_4 j i' else 0, ?_⟩
+    refine ⟨fun j k i' => match k.val with | 0 => - A2_4 j i' | _ => 0, ?_⟩
     intro i i'; rcases i with ⟨i, hi⟩; rcases i' with ⟨i', hi'⟩
     match i, i' with
     | 0, 0 | 0, 1 | 0, 2 | 0, 3
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, T_L_C4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
+      simp only [intSum_four, Int.mul_zero, Int.add_zero]
+      simp only [T_L_C4, intId, A2_4, Fin.mk.injEq]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h2 : HasMode2IntRightInv (T_L_C4 d) := by
-    refine ⟨fun i k j' => if k.val = 0 then A2_4 i j' else 0, ?_⟩
+    refine ⟨fun i k j' => match k.val with | 0 => A2_4 i j' | _ => 0, ?_⟩
     intro j j'; rcases j with ⟨j, hj⟩; rcases j' with ⟨j', hj'⟩
     match j, j' with
     | 0, 0 | 0, 1 | 0, 2 | 0, 3
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, T_L_C4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
+      simp only [intSum_four, Int.mul_zero, Int.add_zero]
+      simp only [T_L_C4, intId, A2_4, Fin.mk.injEq]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h3 : HasMode3IntRightInv (T_L_C4 d) := by
@@ -302,10 +304,9 @@ theorem L_C4_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, T_L_C4, intId, A2_4, B2_4, C2_4, D2_4,
-        Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
-      try decide
-      try omega
+      simp only [intSum_four, Int.mul_zero, Int.add_zero, Int.zero_add]
+      simp only [T_L_C4, intId, A2_4, B2_4, C2_4, D2_4, Fin.mk.injEq]
+      decide
     | _ + 4, _ | _, _ + 4 => omega
   exact ⟨h1, h2, h3⟩
 
@@ -395,7 +396,7 @@ theorem isInvMat_id_add_nilpotent {D : Nat} {X : KMat K D D} {k : Nat}
       simp only [kMatPow, ih, kMatMul_scale_left, kMatMul_scale_right, kMatScale_mul]
       by_cases hm : m % 2 = 0
       · have hm1 : (m + 1) % 2 ≠ 0 := by omega
-        simp only [hm, hm1, ↓reduceIte, CommField.mul_one]
+        simp only [hm, hm1, ↓reduceIte, CommField.one_mul]
       · have hm1 : (m + 1) % 2 = 0 := by omega
         simp only [hm, hm1, ↓reduceIte]
         have h1 : (-1 : K) * (-1 : K) = 1 := by
@@ -656,7 +657,7 @@ theorem blockDiag_radical_diag_zero (N : Nat)
     while any lower-triangular constant-diagonal slice space containing a nonzero strictly
     lower-triangular slice (such as `(L_{2K_2}(p) mod p)^{⊗N}`) has nonzero radical;
     hence they are never slice-space equivalent for any `N ≥ 1`. -/
-theorem twoK2_not_equiv_all_N (N : Nat) (hN : 1 ≤ N)
+theorem twoK2_not_equiv_all_N (N : Nat) (_hN : 1 ≤ N)
     (S_L : MatrixSubspace K (4 ^ N))
     (hL_lt : ∀ M, S_L.mem M → IsLowerTri M)
     (hL_rad_witness : ∃ R, S_L.mem R ∧ IsStrictlyLowerTri R ∧ R ≠ kMatZero (4 ^ N) (4 ^ N)) :
@@ -766,7 +767,7 @@ theorem P4_not_equiv_all_N (N : Nat) (hN : 1 ≤ N)
   let idx1 : Fin (4 ^ N) := ⟨1, h4pos⟩
   have h0_eq : (1 : K) = c0 * E idx0 idx0 := by
     have h := congrFun (congrFun hdecomp0 idx0) idx0
-    simp only [P0, idx0, Nat.zero_mod, ↓reduceIte, kMatAdd, kMatScale, hdiag0, CommField.add_zero] at h
+    simp only [P0, idx0, Nat.zero_mod, kMatAdd, kMatScale, hdiag0, CommField.add_zero] at h
     exact h
   have h1_at_0 : (0 : K) = c1 * E idx0 idx0 := by
     have h := congrFun (congrFun hdecomp1 idx0) idx0
@@ -783,7 +784,7 @@ theorem P4_not_equiv_all_N (N : Nat) (hN : 1 ≤ N)
   have h1_at_1 : (1 : K) = c1 * E idx1 idx1 := by
     have h := congrFun (congrFun hdecomp1 idx1) idx1
     have hmod1 : (1 : Nat) % (2 ^ N) = 1 := Nat.mod_eq_of_lt h2pos
-    simp only [P1, idx1, hmod1, ↓reduceIte, kMatAdd, kMatScale, hdiag1, CommField.add_zero] at h
+    simp only [P1, idx1, hmod1, kMatAdd, kMatScale, hdiag1, CommField.add_zero] at h
     exact h
   rw [hc1_zero, CommField.zero_mul] at h1_at_1
   exact CommField.one_ne_zero h1_at_1
@@ -825,8 +826,8 @@ theorem gl2_all_inv :
     · funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
       match i, j with
       | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
-        simp [kMatMul, kSum_two, gl2_S, kId, CommField.one_mul, CommField.mul_one,
-              CommField.zero_mul, CommField.mul_zero, CommField.add_zero, CommField.zero_add]
+        simp [kMatMul, kSum_two, gl2_S, kId, CommField.one_mul,
+              CommField.mul_zero, CommField.add_zero, CommField.zero_add]
       | _ + 2, _ | _, _ + 2 => omega
   · refine ⟨fun i j => match i.val, j.val with | 0, 1 => 1 | 1, 0 => 1 | 1, 1 => -1 | _, _ => 0, ?_, ?_⟩ <;>
     · funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
@@ -834,7 +835,7 @@ theorem gl2_all_inv :
       | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
         simp [kMatMul, kSum_two, gl2_W1, kId, CommField.one_mul, CommField.mul_one,
               CommField.zero_mul, CommField.mul_zero, CommField.add_zero, CommField.zero_add,
-              CommField.add_neg_cancel, CommField.neg_add_cancel]
+              CommField.add_neg_cancel]
       | _ + 2, _ | _, _ + 2 => omega
   · refine ⟨fun i j => match i.val, j.val with | 0, 0 => -1 | 0, 1 => 1 | 1, 0 => 1 | _, _ => 0, ?_, ?_⟩ <;>
     · funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
@@ -842,7 +843,7 @@ theorem gl2_all_inv :
       | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
         simp [kMatMul, kSum_two, gl2_W2, kId, CommField.one_mul, CommField.mul_one,
               CommField.zero_mul, CommField.mul_zero, CommField.add_zero, CommField.zero_add,
-              CommField.add_neg_cancel, CommField.neg_add_cancel]
+              CommField.neg_add_cancel]
       | _ + 2, _ | _, _ + 2 => omega
 
 /-- **Universal `GL_2(K)` Span Decomposition:** Every matrix unit `E_{ab}` (`a, b : Fin 2`)
@@ -859,7 +860,7 @@ theorem gl2_span_M2 (a b : Fin 2) :
     match i, j with
     | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
       simp [matUnit, kMatAdd, kMatScale, gl2_W1, gl2_S, CommField.mul_zero, CommField.mul_one,
-            CommField.add_zero, CommField.zero_add, CommField.add_neg_cancel]
+            CommField.add_zero, CommField.add_neg_cancel]
     | _ + 2, _ | _, _ + 2 => omega
   | 0, 1 =>
     refine ⟨gl2_U12, gl2_I, hU12, hI, ?_⟩
@@ -867,7 +868,7 @@ theorem gl2_span_M2 (a b : Fin 2) :
     match i, j with
     | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
       simp [matUnit, kMatAdd, kMatScale, gl2_U12, gl2_I, kId, CommField.mul_zero, CommField.mul_one,
-            CommField.add_zero, CommField.zero_add, CommField.add_neg_cancel]
+            CommField.add_zero, CommField.add_neg_cancel]
     | _ + 2, _ | _, _ + 2 => omega
   | 1, 0 =>
     refine ⟨gl2_U21, gl2_I, hU21, hI, ?_⟩
@@ -875,7 +876,7 @@ theorem gl2_span_M2 (a b : Fin 2) :
     match i, j with
     | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
       simp [matUnit, kMatAdd, kMatScale, gl2_U21, gl2_I, kId, CommField.mul_zero, CommField.mul_one,
-            CommField.add_zero, CommField.zero_add, CommField.add_neg_cancel]
+            CommField.add_zero, CommField.add_neg_cancel]
     | _ + 2, _ | _, _ + 2 => omega
   | 1, 1 =>
     refine ⟨gl2_W2, gl2_S, hW2, hS, ?_⟩
@@ -883,15 +884,23 @@ theorem gl2_span_M2 (a b : Fin 2) :
     match i, j with
     | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
       simp [matUnit, kMatAdd, kMatScale, gl2_W2, gl2_S, CommField.mul_zero, CommField.mul_one,
-            CommField.add_zero, CommField.zero_add, CommField.add_neg_cancel]
+            CommField.add_zero, CommField.add_neg_cancel]
     | _ + 2, _ | _, _ + 2 => omega
   | _ + 2, _ | _, _ + 2 => omega
+
+private theorem div_lt_two_of_lt {x D : Nat} (hD : 0 < D) (hx : x < 2 * D) : x / D < 2 := by
+  have h : D * (x / D) ≤ x := Nat.mul_div_le x D
+  by_cases h2 : x / D < 2
+  · exact h2
+  · have hge : 2 ≤ x / D := by omega
+    have hmul : D * 2 ≤ D * (x / D) := Nat.mul_le_mul_left D hge
+    omega
 
 /-- Kronecker product of a `2 × 2` matrix with a `D × D` matrix on `Fin (2 * D)`. -/
 def kron2 {D : Nat} (A : KMat K 2 2) (B : KMat K D D) : KMat K (2 * D) (2 * D) :=
   fun i j =>
     if hD : 0 < D then
-      A ⟨i.val / D, by omega⟩ ⟨j.val / D, by omega⟩ *
+      A ⟨i.val / D, div_lt_two_of_lt hD i.isLt⟩ ⟨j.val / D, div_lt_two_of_lt hD j.isLt⟩ *
       B ⟨i.val % D, Nat.mod_lt i.val hD⟩ ⟨j.val % D, Nat.mod_lt j.val hD⟩
     else 0
 
@@ -929,8 +938,8 @@ inductive PureGL2 : (N : Nat) → KMat K (2 ^ N) (2 ^ N) → Prop
   | succ {N : Nat} {A : KMat K 2 2} {B : KMat K (2 ^ N) (2 ^ N)} :
       IsInvMat A → PureGL2 N B →
       PureGL2 (N + 1) (fun i j =>
-        kron2 A B ⟨i.val, by rw [Nat.pow_succ, Nat.mul_comm]; exact i.isLt⟩
-                  ⟨j.val, by rw [Nat.pow_succ, Nat.mul_comm]; exact j.isLt⟩)
+        kron2 A B ⟨i.val, by have hi := i.isLt; rw [Nat.pow_succ, Nat.mul_comm] at hi; exact hi⟩
+                  ⟨j.val, by have hj := j.isLt; rw [Nat.pow_succ, Nat.mul_comm] at hj; exact hj⟩)
 
 /-- **Two-Sided Ideal Simplicity Lemma (`M_D(K)` is simple):**
     Any matrix subspace `I ⊆ M_D(K)` closed under left and right multiplication by all
@@ -977,8 +986,8 @@ theorem matrix_ideal_zero_of_units {D : Nat} (I : MatrixSubspace K D)
       · simp only [ht, false_and, ↓reduceIte, CommField.mul_zero]
     rw [kSum_congr h1, kSum_ite_eq b0]
     by_cases h : i = k ∧ j = k
-    · simp only [h, ↓reduceIte, CommField.mul_one]
-    · simp only [h, ↓reduceIte, CommField.mul_zero]
+    · rw [if_pos h, if_pos h, CommField.mul_one]
+    · rw [if_neg h, if_neg h, CommField.mul_zero]
   have hdiag_mem : ∀ k : Fin D, I.mem (kMatScale (R a0 b0) (matUnit k k)) := by
     intro k
     rw [← hunit_mul k]
@@ -1059,8 +1068,8 @@ theorem pureGL2_invariant_ideal_zero (N : Nat) (I : MatrixSubspace K (2 ^ N))
       intro P hP hadd hscale a b
       have h2N : 0 < 2 ^ N := Nat.pow_pos (by omega)
       have hpow : 2 ^ (N + 1) = 2 * 2 ^ N := by rw [Nat.pow_succ, Nat.mul_comm]
-      let a1 : Fin 2 := ⟨a.val / 2 ^ N, by omega⟩
-      let b1 : Fin 2 := ⟨b.val / 2 ^ N, by omega⟩
+      let a1 : Fin 2 := ⟨a.val / 2 ^ N, div_lt_two_of_lt h2N (hpow ▸ a.isLt)⟩
+      let b1 : Fin 2 := ⟨b.val / 2 ^ N, div_lt_two_of_lt h2N (hpow ▸ b.isLt)⟩
       let a2 : Fin (2 ^ N) := ⟨a.val % 2 ^ N, Nat.mod_lt a.val h2N⟩
       let b2 : Fin (2 ^ N) := ⟨b.val % 2 ^ N, Nat.mod_lt b.val h2N⟩
       -- Express `matUnit a b` as `kron2 (matUnit a1 b1) (matUnit a2 b2)` (reindexed to `2^(N+1)`).
@@ -1069,39 +1078,42 @@ theorem pureGL2_invariant_ideal_zero (N : Nat) (I : MatrixSubspace K (2 ^ N))
       have hunit_eq : matUnit a b = embed (matUnit a1 b1) (matUnit a2 b2) := by
         funext i j
         simp only [matUnit, embed, kron2, h2N, ↓reduceDIte]
-        have hi_iff : i = a ↔ (⟨i.val / 2 ^ N, by omega⟩ = a1 ∧ ⟨i.val % 2 ^ N, Nat.mod_lt i.val h2N⟩ = a2) := by
+        have hi_iff : i = a ↔
+            (⟨i.val / 2 ^ N, div_lt_two_of_lt h2N (hpow ▸ i.isLt)⟩ = a1 ∧
+             ⟨i.val % 2 ^ N, Nat.mod_lt i.val h2N⟩ = a2) := by
           constructor
           · intro h; subst h; exact ⟨rfl, rfl⟩
           · intro ⟨hdiv, hmod⟩
             apply Fin.ext
             have hd := congrArg Fin.val hdiv
             have hm := congrArg Fin.val hmod
-            simp [a1, a2] at hd hm
-            have h1 := Nat.div_add_mod i.val (2 ^ N)
-            have h2 := Nat.div_add_mod a.val (2 ^ N)
-            omega
-        have hj_iff : j = b ↔ (⟨j.val / 2 ^ N, by omega⟩ = b1 ∧ ⟨j.val % 2 ^ N, Nat.mod_lt j.val h2N⟩ = b2) := by
+            simp only [a1, a2] at hd hm
+            rw [← Nat.div_add_mod i.val (2 ^ N), ← Nat.div_add_mod a.val (2 ^ N), hd, hm]
+        have hj_iff : j = b ↔
+            (⟨j.val / 2 ^ N, div_lt_two_of_lt h2N (hpow ▸ j.isLt)⟩ = b1 ∧
+             ⟨j.val % 2 ^ N, Nat.mod_lt j.val h2N⟩ = b2) := by
           constructor
           · intro h; subst h; exact ⟨rfl, rfl⟩
           · intro ⟨hdiv, hmod⟩
             apply Fin.ext
             have hd := congrArg Fin.val hdiv
             have hm := congrArg Fin.val hmod
-            simp [b1, b2] at hd hm
-            have h1 := Nat.div_add_mod j.val (2 ^ N)
-            have h2 := Nat.div_add_mod b.val (2 ^ N)
-            omega
+            simp only [b1, b2] at hd hm
+            rw [← Nat.div_add_mod j.val (2 ^ N), ← Nat.div_add_mod b.val (2 ^ N), hd, hm]
         by_cases h1 : i = a ∧ j = b
         · have hi := hi_iff.mp h1.1
           have hj := hj_iff.mp h1.2
-          simp only [h1, hi, hj, and_self, ↓reduceIte, CommField.one_mul]
-        · simp only [h1, ↓reduceIte]
-          by_cases hdiv : (⟨i.val / 2 ^ N, by omega⟩ : Fin 2) = a1 ∧ (⟨j.val / 2 ^ N, by omega⟩ : Fin 2) = b1
-          · by_cases hmod : (⟨i.val % 2 ^ N, Nat.mod_lt i.val h2N⟩ : Fin (2 ^ N)) = a2 ∧
-                            (⟨j.val % 2 ^ N, Nat.mod_lt j.val h2N⟩ : Fin (2 ^ N)) = b2
+          rw [if_pos h1, if_pos ⟨hi.1, hj.1⟩, if_pos ⟨hi.2, hj.2⟩, CommField.one_mul]
+        · rw [if_neg h1]
+          by_cases hdiv :
+              (⟨i.val / 2 ^ N, div_lt_two_of_lt h2N (hpow ▸ i.isLt)⟩ : Fin 2) = a1 ∧
+              (⟨j.val / 2 ^ N, div_lt_two_of_lt h2N (hpow ▸ j.isLt)⟩ : Fin 2) = b1
+          · by_cases hmod :
+                (⟨i.val % 2 ^ N, Nat.mod_lt i.val h2N⟩ : Fin (2 ^ N)) = a2 ∧
+                (⟨j.val % 2 ^ N, Nat.mod_lt j.val h2N⟩ : Fin (2 ^ N)) = b2
             · exfalso; exact h1 ⟨hi_iff.mpr ⟨hdiv.1, hmod.1⟩, hj_iff.mpr ⟨hdiv.2, hmod.2⟩⟩
-            · simp only [hdiv, hmod, ↓reduceIte, CommField.mul_zero]
-          · simp only [hdiv, ↓reduceIte, CommField.zero_mul]
+            · rw [if_pos hdiv, if_neg hmod, CommField.mul_zero]
+          · rw [if_neg hdiv, CommField.zero_mul]
       rcases gl2_span_M2 (K := K) a1 b1 with ⟨G1, G2, hG1, hG2, hdecomp⟩
       have hemb_unit : ∀ (G : KMat K 2 2), IsInvMat G → P (embed G (matUnit a2 b2)) := by
         intro G hG

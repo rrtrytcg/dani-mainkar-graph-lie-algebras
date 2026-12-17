@@ -80,14 +80,87 @@ def T_L_C5 (d : Int) : Tensor3 Int 5 5 5 :=
     | 3 => L_C5_3 i j
     | _ => L_C5_4 i j
 
-macro "simp_int5" : tactic =>
-  `(tactic| (
+private theorem L_C5_compat_0 (d : Int) :
+    intMatMul (intMatTrans (P_d5 d)) (intMatMul L_C5_0 (P_d5 d)) =
+      intMatAdd (intMatScale d G_C5_0) (intMatScale d G_C5_1) := by
+  funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
+  match i, j with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
     simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_five, P_d5,
-      G_C5_0, G_C5_1, G_C5_2, G_C5_3, G_C5_4, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4,
-      Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add,
-      Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+      G_C5_0, G_C5_1, L_C5_0, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
     try omega
-  ))
+  | _ + 5, _ | _, _ + 5 => omega
+
+private theorem L_C5_compat_1 (d : Int) :
+    intMatMul (intMatTrans (P_d5 d)) (intMatMul (L_C5_1 d) (P_d5 d)) =
+      intMatScale (d * d) G_C5_0 := by
+  funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
+  match i, j with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intMatMul, intMatTrans, intMatScale, intSum_five, P_d5,
+      G_C5_0, L_C5_1, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+    try omega
+    try (rw [Int.mul_add]; simp only [Int.mul_neg, Int.neg_mul]; omega)
+    try (rw [Int.add_mul]; simp only [Int.mul_neg, Int.neg_mul]; omega)
+  | _ + 5, _ | _, _ + 5 => omega
+
+private theorem L_C5_compat_2 (d : Int) :
+    intMatMul (intMatTrans (P_d5 d)) (intMatMul L_C5_2 (P_d5 d)) =
+      intMatScale (-d) G_C5_2 := by
+  funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
+  match i, j with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intMatMul, intMatTrans, intMatScale, intSum_five, P_d5,
+      G_C5_2, L_C5_2, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+    try omega
+  | _ + 5, _ | _, _ + 5 => omega
+
+private theorem L_C5_compat_3 (d : Int) :
+    intMatMul (intMatTrans (P_d5 d)) (intMatMul L_C5_3 (P_d5 d)) =
+      intMatAdd (intMatScale (-1) G_C5_3) G_C5_4 := by
+  funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
+  match i, j with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_five, P_d5,
+      G_C5_3, G_C5_4, L_C5_3, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+    try omega
+  | _ + 5, _ | _, _ + 5 => omega
+
+private theorem L_C5_compat_4 (d : Int) :
+    intMatMul (intMatTrans (P_d5 d)) (intMatMul L_C5_4 (P_d5 d)) =
+      intMatScale d G_C5_3 := by
+  funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
+  match i, j with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intMatMul, intMatTrans, intMatScale, intSum_five, P_d5,
+      G_C5_3, L_C5_4, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+    try omega
+  | _ + 5, _ | _, _ + 5 => omega
 
 /-- **Section 5.1(1):** Exact rational bracket compatibility for all five slices of `L_{C_5}(d)`. -/
 theorem L_C5_bracket_compat (d : Int) :
@@ -100,91 +173,78 @@ theorem L_C5_bracket_compat (d : Int) :
     intMatMul (intMatTrans (P_d5 d)) (intMatMul L_C5_3 (P_d5 d)) =
       intMatAdd (intMatScale (-1) G_C5_3) G_C5_4 ∧
     intMatMul (intMatTrans (P_d5 d)) (intMatMul L_C5_4 (P_d5 d)) =
-      intMatScale d G_C5_3 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  all_goals (
-    funext i j
-    rcases i with ⟨i, hi⟩
-    rcases j with ⟨j, hj⟩
-    match i, j with
-    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
-    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
-    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
-    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
-    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp_int5
-      try (rw [Int.mul_add]; simp only [Int.mul_neg, Int.neg_mul]; omega)
-      try (rw [Int.add_mul]; simp only [Int.mul_neg, Int.neg_mul]; omega)
-    | _ + 5, _ | _, _ + 5 => omega
-  )
+      intMatScale d G_C5_3 :=
+  ⟨L_C5_compat_0 d, L_C5_compat_1 d, L_C5_compat_2 d, L_C5_compat_3 d, L_C5_compat_4 d⟩
+
+private theorem L_C5_snf_mode1 (d : Int) : HasMode1IntRightInv (T_L_C5 d) := by
+  refine ⟨fun j k i' =>
+    match j.val, k.val, i'.val with
+    | 1, 0, 0 => 1
+    | 0, 0, 1 => -1
+    | 3, 0, 2 => 1
+    | 2, 0, 3 => -1
+    | 3, 3, 4 => -1
+    | _, _, _ => 0, ?_⟩
+  intro i i'
+  rcases i with ⟨i, hi⟩; rcases i' with ⟨i', hi'⟩
+  match i, i' with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intSum_five, Int.mul_zero, Int.add_zero, Int.zero_add]
+    simp only [T_L_C5, intId, L_C5_0, L_C5_3, Fin.mk.injEq]
+    decide
+  | _ + 5, _ | _, _ + 5 => omega
+
+private theorem L_C5_snf_mode2 (d : Int) : HasMode2IntRightInv (T_L_C5 d) := by
+  refine ⟨fun i k j' =>
+    match i.val, k.val, j'.val with
+    | 1, 0, 0 => -1
+    | 0, 0, 1 => 1
+    | 3, 0, 2 => -1
+    | 2, 0, 3 => 1
+    | 3, 3, 4 => 1
+    | _, _, _ => 0, ?_⟩
+  intro j j'
+  rcases j with ⟨j, hj⟩; rcases j' with ⟨j', hj'⟩
+  match j, j' with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intSum_five, Int.mul_zero, Int.add_zero, Int.zero_add]
+    simp only [T_L_C5, intId, L_C5_0, L_C5_3, Fin.mk.injEq]
+    decide
+  | _ + 5, _ | _, _ + 5 => omega
+
+private theorem L_C5_snf_mode3 (d : Int) : HasMode3IntRightInv (T_L_C5 d) := by
+  refine ⟨fun i j k' =>
+    match i.val, j.val, k'.val with
+    | 2, 3, 0 => 1
+    | 0, 2, 1 => 1
+    | 1, 2, 2 => 1
+    | 3, 4, 3 => 1
+    | 0, 4, 4 => 1
+    | _, _, _ => 0, ?_⟩
+  intro k k'
+  rcases k with ⟨k, hk⟩; rcases k' with ⟨k', hk'⟩
+  match k, k' with
+  | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+  | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+    simp only [intSum_five, Int.mul_zero, Int.add_zero, Int.zero_add]
+    simp only [T_L_C5, intId, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4, Fin.mk.injEq]
+    decide
+  | _ + 5, _ | _, _ + 5 => omega
 
 /-- **Section 5.1(2):** Universal trivial flattening SNFs `(1^5, 1^5, 1^5)` for `L_{C_5}(d)`. -/
 theorem L_C5_snf_trivial (d : Int) :
-    HasMode1IntRightInv (T_L_C5 d) ∧ HasMode2IntRightInv (T_L_C5 d) ∧ HasMode3IntRightInv (T_L_C5 d) := by
-  have h1 : HasMode1IntRightInv (T_L_C5 d) := by
-    refine ⟨fun j k i' =>
-      match j.val, k.val, i'.val with
-      | 1, 0, 0 => 1
-      | 0, 0, 1 => -1
-      | 3, 0, 2 => 1
-      | 2, 0, 3 => -1
-      | 3, 3, 4 => -1
-      | _, _, _ => 0, ?_⟩
-    intro i i'
-    rcases i with ⟨i, hi⟩; rcases i' with ⟨i', hi'⟩
-    match i, i' with
-    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
-    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
-    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
-    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
-    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, Fin.mk.injEq,
-        Int.mul_zero, Int.zero_mul, Int.add_zero, Int.zero_add]
-      decide
-    | _ + 5, _ | _, _ + 5 => omega
-  have h2 : HasMode2IntRightInv (T_L_C5 d) := by
-    refine ⟨fun i k j' =>
-      match i.val, k.val, j'.val with
-      | 1, 0, 0 => -1
-      | 0, 0, 1 => 1
-      | 3, 0, 2 => -1
-      | 2, 0, 3 => 1
-      | 3, 3, 4 => 1
-      | _, _, _ => 0, ?_⟩
-    intro j j'
-    rcases j with ⟨j, hj⟩; rcases j' with ⟨j', hj'⟩
-    match j, j' with
-    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
-    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
-    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
-    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
-    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, Fin.mk.injEq,
-        Int.mul_zero, Int.zero_mul, Int.add_zero, Int.zero_add]
-      decide
-    | _ + 5, _ | _, _ + 5 => omega
-  have h3 : HasMode3IntRightInv (T_L_C5 d) := by
-    refine ⟨fun i j k' =>
-      match i.val, j.val, k'.val with
-      | 2, 3, 0 => 1
-      | 0, 2, 1 => 1
-      | 1, 2, 2 => 1
-      | 3, 4, 3 => 1
-      | 0, 4, 4 => 1
-      | _, _, _ => 0, ?_⟩
-    intro k k'
-    rcases k with ⟨k, hk⟩; rcases k' with ⟨k', hk'⟩
-    match k, k' with
-    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
-    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
-    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
-    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
-    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4,
-        Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
-      try decide
-      try omega
-    | _ + 5, _ | _, _ + 5 => omega
-  exact ⟨h1, h2, h3⟩
+    HasMode1IntRightInv (T_L_C5 d) ∧ HasMode2IntRightInv (T_L_C5 d) ∧ HasMode3IntRightInv (T_L_C5 d) :=
+  ⟨L_C5_snf_mode1 d, L_C5_snf_mode2 d, L_C5_snf_mode3 d⟩
 
 end GraphIntegralForms
