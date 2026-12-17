@@ -4,7 +4,8 @@
 
 - **LaTeX Source:** [`paper/graph_lie_integral_forms.tex`](paper/graph_lie_integral_forms.tex)
 - **Python Cross-Check:** [`scripts/verify_integral_forms.py`](scripts/verify_integral_forms.py) — zero external dependencies (runs in < 3s)
-- **Lean 4.36.0 Blueprint:** [`LEAN_SPEC.md`](LEAN_SPEC.md) — 26 planned zero-dependency declarations (`GraphIntegralForms`)
+- **Lean 4.36.0 Verification:** [`lean/GraphIntegralForms/`](lean/GraphIntegralForms/) — **40 audited zero-dependency declarations** (`0` `sorry`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`)
+- **Lean 4 Blueprint:** [`LEAN_SPEC.md`](LEAN_SPEC.md)
 
 ## Summary of Main Results
 
@@ -34,5 +35,10 @@
 ## Verify Locally
 
 ```bash
+# Exact Python cross-checks (zero external dependencies)
 python3 scripts/verify_integral_forms.py
+
+# Zero-dependency Lean 4.36.0 build & axiom audit (40 declarations)
+cd lean
+lake clean && lake build && lake env lean GraphIntegralForms/Verify.lean
 ```
