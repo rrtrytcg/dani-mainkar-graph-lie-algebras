@@ -27,10 +27,10 @@
     - $P_4$: $\dim_{\mathbb{F}_p} \mathcal{N} = 3^N - 2^N$ vs. $3^N - 1$ (invertible slices: $(p-1)^{2^N} p^{3^N - 2^N}$ vs. $(p-1)p^{3^N-1}$).
     - $C_4$: $\dim_{\mathbb{F}_p} \mathcal{N} = 0$ (via two-sided ideals in $M_{2^N}(\mathbb{F}_p)$) vs. $\ge 4^N - 3^N$.
   - Thus $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ is an infinite flattening-SNF-trivial antichain under $\le_{\mathbb{Z}}$ across all $N \ge 1$, giving a complete classification on $|V| \le 4$: $\mathfrak{n}_G(\mathbb{Z})$ is flattening-SNF rigid iff $G$ is threshold.
-  - Direct-sum lift to $H \sqcup 2K_2$ for all $N \ge 1$ whenever $\mathfrak{n}_H(\mathbb{F}_p)$ has an invertible slice (e.g., any graph with a unique perfect matching).
+  - Direct-sum lift to $H \sqcup 2K_2$ for all $N \ge 1$ whenever $\mathfrak{n}_H(\mathbb{F}_p)$ has an invertible slice (e.g., any graph $H$ admitting a perfect matching).
 
 - **Five-Vertex Family & Exhaustive $|V| \le 6$ Verification:**
-  - Explicit family $L_{C_5}(d)$ for the $5$-cycle $C_5$.
+  - Explicit family $L_{C_5}(d)$ for the $5$-cycle $C_5$, with closed-form rank-$2$ counts $(p-1)(3p+1) < 5p(p-1)$ separating $L_{C_5}(p)$ from $\mathfrak{n}_{C_5}(\mathbb{F}_p)$ for every prime $p \ge 2$ (yielding an infinite $N = 1$ antichain for all squarefree $d \ge 1$).
   - Exhaustive check across all $208$ graphs on $|V| \le 6$: all $31$ threshold graphs ($\delta \ge 1$) are rigid, and all $124/124$ non-threshold graphs ($\delta \ge 1$) admit primal concise, flattening-SNF-trivial $\mathbb{Z}$-forms strictly separated mod $2$.
 
 ## Verify Locally
