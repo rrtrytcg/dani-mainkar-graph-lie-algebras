@@ -1,0 +1,6 @@
+name = "GraphIntegralForms"
+version = "0.1.0"
+defaultTargets = ["GraphIntegralForms"]
+
+[[lean_lib]]
+name = "GraphIntegralForms"

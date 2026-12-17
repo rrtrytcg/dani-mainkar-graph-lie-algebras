@@ -2,7 +2,7 @@ name: Verify Lean 4 Proofs & Python Cross-Checks
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, paper4-lean-wip ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -56,6 +56,18 @@ jobs:
             exit 1
           fi
 
+      - name: Build & audit Paper 4 (GraphIntegralForms — 40 declarations)
+        working-directory: paper4/lean
+        run: |
+          lake clean
+          lake build
+          OUT=$(lake env lean GraphIntegralForms/Verify.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -E "sorryAx|custom|error"; then
+            echo "Axiom audit failed for Paper 4!"
+            exit 1
+          fi
+
   python-verification:
     name: Exact Sparse Linear Algebra Cross-Checks
     runs-on: ubuntu-latest
@@ -76,3 +88,6 @@ jobs:
 
       - name: Run Paper 3 deformation & modular verification
         run: python3 paper3/scripts/verify_deformations.py
+
+      - name: Run Paper 4 integral forms & threshold dichotomy verification
+        run: python3 paper4/scripts/verify_integral_forms.py
