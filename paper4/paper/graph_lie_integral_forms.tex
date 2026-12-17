@@ -575,7 +575,11 @@ Since $(p - 1)(3p + 1) < 5p(p - 1)$ for every prime $p \ge 2$ (e.g., for $p = 2$
 
 \subsection{Exhaustive Verification Across All \texorpdfstring{$208$}{208} Graphs on \texorpdfstring{$|V| \le 6$}{|V| <= 6}}
 
-For any non-threshold graph $G$ on $n$ vertices containing an induced $H_0 \in \{2K_2, P_4, C_4\}$, relabeling the vertices of $H_0$ to $\{1, 2, 3, 4\}$ (in a suitable orientation) and saturating the rational lattice $(\Lambda^2 (P_2^{-\top} \oplus I_{n-4}))(W_{G, \QQ}^*) \cap \Lambda^2 (\ZZ^n)^*$ produces a candidate $\ZZ$-form $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ automatically. Using our zero-dependency Python~3 script \texttt{paper4/scripts/verify\_integral\_forms.py}, we exhaustively verified all $208$ non-isomorphic graphs on $|V| \le 6$ (runtime $< 3\text{s}$):
+For any non-threshold graph $G$ on $n$ vertices containing an induced $H_0 \in \{2K_2, P_4, C_4\}$, relabeling the vertices of $H_0$ to $\{1, 2, 3, 4\}$ (in a suitable orientation) and saturating the rational lattice
+\[
+  \bigl(\Lambda^2 (P_2^{-\top} \oplus I_{n-4})\bigr)(W_{G, \QQ}^*) \cap \Lambda^2 (\ZZ^n)^*
+\]
+produces a candidate $\ZZ$-form $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ automatically. Using our zero-dependency Python~3 script \texttt{paper4/scripts/\allowbreak verify\_\allowbreak integral\_\allowbreak forms.py}, we exhaustively verified all $208$ non-isomorphic graphs on $|V| \le 6$ (runtime $< 3\text{s}$):
 
 \begin{center}
 \small
