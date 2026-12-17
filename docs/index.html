@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Three Graph Invariants, Three Cohomological Jobs: Dani–Mainkar Graph Lie Algebras in Lean 4</title>
-  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies of Dani-Mainkar 2-step nilpotent graph Lie algebras, formalized in 16,377 lines of zero-dependency Lean 4." />
+  <title>Three Graph Invariants, Four Papers: Dani–Mainkar Graph Lie Algebras &amp; Lattices in Lean 4</title>
+  <meta name="description" content="Operator theory, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, modular anomalies, and integral Z-forms of Dani-Mainkar 2-step nilpotent graph Lie algebras, formalized in 20,323 lines of zero-dependency Lean 4 (145 audited declarations)." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -333,10 +333,10 @@
 <body>
   <div class="container">
     <header class="hero">
-      <div class="eyebrow">Formalized Mathematics &middot; Lie &amp; Leibniz Cohomology &middot; Lean 4</div>
+      <div class="eyebrow">Formalized Mathematics &middot; Lie &amp; Leibniz Cohomology &middot; Integral Lattices &middot; Lean 4</div>
       <h1>Three Graph Invariants, Three Cohomological Jobs</h1>
       <p class="subtitle">
-        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, and modular deformation anomalies on Dani–Mainkar graph Lie algebras, verified end-to-end in 16,377 lines of zero-dependency Lean 4.
+        Mapping derivations, biderivations, adjoint Leibniz cohomology, universal Pirashvili splitting, complement duality, rigidity, exact integrability, modular deformation anomalies, and integral $\mathbb{Z}$-forms on Dani–Mainkar graph Lie algebras, verified end-to-end in 20,323 lines of zero-dependency Lean 4 (145 audited declarations).
       </p>
       <div class="meta">
         <strong>Julien Menet</strong> &middot; December 2026 &middot;
@@ -348,9 +348,10 @@
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper1/paper/graph_lie_vicinal_preorder.pdf">Read Paper 1 (PDF)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper2/paper/graph_leibniz_cohomology.pdf">Read Paper 2 (PDF)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper3/paper/graph_adjoint_deformations.pdf">Read Paper 3 (PDF)</a>
+        <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper4/paper/graph_lie_integral_forms.pdf">Read Paper 4 (PDF)</a>
         <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras">GitHub Repository</a>
         <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Audit</a>
-        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases">Releases &amp; arXiv Tarballs</a>
+        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases">Releases (v1.3.0) &amp; arXiv Tarballs</a>
       </div>
     </header>
 
@@ -363,7 +364,7 @@
       Because Mainkar (2015) proved that $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ if and only if $G_1 \cong G_2$, every Lie-theoretic or cohomological invariant of $\mathfrak{n}_G$ is secretly an exact graph invariant of $G$.
     </p>
     <p>
-      In three companion papers (all machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib), we work out the complete operator theory (Paper&nbsp;1), degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2), and deformation geometry, rigidity, exact integrability, and modular anomalies (Paper&nbsp;3) of $\mathfrak{n}_G$. The punchline fits on one line:
+      In four companion papers (all machine-checked from scratch in zero-dependency Lean&nbsp;4.36.0 without Mathlib), we work out the complete operator theory (Paper&nbsp;1), degree-$2$ Leibniz/Lie cohomology (Paper&nbsp;2), deformation geometry, rigidity, exact integrability, and modular anomalies (Paper&nbsp;3), and integral $\mathbb{Z}$-forms, flattening Smith Normal Form rigidity, and equal-power tensor restriction (Paper&nbsp;4) of $\mathfrak{n}_G$. The punchline fits on one line:
     </p>
 
     <div class="callout">
@@ -402,7 +403,7 @@
     <div class="explorer" id="explorer">
       <div class="explorer-head">
         <span class="explorer-title">Live Invariant Calculator for $\mathfrak{n}_G$</span>
-        <span style="font-size: 0.8rem; color: var(--muted);">Exact closed-form theorems from Papers 1, 2 &amp; 3</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">Exact closed-form theorems from Papers 1–4</span>
       </div>
       <div class="preset-bar" id="preset-bar"></div>
       <div class="explorer-body">
@@ -547,25 +548,62 @@
       In Paper&nbsp;3, graph complementation reveals a universal self-duality: $(V, \preceq_{\overline{G}}) = (V, \preceq_G)^{\mathrm{op}}$ induces $\operatorname{Der}_0(\mathfrak{n}_G) \xrightarrow{\sim} \operatorname{Der}_0(\mathfrak{n}_{\overline{G}})$ via $A \mapsto -A^\top$ and a direct Grassmannian transposition isomorphism $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_0 \xrightarrow{\sim} H^2_{\mathrm{CE}}(\mathfrak{n}_{\overline{G}}, \mathfrak{n}_{\overline{G}})_0$ over every field $k$. Thus Petersen $\mathcal{P}$ and its complement $L(K_5) = \overline{\mathcal{P}}$ share $\dim H^2_{\mathrm{CE},0} = 360$ and $H^2_{\mathrm{CE},-2} = 0$, yet sit at opposite universal extremes of weight $-1$ ($|\preceq^\cup_{\mathcal{P}}| = 2\bar{m} = 60$ with $\dim H^2_{\mathrm{CE},-1} = 960$, versus $|\preceq^\cup_{\overline{\mathcal{P}}}| = n\bar{m} = 150$ with $\dim H^2_{\mathrm{CE},-1} = 5550$). Paper&nbsp;3 also classifies graded $2$-step rigidity ($K_n, \overline{K_n}$, and the two complement pairs $K_2 \sqcup K_1 \leftrightarrow P_3$ and $2K_2 \leftrightarrow C_4$), proves exact linear integrability and constructive non-nilpotent solvable deformations for all $m \ge 1$, and uncovers explicit modular cohomology jumps in $H^2_{\mathrm{CE},-2}$ in characteristics $2$ and $3$.
     </p>
 
-    <h2>16,377 Lines of Zero-Dependency Lean 4 (60-Second CI Build)</h2>
+    <h2>Over $\mathbb{Z}$: Integral Complement Duality, Threshold Rigidity &amp; Equal-Power Antichains</h2>
     <p>
-      Instead of pulling in gigabytes of Mathlib dependencies, all three Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited declarations; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited declarations; <code>GraphDeformations</code> for Paper&nbsp;3: 6,248 lines, 39 audited declarations) are 100% self-contained on Lean core. They separate <code>CommField K</code> (arbitrary characteristic), <code>FieldNotTwo K</code> ($1 + 1 \neq 0$), <code>CharTwo K</code> ($1 + 1 = 0$), and <code>CharThree K</code> ($1 + 1 + 1 = 0$) so every characteristic-free and modular theorem is kernel-checked at exact generality. A complete side-by-side <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Definition &amp; Theorem Audit</a> documents all 105 kernel-checked declarations alongside explicit boundary and scope notes.
+      Paper&nbsp;4 passes from fields to the integers $\mathbb{Z}$, viewing the integral Dani–Mainkar lattice $\mathfrak{n}_G(\mathbb{Z}) = \mathbb{Z}^V \oplus \mathbb{Z}^E$ through its structure-constant $3$-tensor $T_G \in \mathbb{Z}^n \otimes \mathbb{Z}^n \otimes \mathbb{Z}^m$ and flattening Smith Normal Forms (SNFs). Every $\mathfrak{n}_G(\mathbb{Z})$ has universally trivial flattening SNFs $(1^{n_{\ge 1}}, 1^{n_{\ge 1}}, 1^m)$, and one-sided integral twists on concise tensors can never be flattening-blind (<em>No Concise Integral-Twist Blindness</em>); any flattening-blind companion must be a rational $\mathbb{Z}$-form with canceling denominators across legs.
     </p>
     <p>
-      Reproducing the entire formal verification and exact sparse Gaussian elimination cross-check (all 208 graphs on $|V| \le 6$ over $\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$) takes under two minutes locally, and runs automatically on every commit in GitHub Actions:
+      Annihilator duality $U \mapsto U^\perp$ in $\Lambda^2 \mathbb{Z}^n$ lifts graph complementation $G \leftrightarrow \overline{G}$ to a $\mathrm{GL}_n(\mathbb{Z})$-orbit-preserving bijection between saturated $\mathbb{Z}$-forms of $\mathfrak{n}_G(\mathbb{Q})$ and $\mathfrak{n}_{\overline{G}}(\mathbb{Q})$. Combining this with isolated-vertex peeling yields <strong>Universal Threshold Rigidity</strong>: for <em>every</em> threshold graph $G$ on any $n \ge 1$ vertices, every graded $2$-step nilpotent Lie lattice $L \cong_{\mathbb{Q}} \mathfrak{n}_G(\mathbb{Q})$ with $\operatorname{SNF}(F_3(T_L)) = (1^m)$ satisfies $L \cong_{\mathbb{Z}} \mathfrak{n}_G(\mathbb{Z})$—the integral counterpart of Paper&nbsp;1's parabolicity theorem (reflecting the closed parabolic orbit $\mathrm{GL}_n \cdot W_G$ and rational Iwasawa decomposition $\mathrm{GL}_n(\mathbb{Q}) = \mathrm{GL}_n(\mathbb{Z})P(\mathbb{Q})$).
+    </p>
+    <p>
+      Conversely, a single explicit integer matrix $P_d$ ($\det P_d = d^2$) generates a unified parametric family $L_G(d)$ ($d \ge 1$) for all three forbidden induced subgraphs of threshold graphs, $G \in \{2K_2, P_4, C_4\}$—including both $2K_2$ and $C_4$, which are graded $2$-step rigid over every field. Using a $3$-tensor isomorphism invariant—the <strong>invertibility radical</strong> $\mathcal{N}(\mathcal{S}) = \{R \in \mathcal{S} : \forall S \in \mathcal{S},\, \det(S+R)\neq 0 \iff \det(S)\neq 0\}$—we prove that $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ forms an <em>infinite flattening-SNF-trivial antichain</em> under unconstrained $3$-tensor restriction $\le_{\mathbb{Z}}$ across <strong>every</strong> equal tensor power $N \ge 1$:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Graph $G$</th>
+          <th>$\dim_{\mathbb{F}_p} \mathcal{N}(\mathfrak{n}_G^{\otimes N})$</th>
+          <th>$\dim_{\mathbb{F}_p} \mathcal{N}(L_G(p)^{\otimes N})$</th>
+          <th>Invertible Slices ($\mathfrak{n}_G^{\otimes N}$ vs. $L_G(p)^{\otimes N}$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>$2K_2$</strong></td><td>$0$</td><td>$2^N - 1$</td><td>$(p-1)^{2^N}$ vs. $(p-1)p^{2^N - 1}$</td>
+        </tr>
+        <tr>
+          <td><strong>$P_4$</strong></td><td>$3^N - 2^N$</td><td>$3^N - 1$</td><td>$(p-1)^{2^N} p^{3^N - 2^N}$ vs. $(p-1)p^{3^N - 1}$</td>
+        </tr>
+        <tr>
+          <td><strong>$C_4$</strong></td><td>$0$ (simple ideal in $M_{2^N}$)</td><td>$\ge 4^N - 3^N$</td><td>Separated $\forall N \ge 1$ via $\mathcal{N}$</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      This completes the $|V| \le 4$ classification ($\mathfrak{n}_G(\mathbb{Z})$ is flattening-SNF rigid iff $G$ is threshold), lifts to $H \sqcup 2K_2$ for all $N \ge 1$ whenever $\mathfrak{n}_H(\mathbb{F}_p)$ has an invertible slice (e.g., any $H$ admitting a perfect matching), extends to an explicit all-prime $N=1$ antichain $L_{C_5}(d)$ on the $5$-cycle ($(p-1)(3p+1) < 5p(p-1)$ rank-$2$ slices $\forall p \ge 2$), and is verified exhaustively across all $208$ graphs on $|V| \le 6$ ($31/31$ threshold with $\delta \ge 1$ rigid; $124/124$ non-threshold with $\delta \ge 1$ separated mod&nbsp;$2$ with exact trivial SNFs).
+    </p>
+
+    <h2>20,323 Lines of Zero-Dependency Lean 4 (145 Audited Declarations)</h2>
+    <p>
+      Instead of pulling in gigabytes of Mathlib dependencies, all four Lean&nbsp;4.36.0 libraries (<code>GraphLie</code> for Paper&nbsp;1: 4,085 lines, 35 audited declarations; <code>GraphLeibniz</code> for Paper&nbsp;2: 6,044 lines, 31 audited declarations; <code>GraphDeformations</code> for Paper&nbsp;3: 6,248 lines, 39 audited declarations; <code>GraphIntegralForms</code> for Paper&nbsp;4: 3,946 lines, 40 audited declarations) are 100% self-contained on Lean core. Every commit in GitHub Actions runs a fresh build, a clean-room kernel replay via <code>lake env leanchecker --fresh</code>, and a strict 3-axiom allowlist auditor permitting only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> (zero <code>sorryAx</code>, zero <code>Lean.ofReduceBool</code>, zero custom axioms). See the <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Lean-to-LaTeX Audit</a> (Papers 1–3) and Table&nbsp;1 of <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper4/paper/graph_lie_integral_forms.pdf">Paper&nbsp;4</a> for exact formalization scope.
+    </p>
+    <p>
+      Reproducing all four formal verifications and zero-dependency Python&nbsp;3 cross-checks (all 208 graphs on $|V| \le 6$ across finite fields and exact integer Smith Normal Forms) locally takes just a few minutes:
     </p>
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
 
-# Lean 4.36.0 clean build &amp; #print axioms audit (105 audited declarations, ~60s total)
-(cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLie/Verify.lean)
-(cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
-(cd paper3/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env lean GraphDeformations/Verify.lean)
+# Lean 4.36.0 clean build, leanchecker --fresh replay &amp; axiom audit (145 declarations)
+(cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphLie &amp;&amp; lake env lean GraphLie/Verify.lean)
+(cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphLeibniz &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
+(cd paper3/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphDeformations &amp;&amp; lake env lean GraphDeformations/Verify.lean)
+(cd paper4/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphIntegralForms &amp;&amp; lake env lean GraphIntegralForms/Verify.lean)
 
-# Exact sparse Gaussian elimination cross-checks (zero external Python deps)
+# Exact sparse linear algebra &amp; SNF cross-checks (zero external Python deps)
 python3 paper1/scripts/verify_dimensions.py
 python3 paper2/scripts/verify_cohomology.py
-python3 paper3/scripts/verify_deformations.py</code></pre>
+python3 paper3/scripts/verify_deformations.py
+python3 paper4/scripts/verify_integral_forms.py</code></pre>
 
     <footer>
       <strong>Julien Menet</strong> &middot; Independent researcher, Singapore &middot;
@@ -702,8 +740,9 @@ python3 paper3/scripts/verify_deformations.py</code></pre>
       const bider = upperSizes.reduce((a, b) => a + b * b, 0) + n * n * m;
       const isAntichain = (vle === n);
       const isConnected = (totalComp === 1 && n >= 1);
+      const nGe1 = n - iso;
 
-      return { n, m, dim, dimZ, t, i3, cGe2, vle, disjVle, sym, zl20, h0rel, coupled, homS2, h20, h2m1, der, bider, isAntichain, isThreshold: totalOrder, isConnected, iso };
+      return { n, m, nGe1, dim, dimZ, t, i3, cGe2, vle, disjVle, sym, zl20, h0rel, coupled, homS2, h20, h2m1, der, bider, isAntichain, isThreshold: totalOrder, isConnected, iso };
     }
 
     function toggleComplement() {
@@ -806,6 +845,7 @@ python3 paper3/scripts/verify_deformations.py</code></pre>
         ["dim H²_{CE,0}", inv.h20],
         ["Disj. |≼∪_G|", inv.disjVle],
         ["dim H²_{CE,−1}", inv.h2m1],
+        ["Flattening SNFs (ℤ)", `(1^${inv.nGe1}, 1^${inv.nGe1}, 1^${inv.m})`],
       ];
       const grid = document.getElementById("metrics-grid");
       grid.innerHTML = items.map(([l, v]) =>
@@ -816,7 +856,10 @@ python3 paper3/scripts/verify_deformations.py</code></pre>
       if (inv.t === 0) badges.push(["Triangle-free ⇒ C(n_G) = 0", false]);
       else badges.push([`${inv.t} triangle${inv.t>1?"s":""} ⇒ ${inv.coupled} coupled cocycles`, true]);
       if (inv.isAntichain) badges.push(["Antichain ⇒ H²_{CE,−2} = 0 (all char)", false]);
-      if (inv.isThreshold) badges.push(["Threshold ⇒ Der₀ parabolic", false]);
+      if (inv.isThreshold) badges.push(["Threshold ⇒ Der₀ parabolic & ℤ-SNF rigid (Thm 3.6)", false]);
+      else if (inv.n === 4) badges.push(["Non-threshold (|V|=4) ⇒ infinite all-N ℤ-antichain (Cor 4.3)", true]);
+      else if (inv.n <= 6 && inv.iso === 0) badges.push(["Non-threshold (|V|≤6, δ≥1) ⇒ mod-2 flattening-blind ℤ-form", true]);
+      else badges.push(["Non-threshold ⇒ non-closed GL_n orbit (Conj 5.1)", true]);
       if (inv.isConnected && inv.iso === 0) badges.push(["Connected ⇒ all Hom(S²,n_G) standard", false]);
       else if (inv.iso === 0 && inv.n >= 2) badges.push(["Disconnected ⇒ non-standard κ_{λ,C}", true]);
 
