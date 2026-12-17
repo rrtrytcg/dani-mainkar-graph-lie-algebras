@@ -2,6 +2,7 @@
 
 *Julien Menet (December 2026)*
 
+- **Compiled PDF:** [`paper/graph_lie_integral_forms.pdf`](paper/graph_lie_integral_forms.pdf) (17 pages)
 - **LaTeX Source:** [`paper/graph_lie_integral_forms.tex`](paper/graph_lie_integral_forms.tex)
 - **Python Cross-Check:** [`scripts/verify_integral_forms.py`](scripts/verify_integral_forms.py) — zero external dependencies (runs in < 3s)
 - **Lean 4.36.0 Verification:** [`lean/GraphIntegralForms/`](lean/GraphIntegralForms/) — **40 audited zero-dependency declarations** (`0` `sorry`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`)
