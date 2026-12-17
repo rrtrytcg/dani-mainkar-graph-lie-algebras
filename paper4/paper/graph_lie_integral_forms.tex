@@ -59,8 +59,11 @@ First, for arbitrary order-$r$ concise tensors, we prove two general rigidity pr
 
 Second, we establish that every integral Dani--Mainkar graph Lie lattice $\ngG(\ZZ)$ has universally trivial flattening SNFs $(1^{n_{\ge 1}}, 1^{n_{\ge 1}}, 1^m)$, and we lift graph complement duality to $\ZZ$: annihilator duality $U \mapsto U^\perp$ in $\Lambda^2 \ZZ^n$ gives a $\GL_n(\ZZ)$-orbit-preserving bijection between saturated $\ZZ$-forms of $\ngG(\QQ)$ and those of $\mathfrak{n}_{\overline{G}}(\QQ)$. As an immediate consequence, we prove that \emph{every threshold graph} $G$ (on any number of vertices $n \ge 1$) is flattening-SNF rigid: every integral $2$-step nilpotent Lie lattice $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ satisfies $L \cong_{\ZZ} \ngG(\ZZ)$.
 
-Third, using a single explicit integer matrix $P_d$ ($\det P_d = d^2$), we construct a unified parametric family $L_G(d)$ ($d \ge 1$) for all three forbidden induced subgraphs of threshold graphs, $G \in \{2K_2, P_4, C_4\}$---including both $2K_2$ and $C_4$, which are graded $2$-step rigid over every field. Each $L_G(d)$ is $\QQ$-isomorphic to $\ngG(\QQ)$, has trivial flattening SNFs $(1^4, 1^4, 1^m)$, and has exact bad-reduction locus $\{p \text{ prime} : p \mid d\}$. Introducing an elementary $3$-tensor isomorphism invariant---the \emph{invertibility radical} $\mathcal{N}(\mathcal{S})$ of the mode-$3$ slice space---we prove that for each $G \in \{2K_2, P_4, C_4\}$, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ forms an infinite flattening-SNF-trivial antichain under unconstrained $3$-tensor restriction $\le_{\ZZ}$ across \emph{every} equal tensor power $N \ge 1$. This yields a complete classification on $|V| \le 4$: $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $G$ is a threshold graph. We further lift the equal-power antichain to $H \sqcup 2K_2$ whenever $\mathfrak{n}_H(\FF_p)$ admits an invertible slice, exhibit an explicit family $L_{C_5}(d)$, and computationally verify the threshold dichotomy across all $208$ non-isomorphic graphs on $|V| \le 6$ ($124/124$ non-threshold graphs with $\delta \ge 1$ separated).
+Third, using a single explicit integer matrix $P_d$ ($\det P_d = d^2$), we construct a unified parametric family $L_G(d)$ ($d \ge 1$) for all three forbidden induced subgraphs of threshold graphs, $G \in \{2K_2, P_4, C_4\}$---including both $2K_2$ and $C_4$, which are graded $2$-step rigid over every field. Each $L_G(d)$ is $\QQ$-isomorphic to $\ngG(\QQ)$, has trivial flattening SNFs $(1^4, 1^4, 1^m)$, and has exact bad-reduction locus $\{p \text{ prime} : p \mid d\}$. Introducing an elementary $3$-tensor isomorphism invariant---the \emph{invertibility radical} $\mathcal{N}(\mathcal{S})$ of the mode-$3$ slice space---we prove that for each $G \in \{2K_2, P_4, C_4\}$, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ forms an infinite flattening-SNF-trivial antichain under unconstrained $3$-tensor restriction $\le_{\ZZ}$ across \emph{every} equal tensor power $N \ge 1$. This yields a complete classification on $|V| \le 4$: $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $G$ is a threshold graph. We further lift the equal-power antichain to $H \sqcup 2K_2$ whenever $\mathfrak{n}_H(\FF_p)$ admits an invertible slice, exhibit an explicit family $L_{C_5}(d)$, and computationally verify the threshold dichotomy across all $208$ non-isomorphic graphs on $|V| \le 6$ ($124/124$ non-threshold graphs with $\delta \ge 1$ separated). All core theorems are formally machine-checked in zero-dependency Lean~4.36.0 ($40$ audited declarations replayed via \texttt{leanchecker --fresh}, using only standard foundational axioms) and cross-checked in exact integer arithmetic.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Graph Lie algebras, Dani--Mainkar Lie algebras, integral Lie lattices, Smith Normal Form, tensor restriction, threshold graphs, complement duality, invertibility radical, Lean~4 formalization.\\
+\noindent\textbf{MSC 2020:} 17B30, 17B70, 05C25, 15A69, 11E57, 68V20.
 
 \tableofcontents
 
@@ -599,6 +602,47 @@ For every finite simple graph $G$, the Dani--Mainkar graph Lie lattice $\ngG(\ZZ
   \item \textbf{Unequal-power asymptotic restriction ($N \to M$).} While equal-power restriction ($N \to N$) fails bidirectionally by Lemma~\ref{lem:concise-rigidity} and Theorem~\ref{thm:minimal-antichains}, unequal-power asymptotic restriction over $\FF_p$ is strictly one-sided. Note that on $W \boxtimes \mathbf{I}_{2,2,1}$, the factor $\mathbf{I}_{2,2,1}$ inflates mode-$1$ and mode-$2$ slices by $2^N$, so raw Tao slice rank does not directly improve upon the trivial mode-$3$ bound $2^N$; instead, Strassen's multiplicative support functionals $F^\theta$~\cite{Strassen88,CVZ18} at $\theta = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ yield $F^\theta(W \boxtimes \mathbf{I}_{2,2,1}) = 3 < 2^{5/3} = F^\theta(\GHZ_2 \boxtimes \mathbf{I}_{2,2,1})$, obstructing $L_{2K_2}(1)^{\otimes N} \le_{\ZZ} L_{2K_2}(p)^{\otimes M}$ whenever $N/M > \frac{3\log_2 3}{5} \approx 0.9510$.
   \item \textbf{Ternary $3$-Lie lattices ($k = 3$, order-$4$ tensors).} Passing from binary $2$-step nilpotent Lie lattices ($k = 2$, order-$3$ tensors) to ternary $3$-Lie lattices ($k = 3$, order-$4$ tensors) introduces three genuinely new phenomena absent at $k = 2$: simultaneous $1|3$ and balanced $2|2$ flattening-SNF blindness across all $7$ bipartitions, genuine escape from matrix-pencil / Kronecker structure, and non-planar $3$-dimensional leg geometry.
 \end{enumerate}
+
+% =====================================================================
+\section{Formal Verification in Lean~4 and Reproducibility}
+\label{sec:lean}
+% =====================================================================
+
+All core algebraic, integral-lattice, and all-power separation theorems of Sections~\ref{sec:general}--\ref{sec:computational} have been formally machine-checked in Lean~4.36.0 inside the self-contained, zero-dependency library \texttt{GraphIntegralForms} (no Mathlib or external packages; located under \texttt{paper4/lean/} at \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras}). To verify the proofs independently of environment tampering and compiler shortcuts, continuous integration runs:
+\begin{enumerate}
+  \item \texttt{lake clean \&\& lake build} from a fresh build directory;
+  \item \texttt{lake env leanchecker --fresh GraphIntegralForms} for a clean-room kernel replay of the compiled \texttt{.olean} environment; and
+  \item \texttt{lake env lean GraphIntegralForms/Verify.lean} piped into a strict allowlist auditor verifying that all $40$ top-level declarations listed in Table~\ref{tab:lean} depend solely on Lean's three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}, and zero custom axioms.
+\end{enumerate}
+
+The exhaustive $|V| \le 6$ threshold dichotomy ($208$ non-isomorphic graphs, exact Smith Normal Forms, and mod-$2$ rank distributions) and all explicit finite-field checks are independently verified by the zero-dependency Python~3 script \texttt{paper4/scripts/verify\_integral\_forms.py} (standard library only, running in under $3$~seconds).
+
+\begin{table}[!ht]
+\centering
+\caption{Principal theorems of this paper and their formally verified Lean~4.36.0 declarations in \texttt{GraphIntegralForms} ($40$ top-level declarations audited via \texttt{\#print axioms} in \texttt{GraphIntegralForms/Verify.lean} and replayed via \texttt{leanchecker --fresh}; standard axioms only).}
+\label{tab:lean}
+\renewcommand{\arraystretch}{1.16}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Module} & \textbf{Audited Declaration(s)} \\
+\midrule
+Lem.~\ref{lem:concise-rigidity}, Thm.~\ref{thm:no-integral-twist}, Lem.~\ref{lem:radical} (General tensor rigidity \& radical) & \texttt{Basic} & \texttt{integral\_twist\_mode1\_rightInv}, \texttt{concise\_rigidity\_mode1}, \texttt{concise\_rigidity\_mode3}, \texttt{invRadicalSubspace}, \texttt{sliceSpaceEquiv\_radical\_iff}, \texttt{not\_sliceSpaceEquiv\_\allowbreak of\_radical\_zero\_vs\_nonzero} \\
+\midrule
+Ex.~\ref{ex:witness1} ($2 \times 2 \times 2$ warm-up) & \texttt{Witness1} & \texttt{witness1\_rational\_equiv}, \texttt{witness1\_snf\_trivial\_T1}, \texttt{witness1\_snf\_trivial\_T2}, \texttt{witness1\_mod2\_W} \\
+\midrule
+Prop.~\ref{prop:univ-snf}, Thm.~\ref{thm:comp-duality}, Lem.~\ref{lem:isolated-rigid}, Thm.~\ref{thm:threshold-rigid} (Graph lattices, duality \& threshold rigidity) & \texttt{GraphLattices} & \texttt{dm\_F1\_hasRightInverse}, \texttt{dm\_F2\_hasRightInverse}, \texttt{dm\_F3\_hasRightInverse}, \texttt{graphLattice\_ann\_eq\_compl}, \texttt{glzEquiv\_ann}, \texttt{glqEquiv\_ann}, \texttt{flattening\_rigid\_compl\_iff}, \texttt{exists\_glz\_last\_col\_scaled}, \texttt{flattening\_rigid\_addIsolated}, \texttt{threshold\_flattening\_rigid} \\
+\midrule
+Lem.~\ref{lem:unified-family}, Thm.~\ref{thm:minimal-antichains}, Cor.~\ref{cor:antichain-v4} (Unified $L_G(d)$ \& all-$N$ antichains for $2K_2, P_4, C_4$) & \texttt{MinimalAntichains} & \texttt{P\_d\_det}, \texttt{Q\_2K2\_det}, \texttt{Q\_P4\_det}, \texttt{Q\_C4\_det}, \texttt{bracket\_compat\_A2}, \texttt{bracket\_compat\_B2}, \texttt{bracket\_compat\_C2}, \texttt{bracket\_compat\_D2}, \texttt{L\_2K2\_snf\_trivial}, \texttt{L\_P4\_snf\_trivial}, \texttt{L\_C4\_snf\_trivial}, \texttt{Md\_quadratic}, \texttt{lowerTri\_isInv\_iff}, \texttt{twoK2\_not\_equiv\_all\_N}, \texttt{P4\_not\_equiv\_all\_N}, \texttt{gl2\_span\_M2}, \texttt{pureGL2\_invariant\_ideal\_zero} \\
+\midrule
+Thm.~\ref{thm:lift}, Sec.~\ref{sec:computational} ($H \sqcup 2K_2$ lift \& explicit $L_{C_5}(d)$) & \texttt{DirectSumLift} & \texttt{direct\_sum\_lift\_strict\_ineq}, \texttt{L\_C5\_bracket\_compat}, \texttt{L\_C5\_snf\_trivial} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+\noindent\textbf{AI Assistance Disclosure.}
+AI-assisted tools were used during the preparation of this manuscript for exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
 
 \begin{thebibliography}{9}
 

@@ -79,3 +79,35 @@ jobs:
 
       - name: Run Paper 4 integral forms & threshold dichotomy verification
         run: python3 paper4/scripts/verify_integral_forms.py
+
+  paper4-pdf:
+    name: Build Paper 4 PDF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Paper 4 LaTeX to PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper4/paper
+          root_file: graph_lie_integral_forms.tex
+          latexmk_use_lualatex: false
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Check LaTeX log for undefined references or warnings
+        working-directory: paper4/paper
+        run: |
+          if grep -E "LaTeX Warning:.*(undefined|multiply defined)|Undefined control sequence" graph_lie_integral_forms.log; then
+            echo "LaTeX reference/control-sequence error detected!"
+            exit 1
+          fi
+          grep -E "Overfull \\\\hbox|Output written on" graph_lie_integral_forms.log || true
+
+      - name: Upload Paper 4 PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper4-pdf
+          path: |
+            paper4/paper/graph_lie_integral_forms.pdf
+            paper4/paper/graph_lie_integral_forms.log
