@@ -58,7 +58,7 @@
 We study integral $\ZZ$-forms of $2$-step nilpotent Dani--Mainkar graph Lie algebras $\ngG = V \oplus E$ through the lens of integral tensor restriction ($\le_{\ZZ}$) and flattening Smith Normal Forms (SNFs).
 First, for arbitrary order-$r$ concise tensors, we prove two general rigidity principles: over any field $\kk$, equal concise flattening ranks force $T \le_{\kk} S \implies T \cong_{\kk} S$ (\emph{Concise-Dimension Rigidity}); over $\ZZ$, any one-sided integral twist $T' = (A_1 \otimes \dots \otimes A_r)(T)$ with $A_i \in M_{d_i}(\ZZ)$ that preserves the flattening determinantal divisors forces $A_i \in \GL_{d_i}(\ZZ)$ (\emph{No Concise Integral-Twist Blindness}). Thus flattening-SNF blindness can occur only among non-integral $\ZZ$-forms with canceling denominators across legs.
 
-Second, we establish that every integral Dani--Mainkar graph Lie lattice $\ngG(\ZZ)$ has universally trivial flattening SNFs $(1^{n_{\ge 1}}, 1^{n_{\ge 1}}, 1^m)$, and we lift graph complement duality to $\ZZ$: annihilator duality $U \mapsto U^\perp$ in $\Lambda^2 \ZZ^n$ gives a $\GL_n(\ZZ)$-orbit-preserving bijection between saturated $\ZZ$-forms of $\ngG(\QQ)$ and those of $\mathfrak{n}_{\overline{G}}(\QQ)$. As an immediate consequence, we prove that \emph{every threshold graph} $G$ (on any number of vertices $n \ge 1$) is flattening-SNF rigid: every integral $2$-step nilpotent Lie lattice $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ satisfies $L \cong_{\ZZ} \ngG(\ZZ)$.
+Second, we establish that every integral Dani--Mainkar graph Lie lattice $\ngG(\ZZ)$ has universally trivial flattening SNFs $(1^{n_{\ge 1}}, 1^{n_{\ge 1}}, 1^m)$, and we lift graph complement duality to $\ZZ$: annihilator duality $U \mapsto U^\perp$ in $\Lambda^2 \ZZ^n$ gives a $\GL_n(\ZZ)$-orbit-preserving bijection between saturated $\ZZ$-forms of $\ngG(\QQ)$ and those of $\mathfrak{n}_{\overline{G}}(\QQ)$. As an immediate consequence, we prove that \emph{every threshold graph} $G$ (on any number of vertices $n \ge 1$) is flattening-SNF rigid: every graded integral $2$-step nilpotent Lie lattice $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ satisfies $L \cong_{\ZZ} \ngG(\ZZ)$.
 
 Third, using a single explicit integer matrix $P_d$ ($\det P_d = d^2$), we construct a unified parametric family $L_G(d)$ ($d \ge 1$) for all three forbidden induced subgraphs of threshold graphs, $G \in \{2K_2, P_4, C_4\}$---including both $2K_2$ and $C_4$, which are graded $2$-step rigid over every field. Each $L_G(d)$ is $\QQ$-isomorphic to $\ngG(\QQ)$, has trivial flattening SNFs $(1^4, 1^4, 1^m)$, and has exact bad-reduction locus $\{p \text{ prime} : p \mid d\}$. Introducing an elementary $3$-tensor isomorphism invariant---the \emph{invertibility radical} $\mathcal{N}(\mathcal{S})$ of the mode-$3$ slice space---we prove that for each $G \in \{2K_2, P_4, C_4\}$, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ forms an infinite flattening-SNF-trivial antichain under unconstrained $3$-tensor restriction $\le_{\ZZ}$ across \emph{every} equal tensor power $N \ge 1$. This yields a complete classification on $|V| \le 4$: $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $G$ is a threshold graph. We further lift the equal-power antichain to $H \sqcup 2K_2$ whenever $\mathfrak{n}_H(\FF_p)$ admits an invertible slice, exhibit an explicit family $L_{C_5}(d)$, and computationally verify the threshold dichotomy across all $208$ non-isomorphic graphs on $|V| \le 6$ ($124/124$ non-threshold graphs with $\delta \ge 1$ separated). All core theorems are formally machine-checked in zero-dependency Lean~4.36.0 ($40$ audited declarations replayed via \texttt{leanchecker -{-}fresh}, using only standard foundational axioms) and cross-checked in exact integer arithmetic.
 \end{abstract}
@@ -262,7 +262,7 @@ Moreover, when $\SNF(F_3(T_L)) = (1^m)$, we have $[L_{\QQ}, L_{\QQ}] = Z_{\QQ}$ 
 We say that $\ngG(\ZZ)$ is \emph{mode-$3$ flattening-SNF rigid} (or simply \emph{flattening-SNF rigid}) if every graded $2$-step nilpotent Lie lattice $L$ with $L \cong_{\QQ} \ngG(\QQ)$ and $\SNF(F_3(T_L)) = (1^{|E(G)|})$ satisfies $L \cong_{\ZZ} \ngG(\ZZ)$.
 \end{definition}
 
-Note that requiring only $\SNF(F_3(T_L)) = (1^m)$ makes a rigidity theorem \emph{stronger} (it holds without even assuming $\SNF(F_1) = (1^{n_{\ge 1}})$), while our counterexamples in Section~\ref{sec:antichains} satisfy triviality on \emph{all three} flattenings $(F_1, F_2, F_3)$ simultaneously.
+Note that requiring only $\SNF(F_3(T_L)) = (1^m)$ makes a rigidity theorem \emph{stronger} (it holds without even assuming $\SNF(F_1) = (1^{n_{\ge 1}})$), while our counterexamples in Section~\ref{sec:antichains} satisfy triviality on \emph{all three} flattenings $(F_1, F_2, F_3)$ simultaneously. Moreover, any ungraded $2$-step nilpotent Lie ring $L \cong_{\QQ} \ngG(\QQ)$ whose commutator sublattice $[L, L]$ is saturated in $L$ has torsion-free abelianization $L/[L, L] \cong \ZZ^n$, so the short exact sequence $0 \to [L, L] \to L \to L/[L, L] \to 0$ splits as an abelian group ($L \cong \ZZ^n \oplus \ZZ^m$) and the graded rigidity results below extend automatically to such ungraded lattices.
 
 Equip $\Lambda^2 (\ZZ^n)^*$ and $\Lambda^2 \ZZ^n$ with the canonical unimodular pairing
 \[
@@ -294,7 +294,7 @@ Restricting to $g \in \GL_n(\ZZ)$ shows that $U_1, U_2$ lie in the same $\GL_n(\
 
 \subsection{Universal Flattening-SNF Rigidity of Threshold Graphs}
 
-Recall that a finite simple graph $G$ is a \emph{threshold graph} if it can be constructed from $K_1$ by iteratively adding an isolated vertex ($H \mapsto H \sqcup K_1$) or a dominating vertex ($H \mapsto \overline{\overline{H} \sqcup K_1}$); equivalently, $G$ contains no induced subgraph isomorphic to $2K_2, P_4$, or $C_4$~\cite{CH77}.
+Recall that a finite simple graph $G$ is a \emph{threshold graph} if it can be constructed from $K_1$ by iteratively adding an isolated vertex ($H \mapsto H \sqcup K_1$) or a dominating vertex ($H \mapsto H \vee K_1 = \overline{\overline{H} \sqcup K_1}$); equivalently, $G$ contains no induced subgraph isomorphic to $2K_2, P_4$, or $C_4$~\cite{CH77}.
 
 \begin{lemma}[Isolated-vertex preservation]
 \label{lem:isolated-rigid}
@@ -302,9 +302,9 @@ If $\mathfrak{n}_H(\ZZ)$ is flattening-SNF rigid, then $\mathfrak{n}_{H \sqcup K
 \end{lemma}
 
 \begin{proof}
-Let $G = H \sqcup K_1$ on $n$ vertices, and let $H_{\ge 1}$ be the induced subgraph of $H$ on its $r \le n - 1$ non-isolated vertices (if $r = 0$, then $m = 0$ and rigidity is trivial). Note that $H_{\ge 1}$ is obtained from $H$ by deleting isolated vertices; the same argument below with $r$ replacing $n-1$ reduces $G$ directly to $H_{\ge 1}$ once we note that rigidity of $H$ implies rigidity of $H_{\ge 1}$ (any saturated sublattice in $\Lambda^2 \ZZ^r$ embeds as a saturated sublattice in $\Lambda^2 \ZZ^{n-1}$). Better still, we prove directly by induction on $n$ that if $G$ has an isolated vertex and $H_{\ge 1}$ (which has $r \le n - 1$ vertices) is rigid, then $G$ is rigid.
+Using the standard-basis identification $(\ZZ^n)^* \cong \ZZ^n$, we identify $W_G^*$ with $W_G \subseteq \Lambda^2 \ZZ^n$. Let $G = H \sqcup K_1$ on $n$ vertices, and let $H_{\ge 1}$ be the induced subgraph of $H$ on its $r \le n - 1$ non-isolated vertices (if $r = 0$, then $m = 0$ and rigidity is trivial). We first observe that rigidity of $H$ implies rigidity of $H_{\ge 1}$: any saturated sublattice $U_0 \subseteq \Lambda^2 \ZZ^r$ in the $\GL_r(\QQ)$-orbit of $W_{H_{\ge 1}, \QQ}$ embeds as a saturated sublattice $U_0 \subseteq \Lambda^2 (\ZZ^r \oplus 0^{n-1-r}) \subseteq \Lambda^2 \ZZ^{n-1}$ in the $\GL_{n-1}(\QQ)$-orbit of $W_{H, \QQ}$. By rigidity of $H$, some $P \in \GL_{n-1}(\ZZ)$ maps $U_0$ onto $W_H = W_{H_{\ge 1}}$; since both $U_0$ and $W_{H_{\ge 1}}$ have saturated concise support $\ZZ^r \oplus 0^{n-1-r}$, $P$ preserves $\ZZ^r \oplus 0^{n-1-r}$ and therefore restricts to an element $P_0 \in \GL_r(\ZZ)$ mapping $U_0$ onto $W_{H_{\ge 1}}$.
 
-Let $U \subseteq \Lambda^2 \ZZ^n$ be a saturated sublattice with $U_{\QQ} = (\Lambda^2 g)(W_{G, \QQ})$ for some $g \in \GL_n(\QQ)$. Let $S = \supp(U_{\QQ}) \subseteq \QQ^n$ be the concise support of $U_{\QQ}$ (the image of the mode-$1$ flattening of $U_{\QQ}$). Since $W_{G, \QQ} = W_{H_{\ge 1}, \QQ} \subseteq \Lambda^2 (\QQ^r \oplus 0^{n-r})$ has concise support $\QQ^r \oplus 0^{n-r}$, we have $S = g(\QQ^r \oplus 0^{n-r})$ and $\dim_{\QQ} S = r$.
+Now let $U \subseteq \Lambda^2 \ZZ^n$ be a saturated sublattice with $U_{\QQ} = (\Lambda^2 g)(W_{G, \QQ})$ for some $g \in \GL_n(\QQ)$. Let $S = \supp(U_{\QQ}) \subseteq \QQ^n$ be the concise support of $U_{\QQ}$ (the image of the mode-$1$ flattening of $U_{\QQ}$). Since $W_{G, \QQ} = W_{H_{\ge 1}, \QQ} \subseteq \Lambda^2 (\QQ^r \oplus 0^{n-r})$ has concise support $\QQ^r \oplus 0^{n-r}$, we have $S = g(\QQ^r \oplus 0^{n-r})$ and $\dim_{\QQ} S = r$.
 
 The intersection $S_{\ZZ} := S \cap \ZZ^n$ is a saturated rank-$r$ sublattice of $\ZZ^n$, hence a direct summand of $\ZZ^n$. Choose $P \in \GL_n(\ZZ)$ mapping $S_{\ZZ}$ onto $\ZZ^r \oplus 0^{n-r}$, and set $U' := (\Lambda^2 P)(U) \subseteq \Lambda^2 \ZZ^n$. Then $U' \subseteq \Lambda^2 (\ZZ^r \oplus 0^{n-r}) = \Lambda^2 \ZZ^r$. Since $\Lambda^2 \ZZ^r$ is a direct summand of $\Lambda^2 \ZZ^n$, $U'$ is saturated inside $\Lambda^2 \ZZ^r$. Moreover, $h := Pg \in \GL_n(\QQ)$ maps $\QQ^r \oplus 0^{n-r}$ onto itself, so its restriction $h_0 := h|_{\QQ^r}$ lies in $\GL_r(\QQ)$ and satisfies $(\Lambda^2 h_0)(W_{H_{\ge 1}, \QQ}) = U'_{\QQ}$.
 
@@ -324,7 +324,7 @@ Theorem~\ref{thm:threshold-rigid} simultaneously recovers the rigidity of all co
 
 \begin{remark}[Parabolic stabilizers and closed orbits]
 \label{rem:parabolic}
-Theorem~\ref{thm:threshold-rigid} has a transparent geometric explanation linking directly back to~\cite{Menet1}. In~\cite[Theorem~1.2]{Menet1}, we proved that $G$ is a threshold graph if and only if $\Der_0(\ngG)$ is a parabolic subalgebra of $\mathfrak{gl}(V_k)$. Since $\Der_0(\ngG)$ is the Lie algebra of the stabilizer $\mathrm{Stab}_{\GL_n}(W_G)$ in the Grassmannian $\Gr(m, \Lambda^2 V)$, the homogeneous space $\GL_n \cdot W_G \subseteq \Gr(m, \Lambda^2 V)$ is closed (projective) precisely when $G$ is threshold. Conversely, for any non-threshold graph $G$, the orbit $\GL_n \cdot W_G$ is non-closed, allowing $1$-parameter rational degenerations $g(p) \in \GL_n(\ZZ[1/p])$ whose saturations reduce modulo $p$ to boundary points outside the orbit of $W_G$. We make this completely explicit in the next section.
+Theorem~\ref{thm:threshold-rigid} has a transparent geometric explanation linking directly back to~\cite{Menet1}. In~\cite[Theorem~1.2]{Menet1}, we proved that $G$ is a threshold graph if and only if $\Der_0(\ngG)$ is a parabolic subalgebra of $\mathfrak{gl}(V_k)$. Over $\mathbb{C}$ (or any field of characteristic~$0$), $\Der_0(\ngG)$ is the Lie algebra of the stabilizer $\mathrm{Stab}_{\GL_n}(W_G)$ in the Grassmannian $\Gr(m, \Lambda^2 V)$, so the homogeneous space $\GL_n \cdot W_G \subseteq \Gr(m, \Lambda^2 V)$ is closed (projective) precisely when $G$ is threshold. Conversely, for any non-threshold graph $G$, the orbit $\GL_n \cdot W_G$ is non-closed, allowing $1$-parameter rational degenerations $g(p) \in \GL_n(\ZZ[1/p])$ whose saturations reduce modulo $p$ to boundary points outside the orbit of $W_G$. We make this completely explicit in the next section.
 \end{remark}
 
 % =====================================================================
@@ -503,7 +503,7 @@ Now observe that $\spn_{\FF_p}(\GL_2(\FF_p)) = M_2(\FF_p)$ over \emph{every} fie
 every matrix on the right having determinant $\pm 1$. Hence $\spn_{\FF_p}(\GL_2(\FF_p)^{\otimes N}) = M_2(\FF_p)^{\otimes N} = M_{2^N}(\FF_p)$. Since $\mathcal{N}$ is an $\FF_p$-subspace closed under left and right multiplication by $\GL_2(\FF_p)^{\otimes N}$, bilinearity implies that $\mathcal{N}$ is a \emph{two-sided ideal} of the simple algebra $M_{2^N}(\FF_p)$. Because $I_{2^N} \in \mathcal{G}$ (all partial transposes of $I_{2^N}$ equal $I_{2^N}$) while $I_{2^N} - I_{2^N} = 0 \notin \mathcal{G}$, we have $I_{2^N} \notin \mathcal{N}$, so $\mathcal{N} \neq M_{2^N}(\FF_p)$. Therefore $\mathcal{N}(\mathcal{S}_{C_4}^{\otimes N}) = \{0\}$.
 \end{proof}
 
-\begin{corollary}[Infinite equal-power antichains and complete $|V| \le 4$ classification]
+\begin{corollary}[Infinite equal-power antichains and $|V| \le 4$ classification]
 \label{cor:antichain-v4}
 \begin{enumerate}
   \item For each $G \in \{2K_2, P_4, C_4\}$ and any integers $d_1, d_2 \ge 1$ with distinct prime-factor sets ($\rad(d_1) \neq \rad(d_2)$), the tensors $T_{L_G(d_1)}^{\otimes N}$ and $T_{L_G(d_2)}^{\otimes N}$ are \emph{incomparable} under unconstrained $3$-tensor restriction $\le_{\ZZ}$ for every $N \ge 1$. In particular, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ is an infinite flattening-SNF-trivial antichain inside $\ngG(\QQ)$ at every equal tensor power $N \ge 1$.
@@ -518,7 +518,7 @@ every matrix on the right having determinant $\pm 1$. Hence $\spn_{\FF_p}(\GL_2(
 \end{proof}
 
 \begin{remark}[Integral complement duality on $L_{2K_2}(d)$ and $L_{C_4}(d)$]
-Computing the annihilator $(W_{L_{2K_2}(d)}^*)^\perp \subseteq \Lambda^2 \ZZ^4$ explicitly gives the basis $\{e_{14}, e_{23}, e_{24}, e_{12} - e_{34} - d e_{13}\}$, whose Pfaffian quadratic form is $-x(x - dy) + zw$---matching the Pfaffian $x(x + dy) - zw$ of $L_{C_4}(d)$ (and at $N = 1$, giving invertible-slice counts $p^3(p-1)$ versus $p(p-1)(p^2-1)$ for $\mathfrak{n}_{C_4}(\FF_p)$).
+Computing the annihilator $(W_{L_{2K_2}(d)}^*)^\perp \subseteq \Lambda^2 \ZZ^4$ explicitly gives the basis $\{e_{14}, e_{23}, e_{24}, e_{12} - e_{34} - d e_{13}\}$, whose Pfaffian quadratic form is $-x(x - dy) + zw$---matching, up to overall sign under $(y, z) \mapsto (-y, -z)$, the Pfaffian $x(x + dy) + zw$ of $L_{C_4}(d)$ (and at $N = 1$, giving invertible-slice counts $p^3(p-1)$ versus $p(p-1)(p^2-1)$ for $\mathfrak{n}_{C_4}(\FF_p)$).
 \end{remark}
 
 \subsection{Direct-Sum Lift to \texorpdfstring{$H \sqcup 2K_2$}{H + 2K2}}
@@ -566,7 +566,7 @@ The smallest non-threshold graph containing neither $2K_2$ nor $C_4$ as an induc
   S_4 = E_{45}^{\mathrm{alt}}, \quad
   S_5 = E_{15}^{\mathrm{alt}}.
 \]
-Direct computation shows $(P_d^{(5)})^\top S_i P_d^{(5)}$ spans the edges of $C_5$ with center change-of-basis matrix of determinant $-d^5$, and all three flattenings have trivial SNF $(1^5, 1^5, 1^5)$ for every $d \ge 1$. Because $n = 5$ is odd, every skew-symmetric slice has rank in $\{0, 2, 4\}$; the exact mode-$3$ slice rank distribution over $\FF_p$ strictly separates $L_{C_5}(p)$ from $\mathfrak{n}_{C_5}(\FF_p)$ (e.g., for $p = 2$: $\{0{:}1, 2{:}10, 4{:}21\}$ vs.\ $\{0{:}1, 2{:}7, 4{:}24\}$; for $p = 3$: $\{0{:}1, 2{:}30, 4{:}212\}$ vs.\ $\{0{:}1, 2{:}20, 4{:}222\}$).
+Direct computation shows $(P_d^{(5)})^\top S_i P_d^{(5)}$ spans the edges of $C_5$ with center change-of-basis matrix of determinant $-d^5$, and all three flattenings have trivial SNF $(1^5, 1^5, 1^5)$ for every $d \ge 1$. Because $n = 5$ is odd, every skew-symmetric slice has rank in $\{0, 2, 4\}$; the exact mode-$3$ slice rank distribution over $\FF_p$ strictly separates $L_{C_5}(p)$ from $\mathfrak{n}_{C_5}(\FF_p)$ (e.g., for $p = 2$: $\{0{:}1, 2{:}7, 4{:}24\}$ vs.\ $\{0{:}1, 2{:}10, 4{:}21\}$; for $p = 3$: $\{0{:}1, 2{:}20, 4{:}222\}$ vs.\ $\{0{:}1, 2{:}30, 4{:}212\}$).
 
 \subsection{Exhaustive Verification Across All \texorpdfstring{$208$}{208} Graphs on \texorpdfstring{$|V| \le 6$}{|V| <= 6}}
 
@@ -601,7 +601,7 @@ For every finite simple graph $G$, the Dani--Mainkar graph Lie lattice $\ngG(\ZZ
 
 \begin{enumerate}
   \item \textbf{Proving Conjecture~\ref{conj:threshold} in full generality.} By Remark~\ref{rem:parabolic}, the parabolicity characterization of~\cite{Menet1} already implies that $\GL_n \cdot W_G$ is non-closed in $\Gr(m, \Lambda^2 V)$ for every non-threshold graph $G$. Turning a rational $1$-parameter boundary degeneration into a \emph{concise} boundary point over $\FF_p$ (preserving $\SNF(F_1) = (1^{n_{\ge 1}})$) is the sole remaining step.
-  \item \textbf{Unequal-power asymptotic restriction ($N \to M$).} While equal-power restriction ($N \to N$) fails bidirectionally by Lemma~\ref{lem:concise-rigidity} and Theorem~\ref{thm:minimal-antichains}, unequal-power asymptotic restriction over $\FF_p$ is strictly one-sided. Note that on $W \boxtimes \mathbf{I}_{2,2,1}$, the factor $\mathbf{I}_{2,2,1}$ inflates mode-$1$ and mode-$2$ slices by $2^N$, so raw Tao slice rank does not directly improve upon the trivial mode-$3$ bound $2^N$; instead, Strassen's multiplicative support functionals $F^\theta$~\cite{Strassen88,CVZ18} at $\theta = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ yield $F^\theta(W \boxtimes \mathbf{I}_{2,2,1}) = 3 < 2^{5/3} = F^\theta(\GHZ_2 \boxtimes \mathbf{I}_{2,2,1})$, obstructing $L_{2K_2}(1)^{\otimes N} \le_{\ZZ} L_{2K_2}(p)^{\otimes M}$ whenever $N/M > \frac{3\log_2 3}{5} \approx 0.9510$.
+  \item \textbf{Unequal-power asymptotic restriction ($N \to M$).} While equal-power restriction ($N \to N$) fails bidirectionally by Lemma~\ref{lem:concise-rigidity} and Theorem~\ref{thm:minimal-antichains}, unequal-power asymptotic restriction over $\FF_p$ is strictly one-sided. Note that on $W \boxtimes \mathbf{I}_{2,2,1}$, the factor $\mathbf{I}_{2,2,1}$ inflates mode-$1$ and mode-$2$ slices by $2^N$, so raw Tao slice rank does not directly improve upon the trivial mode-$3$ bound $2^N$; instead, Strassen's upper support functionals $\zeta^\theta$~\cite{Strassen91} (defined over every field within the asymptotic-spectrum framework of~\cite{Strassen88}; see also~\cite{CVZ18}) at $\theta = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ yield $\zeta^\theta(W \boxtimes \mathbf{I}_{2,2,1}) = 3 < 2^{5/3} = \zeta^\theta(\GHZ_2 \boxtimes \mathbf{I}_{2,2,1})$, obstructing $L_{2K_2}(1)^{\otimes N} \le_{\ZZ} L_{2K_2}(p)^{\otimes M}$ whenever $N/M > \frac{3\log_2 3}{5} \approx 0.9510$.
   \item \textbf{Ternary $3$-Lie lattices ($k = 3$, order-$4$ tensors).} Passing from binary $2$-step nilpotent Lie lattices ($k = 2$, order-$3$ tensors) to ternary $3$-Lie lattices ($k = 3$, order-$4$ tensors) introduces three genuinely new phenomena absent at $k = 2$: simultaneous $1|3$ and balanced $2|2$ flattening-SNF blindness across all $7$ bipartitions, genuine escape from matrix-pencil / Kronecker structure, and non-planar $3$-dimensional leg geometry.
 \end{enumerate}
 
@@ -617,7 +617,8 @@ All core algebraic, integral-lattice, and all-power separation theorems of Secti
   \item \texttt{lake env lean GraphIntegralForms/Verify.lean} piped into a strict allowlist auditor verifying that all $40$ top-level declarations listed in Table~\ref{tab:lean} depend solely on Lean's three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}, and zero custom axioms.
 \end{enumerate}
 
-The exhaustive $|V| \le 6$ threshold dichotomy ($208$ non-isomorphic graphs, exact Smith Normal Forms, and mod-$2$ rank distributions) and all explicit finite-field checks are independently verified by the zero-dependency Python~3 script \texttt{paper4/scripts/verify\_integral\_forms.py} (standard library only, running in under $3$~seconds).
+\paragraph{Exact Scope of Formalization.}
+In \texttt{Basic}, we formalize the order-$3$ and unimodular-flattening right-inverse specializations (\texttt{integral\_twist\_mode1\_rightInv}, \texttt{concise\_rigidity\_mode1}, \texttt{concise\_rigidity\_mode3}) consumed by Sections~\ref{sec:threshold}--\ref{sec:antichains}, while arbitrary order $r$ and general determinantal divisors $\Delta_i$ are proved directly in Section~\ref{sec:general}. Likewise, for $C_4$ in Theorem~\ref{thm:minimal-antichains}(3), \texttt{MinimalAntichains} formalizes the non-trivial vanishing half (\texttt{gl2\_span\_M2} and \texttt{pureGL2\_invariant\_ideal\_zero}, yielding $\mathcal{N}(\mathcal{S}_{C_4}^{\otimes N}) = \{0\}$ over every field $k$), whereas the elementary block-lower-triangular Hamming-weight bound $\dim_{\FF_p} \mathcal{N}(\mathcal{S}_{L_{C_4}(p)}^{\otimes N}) \ge 4^N - 3^N$ is proved directly in Section~\ref{sec:antichains} and verified computationally. The exhaustive $|V| \le 6$ threshold dichotomy ($208$ non-isomorphic graphs, exact Smith Normal Forms, and mod-$2$ rank distributions) and all explicit finite-field checks are independently verified by the zero-dependency Python~3 script \texttt{paper4/scripts/verify\_integral\_forms.py} (standard library only, running in under $3$~seconds).
 
 \begin{table}[!ht]
 \centering
@@ -688,6 +689,11 @@ J.~Menet,
 V.~Strassen,
 \emph{The asymptotic spectrum of tensors},
 J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Strassen91}
+V.~Strassen,
+\emph{Degeneration and complexity of bilinear maps: some asymptotic spectra},
+J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
 
 \end{thebibliography}
 
