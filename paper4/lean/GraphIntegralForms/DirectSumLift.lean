@@ -92,7 +92,7 @@ private theorem L_C5_compat_0 (d : Int) :
   | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
     simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_five, P_d5,
       G_C5_0, G_C5_1, L_C5_0, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
-      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg]
     try omega
   | _ + 5, _ | _, _ + 5 => omega
 
@@ -108,9 +108,9 @@ private theorem L_C5_compat_1 (d : Int) :
   | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
     simp only [intMatMul, intMatTrans, intMatScale, intSum_five, P_d5,
       G_C5_0, L_C5_1, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
-      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul]
     try omega
-    try (rw [Int.mul_add]; simp only [Int.mul_neg, Int.neg_mul]; omega)
+    try (rw [Int.mul_add]; simp only [Int.mul_neg]; omega)
     try (rw [Int.add_mul]; simp only [Int.mul_neg, Int.neg_mul]; omega)
   | _ + 5, _ | _, _ + 5 => omega
 
@@ -126,7 +126,7 @@ private theorem L_C5_compat_2 (d : Int) :
   | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
     simp only [intMatMul, intMatTrans, intMatScale, intSum_five, P_d5,
       G_C5_2, L_C5_2, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
-      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg]
     try omega
   | _ + 5, _ | _, _ + 5 => omega
 
@@ -141,8 +141,8 @@ private theorem L_C5_compat_3 (d : Int) :
   | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
   | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
     simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_five, P_d5,
-      G_C5_3, G_C5_4, L_C5_3, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
-      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+      G_C5_3, G_C5_4, L_C5_3, Int.zero_mul, Int.mul_zero, Int.mul_one,
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_neg]
     try omega
   | _ + 5, _ | _, _ + 5 => omega
 
@@ -158,7 +158,7 @@ private theorem L_C5_compat_4 (d : Int) :
   | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
     simp only [intMatMul, intMatTrans, intMatScale, intSum_five, P_d5,
       G_C5_3, L_C5_4, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
-      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
+      Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul]
     try omega
   | _ + 5, _ | _, _ + 5 => omega
 
