@@ -104,14 +104,14 @@ theorem Q_2K2_det (d : Int) : det2Int (Q_2K2 d) = -(d * (d * d)) := by
   simp only [det2Int, Q_2K2, Int.mul_zero, Int.zero_sub]
 
 theorem Q_P4_det (d : Int) : det3Int (Q_P4 d) = d * (d * (d * d)) := by
-  simp only [det3Int, Q_P4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.mul_neg, Int.neg_neg]
+  simp only [det3Int, Q_P4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.add_zero,
+    Int.neg_zero, Int.zero_sub, Int.mul_neg, Int.neg_neg]
   rw [Int.mul_assoc]
 
 theorem Q_C4_det (d : Int) : det4Int (Q_C4 d) = d * (d * (d * (d * d))) := by
-  simp only [det4Int, Q_C4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.neg_mul, Int.mul_neg, Int.neg_neg]
-  congr 1; rw [Int.mul_assoc]
+  simp only [det4Int, Q_C4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.add_zero,
+    Int.neg_zero, Int.zero_sub, Int.neg_mul, Int.mul_neg, Int.neg_neg]
+  rw [Int.mul_assoc]
 
 macro "simp_int4" : tactic =>
   `(tactic| (
