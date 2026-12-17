@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these papers, Lean 4 formalizations, or verification scripts, please cite the relevant manuscript(s) below."
-title: "Dani–Mainkar Graph Lie Algebras: Operator Theory, Cohomology, Deformations, and Lean 4 Formalizations"
+title: "Dani–Mainkar Graph Lie Algebras: Operator Theory, Cohomology, Deformations, Integral Forms, and Lean 4 Formalizations"
 type: software
 authors:
   - family-names: Menet
@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 license: MIT
-version: "1.1.0"
-date-released: "2026-12-15"
+version: "1.2.0"
+date-released: "2026-12-17"
 keywords:
   - "Dani-Mainkar graph Lie algebras"
   - "2-step nilpotent Lie algebras"
@@ -24,6 +24,9 @@ keywords:
   - "biderivations"
   - "Leger-Luks tower"
   - "threshold graphs"
+  - "integral Lie lattices"
+  - "Smith normal form"
+  - "tensor restriction"
   - "Lean 4"
 references:
   - type: article
@@ -50,3 +53,11 @@ references:
     year: 2026
     month: 12
     url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper3"
+  - type: article
+    title: "Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani–Mainkar Graph Lie Lattices"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2026
+    month: 12
+    url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper4"

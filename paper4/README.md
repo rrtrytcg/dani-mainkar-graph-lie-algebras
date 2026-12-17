@@ -2,7 +2,7 @@
 
 *Julien Menet (December 2026)*
 
-- **Compiled PDF:** [`paper/graph_lie_integral_forms.pdf`](paper/graph_lie_integral_forms.pdf) (17 pages)
+- **Compiled PDF:** [`paper/graph_lie_integral_forms.pdf`](paper/graph_lie_integral_forms.pdf) (18 pages)
 - **LaTeX Source:** [`paper/graph_lie_integral_forms.tex`](paper/graph_lie_integral_forms.tex)
 - **Python Cross-Check:** [`scripts/verify_integral_forms.py`](scripts/verify_integral_forms.py) — zero external dependencies (runs in < 3s)
 - **Lean 4.36.0 Verification:** [`lean/GraphIntegralForms/`](lean/GraphIntegralForms/) — **40 audited zero-dependency declarations** (`0` `sorry`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`)
@@ -11,7 +11,7 @@
 ## Summary of Main Results
 
 - **General Tensor Rigidity & Structural Pruning (Arbitrary Order $r$):**
-  - **Concise-Dimension Rigidity:** Over any field $\mathbb{k}$, matching concise flattening ranks on all $r$ legs forces $T \le_{\mathbb{k}} S \implies T \cong_{\mathbb{k}} S$.
+  - **Concise-Dimension Rigidity:** Over any field $k$, matching concise flattening ranks on all $r$ legs forces $T \le_k S \implies T \cong_k S$.
   - **No Concise Integral-Twist Blindness:** For concise integral tensors, any one-sided integral twist $T' = (A_1 \otimes \dots \otimes A_r)(T)$ ($A_i \in M_{d_i}(\mathbb{Z})$) preserving the flattening determinantal divisors $\Delta_i$ forces $A_i \in \mathrm{GL}_{d_i}(\mathbb{Z})$ ($T' \cong_{\mathbb{Z}} T$). Flattening-blind witnesses live strictly in rational $\mathbb{Z}$-forms with canceling denominators across legs.
   - **Invertibility Radical $\mathcal{N}(\mathcal{S})$:** The subspace $\{R \in \mathcal{S} : \forall S \in \mathcal{S},\; \det(S+R)\neq 0 \iff \det(S)\neq 0\}$ has dimension invariant under full unconstrained $3$-tensor isomorphism over any field.
 
@@ -31,7 +31,7 @@
 
 - **Five-Vertex Family & Exhaustive $|V| \le 6$ Verification:**
   - Explicit family $L_{C_5}(d)$ for the $5$-cycle $C_5$, with closed-form rank-$2$ counts $(p-1)(3p+1) < 5p(p-1)$ separating $L_{C_5}(p)$ from $\mathfrak{n}_{C_5}(\mathbb{F}_p)$ for every prime $p \ge 2$ (yielding an infinite $N = 1$ antichain for all squarefree $d \ge 1$).
-  - Exhaustive check across all $208$ graphs on $|V| \le 6$: all $31$ threshold graphs ($\delta \ge 1$) are rigid, and all $124/124$ non-threshold graphs ($\delta \ge 1$) admit primal concise, flattening-SNF-trivial $\mathbb{Z}$-forms strictly separated mod $2$.
+  - Exhaustive check across all $208$ graphs on $|V| \le 6$: all $31$ threshold graphs ($\delta \ge 1$) are rigid, and all $124/124$ non-threshold graphs ($\delta \ge 1$) admit concise, flattening-SNF-trivial $\mathbb{Z}$-forms strictly separated mod $2$ (at $N = 1$).
 
 ## Verify Locally
 
