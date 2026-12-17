@@ -31,7 +31,7 @@
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\FF}{\mathbb{F}}
-\newcommand{\kk}{\mathbb{k}}
+\newcommand{\kk}{k}
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\rk}{\operatorname{rk}}
 \newcommand{\SNF}{\mathrm{SNF}}
@@ -60,7 +60,7 @@ First, for arbitrary order-$r$ concise tensors, we prove two general rigidity pr
 
 Second, we establish that every integral Dani--Mainkar graph Lie lattice $\ngG(\ZZ)$ has universally trivial flattening SNFs $(1^{n_{\ge 1}}, 1^{n_{\ge 1}}, 1^m)$, and we lift graph complement duality to $\ZZ$: annihilator duality $U \mapsto U^\perp$ in $\Lambda^2 \ZZ^n$ gives a $\GL_n(\ZZ)$-orbit-preserving bijection between saturated $\ZZ$-forms of $\ngG(\QQ)$ and those of $\mathfrak{n}_{\overline{G}}(\QQ)$. As an immediate consequence, we prove that \emph{every threshold graph} $G$ (on any number of vertices $n \ge 1$) is flattening-SNF rigid: every integral $2$-step nilpotent Lie lattice $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ satisfies $L \cong_{\ZZ} \ngG(\ZZ)$.
 
-Third, using a single explicit integer matrix $P_d$ ($\det P_d = d^2$), we construct a unified parametric family $L_G(d)$ ($d \ge 1$) for all three forbidden induced subgraphs of threshold graphs, $G \in \{2K_2, P_4, C_4\}$---including both $2K_2$ and $C_4$, which are graded $2$-step rigid over every field. Each $L_G(d)$ is $\QQ$-isomorphic to $\ngG(\QQ)$, has trivial flattening SNFs $(1^4, 1^4, 1^m)$, and has exact bad-reduction locus $\{p \text{ prime} : p \mid d\}$. Introducing an elementary $3$-tensor isomorphism invariant---the \emph{invertibility radical} $\mathcal{N}(\mathcal{S})$ of the mode-$3$ slice space---we prove that for each $G \in \{2K_2, P_4, C_4\}$, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ forms an infinite flattening-SNF-trivial antichain under unconstrained $3$-tensor restriction $\le_{\ZZ}$ across \emph{every} equal tensor power $N \ge 1$. This yields a complete classification on $|V| \le 4$: $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $G$ is a threshold graph. We further lift the equal-power antichain to $H \sqcup 2K_2$ whenever $\mathfrak{n}_H(\FF_p)$ admits an invertible slice, exhibit an explicit family $L_{C_5}(d)$, and computationally verify the threshold dichotomy across all $208$ non-isomorphic graphs on $|V| \le 6$ ($124/124$ non-threshold graphs with $\delta \ge 1$ separated). All core theorems are formally machine-checked in zero-dependency Lean~4.36.0 ($40$ audited declarations replayed via \texttt{leanchecker --fresh}, using only standard foundational axioms) and cross-checked in exact integer arithmetic.
+Third, using a single explicit integer matrix $P_d$ ($\det P_d = d^2$), we construct a unified parametric family $L_G(d)$ ($d \ge 1$) for all three forbidden induced subgraphs of threshold graphs, $G \in \{2K_2, P_4, C_4\}$---including both $2K_2$ and $C_4$, which are graded $2$-step rigid over every field. Each $L_G(d)$ is $\QQ$-isomorphic to $\ngG(\QQ)$, has trivial flattening SNFs $(1^4, 1^4, 1^m)$, and has exact bad-reduction locus $\{p \text{ prime} : p \mid d\}$. Introducing an elementary $3$-tensor isomorphism invariant---the \emph{invertibility radical} $\mathcal{N}(\mathcal{S})$ of the mode-$3$ slice space---we prove that for each $G \in \{2K_2, P_4, C_4\}$, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ forms an infinite flattening-SNF-trivial antichain under unconstrained $3$-tensor restriction $\le_{\ZZ}$ across \emph{every} equal tensor power $N \ge 1$. This yields a complete classification on $|V| \le 4$: $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $G$ is a threshold graph. We further lift the equal-power antichain to $H \sqcup 2K_2$ whenever $\mathfrak{n}_H(\FF_p)$ admits an invertible slice, exhibit an explicit family $L_{C_5}(d)$, and computationally verify the threshold dichotomy across all $208$ non-isomorphic graphs on $|V| \le 6$ ($124/124$ non-threshold graphs with $\delta \ge 1$ separated). All core theorems are formally machine-checked in zero-dependency Lean~4.36.0 ($40$ audited declarations replayed via \texttt{leanchecker -{-}fresh}, using only standard foundational axioms) and cross-checked in exact integer arithmetic.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Graph Lie algebras, Dani--Mainkar Lie algebras, integral Lie lattices, Smith Normal Form, tensor restriction, threshold graphs, complement duality, invertibility radical, Lean~4 formalization.\\
@@ -249,11 +249,11 @@ By Mainkar's isomorphism theorem~\cite{Mainkar15}, two Dani--Mainkar graph Lie a
 \subsection{Saturated Sublattices and Integral Complement Duality}
 
 Let $L = \ZZ^n \oplus \ZZ^m$ be a graded $2$-step nilpotent Lie lattice with bracket $\beta_L : \Lambda^2 \ZZ^n \to \ZZ^m$. Writing $B_L$ for the $m \times \binom{n}{2}$ matrix of $\beta_L$ in the standard basis $\{e_i \wedge e_j : 1 \le i < j \le n\}$, the columns of $F_3(T_L)$ consist of $0$ (diagonal entries) and $\pm$ each column of $B_L$. Consequently, $F_3(T_L)$ and $B_L$ have the exact same $\ZZ$-column span, so:
-\[
+\begin{align*}
   \SNF(F_3(T_L)) = (1^m)
-  \iff \beta_L : \Lambda^2 \ZZ^n \to \ZZ^m \text{ is surjective}
-  \iff W_L^* := \operatorname{im}(\beta_L^*) \subseteq \Lambda^2 (\ZZ^n)^* \text{ is saturated of rank } m.
-\]
+  &\iff \beta_L : \Lambda^2 \ZZ^n \to \ZZ^m \text{ is surjective} \\
+  &\iff W_L^* := \operatorname{im}(\beta_L^*) \subseteq \Lambda^2 (\ZZ^n)^* \text{ is saturated of rank } m.
+\end{align*}
 (Recall that a sublattice $U \subseteq \Lambda$ of a free abelian group $\Lambda$ is \emph{saturated} if $\Lambda / U$ is torsion-free, equivalently $U = (U \otimes_{\ZZ} \QQ) \cap \Lambda$.)
 
 Moreover, when $\SNF(F_3(T_L)) = (1^m)$, we have $[L_{\QQ}, L_{\QQ}] = Z_{\QQ}$ (and $[L, L] = Z$), so any Lie algebra isomorphism $\phi : L_{\QQ} \xrightarrow{\sim} L'_{\QQ}$ (graded or ungraded) automatically preserves the commutator ideal and induces $(P, Q) \in \GL_n(\QQ) \times \GL_m(\QQ)$ with $(\Lambda^2 P^*)(W_{L'}^* \otimes \QQ) = W_L^* \otimes \QQ$. Similarly, $L \cong_{\ZZ} L'$ as Lie rings if and only if there exists $P \in \GL_n(\ZZ)$ with $(\Lambda^2 P^*)(W_{L'}^*) = W_L^*$ (since any $\ZZ$-isomorphism $W_{L'}^* \xrightarrow{\sim} W_L^*$ dualizes to an element of $\GL_m(\ZZ)$).
@@ -276,11 +276,11 @@ under which the dual basis $\{e_i^* \wedge e_j^* : i < j\}$ pairs Kronecker-delt
 \begin{theorem}[Integral Complement Duality]
 \label{thm:comp-duality}
 For every finite simple graph $G$ on $n$ vertices ($m = |E(G)|$, $\bar{m} = \binom{n}{2} - m$), the annihilator map $U \mapsto U^\perp$ induces a bijection
-\[
-  \Bigl\{ \text{saturated } U \subseteq \Lambda^2 (\ZZ^n)^* : U_{\QQ} \in \GL_n(\QQ) \cdot W_{G,\QQ}^* \Bigr\}
-  \;\xrightarrow{\;\sim\;}\;
+\begin{align*}
+  &\Bigl\{ \text{saturated } U \subseteq \Lambda^2 (\ZZ^n)^* : U_{\QQ} \in \GL_n(\QQ) \cdot W_{G,\QQ}^* \Bigr\} \\
+  &\qquad \xrightarrow{\;\sim\;}\;
   \Bigl\{ \text{saturated } K \subseteq \Lambda^2 \ZZ^n : K_{\QQ} \in \GL_n(\QQ) \cdot W_{\overline{G},\QQ} \Bigr\}
-\]
+\end{align*}
 that preserves $\GL_n(\ZZ)$-orbits (via $P \leftrightarrow (P^\top)^{-1}$). In particular, $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $\mathfrak{n}_{\overline{G}}(\ZZ)$ is flattening-SNF rigid.
 \end{theorem}
 
@@ -328,13 +328,13 @@ Theorem~\ref{thm:threshold-rigid} has a transparent geometric explanation linkin
 \end{remark}
 
 % =====================================================================
-\section{Infinite Equal-Power Antichains for $\{2K_2, P_4, C_4\}$ and Direct-Sum Lifts}
+\section{Infinite Equal-Power Antichains for \texorpdfstring{$\{2K_2, P_4, C_4\}$}{\{2K2, P4, C4\}} and Direct-Sum Lifts}
 \label{sec:antichains}
 % =====================================================================
 
 We now show that every forbidden induced subgraph of threshold graphs---namely $2K_2$, $P_4$, and $C_4$---sits at the opposite extreme: each admits an explicit infinite family of flattening-SNF-trivial $\ZZ$-forms that are pairwise incomparable under unconstrained $3$-tensor restriction $\le_{\ZZ}$ on \emph{every} equal tensor power $N \ge 1$.
 
-\subsection{The Unified Parametric Family $L_G(d)$}
+\subsection{The Unified Parametric Family \texorpdfstring{$L_G(d)$}{LG(d)}}
 
 Order the four vertices $\{1, 2, 3, 4\}$ so that our three graphs have edge sets
 \begin{align*}
@@ -410,7 +410,7 @@ Summing the first two gives $P_d^\top A_2 P_d = d A_1 + d B_1$, and combining $d
 which satisfies $M_d^2 = d M_d$ identically over $\ZZ$. Modulo any prime $p \mid d$, $M_d$ has exactly two nonzero entries ($+1$ at $(2,3)$ and $-1$ at $(4,1)$) in disjoint rows and columns, so $M_d^2 \equiv 0 \pmod p$ and $\rk_{\FF_p}(M_d) = 2$; its Jordan form over $\FF_p$ is $J_2(0) \oplus J_2(0) = I_2 \otimes N_2$, whence $x A_2 + y B_2(d) \equiv A_2(x I_4 + y M_d) \pmod p$ is equivalent to $W \boxtimes \mathbf{I}_{2,2,1}$.
 \end{proof}
 
-\subsection{Equal-Power Radical Separation for All $N \ge 1$}
+\subsection{Equal-Power Radical Separation for All \texorpdfstring{$N \ge 1$}{N >= 1}}
 
 \begin{theorem}[Equal-Power Invertibility-Radical Separation for $\{2K_2, P_4, C_4\}$]
 \label{thm:minimal-antichains}
@@ -506,7 +506,7 @@ every matrix on the right having determinant $\pm 1$. Hence $\spn_{\FF_p}(\GL_2(
 \begin{corollary}[Infinite equal-power antichains and complete $|V| \le 4$ classification]
 \label{cor:antichain-v4}
 \begin{enumerate}
-  \item For each $G \in \{2K_2, P_4, C_4\}$ and any two integers $d_1, d_2 \ge 1$ with distinct prime-factor sets ($\rad(d_1) \neq \rad(d_2)$), the tensors $T_{L_G(d_1)}^{\otimes N}$ and $T_{L_G(d_2)}^{\otimes N}$ are \emph{incomparable} under unconstrained $3$-tensor restriction $\le_{\ZZ}$ for every $N \ge 1$. In particular, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ is an infinite flattening-SNF-trivial antichain inside $\ngG(\QQ)$ at every equal tensor power $N \ge 1$.
+  \item For each $G \in \{2K_2, P_4, C_4\}$ and any integers $d_1, d_2 \ge 1$ with distinct prime-factor sets ($\rad(d_1) \neq \rad(d_2)$), the tensors $T_{L_G(d_1)}^{\otimes N}$ and $T_{L_G(d_2)}^{\otimes N}$ are \emph{incomparable} under unconstrained $3$-tensor restriction $\le_{\ZZ}$ for every $N \ge 1$. In particular, $\{L_G(d) : d \ge 1 \text{ squarefree}\}$ is an infinite flattening-SNF-trivial antichain inside $\ngG(\QQ)$ at every equal tensor power $N \ge 1$.
   \item For every finite simple graph $G$ on $|V| \le 4$ vertices, $\ngG(\ZZ)$ is flattening-SNF rigid if and only if $G$ is a threshold graph.
 \end{enumerate}
 \end{corollary}
@@ -521,7 +521,7 @@ every matrix on the right having determinant $\pm 1$. Hence $\spn_{\FF_p}(\GL_2(
 Computing the annihilator $(W_{L_{2K_2}(d)}^*)^\perp \subseteq \Lambda^2 \ZZ^4$ explicitly gives the basis $\{e_{14}, e_{23}, e_{24}, e_{12} - e_{34} - d e_{13}\}$, whose Pfaffian quadratic form is $-x(x - dy) + zw$---matching the Pfaffian $x(x + dy) - zw$ of $L_{C_4}(d)$ (and at $N = 1$, giving invertible-slice counts $p^3(p-1)$ versus $p(p-1)(p^2-1)$ for $\mathfrak{n}_{C_4}(\FF_p)$).
 \end{remark}
 
-\subsection{Direct-Sum Lift to $H \sqcup 2K_2$}
+\subsection{Direct-Sum Lift to \texorpdfstring{$H \sqcup 2K_2$}{H + 2K2}}
 
 To extend the equal-power antichain to arbitrarily large graphs, we lift $L_{2K_2}(d)$ via direct sums $\mathfrak{n}_H(\ZZ) \oplus L_{2K_2}(d)$ inside $\mathfrak{n}_{H \sqcup 2K_2}(\QQ)$. Note that if $H$ has no perfect matching (e.g., $H = P_3$), every slice of $\mathfrak{n}_H$ is singular and naive invertible-slice counts vanish identically. Whenever $\mathfrak{n}_H(\FF_p)$ admits at least one invertible slice, however, a uniform strict inequality separates all equal powers $N \ge 1$.
 
@@ -552,11 +552,11 @@ For $k = N$ both sides contribute $I_N > 0$. Multiplying across all $2^N$ summan
 \end{proof}
 
 % =====================================================================
-\section{Five-Vertex Witnesses, Exhaustive $|V| \le 6$ Verification, and Open Directions}
+\section{Five-Vertex Witnesses, Exhaustive \texorpdfstring{$|V| \le 6$}{|V| <= 6} Verification, and Open Directions}
 \label{sec:computational}
 % =====================================================================
 
-\subsection{An Explicit Prime-Parametrized Family for $C_5$}
+\subsection{An Explicit Prime-Parametrized Family for \texorpdfstring{$C_5$}{C5}}
 
 The smallest non-threshold graph containing neither $2K_2$ nor $C_4$ as an induced subgraph (nor any isolated or dominating vertices) is the $5$-cycle $C_5$. Ordering $C_5$ as $1 - 2 - 4 - 3 - 5 - 1$ (edges $\{1,2\}, \{3,4\}, \{2,4\}, \{1,5\}, \{3,5\}$), our matrix $P_d$ extends by $I_1$ to $P_d^{(5)} = \diag(P_d, 1) \in M_5(\ZZ)$ ($\det = d^2$), giving the explicit family $L_{C_5}(d)$ ($d \ge 1$) with mode-$3$ slices
 \[
@@ -568,14 +568,15 @@ The smallest non-threshold graph containing neither $2K_2$ nor $C_4$ as an induc
 \]
 Direct computation shows $(P_d^{(5)})^\top S_i P_d^{(5)}$ spans the edges of $C_5$ with center change-of-basis matrix of determinant $-d^5$, and all three flattenings have trivial SNF $(1^5, 1^5, 1^5)$ for every $d \ge 1$. Because $n = 5$ is odd, every skew-symmetric slice has rank in $\{0, 2, 4\}$; the exact mode-$3$ slice rank distribution over $\FF_p$ strictly separates $L_{C_5}(p)$ from $\mathfrak{n}_{C_5}(\FF_p)$ (e.g., for $p = 2$: $\{0{:}1, 2{:}10, 4{:}21\}$ vs.\ $\{0{:}1, 2{:}7, 4{:}24\}$; for $p = 3$: $\{0{:}1, 2{:}30, 4{:}212\}$ vs.\ $\{0{:}1, 2{:}20, 4{:}222\}$).
 
-\subsection{Exhaustive Verification Across All $208$ Graphs on $|V| \le 6$}
+\subsection{Exhaustive Verification Across All \texorpdfstring{$208$}{208} Graphs on \texorpdfstring{$|V| \le 6$}{|V| <= 6}}
 
 For any non-threshold graph $G$ on $n$ vertices containing an induced $H_0 \in \{2K_2, P_4, C_4\}$, relabeling the vertices of $H_0$ to $\{1, 2, 3, 4\}$ and saturating the rational lattice $(\Lambda^2 (P_2^{-1} \oplus I_{n-4}))(W_{G, \QQ}) \cap \Lambda^2 \ZZ^n$ produces a candidate $\ZZ$-form $L \cong_{\QQ} \ngG(\QQ)$ with $\SNF(F_3(T_L)) = (1^m)$ automatically. Using our zero-dependency Python~3 script \texttt{paper4/scripts/verify\_integral\_forms.py}, we exhaustively verified all $208$ non-isomorphic graphs on $|V| \le 6$ (runtime $< 3\text{s}$):
 
 \begin{center}
+\small
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
-$|V| = n$ & Total graphs & Threshold ($\delta \ge 1$) & Non-threshold ($\delta \ge 1$) & Primal SNF-trivial separated mod~$2$ \\
+$|V| = n$ & Total graphs & Threshold ($\delta \ge 1$) & Non-threshold ($\delta \ge 1$) & Separated mod~$2$ \\
 \midrule
 $1$ & $1$   & $0$  & $0$   & $0/0$ \\
 $2$ & $2$   & $1$  & $0$   & $0/0$ \\
@@ -612,7 +613,7 @@ For every finite simple graph $G$, the Dani--Mainkar graph Lie lattice $\ngG(\ZZ
 All core algebraic, integral-lattice, and all-power separation theorems of Sections~\ref{sec:general}--\ref{sec:computational} have been formally machine-checked in Lean~4.36.0 inside the self-contained, zero-dependency library \texttt{GraphIntegralForms} (no Mathlib or external packages; located under \texttt{paper4/lean/} at \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras}). To verify the proofs independently of environment tampering and compiler shortcuts, continuous integration runs:
 \begin{enumerate}
   \item \texttt{lake clean \&\& lake build} from a fresh build directory;
-  \item \texttt{lake env leanchecker --fresh GraphIntegralForms} for a clean-room kernel replay of the compiled \texttt{.olean} environment; and
+  \item \texttt{lake env leanchecker -{-}fresh GraphIntegralForms} for a clean-room kernel replay of the compiled \texttt{.olean} environment; and
   \item \texttt{lake env lean GraphIntegralForms/Verify.lean} piped into a strict allowlist auditor verifying that all $40$ top-level declarations listed in Table~\ref{tab:lean} depend solely on Lean's three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}, and zero custom axioms.
 \end{enumerate}
 
@@ -620,7 +621,7 @@ The exhaustive $|V| \le 6$ threshold dichotomy ($208$ non-isomorphic graphs, exa
 
 \begin{table}[!ht]
 \centering
-\caption{Principal theorems of this paper and their formally verified Lean~4.36.0 declarations in \texttt{GraphIntegralForms} ($40$ top-level declarations audited via \texttt{\#print axioms} in \texttt{GraphIntegralForms/Verify.lean} and replayed via \texttt{leanchecker --fresh}; standard axioms only).}
+\caption{Principal theorems of this paper and their formally verified Lean~4.36.0 declarations in \texttt{GraphIntegralForms} ($40$ top-level declarations audited via \texttt{\#print axioms} in \texttt{GraphIntegralForms/Verify.lean} and replayed via \texttt{leanchecker -{-}fresh}; standard axioms only).}
 \label{tab:lean}
 \renewcommand{\arraystretch}{1.16}
 \footnotesize
@@ -645,6 +646,7 @@ Thm.~\ref{thm:lift}, Sec.~\ref{sec:computational} ($H \sqcup 2K_2$ lift \& expli
 \noindent\textbf{AI Assistance Disclosure.}
 AI-assisted tools were used during the preparation of this manuscript for exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
 
+\clearpage
 \begin{thebibliography}{9}
 
 \bibitem{CH77}
