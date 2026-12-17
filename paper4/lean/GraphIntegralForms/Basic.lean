@@ -498,7 +498,7 @@ theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
     · have hne : i ≠ j := fun h => hi (h ▸ hj)
       simp [hi, hj, hne]
     · have heq : i = j := Fin.ext (by omega)
-      simp [hi, heq]
+      simp [hj, heq]
 
 def GLZ.ext1 {n : Nat} (P : GLZ n) : GLZ (n + 1) where
   mat := matExt1 P.mat
