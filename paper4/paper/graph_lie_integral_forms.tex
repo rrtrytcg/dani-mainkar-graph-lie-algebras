@@ -196,7 +196,7 @@ Let $\mathcal{S} \subseteq M_D(\kk)$ be a linear subspace of $D \times D$ matric
 Let $\kk$ be any field.
 \begin{enumerate}
   \item For every subspace $\mathcal{S} \subseteq M_D(\kk)$, $\mathcal{N}(\mathcal{S})$ is a $\kk$-linear subspace of $\mathcal{S}$.
-  \item Let $T, T' \in \kk^D \otimes \kk^D \otimes \kk^M$ be $3$-tensors with mode-$3$ slice spaces $\mathcal{S}(T), \mathcal{S}(T') \subseteq M_D(\kk)$. If $T \cong_{\kk} T'$ (as unconstrained $3$-tensors via $(A_1, A_2, A_3) \in \GL_D(\kk) \times \GL_D(\kk) \times \GL_M(\kk)$), then $\dim_{\kk} \mathcal{N}(\mathcal{S}(T)) = \dim_{\kk} \mathcal{N}(\mathcal{S}(T'))$ and $|\mathcal{S}(T) \cap \GL_D(\kk)| = |\mathcal{S}(T') \cap \GL_D(\kk)|$.
+  \item Let $T, T' \in \kk^D \otimes \kk^D \otimes \kk^M$ be $3$-tensors with mode-$3$ slice spaces $\mathcal{S}(T), \mathcal{S}(T') \subseteq M_D(\kk)$. If $T \cong_{\kk} T'$ (as unconstrained $3$-tensors via $(A_1, A_2, A_3) \in \GL_D(\kk) \times \GL_D(\kk) \times \GL_M(\kk)$), then $\dim_{\kk} \mathcal{N}(\mathcal{S}(T)) = \dim_{\kk} \mathcal{N}(\mathcal{S}(T'))$, and the full rank distribution $|\{S \in \mathcal{S}(T) : \rk_{\kk}(S) = r\}|$ (in particular $|\mathcal{S}(T) \cap \GL_D(\kk)|$) matches that of $\mathcal{S}(T')$ for every $0 \le r \le D$.
 \end{enumerate}
 \end{lemma}
 
@@ -211,7 +211,7 @@ so $R_1 + R_2 \in \mathcal{N}(\mathcal{S})$. For any $c \in \kk^\times$ and $R \
 \]
 so $cR \in \mathcal{N}(\mathcal{S})$.
 
-(2) If $T' = (A_1 \otimes A_2 \otimes A_3)(T)$ with $A_1, A_2 \in \GL_D(\kk)$ and $A_3 \in \GL_M(\kk)$, then invertibility of $A_3$ implies $\mathcal{S}(T') = A_1 \mathcal{S}(T) A_2^\top$. Because left multiplication by $A_1$ and right multiplication by $A_2^\top$ define a linear bijection $M_D(\kk) \to M_D(\kk)$ preserving $\GL_D(\kk)$, this map restricts to a bijection $\mathcal{S}(T) \cap \GL_D(\kk) \xrightarrow{\sim} \mathcal{S}(T') \cap \GL_D(\kk)$ and a linear isomorphism $\mathcal{N}(\mathcal{S}(T)) \xrightarrow{\sim} \mathcal{N}(\mathcal{S}(T'))$.
+(2) If $T' = (A_1 \otimes A_2 \otimes A_3)(T)$ with $A_1, A_2 \in \GL_D(\kk)$ and $A_3 \in \GL_M(\kk)$, then invertibility of $A_3$ implies $\mathcal{S}(T') = A_1 \mathcal{S}(T) A_2^\top$. Because $M \mapsto A_1 M A_2^\top$ defines a linear bijection $M_D(\kk) \to M_D(\kk)$ preserving matrix rank (and hence $\GL_D(\kk)$), it preserves the full rank distribution of $\mathcal{S}(T)$, restricts to a bijection $\mathcal{S}(T) \cap \GL_D(\kk) \xrightarrow{\sim} \mathcal{S}(T') \cap \GL_D(\kk)$, and induces a linear isomorphism $\mathcal{N}(\mathcal{S}(T)) \xrightarrow{\sim} \mathcal{N}(\mathcal{S}(T'))$.
 \end{proof}
 
 % =====================================================================
@@ -571,7 +571,7 @@ Direct computation shows $(P_d^{(5)})^\top S_i P_d^{(5)}$ spans the edges of $C_
   \item In $\mathfrak{n}_{C_5}(\FF_p)$, a nonzero slice has rank~$2$ if and only if its support is a single edge ($5(p - 1)$ slices) or two adjacent edges ($5(p - 1)^2$ slices), giving exactly $5p(p - 1)$ rank-$2$ slices.
   \item In $L_{C_5}(p) \bmod p$, the five $4 \times 4$ Pfaffians of $a(E_{12}^{\mathrm{alt}} + E_{34}^{\mathrm{alt}}) + b E_{13}^{\mathrm{alt}} + c E_{23}^{\mathrm{alt}} + u E_{45}^{\mathrm{alt}} + v E_{15}^{\mathrm{alt}}$ are $a^2, vc, au, bu + va, cu$. Their simultaneous vanishing is equivalent to $a = 0$ and $vc = bu = cu = 0$, which has $p(p - 1)$ solutions with $u \neq 0$ and $(p - 1)(2p + 1)$ nonzero solutions with $u = 0$, yielding exactly $(p - 1)(3p + 1)$ rank-$2$ slices.
 \end{itemize}
-Since $(p - 1)(3p + 1) < 5p(p - 1)$ for every prime $p \ge 2$ (e.g., for $p = 2$: $\{0{:}1, 2{:}7, 4{:}24\}$ vs.\ $\{0{:}1, 2{:}10, 4{:}21\}$; for $p = 3$: $\{0{:}1, 2{:}20, 4{:}222\}$ vs.\ $\{0{:}1, 2{:}30, 4{:}212\}$), Lemma~\ref{lem:concise-rigidity} implies that $\{L_{C_5}(d) : d \ge 1 \text{ squarefree}\}$ is an infinite flattening-SNF-trivial antichain inside $\mathfrak{n}_{C_5}(\QQ)$ under $\le_{\ZZ}$ (at $N = 1$).
+Since $(p - 1)(3p + 1) < 5p(p - 1)$ for every prime $p \ge 2$ (e.g., for $p = 2$: $\{0{:}1, 2{:}7, 4{:}24\}$ vs.\ $\{0{:}1, 2{:}10, 4{:}21\}$; for $p = 3$: $\{0{:}1, 2{:}20, 4{:}222\}$ vs.\ $\{0{:}1, 2{:}30, 4{:}212\}$), Lemmas~\ref{lem:concise-rigidity} and~\ref{lem:radical}(2) imply that $\{L_{C_5}(d) : d \ge 1 \text{ squarefree}\}$ is an infinite flattening-SNF-trivial antichain inside $\mathfrak{n}_{C_5}(\QQ)$ under $\le_{\ZZ}$ (at $N = 1$).
 
 \subsection{Exhaustive Verification Across All \texorpdfstring{$208$}{208} Graphs on \texorpdfstring{$|V| \le 6$}{|V| <= 6}}
 
@@ -599,7 +599,7 @@ Total & $208$ & $31$ & $124$ & $124/124$ \\
 \end{tabular}
 \end{center}
 
-For every one of the $124$ non-threshold graphs with $\delta(G) \ge 1$ on $|V| \le 6$, the script verifies exact integer Smith Normal Forms $\SNF(F_1) = \SNF(F_2) = (1^n)$ and $\SNF(F_3) = (1^m)$ together with a strict mismatch in the mod-$2$ mode-$3$ slice rank distribution, certifying full $3$-tensor incomparability with $\ngG(\ZZ)$ under $\le_{\ZZ}$ by Lemma~\ref{lem:concise-rigidity}. Together with Theorem~\ref{thm:threshold-rigid}, Corollary~\ref{cor:antichain-v4}, and Remark~\ref{rem:parabolic}, this strongly supports the following global characterization:
+For every one of the $124$ non-threshold graphs with $\delta(G) \ge 1$ on $|V| \le 6$, the script verifies exact integer Smith Normal Forms $\SNF(F_1) = \SNF(F_2) = (1^n)$ and $\SNF(F_3) = (1^m)$ together with a strict mismatch in the mod-$2$ mode-$3$ slice rank distribution, certifying full $3$-tensor incomparability with $\ngG(\ZZ)$ under $\le_{\ZZ}$ by Lemmas~\ref{lem:concise-rigidity} and~\ref{lem:radical}(2). Together with Theorem~\ref{thm:threshold-rigid}, Corollary~\ref{cor:antichain-v4}, and Remark~\ref{rem:parabolic}, this strongly supports the following global characterization:
 
 \begin{conjecture}[Threshold Flattening-Rigidity Conjecture]
 \label{conj:threshold}
@@ -659,15 +659,15 @@ AI-assisted tools were used during the preparation of this manuscript for explor
 \clearpage
 \begin{thebibliography}{9}
 
-\bibitem{CH77}
-V.~Chv\'atal and P.~L.~Hammer,
-\emph{Aggregation of inequalities in integer programming},
-Ann.\ Discrete Math.\ \textbf{1} (1977), 145--162.
-
 \bibitem{CVZ18}
 M.~Christandl, P.~Vrana, and J.~Zuiddam,
 \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication},
 Comput.\ Complexity \textbf{28} (2019), 57--111.
+
+\bibitem{CH77}
+V.~Chv\'atal and P.~L.~Hammer,
+\emph{Aggregation of inequalities in integer programming},
+Ann.\ Discrete Math.\ \textbf{1} (1977), 145--162.
 
 \bibitem{DM05}
 S.~G.~Dani and M.~G.~Mainkar,
