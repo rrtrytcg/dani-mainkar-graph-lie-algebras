@@ -437,31 +437,27 @@ theorem lowerTri_isInv_of_diag_ne_zero {D : Nat} {M : KMat K D D}
   have hdiagInv : IsInvMat diagM := by
     refine ⟨diagInv, ?_, ?_⟩
     · funext i j; simp only [kMatMul, diagM, diagInv, kId]
-      rw [kSum_congr (fun t => by
+      have hcongr : ∀ t : Fin D, (if i = t then M i i else 0) * (if t = j then CommField.inv (M t t) else 0) =
+          if i = t then (if i = j then (1 : K) else 0) else 0 := by
+        intro t
         by_cases ht : i = t
         · subst ht
           by_cases hj : i = j
           · subst hj; simp only [↓reduceIte, CommField.mul_inv_cancel _ (hdiag i)]
           · simp only [hj, ↓reduceIte, CommField.mul_zero]
-        · simp only [ht, ↓reduceIte, CommField.zero_mul])]
-      rw [kSum_congr (fun t => by
-        by_cases hti : t = i
-        · subst hti; simp
-        · have h' : i ≠ t := fun h => hti h.symm; simp [hti, h'])]
-      rw [kSum_ite_eq i]
+        · simp only [ht, ↓reduceIte, CommField.zero_mul]
+      rw [kSum_congr hcongr, kSum_ite_eq' i]
     · funext i j; simp only [kMatMul, diagM, diagInv, kId]
-      rw [kSum_congr (fun t => by
+      have hcongr : ∀ t : Fin D, (if i = t then CommField.inv (M i i) else 0) * (if t = j then M t t else 0) =
+          if i = t then (if i = j then (1 : K) else 0) else 0 := by
+        intro t
         by_cases ht : i = t
         · subst ht
           by_cases hj : i = j
           · subst hj; simp only [↓reduceIte, CommField.inv_mul_cancel (hdiag i)]
           · simp only [hj, ↓reduceIte, CommField.mul_zero]
-        · simp only [ht, ↓reduceIte, CommField.zero_mul])]
-      rw [kSum_congr (fun t => by
-        by_cases hti : t = i
-        · subst hti; simp
-        · have h' : i ≠ t := fun h => hti h.symm; simp [hti, h'])]
-      rw [kSum_ite_eq i]
+        · simp only [ht, ↓reduceIte, CommField.zero_mul]
+      rw [kSum_congr hcongr, kSum_ite_eq' i]
   let X : KMat K D D := fun i j => if i = j then 0 else CommField.inv (M i i) * M i j
   have hXstrict : IsStrictlyLowerTri X := by
     intro i j hij
@@ -482,24 +478,21 @@ theorem lowerTri_isInv_of_diag_ne_zero {D : Nat} {M : KMat K D D}
     | succ k ih =>
       intro i j hij
       simp only [kMatPow, kMatMul]
-      rw [kSum_congr (fun t => by
+      exact kSum_eq_zero (fun t => by
         by_cases hle : i.val ≤ t.val
         · rw [hXstrict i t hle, CommField.zero_mul]
-        · rw [ih t j (by omega), CommField.mul_zero])]
-      exact kSum_zero
+        · rw [ih t j (by omega), CommField.mul_zero])
   have hXnilp : kMatPow X D = kMatZero D D := by
     funext i j; exact hXpow D i j (by omega)
   have hfact : M = kMatMul diagM (kMatAdd (kId D) X) := by
     funext i j; simp only [kMatMul, diagM, kMatAdd, kId, X]
-    rw [kSum_congr (fun t => by
+    have hcongr : ∀ t : Fin D, (if i = t then M i i else 0) * ((if t = j then (1 : K) else 0) + (if t = j then 0 else CommField.inv (M t t) * M t j)) =
+        if i = t then M i i * ((if i = j then (1 : K) else 0) + (if i = j then 0 else CommField.inv (M i i) * M i j)) else 0 := by
+      intro t
       by_cases ht : i = t
       · subst ht; simp
-      · simp [ht, CommField.zero_mul])]
-    rw [kSum_congr (fun t => by
-      by_cases hti : t = i
-      · subst hti; simp
-      · have h' : i ≠ t := fun h => hti h.symm; simp [hti, h'])]
-    rw [kSum_ite_eq i]
+      · simp only [ht, ↓reduceIte, CommField.zero_mul]
+    rw [kSum_congr hcongr, kSum_ite_eq' i]
     by_cases hij : i = j
     · subst hij; simp only [↓reduceIte, CommField.add_zero, CommField.mul_one]
     · simp only [hij, ↓reduceIte, CommField.zero_add, ← CommField.mul_assoc,
@@ -913,10 +906,12 @@ theorem matrix_ideal_zero_of_units {D : Nat} (I : MatrixSubspace K D)
           by_cases hi : i = k
           · subst hi
             simp only [↓reduceIte, true_and]
-            rw [kSum_congr (fun s => by
+            have hcongr : ∀ s : Fin D, (if s = a0 then (1 : K) else 0) * R s t =
+                if s = a0 then R s t else 0 := fun s => by
               by_cases hs : s = a0
               · subst hs; simp only [↓reduceIte, CommField.one_mul]
-              · simp only [hs, ↓reduceIte, CommField.zero_mul])]
+              · simp only [hs, ↓reduceIte, CommField.zero_mul]
+            rw [kSum_congr hcongr]
             exact kSum_ite_eq a0 (fun s => R s t)
           · simp only [hi, false_and, ↓reduceIte, CommField.zero_mul]
             exact kSum_zero

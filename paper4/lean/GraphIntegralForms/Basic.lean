@@ -171,6 +171,9 @@ theorem intSum_comm {m n : Nat} (f : Fin m → Fin n → Int) :
     rw [ih (fun i j => f i.succ j)]
     rw [← intSum_add]
 
+theorem intSum_eq_zero {n : Nat} {f : Fin n → Int} (h : ∀ i, f i = 0) : intSum f = 0 := by
+  rw [intSum_congr h]; exact intSum_zero
+
 theorem intSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → Int) :
     intSum (fun i => if i = j then f i else 0) = f j := by
   induction n with
@@ -179,28 +182,33 @@ theorem intSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → Int) :
     cases j using Fin.cases with
     | zero =>
       simp only [intSum, ↓reduceIte]
-      have h0 : intSum (fun i : Fin n => if i.succ = (0 : Fin (n + 1)) then f i.succ else 0) = 0 := by
-        rw [intSum_congr (fun i => by simp [Fin.succ_ne_zero])]
-        exact intSum_zero
+      have h0 : intSum (fun i : Fin n => if i.succ = (0 : Fin (n + 1)) then f i.succ else 0) = 0 :=
+        intSum_eq_zero (fun i => by simp [Fin.succ_ne_zero])
       rw [h0, Int.add_zero]
     | succ j' =>
       simp only [intSum]
       have hne : (0 : Fin (n + 1)) ≠ j'.succ := (Fin.succ_ne_zero j').symm
       simp only [hne, ↓reduceIte, Int.zero_add]
-      rw [intSum_congr (fun i => by
+      have hcongr : ∀ i : Fin n,
+          (if i.succ = j'.succ then f i.succ else (0 : Int)) =
+          (if i = j' then f i.succ else 0) := by
+        intro i
         by_cases h : i = j'
         · subst h; simp
         · have h' : i.succ ≠ j'.succ := fun heq => h (Fin.succ_inj.mp heq)
-          simp [h, h'])]
+          simp [h, h']
+      rw [intSum_congr hcongr]
       exact ih j' (fun i => f i.succ)
 
 theorem intSum_ite_eq' {n : Nat} (j : Fin n) (f : Fin n → Int) :
     intSum (fun i => if j = i then f i else 0) = f j := by
-  rw [intSum_congr (fun i => by
+  have hcongr : ∀ i : Fin n, (if j = i then f i else (0 : Int)) = (if i = j then f i else 0) := by
+    intro i
     by_cases h : i = j
     · subst h; simp
     · have h' : j ≠ i := fun heq => h heq.symm
-      simp [h, h'])]
+      simp [h, h']
+  rw [intSum_congr hcongr]
   exact intSum_ite_eq j f
 
 def kSum {K : Type u} [CommField K] : {n : Nat} → (Fin n → K) → K
@@ -257,6 +265,9 @@ theorem kSum_comm {m n : Nat} (f : Fin m → Fin n → K) :
     simp only [kSum]
     rw [ih (fun i j => f i.succ j), ← kSum_add]
 
+theorem kSum_eq_zero {n : Nat} {f : Fin n → K} (h : ∀ i, f i = 0) : kSum f = 0 := by
+  rw [kSum_congr h]; exact kSum_zero
+
 theorem kSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → K) :
     kSum (fun i => if i = j then f i else 0) = f j := by
   induction n with
@@ -265,20 +276,34 @@ theorem kSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → K) :
     cases j using Fin.cases with
     | zero =>
       simp only [kSum, ↓reduceIte]
-      have h0 : kSum (fun i : Fin n => if i.succ = (0 : Fin (n + 1)) then f i.succ else (0 : K)) = 0 := by
-        rw [kSum_congr (fun i => by simp [Fin.succ_ne_zero])]
-        exact kSum_zero
+      have h0 : kSum (fun i : Fin n => if i.succ = (0 : Fin (n + 1)) then f i.succ else (0 : K)) = 0 :=
+        kSum_eq_zero (fun i => by simp [Fin.succ_ne_zero])
       rw [h0, CommField.add_zero]
     | succ j' =>
       simp only [kSum]
       have hne : (0 : Fin (n + 1)) ≠ j'.succ := (Fin.succ_ne_zero j').symm
       simp only [hne, ↓reduceIte, CommField.zero_add]
-      rw [kSum_congr (fun i => by
+      have hcongr : ∀ i : Fin n,
+          (if i.succ = j'.succ then f i.succ else (0 : K)) =
+          (if i = j' then f i.succ else 0) := by
+        intro i
         by_cases h : i = j'
         · subst h; simp
         · have h' : i.succ ≠ j'.succ := fun heq => h (Fin.succ_inj.mp heq)
-          simp [h, h'])]
+          simp [h, h']
+      rw [kSum_congr hcongr]
       exact ih j' (fun i => f i.succ)
+
+theorem kSum_ite_eq' {n : Nat} (j : Fin n) (f : Fin n → K) :
+    kSum (fun i => if j = i then f i else 0) = f j := by
+  have hcongr : ∀ i : Fin n, (if j = i then f i else (0 : K)) = (if i = j then f i else 0) := by
+    intro i
+    by_cases h : i = j
+    · subst h; simp
+    · have h' : j ≠ i := fun heq => h heq.symm
+      simp [h, h']
+  rw [kSum_congr hcongr]
+  exact kSum_ite_eq j f
 
 end KSum
 
@@ -328,19 +353,17 @@ theorem intMatMul_assoc {a b c d : Nat} (A : IntMat a b) (B : IntMat b c) (C : I
 theorem intMatMul_id_left {m n : Nat} (A : IntMat m n) : intMatMul (intId m) A = A := by
   funext i j
   simp only [intMatMul, intId]
-  rw [intSum_congr (fun t => by
-    by_cases h : i = t
-    · subst h; simp
-    · simp [h])]
+  have hcongr : ∀ t : Fin m, (if i = t then (1 : Int) else 0) * A t j = if i = t then A t j else 0 := by
+    intro t; by_cases h : i = t <;> simp [h]
+  rw [intSum_congr hcongr]
   exact intSum_ite_eq' i (fun t => A t j)
 
 theorem intMatMul_id_right {m n : Nat} (A : IntMat m n) : intMatMul A (intId n) = A := by
   funext i j
   simp only [intMatMul, intId]
-  rw [intSum_congr (fun t => by
-    by_cases h : t = j
-    · subst h; simp
-    · simp [h])]
+  have hcongr : ∀ t : Fin n, A i t * (if t = j then (1 : Int) else 0) = if t = j then A i t else 0 := by
+    intro t; by_cases h : t = j <;> simp [h]
+  rw [intSum_congr hcongr]
   exact intSum_ite_eq j (fun t => A i t)
 
 /-! ### Matrices over a Field `K` -/
@@ -388,24 +411,23 @@ theorem kMatMul_assoc {a b c d : Nat} (A : KMat K a b) (B : KMat K b c) (C : KMa
 theorem kMatMul_id_left {m n : Nat} (A : KMat K m n) : kMatMul (kId m) A = A := by
   funext i j
   simp only [kMatMul, kId]
-  rw [kSum_congr (fun t => by
+  have hcongr : ∀ t : Fin m, (if i = t then (1 : K) else 0) * A t j = if i = t then A t j else 0 := by
+    intro t
     by_cases h : i = t
-    · subst h; simp only [↓reduceIte, CommField.one_mul]
-    · simp only [h, ↓reduceIte, CommField.zero_mul])]
-  rw [kSum_congr (fun t => by
-    by_cases h : t = i
-    · subst h; simp
-    · have h' : i ≠ t := fun heq => h heq.symm
-      simp [h, h'])]
-  exact kSum_ite_eq i (fun t => A t j)
+    · simp only [h, ↓reduceIte, CommField.one_mul]
+    · simp only [h, ↓reduceIte, CommField.zero_mul]
+  rw [kSum_congr hcongr]
+  exact kSum_ite_eq' i (fun t => A t j)
 
 theorem kMatMul_id_right {m n : Nat} (A : KMat K m n) : kMatMul A (kId n) = A := by
   funext i j
   simp only [kMatMul, kId]
-  rw [kSum_congr (fun t => by
+  have hcongr : ∀ t : Fin n, A i t * (if t = j then (1 : K) else 0) = if t = j then A i t else 0 := by
+    intro t
     by_cases h : t = j
-    · subst h; simp only [↓reduceIte, CommField.mul_one]
-    · simp only [h, ↓reduceIte, CommField.mul_zero])]
+    · simp only [h, ↓reduceIte, CommField.mul_one]
+    · simp only [h, ↓reduceIte, CommField.mul_zero]
+  rw [kSum_congr hcongr]
   exact kSum_ite_eq j (fun t => A i t)
 
 theorem kMatMul_add_right {m k n : Nat} (A : KMat K m k) (B C : KMat K k n) :

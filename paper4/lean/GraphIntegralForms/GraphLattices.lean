@@ -751,20 +751,12 @@ theorem matExt1_mul {n : Nat} (A B : IntMat n n) :
       have hk : k.castSucc.val < n := k.isLt
       simp [hk]
     · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
-      rw [intSum_congr (fun k => by
-        have hk : k.castSucc.val < n := k.isLt
-        simp [hk])]
-      exact intSum_zero
+      exact intSum_eq_zero (fun k => by have hk : k.castSucc.val < n := k.isLt; simp [hk])
   · by_cases hj : j.val < n
     · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
-      rw [intSum_congr (fun k => by
-        have hk : k.castSucc.val < n := k.isLt
-        simp [hk])]
-      exact intSum_zero
+      exact intSum_eq_zero (fun k => by have hk : k.castSucc.val < n := k.isLt; simp [hk])
     · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_one]
-      rw [intSum_congr (fun k => by
-        have hk : k.castSucc.val < n := k.isLt
-        simp [hk]), intSum_zero, Int.zero_add]
+      rw [intSum_eq_zero (fun k => by have hk : k.castSucc.val < n := k.isLt; simp [hk]), Int.zero_add]
 
 theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
   funext i j
@@ -826,11 +818,8 @@ theorem matLast2_mul (n : Nat) (A B : IntMat 2 2) :
     have hne2 : i ≠ Fin.last (n + 1) := fun h => by have := congrArg Fin.val h; simp at this; omega
     simp only [matLast2, hi, ↓reduceDIte, hne1, hne2, Int.zero_mul, Int.add_zero]
     exact h0
-  · have hpref : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) = 0 := by
-      rw [intSum_congr (fun k => by
-        have hk : k.castSucc.castSucc.val < n := k.isLt
-        simp [matLast2, hi, hk])]
-      exact intSum_zero
+  · have hpref : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) = 0 :=
+      intSum_eq_zero (fun k => by have hk : k.castSucc.castSucc.val < n := k.isLt; simp [matLast2, hi, hk])
     rw [hpref, Int.zero_add]
     by_cases hj : j.val < n
     · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
@@ -921,9 +910,7 @@ theorem exists_glz_last_col_scaled :
             have hrn : ¬ (r.val < n) := by omega
             have hrne : r.val ≠ n := by omega
             simp only [matExt1, hr, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.one_mul, hrn, hrne, ↓reduceIte]
-            rw [intSum_congr (fun k => by
-              have hk : k.castSucc.val < n + 1 := k.isLt
-              simp [hk]), intSum_zero, Int.zero_add]
+            rw [intSum_eq_zero (fun k => by have hk : k.castSucc.val < n + 1 := k.isLt; simp [hk]), Int.zero_add]
         have hstep : ∀ row : Fin (n + 2),
             intSum (fun k => R.inv row k * v k) =
             intSum (fun t => (GLZ.last2 n M2_flip).inv row t * intSum (fun k => R1.ext1.inv t k * v k)) := by
@@ -942,12 +929,11 @@ theorem exists_glz_last_col_scaled :
         rw [intSum_snoc, intSum_snoc]
         have hpref : intSum (fun t : Fin n =>
             (GLZ.last2 n M2_flip).inv i.castSucc t.castSucc.castSucc *
-            intSum (fun k => R1.ext1.inv t.castSucc.castSucc k * v k)) = 0 := by
-          rw [intSum_congr (fun t => by
+            intSum (fun k => R1.ext1.inv t.castSucc.castSucc k * v k)) = 0 :=
+          intSum_eq_zero (fun t => by
             rw [hv1 t.castSucc.castSucc]
             have ht : t.castSucc.castSucc.val < n := t.isLt
-            simp [ht])]
-          exact intSum_zero
+            simp [ht])
         rw [hpref, Int.zero_add]
         rw [hv1 (Fin.last n).castSucc, hv1 (Fin.last (n + 1))]
         simp only [Fin.val_castSucc, Fin.val_last, Nat.lt_irrefl, ↓reduceDIte, ↓reduceIte,
@@ -988,8 +974,7 @@ theorem exists_glz_last_col_scaled :
           · have hrn : ¬ (r.val < n) := by omega
             have hrne : r.val ≠ n := by omega
             simp only [matExt1, hr, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.one_mul, hrn, hrne, ↓reduceIte]
-            rw [intSum_congr (fun k => by
-              have hk : k.castSucc.val < n + 1 := k.isLt; simp [hk]), intSum_zero, Int.zero_add]
+            rw [intSum_eq_zero (fun k => by have hk : k.castSucc.val < n + 1 := k.isLt; simp [hk]), Int.zero_add]
         have hstep :
             intSum (fun k => R.inv (Fin.last (n + 1)) k * v k) =
             intSum (fun t => (GLZ.last2 n M2_flip).inv (Fin.last (n + 1)) t * intSum (fun k => R1.ext1.inv t k * v k)) := by
@@ -1005,12 +990,11 @@ theorem exists_glz_last_col_scaled :
         rw [hstep, intSum_snoc, intSum_snoc]
         have hpref : intSum (fun t : Fin n =>
             (GLZ.last2 n M2_flip).inv (Fin.last (n + 1)) t.castSucc.castSucc *
-            intSum (fun k => R1.ext1.inv t.castSucc.castSucc k * v k)) = 0 := by
-          rw [intSum_congr (fun t => by
+            intSum (fun k => R1.ext1.inv t.castSucc.castSucc k * v k)) = 0 :=
+          intSum_eq_zero (fun t => by
             rw [hv1 t.castSucc.castSucc]
             have ht : t.castSucc.castSucc.val < n := t.isLt
-            simp [ht])]
-          exact intSum_zero
+            simp [ht])
         rw [hpref, Int.zero_add]
         rw [hv1 (Fin.last n).castSucc, hv1 (Fin.last (n + 1))]
         simp only [GLZ.last2, matLast2, M2_flip, Fin.val_castSucc, Fin.val_last,
@@ -1030,16 +1014,14 @@ theorem exists_glz_last_col_scaled :
       refine ⟨GLZ.id (n + 2), b, hb, ?_, ?_⟩
       · intro i
         simp only [GLZ.id, intId]
-        rw [intSum_congr (fun k => by
-          by_cases h : i.castSucc = k
-          · subst h; simp
-          · simp [h]), intSum_ite_eq' i.castSucc]
+        have hcongr : ∀ k : Fin (n + 2), (if i.castSucc = k then (1 : Int) else 0) * v k =
+            if i.castSucc = k then v k else 0 := fun k => by by_cases h : i.castSucc = k <;> simp [h]
+        rw [intSum_congr hcongr, intSum_ite_eq' i.castSucc]
         exact hvh0 i
       · simp only [GLZ.id, intId]
-        rw [intSum_congr (fun k => by
-          by_cases h : Fin.last (n + 1) = k
-          · subst h; simp
-          · simp [h]), intSum_ite_eq' (Fin.last (n + 1))]
+        have hcongr : ∀ k : Fin (n + 2), (if Fin.last (n + 1) = k then (1 : Int) else 0) * v k =
+            if Fin.last (n + 1) = k then v k else 0 := fun k => by by_cases h : Fin.last (n + 1) = k <;> simp [h]
+        rw [intSum_congr hcongr, intSum_ite_eq' (Fin.last (n + 1))]
 
 /-- Restrict an `(n+1) × (n+1)` matrix to its top-left `n × n` block. -/
 def matRestrict {n : Nat} (A : IntMat (n + 1) (n + 1)) : IntMat n n :=
@@ -1065,7 +1047,7 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
       by_cases h : P k (Fin.last n) = 0; · exact h; · exact absurd ⟨k, h⟩ hall
     have hdiag := congrFun (congrFun hQP (Fin.last n)) (Fin.last n)
     simp only [intMatMul, intMatScale, intId, ↓reduceIte, Int.mul_one] at hdiag
-    rw [intSum_congr (fun k => by rw [hv0 k, Int.mul_zero]), intSum_zero] at hdiag
+    rw [intSum_eq_zero (fun k => by rw [hv0 k, Int.mul_zero])] at hdiag
     exact hc hdiag.symm
   rcases exists_glz_last_col_scaled v hv_ne with ⟨R, g, hg, hRv_zero, hRv_last⟩
   -- Set `P' = R.inv * P` and `Q' = Q * R`. Notice `P' * Q' = c * I`, `Q' * P' = c * I`,
@@ -1082,10 +1064,9 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
             rw [← intSum_mul_left]
             apply intSum_congr; intro t
             have hinner : intSum (fun s => (c * if t = s then 1 else 0) * R.mat s j) = c * R.mat t j := by
-              rw [intSum_congr (fun s => by
-                by_cases h : t = s
-                · subst h; simp
-                · simp [h]), intSum_ite_eq' t]
+              have hcongr : ∀ s : Fin (n + 1), (c * if t = s then (1 : Int) else 0) * R.mat s j =
+                  if t = s then c * R.mat s j else 0 := fun s => by by_cases h : t = s <;> simp [h]
+              rw [intSum_congr hcongr, intSum_ite_eq' t]
             rw [hinner, ← Int.mul_assoc, Int.mul_comm (R.inv i t) c, Int.mul_assoc]
       _ = intMatScale c (intId (n + 1)) := by rw [R.inv_mul]
   have hQ'P' : intMatMul Q' P' = intMatScale c (intId (n + 1)) := by
@@ -1105,7 +1086,7 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
       have := congrArg Fin.val heq; simp at this; omega
     simp only [hne, ↓reduceIte, Int.mul_zero] at h
     rw [intSum_snoc] at h
-    rw [intSum_congr (fun k => by rw [hP'_last k, Int.mul_zero]), intSum_zero, Int.zero_add,
+    rw [intSum_eq_zero (fun k => by rw [hP'_last k, Int.mul_zero]), Int.zero_add,
         hP'_diag] at h
     rcases Int.mul_eq_zero.mp h with h0 | h0
     · exact h0
@@ -1126,8 +1107,9 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
         _ = congAct (intMatMul (intMatScale c (intId (n + 1))) R.mat) A := by rw [hPQ]
         _ = congAct (intMatScale c R.mat) A := by
               congr 1; funext i j; simp only [intMatMul, intMatScale, intId]
-              rw [intSum_congr (fun t => by
-                by_cases h : i = t; · subst h; simp; · simp [h]), intSum_ite_eq' i]
+              have hcongr : ∀ t : Fin (n + 1), (c * if i = t then (1 : Int) else 0) * R.mat t j =
+                  if i = t then c * R.mat t j else 0 := fun t => by by_cases h : i = t <;> simp [h]
+              rw [intSum_congr hcongr, intSum_ite_eq' i]
         _ = intMatScale (c * c) (congAct R.mat A) := by
               funext i j; simp only [congAct, intMatScale, intMatTrans, intMatMul]
               rw [← intSum_mul_left]
@@ -1146,11 +1128,9 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
     have hQB_last : ∀ j, congAct Q' B j (Fin.last n) = 0 := by
       intro j
       simp only [congAct, intMatMul, intMatTrans]
-      rw [intSum_congr (fun a => by
-        rw [intSum_snoc]
-        rw [intSum_congr (fun b => by rw [hQ'_last b, Int.mul_zero]), intSum_zero, Int.zero_add,
-            (hB0 a).2, Int.zero_mul, Int.mul_zero])]
-      exact intSum_zero
+      exact intSum_eq_zero (fun a => by
+        rw [intSum_snoc, intSum_eq_zero (fun b => by rw [hQ'_last b, Int.mul_zero]),
+            Int.zero_add, (hB0 a).2, Int.zero_mul, Int.mul_zero])
     intro j
     have h1 := congrFun (congrFun hQB_eq j) (Fin.last n)
     rw [hQB_last j] at h1
@@ -1190,9 +1170,8 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
         intro Y
         simp only [altPair2, B0, matRestrict]
         rw [intSum_snoc]
-        have hlast : intSum (fun j => matPad0 Y (Fin.last n) j * congAct (intMatTrans R.inv) B (Fin.last n) j) = 0 := by
-          rw [intSum_congr (fun j => by simp [matPad0])]
-          exact intSum_zero
+        have hlast : intSum (fun j => matPad0 Y (Fin.last n) j * congAct (intMatTrans R.inv) B (Fin.last n) j) = 0 :=
+          intSum_eq_zero (fun j => by simp [matPad0])
         rw [hlast, Int.add_zero]
         apply intSum_congr; intro i
         rw [intSum_snoc]
@@ -1240,7 +1219,7 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
     simp only [congAct, intMatMul, intMatTrans]
     rw [intSum_snoc]
     have hlast_a : M (Fin.last n) i * intSum (fun b => matPad0 X (Fin.last n) b * M b j) = 0 := by
-      rw [intSum_congr (fun b => by simp [matPad0]), intSum_zero, Int.mul_zero]
+      rw [intSum_eq_zero (fun b => by simp [matPad0]), Int.mul_zero]
     rw [hlast_a, Int.add_zero]
     by_cases hi : i.val < n
     · by_cases hj : j.val < n
@@ -1253,16 +1232,13 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
       · have hjeq : j = Fin.last n := Fin.ext (by omega)
         subst hjeq
         simp only [matPad0, hi, Fin.val_last, Nat.lt_irrefl, ↓reduceDIte]
-        rw [intSum_congr (fun a => by
-          rw [intSum_snoc]
-          rw [intSum_congr (fun b => by rw [hMlast b, Int.mul_zero]), intSum_zero, Int.zero_add]
-          simp [matPad0])]
-        exact intSum_zero
+        exact intSum_eq_zero (fun a => by
+          rw [intSum_snoc, intSum_eq_zero (fun b => by rw [hMlast b, Int.mul_zero]), Int.zero_add]
+          simp [matPad0])
     · have hieq : i = Fin.last n := Fin.ext (by omega)
       subst hieq
       simp only [matPad0, Fin.val_last, Nat.lt_irrefl, ↓reduceDIte]
-      rw [intSum_congr (fun a => by rw [hMlast a, Int.zero_mul])]
-      exact intSum_zero
+      exact intSum_eq_zero (fun a => by rw [hMlast a, Int.zero_mul])
   have hU0_Q : GLQEquiv U0 (graphLattice H) := by
     refine ⟨c, P0, Q0, hc, hP0Q0, hQ0P0, ?_, ?_⟩
     · intro X hX
