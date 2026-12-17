@@ -105,12 +105,12 @@ theorem Q_2K2_det (d : Int) : det2Int (Q_2K2 d) = -(d * (d * d)) := by
 
 theorem Q_P4_det (d : Int) : det3Int (Q_P4 d) = d * (d * (d * d)) := by
   simp only [det3Int, Q_P4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.add_zero, Int.neg_zero, Int.neg_neg]
+    Int.mul_neg, Int.neg_neg]
   rw [Int.mul_assoc]
 
 theorem Q_C4_det (d : Int) : det4Int (Q_C4 d) = d * (d * (d * (d * d))) := by
   simp only [det4Int, Q_C4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.add_zero, Int.neg_zero, Int.neg_neg]
+    Int.neg_mul, Int.mul_neg, Int.neg_neg]
   congr 1; rw [Int.mul_assoc]
 
 macro "simp_int4" : tactic =>
@@ -890,10 +890,16 @@ theorem gl2_span_M2 (a b : Fin 2) :
   | _ + 2, _ | _, _ + 2 => omega
 
 private theorem ite_true_of {c : Prop} [Decidable c] {α : Sort _} {a b : α} (h : c) :
-    (if c then a else b) = a := by split <;> [rfl; contradiction]
+    (if c then a else b) = a := by
+  split
+  · rfl
+  · contradiction
 
 private theorem ite_false_of {c : Prop} [Decidable c] {α : Sort _} {a b : α} (h : ¬ c) :
-    (if c then a else b) = b := by split <;> [contradiction; rfl]
+    (if c then a else b) = b := by
+  split
+  · contradiction
+  · rfl
 
 private theorem div_lt_two_of_lt {x D : Nat} (hx : x < 2 * D) : x / D < 2 := by
   have h : D * (x / D) ≤ x := Nat.mul_div_le x D

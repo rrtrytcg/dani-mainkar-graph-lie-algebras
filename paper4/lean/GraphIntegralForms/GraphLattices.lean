@@ -182,13 +182,22 @@ theorem dm_F1_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
     · simp [hii']
 
 private theorem ite_true_of {c : Prop} [Decidable c] {α : Sort _} {a b : α} (h : c) :
-    (if c then a else b) = a := by split <;> [rfl; contradiction]
+    (if c then a else b) = a := by
+  split
+  · rfl
+  · contradiction
 
 private theorem ite_false_of {c : Prop} [Decidable c] {α : Sort _} {a b : α} (h : ¬ c) :
-    (if c then a else b) = b := by split <;> [contradiction; rfl]
+    (if c then a else b) = b := by
+  split
+  · contradiction
+  · rfl
 
 private theorem dite_false_of {c : Prop} [Decidable c] {α : Sort _} {a : c → α} {b : ¬ c → α} (h : ¬ c) :
-    (if hc : c then a hc else b hc) = b h := by split <;> [contradiction; rfl]
+    (if hc : c then a hc else b hc) = b h := by
+  split
+  · contradiction
+  · rfl
 
 /-- **Proposition 3.1 (Mode 2):** By skew-symmetry, `F_2(T_G)` also has an integer right inverse. -/
 theorem dm_F2_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
