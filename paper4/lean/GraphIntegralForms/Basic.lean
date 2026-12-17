@@ -174,6 +174,28 @@ theorem intSum_comm {m n : Nat} (f : Fin m → Fin n → Int) :
 theorem intSum_eq_zero {n : Nat} {f : Fin n → Int} (h : ∀ i, f i = 0) : intSum f = 0 := by
   rw [intSum_congr h]; exact intSum_zero
 
+theorem intSum_ite_const {n : Nat} (P : Prop) [Decidable P] (f : Fin n → Int) :
+    intSum (fun i => if P then f i else 0) = if P then intSum f else 0 := by
+  by_cases h : P
+  · simp [h]
+  · simp only [h, ↓reduceIte]; exact intSum_zero
+
+theorem intSum_two (f : Fin 2 → Int) :
+    intSum f = f ⟨0, by decide⟩ + f ⟨1, by decide⟩ := by
+  simp [intSum]; rfl
+
+theorem intSum_three (f : Fin 3 → Int) :
+    intSum f = f ⟨0, by decide⟩ + (f ⟨1, by decide⟩ + f ⟨2, by decide⟩) := by
+  simp [intSum]; rfl
+
+theorem intSum_four (f : Fin 4 → Int) :
+    intSum f = f ⟨0, by decide⟩ + (f ⟨1, by decide⟩ + (f ⟨2, by decide⟩ + f ⟨3, by decide⟩)) := by
+  simp [intSum]; rfl
+
+theorem intSum_five (f : Fin 5 → Int) :
+    intSum f = f ⟨0, by decide⟩ + (f ⟨1, by decide⟩ + (f ⟨2, by decide⟩ + (f ⟨3, by decide⟩ + f ⟨4, by decide⟩))) := by
+  simp [intSum]; rfl
+
 theorem intSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → Int) :
     intSum (fun i => if i = j then f i else 0) = f j := by
   induction n with
@@ -268,6 +290,10 @@ theorem kSum_comm {m n : Nat} (f : Fin m → Fin n → K) :
 theorem kSum_eq_zero {n : Nat} {f : Fin n → K} (h : ∀ i, f i = 0) : kSum f = 0 := by
   rw [kSum_congr h]; exact kSum_zero
 
+theorem kSum_two (f : Fin 2 → K) :
+    kSum f = f ⟨0, by decide⟩ + f ⟨1, by decide⟩ := by
+  simp only [kSum, CommField.add_zero]; rfl
+
 theorem kSum_ite_eq {n : Nat} (j : Fin n) (f : Fin n → K) :
     kSum (fun i => if i = j then f i else 0) = f j := by
   induction n with
@@ -337,6 +363,31 @@ structure GLZ (n : Nat) where
   mul_inv : intMatMul mat inv = intId n
   inv_mul : intMatMul inv mat = intId n
 
+theorem intMatTrans_mul {a b c : Nat} (A : IntMat a b) (B : IntMat b c) :
+    intMatTrans (intMatMul A B) = intMatMul (intMatTrans B) (intMatTrans A) := by
+  funext i j; simp only [intMatTrans, intMatMul]
+  apply intSum_congr; intro t; exact Int.mul_comm _ _
+
+theorem intMatTrans_id (n : Nat) : intMatTrans (intId n) = intId n := by
+  funext i j; simp only [intMatTrans, intId]
+  by_cases hij : j = i
+  · subst hij; simp
+  · have hij' : i ≠ j := fun h => hij h.symm; simp [hij, hij']
+
+theorem intMatTrans_scale {m n : Nat} (c : Int) (A : IntMat m n) :
+    intMatTrans (intMatScale c A) = intMatScale c (intMatTrans A) := rfl
+
+theorem intSum_snoc {n : Nat} (f : Fin (n + 1) → Int) :
+    intSum f = intSum (fun i : Fin n => f i.castSucc) + f (Fin.last n) := by
+  induction n with
+  | zero => simp [intSum, Fin.last]
+  | succ n ih =>
+    change f 0 + intSum (fun i : Fin (n + 1) => f i.succ) =
+      (f (0 : Fin (n + 1)).castSucc + intSum (fun i : Fin n => f i.succ.castSucc)) + f (Fin.last (n + 1))
+    rw [ih (fun i : Fin (n + 1) => f i.succ)]
+    rw [← Int.add_assoc]
+    rfl
+
 theorem intMatMul_assoc {a b c d : Nat} (A : IntMat a b) (B : IntMat b c) (C : IntMat c d) :
     intMatMul (intMatMul A B) C = intMatMul A (intMatMul B C) := by
   funext i j
@@ -365,6 +416,162 @@ theorem intMatMul_id_right {m n : Nat} (A : IntMat m n) : intMatMul A (intId n) 
     intro t; by_cases h : t = j <;> simp [h]
   rw [intSum_congr hcongr]
   exact intSum_ite_eq j (fun t => A i t)
+
+def GLZ.id (n : Nat) : GLZ n where
+  mat := intId n
+  inv := intId n
+  mul_inv := intMatMul_id_left _
+  inv_mul := intMatMul_id_left _
+
+def GLZ.mul {n : Nat} (P Q : GLZ n) : GLZ n where
+  mat := intMatMul P.mat Q.mat
+  inv := intMatMul Q.inv P.inv
+  mul_inv := by
+    calc intMatMul (intMatMul P.mat Q.mat) (intMatMul Q.inv P.inv)
+        = intMatMul P.mat (intMatMul (intMatMul Q.mat Q.inv) P.inv) := by
+            rw [intMatMul_assoc, ← intMatMul_assoc Q.mat]
+      _ = intMatMul P.mat P.inv := by rw [Q.mul_inv, intMatMul_id_left]
+      _ = intId n := P.mul_inv
+  inv_mul := by
+    calc intMatMul (intMatMul Q.inv P.inv) (intMatMul P.mat Q.mat)
+        = intMatMul Q.inv (intMatMul (intMatMul P.inv P.mat) Q.mat) := by
+            rw [intMatMul_assoc, ← intMatMul_assoc P.inv]
+      _ = intMatMul Q.inv Q.mat := by rw [P.inv_mul, intMatMul_id_left]
+      _ = intId n := Q.inv_mul
+
+def GLZ.invTrans {n : Nat} (P : GLZ n) : GLZ n where
+  mat := intMatTrans P.inv
+  inv := intMatTrans P.mat
+  mul_inv := by rw [← intMatTrans_mul, P.mul_inv, intMatTrans_id]
+  inv_mul := by rw [← intMatTrans_mul, P.inv_mul, intMatTrans_id]
+
+def matExt1 {n : Nat} (M : IntMat n n) : IntMat (n + 1) (n + 1) :=
+  fun i j =>
+    if hi : i.val < n then
+      if hj : j.val < n then M ⟨i.val, hi⟩ ⟨j.val, hj⟩ else 0
+    else
+      if j.val < n then 0 else 1
+
+theorem matExt1_mul {n : Nat} (A B : IntMat n n) :
+    intMatMul (matExt1 A) (matExt1 B) = matExt1 (intMatMul A B) := by
+  funext i j
+  simp only [intMatMul]
+  rw [intSum_snoc]
+  by_cases hi : i.val < n
+  · by_cases hj : j.val < n
+    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_zero, Int.add_zero]
+      apply intSum_congr; intro k
+      have hk : k.castSucc.val < n := k.isLt
+      simp only [hk, ↓reduceDIte]
+      rfl
+    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
+      exact intSum_eq_zero (fun k => by
+        have hk : k.castSucc.val < n := k.isLt
+        simp only [hk, ↓reduceDIte, Int.mul_zero])
+  · by_cases hj : j.val < n
+    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
+      exact intSum_eq_zero (fun k => by
+        have hk : k.castSucc.val < n := k.isLt
+        simp only [hk, ↓reduceDIte, Int.zero_mul])
+    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_one]
+      rw [intSum_eq_zero (fun k => by
+        have hk : k.castSucc.val < n := k.isLt
+        simp only [hk, ↓reduceDIte, Int.zero_mul]), Int.zero_add]
+
+theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
+  funext i j
+  simp only [matExt1, intId]
+  by_cases hi : i.val < n
+  · by_cases hj : j.val < n
+    · simp only [hi, hj, ↓reduceDIte]
+      by_cases heq : i = j
+      · subst heq; simp
+      · have hne : (⟨i.val, hi⟩ : Fin n) ≠ ⟨j.val, hj⟩ := fun h => heq (Fin.ext (congrArg Fin.val h))
+        simp [heq, hne]
+    · have hne : i ≠ j := fun h => hj (h ▸ hi)
+      simp [hi, hj, hne]
+  · by_cases hj : j.val < n
+    · have hne : i ≠ j := fun h => hi (h ▸ hj)
+      simp [hi, hj, hne]
+    · have heq : i = j := Fin.ext (by omega)
+      simp [hi, hj, heq]
+
+def GLZ.ext1 {n : Nat} (P : GLZ n) : GLZ (n + 1) where
+  mat := matExt1 P.mat
+  inv := matExt1 P.inv
+  mul_inv := by rw [matExt1_mul, P.mul_inv, matExt1_id]
+  inv_mul := by rw [matExt1_mul, P.inv_mul, matExt1_id]
+
+def matLast2 (n : Nat) (M : IntMat 2 2) : IntMat (n + 2) (n + 2) :=
+  fun i j =>
+    if hi : i.val < n then
+      if i = j then 1 else 0
+    else if hj : j.val < n then
+      0
+    else
+      M ⟨i.val - n, by omega⟩ ⟨j.val - n, by omega⟩
+
+theorem matLast2_mul (n : Nat) (A B : IntMat 2 2) :
+    intMatMul (matLast2 n A) (matLast2 n B) = matLast2 n (intMatMul A B) := by
+  funext i j
+  simp only [intMatMul]
+  rw [intSum_snoc, intSum_snoc]
+  by_cases hi : i.val < n
+  · have h0 : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) =
+        if i = j then 1 else 0 := by
+      let i' : Fin n := ⟨i.val, hi⟩
+      have hterm : ∀ k : Fin n,
+          matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j =
+          if k = i' then (if i = j then 1 else 0) else 0 := by
+        intro k
+        have hk : k.castSucc.castSucc.val < n := k.isLt
+        simp only [matLast2, hi, hk, ↓reduceDIte]
+        by_cases hki : k = i'
+        · subst hki
+          have heq : i = i'.castSucc.castSucc := Fin.ext rfl
+          rw [← heq]; simp
+        · have hne : i ≠ k.castSucc.castSucc := fun h => hki (Fin.ext (congrArg Fin.val h).symm)
+          simp [hki, hne]
+      rw [intSum_congr hterm, intSum_ite_eq i']
+    have hne1 : i ≠ (Fin.last n).castSucc := fun h => by have := congrArg Fin.val h; simp at this; omega
+    have hne2 : i ≠ Fin.last (n + 1) := fun h => by have := congrArg Fin.val h; simp at this; omega
+    simp only [matLast2, hi, ↓reduceDIte, hne1, hne2, Int.zero_mul, Int.add_zero]
+    exact h0
+  · have hpref : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) = 0 :=
+      intSum_eq_zero (fun k => by
+        have hk : k.castSucc.castSucc.val < n := k.isLt
+        simp only [matLast2, hi, hk, ↓reduceDIte, Int.zero_mul])
+    rw [hpref, Int.zero_add]
+    by_cases hj : j.val < n
+    · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
+        Nat.lt_irrefl, show ¬(n + 1 < n) by omega, Int.mul_zero, Int.add_zero]
+    · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
+        Nat.lt_irrefl, show ¬(n + 1 < n) by omega, intSum_two]
+      have h0 : n - n = 0 := Nat.sub_self n
+      have h1 : n + 1 - n = 1 := by omega
+      simp only [h0, h1]
+      rfl
+
+theorem matLast2_id (n : Nat) : matLast2 n (intId 2) = intId (n + 2) := by
+  funext i j
+  simp only [matLast2, intId]
+  by_cases hi : i.val < n
+  · simp [hi]
+  · by_cases hj : j.val < n
+    · have hne : i ≠ j := fun h => hi (h ▸ hj)
+      simp [hi, hj, hne]
+    · simp only [hi, hj, ↓reduceDIte]
+      by_cases heq : i = j
+      · subst heq; simp
+      · have hne : (⟨i.val - n, by omega⟩ : Fin 2) ≠ ⟨j.val - n, by omega⟩ := by
+          intro h; apply heq; apply Fin.ext; have := congrArg Fin.val h; simp at this; omega
+        simp [heq, hne]
+
+def GLZ.last2 (n : Nat) (M : GLZ 2) : GLZ (n + 2) where
+  mat := matLast2 n M.mat
+  inv := matLast2 n M.inv
+  mul_inv := by rw [matLast2_mul, M.mul_inv, matLast2_id]
+  inv_mul := by rw [matLast2_mul, M.inv_mul, matLast2_id]
 
 /-! ### Matrices over a Field `K` -/
 

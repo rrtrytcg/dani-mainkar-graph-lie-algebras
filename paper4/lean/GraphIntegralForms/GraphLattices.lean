@@ -61,8 +61,9 @@ def addIsolated : SimpleGraph (n + 1) where
     intro u h
     split at h
     · rename_i hu
-      simp only [hu, ↓reduceDIte] at h
-      exact G.loopless ⟨u.val, hu⟩ h
+      split at h
+      · exact G.loopless ⟨u.val, hu⟩ h
+      · exact False.elim h
     · exact False.elim h
   decAdj u v := by
     dsimp only
@@ -121,6 +122,7 @@ theorem dm_F3_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
       · simp [hj]
     · simp [hi]
   rw [intSum_congr (fun i => intSum_congr (fun j => hterm i j))]
+  rw [intSum_congr (fun i => intSum_ite_const (i = ek'.1) (fun j => if j = ek'.2 then dmTensor edges ek'.1 ek'.2 k else 0))]
   rw [intSum_ite_eq ek'.1 (fun _ => intSum (fun j => if j = ek'.2 then dmTensor edges ek'.1 ek'.2 k else 0))]
   rw [intSum_ite_eq ek'.2 (fun _ => dmTensor edges ek'.1 ek'.2 k)]
   simp only [dmTensor, intId]
@@ -161,6 +163,7 @@ theorem dm_F1_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
       · simp [hk]
     · simp [hj]
   rw [intSum_congr (fun j => intSum_congr (fun k => hterm j k))]
+  rw [intSum_congr (fun j => intSum_ite_const (j = nb i') (fun k => if k = inc i' then dmTensor edges i (nb i') (inc i') * sgn i' else 0))]
   rw [intSum_ite_eq (nb i') (fun _ => intSum (fun k => if k = inc i' then dmTensor edges i (nb i') (inc i') * sgn i' else 0))]
   rw [intSum_ite_eq (inc i') (fun _ => dmTensor edges i (nb i') (inc i') * sgn i')]
   simp only [dmTensor, intId, nb, sgn]
@@ -199,9 +202,11 @@ theorem dm_F2_hasRightInverse {m : Nat} (edges : Fin m → EdgeIdx n)
     by_cases h1 : i = (edges k).val.1 ∧ j = (edges k).val.2
     · have h2 : ¬ (j = (edges k).val.1 ∧ i = (edges k).val.2) := by
         intro ⟨ha, hb⟩; rw [h1.1] at hb; rw [h1.2] at ha; omega
-      simp [h1, h2]
+      have h1' : j = (edges k).val.2 ∧ i = (edges k).val.1 := ⟨h1.2, h1.1⟩
+      simp [h1, h2, h1']
     · by_cases h2 : i = (edges k).val.2 ∧ j = (edges k).val.1
-      · simp [h1, h2]
+      · have h2' : j = (edges k).val.1 ∧ i = (edges k).val.2 := ⟨h2.2, h2.1⟩
+        simp [h1, h2, h2']
       · have h1' : ¬ (j = (edges k).val.1 ∧ i = (edges k).val.2) := fun ⟨a, b⟩ => h2 ⟨b, a⟩
         have h2' : ¬ (j = (edges k).val.2 ∧ i = (edges k).val.1) := fun ⟨a, b⟩ => h1 ⟨b, a⟩
         simp [h1, h2, h1', h2']
@@ -226,25 +231,16 @@ theorem altPair2_comm {n : Nat} (A B : IntMat n n) : altPair2 A B = altPair2 B A
 def congAct {n : Nat} (P : IntMat n n) (A : IntMat n n) : IntMat n n :=
   intMatMul (intMatTrans P) (intMatMul A P)
 
-theorem intMatTrans_mul {a b c : Nat} (A : IntMat a b) (B : IntMat b c) :
-    intMatTrans (intMatMul A B) = intMatMul (intMatTrans B) (intMatTrans A) := by
-  funext i j; simp only [intMatTrans, intMatMul]
-  apply intSum_congr; intro t; exact Int.mul_comm _ _
-
-theorem intMatTrans_id (n : Nat) : intMatTrans (intId n) = intId n := by
-  funext i j; simp only [intMatTrans, intId]
-  by_cases hij : j = i
-  · subst hij; simp
-  · have hij' : i ≠ j := fun h => hij h.symm; simp [hij, hij']
-
-theorem intMatTrans_scale {m n : Nat} (c : Int) (A : IntMat m n) :
-    intMatTrans (intMatScale c A) = intMatScale c (intMatTrans A) := rfl
-
 theorem congAct_comp {n : Nat} (P Q A : IntMat n n) :
     congAct Q (congAct P A) = congAct (intMatMul P Q) A := by
   simp only [congAct, intMatTrans_mul]
-  rw [← intMatMul_assoc (intMatTrans Q), intMatMul_assoc (intMatTrans P),
-      intMatMul_assoc A]
+  calc intMatMul (intMatTrans Q) (intMatMul (intMatMul (intMatTrans P) (intMatMul A P)) Q)
+      = intMatMul (intMatTrans Q) (intMatMul (intMatTrans P) (intMatMul (intMatMul A P) Q)) := by
+          rw [intMatMul_assoc (intMatTrans P)]
+    _ = intMatMul (intMatMul (intMatTrans Q) (intMatTrans P)) (intMatMul (intMatMul A P) Q) := by
+          rw [← intMatMul_assoc (intMatTrans Q)]
+    _ = intMatMul (intMatMul (intMatTrans Q) (intMatTrans P)) (intMatMul A (intMatMul P Q)) := by
+          rw [intMatMul_assoc A]
 
 theorem congAct_id {n : Nat} (A : IntMat n n) : congAct (intId n) A = A := by
   simp only [congAct, intMatTrans_id, intMatMul_id_left, intMatMul_id_right]
@@ -302,35 +298,6 @@ theorem altPair2_congAct {n : Nat} (P A B : IntMat n n) :
             _ = A a b * ((P a i * P b j) * B i j) := Int.mul_assoc _ _ _
             _ = A a b * (P a i * (P b j * B i j)) := by rw [Int.mul_assoc (P a i)]
             _ = A a b * (P a i * (B i j * P b j)) := by rw [Int.mul_comm (P b j) (B i j)]
-
-/-- `GLZ` identity, multiplication, and inverse-transpose. -/
-def GLZ.id (n : Nat) : GLZ n where
-  mat := intId n
-  inv := intId n
-  mul_inv := intMatMul_id_left _
-  inv_mul := intMatMul_id_left _
-
-def GLZ.mul {n : Nat} (P Q : GLZ n) : GLZ n where
-  mat := intMatMul P.mat Q.mat
-  inv := intMatMul Q.inv P.inv
-  mul_inv := by
-    calc intMatMul (intMatMul P.mat Q.mat) (intMatMul Q.inv P.inv)
-        = intMatMul P.mat (intMatMul (intMatMul Q.mat Q.inv) P.inv) := by
-            rw [intMatMul_assoc, ← intMatMul_assoc Q.mat]
-      _ = intMatMul P.mat P.inv := by rw [Q.mul_inv, intMatMul_id_left]
-      _ = intId n := P.mul_inv
-  inv_mul := by
-    calc intMatMul (intMatMul Q.inv P.inv) (intMatMul P.mat Q.mat)
-        = intMatMul Q.inv (intMatMul (intMatMul P.inv P.mat) Q.mat) := by
-            rw [intMatMul_assoc, ← intMatMul_assoc P.inv]
-      _ = intMatMul Q.inv Q.mat := by rw [P.inv_mul, intMatMul_id_left]
-      _ = intId n := Q.inv_mul
-
-def GLZ.invTrans {n : Nat} (P : GLZ n) : GLZ n where
-  mat := intMatTrans P.inv
-  inv := intMatTrans P.mat
-  mul_inv := by rw [← intMatTrans_mul, P.mul_inv, intMatTrans_id]
-  inv_mul := by rw [← intMatTrans_mul, P.inv_mul, intMatTrans_id]
 
 /-- A saturated skew-symmetric sublattice of `Λ^2 Z^n`, modeled as a predicate closed under
     double annihilation (`U = (U^⊥)^⊥`). -/
@@ -434,9 +401,11 @@ def graphLattice {n : Nat} (G : SimpleGraph n) : SatSublattice n where
             · simp [ha1, ha2]
         rw [intSum_congr (fun a => intSum_congr (fun b => hsplit a b))]
         rw [intSum_congr (fun a => intSum_add _ _), intSum_add]
-        rw [intSum_ite_eq i (fun _ => intSum (fun b => if b = j then A i j else 0)),
+        rw [intSum_congr (fun a => intSum_ite_const (a = i) (fun b => if b = j then A i j else 0)),
+            intSum_ite_eq i (fun _ => intSum (fun b => if b = j then A i j else 0)),
             intSum_ite_eq j (fun _ => A i j)]
-        rw [intSum_ite_eq j (fun _ => intSum (fun b => if b = i then - A j i else 0)),
+        rw [intSum_congr (fun a => intSum_ite_const (a = j) (fun b => if b = i then - A j i else 0)),
+            intSum_ite_eq j (fun _ => intSum (fun b => if b = i then - A j i else 0)),
             intSum_ite_eq i (fun _ => - A j i)]
         have hsk := hskew i j
         omega
@@ -463,9 +432,11 @@ theorem graphLattice_ann_eq_compl {n : Nat} (G : SimpleGraph n) :
         · intro a b; simp only [E]
           by_cases h1 : a = i ∧ b = j
           · have h2 : ¬ (b = i ∧ a = j) := fun ⟨ha, _⟩ => hij (h1.2.symm.trans ha).symm
-            simp [h1, h2]
+            have h1' : b = j ∧ a = i := ⟨h1.2, h1.1⟩
+            simp [h1, h2, h1']
           · by_cases h2 : a = j ∧ b = i
-            · simp [h1, h2]
+            · have h2' : b = i ∧ a = j := ⟨h2.2, h2.1⟩
+              simp [h1, h2, h2']
             · have h1' : ¬ (b = i ∧ a = j) := fun ⟨x, y⟩ => h2 ⟨y, x⟩
               have h2' : ¬ (b = j ∧ a = i) := fun ⟨x, y⟩ => h1 ⟨y, x⟩
               simp [h1, h2, h1', h2']
@@ -494,9 +465,11 @@ theorem graphLattice_ann_eq_compl {n : Nat} (G : SimpleGraph n) :
             · simp [ha1, ha2]
         rw [intSum_congr (fun a => intSum_congr (fun b => hsplit a b))]
         rw [intSum_congr (fun a => intSum_add _ _), intSum_add]
-        rw [intSum_ite_eq i (fun _ => intSum (fun b => if b = j then B i j else 0)),
+        rw [intSum_congr (fun a => intSum_ite_const (a = i) (fun b => if b = j then B i j else 0)),
+            intSum_ite_eq i (fun _ => intSum (fun b => if b = j then B i j else 0)),
             intSum_ite_eq j (fun _ => B i j)]
-        rw [intSum_ite_eq j (fun _ => intSum (fun b => if b = i then - B j i else 0)),
+        rw [intSum_congr (fun a => intSum_ite_const (a = j) (fun b => if b = i then - B j i else 0)),
+            intSum_ite_eq j (fun _ => intSum (fun b => if b = i then - B j i else 0)),
             intSum_ite_eq i (fun _ => - B j i)]
         have hsk := hskew i j
         omega
@@ -620,6 +593,7 @@ theorem flattening_rigid_compl_iff {n : Nat} (G : SimpleGraph n) :
 theorem flattening_rigid_K1 : IsFlatteningRigid K1 := by
   intro U _
   refine ⟨GLZ.id 1, fun A => ?_⟩
+  simp only [GLZ.id]
   rw [congAct_id]
   constructor
   · intro hA
@@ -634,27 +608,84 @@ theorem flattening_rigid_K1 : IsFlatteningRigid K1 := by
     have h0 : A 0 0 = 0 := by have := hsk 0 0; omega
     simp [h0]
 
-/-! ### Bézout Primitive-Vector Completion in `GL_n(Z)`, Lemma 3.4, and Theorem 3.4 -/
+/-! ### Zero-Dependency Extended Euclidean Algorithm, Bézout Completion, Lemma 3.4, & Theorem 3.4 -/
+
+/-- Extended Euclidean algorithm on `Nat`: returns `(x, y)` with `a * x + b * y = gcd(a, b)`. -/
+def extGcdNat : Nat → Nat → Int × Int
+  | 0, _ => (0, 1)
+  | a + 1, b =>
+    let r := b % (a + 1)
+    let q := b / (a + 1)
+    let p := extGcdNat r (a + 1)
+    (p.2 - (q : Int) * p.1, p.1)
+termination_by a _ => a
+decreasing_by exact Nat.mod_lt b (Nat.succ_pos a)
+
+theorem extGcdNat_spec : ∀ (a b : Nat),
+    (a : Int) * (extGcdNat a b).1 + (b : Int) * (extGcdNat a b).2 = (Nat.gcd a b : Int) := by
+  intro a
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    intro b
+    cases a with
+    | zero =>
+      simp [extGcdNat]
+    | succ a' =>
+      unfold extGcdNat
+      have hlt : b % (a' + 1) < a' + 1 := Nat.mod_lt b (Nat.succ_pos a')
+      have hih := ih (b % (a' + 1)) hlt (a' + 1)
+      have hdiv : (b : Int) = ((b / (a' + 1) : Nat) : Int) * ((a' + 1 : Nat) : Int) + ((b % (a' + 1) : Nat) : Int) := by
+        have hnat : (b / (a' + 1)) * (a' + 1) + b % (a' + 1) = b := by
+          rw [Nat.mul_comm]; exact Nat.div_add_mod b (a' + 1)
+        omega
+      have hgcd : Nat.gcd (a' + 1) b = Nat.gcd (b % (a' + 1)) (a' + 1) := by
+        rw [Nat.gcd_rec]
+      rw [hgcd, ← hih]
+      set p := extGcdNat (b % (a' + 1)) (a' + 1)
+      set q : Int := ((b / (a' + 1) : Nat) : Int)
+      set r : Int := ((b % (a' + 1) : Nat) : Int)
+      set m : Int := ((a' + 1 : Nat) : Int)
+      calc m * (p.2 - q * p.1) + (b : Int) * p.1
+          = m * p.2 - m * (q * p.1) + (q * m + r) * p.1 := by rw [Int.mul_sub, hdiv]
+        _ = m * p.2 - (m * q) * p.1 + ((q * m) * p.1 + r * p.1) := by rw [Int.mul_assoc, Int.add_mul]
+        _ = r * p.1 + m * p.2 := by rw [Int.mul_comm q m]; omega
+
+/-- Signed extended Euclidean algorithm on `Int`: `a * x + b * y = Int.gcd a b`. -/
+def extGcdInt (a b : Int) : Int × Int :=
+  let p := extGcdNat a.natAbs b.natAbs
+  let sx : Int := if a < 0 then -1 else 1
+  let sy : Int := if b < 0 then -1 else 1
+  (sx * p.1, sy * p.2)
+
+theorem extGcdInt_spec (a b : Int) :
+    a * (extGcdInt a b).1 + b * (extGcdInt a b).2 = (Int.gcd a b : Int) := by
+  simp only [extGcdInt, Int.gcd]
+  have ha : a * (if a < 0 then (-1 : Int) else 1) = (a.natAbs : Int) := by
+    split <;> omega
+  have hb : b * (if b < 0 then (-1 : Int) else 1) = (b.natAbs : Int) := by
+    split <;> omega
+  rw [← Int.mul_assoc, ha, ← Int.mul_assoc, hb]
+  exact extGcdNat_spec a.natAbs b.natAbs
 
 /-- `GL_2(Z)` matrix `M` sending `(a, b)` to `(0, gcd(a, b))` when `gcd(a, b) ≠ 0`. -/
 def bezout2Last (a b : Int) (hg : (Int.gcd a b : Int) ≠ 0) :
-    { M : GLZ 2 // M.mat 0 0 * a + M.mat 0 1 * b = 0 ∧
-                 M.mat 1 0 * a + M.mat 1 1 * b = (Int.gcd a b : Int) } := by
+    { M : GLZ 2 // M.mat ⟨0, by decide⟩ ⟨0, by decide⟩ * a + M.mat ⟨0, by decide⟩ ⟨1, by decide⟩ * b = 0 ∧
+                 M.mat ⟨1, by decide⟩ ⟨0, by decide⟩ * a + M.mat ⟨1, by decide⟩ ⟨1, by decide⟩ * b = (Int.gcd a b : Int) } := by
   let g : Int := (Int.gcd a b : Int)
-  let x : Int := Int.gcdA a b
-  let y : Int := Int.gcdB a b
+  let x : Int := (extGcdInt a b).1
+  let y : Int := (extGcdInt a b).2
   let a' : Int := a / g
   let b' : Int := b / g
-  have hbez : g = a * x + b * y := Int.gcd_eq_gcd_ab a b
-  have ha' : a' * g = a := Int.ediv_mul_cancel Int.gcd_dvd_left
-  have hb' : b' * g = b := Int.ediv_mul_cancel Int.gcd_dvd_right
+  have hbez : a * x + b * y = g := extGcdInt_spec a b
+  have ha' : a' * g = a := Int.ediv_mul_cancel (Int.gcd_dvd_left a b)
+  have hb' : b' * g = b := Int.ediv_mul_cancel (Int.gcd_dvd_right a b)
   have hdet : x * a' + y * b' = 1 := by
     have hmul : (x * a' + y * b') * g = 1 * g := by
       calc (x * a' + y * b') * g
           = x * (a' * g) + y * (b' * g) := by rw [Int.add_mul, Int.mul_assoc, Int.mul_assoc]
         _ = x * a + y * b := by rw [ha', hb']
         _ = a * x + b * y := by rw [Int.mul_comm x a, Int.mul_comm y b]
-        _ = g := hbez.symm
+        _ = g := hbez
         _ = 1 * g := (Int.one_mul g).symm
     exact Int.eq_of_mul_eq_mul_right hg hmul
   let Mmat : IntMat 2 2 := fun i j =>
@@ -672,185 +703,45 @@ def bezout2Last (a b : Int) (hg : (Int.gcd a b : Int) ≠ 0) :
     | 1, 1 => b'
     | _, _ => 0
   refine ⟨⟨Mmat, Minv, ?_, ?_⟩, ?_, ?_⟩
-  · funext i j
+  · funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
     match i, j with
-    | ⟨0, _⟩, ⟨0, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, ↓reduceIte, Int.add_zero]
+    | 0, 0 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, ↓reduceIte]
       rw [Int.neg_mul, Int.mul_neg, Int.neg_neg, Int.mul_comm b' y, Int.mul_comm a' x, Int.add_comm]
       exact hdet
-    | ⟨0, _⟩, ⟨1, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, Int.add_zero]
-      have hne : (⟨0, by omega⟩ : Fin 2) ≠ ⟨1, by omega⟩ := by decide
-      simp only [hne, ↓reduceIte]
+    | 0, 1 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, Fin.mk.injEq, show (0 : Nat) ≠ 1 by omega, ↓reduceIte]
       rw [Int.neg_mul, Int.mul_comm b' a']; omega
-    | ⟨1, _⟩, ⟨0, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, Int.add_zero]
-      have hne : (⟨1, by omega⟩ : Fin 2) ≠ ⟨0, by omega⟩ := by decide
-      simp only [hne, ↓reduceIte]
+    | 1, 0 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, Fin.mk.injEq, show (1 : Nat) ≠ 0 by omega, ↓reduceIte]
       rw [Int.mul_neg, Int.mul_comm y x]; omega
-    | ⟨1, _⟩, ⟨1, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, ↓reduceIte, Int.add_zero]
+    | 1, 1 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, ↓reduceIte]
       exact hdet
-  · funext i j
+    | _ + 2, _ | _, _ + 2 => omega
+  · funext i j; rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩
     match i, j with
-    | ⟨0, _⟩, ⟨0, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, ↓reduceIte, Int.add_zero]
+    | 0, 0 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, ↓reduceIte]
       rw [Int.neg_mul, Int.mul_neg, Int.neg_neg, Int.mul_comm a' x, Int.add_comm]
       exact hdet
-    | ⟨0, _⟩, ⟨1, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, Int.add_zero]
-      have hne : (⟨0, by omega⟩ : Fin 2) ≠ ⟨1, by omega⟩ := by decide
-      simp only [hne, ↓reduceIte]
+    | 0, 1 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, Fin.mk.injEq, show (0 : Nat) ≠ 1 by omega, ↓reduceIte]
       rw [Int.neg_mul, Int.mul_comm y a']; omega
-    | ⟨1, _⟩, ⟨0, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, Int.add_zero]
-      have hne : (⟨1, by omega⟩ : Fin 2) ≠ ⟨0, by omega⟩ := by decide
-      simp only [hne, ↓reduceIte]
+    | 1, 0 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, Fin.mk.injEq, show (1 : Nat) ≠ 0 by omega, ↓reduceIte]
       rw [Int.mul_neg, Int.mul_comm b' x]; omega
-    | ⟨1, _⟩, ⟨1, _⟩ =>
-      simp only [intMatMul, intSum, Mmat, Minv, intId, ↓reduceIte, Int.add_zero]
+    | 1, 1 =>
+      simp only [intMatMul, intSum_two, Mmat, Minv, intId, ↓reduceIte]
       rw [Int.mul_comm b' y]; exact hdet
+    | _ + 2, _ | _, _ + 2 => omega
   · simp only [Mmat]
     calc (-b') * a + a' * b
         = (-b') * (a' * g) + a' * (b' * g) := by rw [ha', hb']
       _ = 0 := by rw [Int.neg_mul, ← Int.mul_assoc, ← Int.mul_assoc, Int.mul_comm b' a']; omega
   · simp only [Mmat]
     calc x * a + y * b = a * x + b * y := by rw [Int.mul_comm x a, Int.mul_comm y b]
-      _ = g := hbez.symm
-
-/-- Extend `M : IntMat n n` by `1` in the last coordinate to `IntMat (n+1) (n+1)`. -/
-def matExt1 {n : Nat} (M : IntMat n n) : IntMat (n + 1) (n + 1) :=
-  fun i j =>
-    if hi : i.val < n then
-      if hj : j.val < n then M ⟨i.val, hi⟩ ⟨j.val, hj⟩ else 0
-    else
-      if j.val < n then 0 else 1
-
-theorem intSum_snoc {n : Nat} (f : Fin (n + 1) → Int) :
-    intSum f = intSum (fun i : Fin n => f i.castSucc) + f (Fin.last n) := by
-  induction n with
-  | zero => simp [intSum, Fin.last]
-  | succ n ih =>
-    simp only [intSum]
-    rw [ih (fun i => f i.succ)]
-    have h0 : (0 : Fin (n + 1)).castSucc = (0 : Fin (n + 2)) := rfl
-    have hlast : (Fin.last n).succ = Fin.last (n + 1) := rfl
-    have hsucc : ∀ i : Fin n, i.succ.castSucc = i.castSucc.succ := fun _ => rfl
-    rw [h0, hlast, Int.add_assoc]
-    rfl
-
-theorem matExt1_mul {n : Nat} (A B : IntMat n n) :
-    intMatMul (matExt1 A) (matExt1 B) = matExt1 (intMatMul A B) := by
-  funext i j
-  simp only [intMatMul]
-  rw [intSum_snoc]
-  by_cases hi : i.val < n
-  · by_cases hj : j.val < n
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_zero, Int.add_zero]
-      apply intSum_congr; intro k
-      have hk : k.castSucc.val < n := k.isLt
-      simp [hk]
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
-      exact intSum_eq_zero (fun k => by have hk : k.castSucc.val < n := k.isLt; simp [hk])
-  · by_cases hj : j.val < n
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.zero_mul, Int.mul_zero, Int.add_zero]
-      exact intSum_eq_zero (fun k => by have hk : k.castSucc.val < n := k.isLt; simp [hk])
-    · simp only [matExt1, hi, hj, ↓reduceDIte, Fin.val_last, Nat.lt_irrefl, Int.mul_one]
-      rw [intSum_eq_zero (fun k => by have hk : k.castSucc.val < n := k.isLt; simp [hk]), Int.zero_add]
-
-theorem matExt1_id (n : Nat) : matExt1 (intId n) = intId (n + 1) := by
-  funext i j
-  simp only [matExt1, intId]
-  by_cases hi : i.val < n
-  · by_cases hj : j.val < n
-    · simp only [hi, hj, ↓reduceDIte]
-      by_cases heq : i = j
-      · subst heq; simp
-      · have hne : (⟨i.val, hi⟩ : Fin n) ≠ ⟨j.val, hj⟩ := fun h => heq (Fin.ext (congrArg Fin.val h))
-        simp [heq, hne]
-    · have hne : i ≠ j := fun h => hj (h ▸ hi)
-      simp [hi, hj, hne]
-  · by_cases hj : j.val < n
-    · have hne : i ≠ j := fun h => hi (h ▸ hj)
-      simp [hi, hj, hne]
-    · have heq : i = j := Fin.ext (by omega)
-      simp [hi, hj, heq]
-
-def GLZ.ext1 {n : Nat} (P : GLZ n) : GLZ (n + 1) where
-  mat := matExt1 P.mat
-  inv := matExt1 P.inv
-  mul_inv := by rw [matExt1_mul, P.mul_inv, matExt1_id]
-  inv_mul := by rw [matExt1_mul, P.inv_mul, matExt1_id]
-
-/-- Embed a `2 × 2` matrix in the last two coordinates `(n, n+1)` of `IntMat (n+2) (n+2)`. -/
-def matLast2 (n : Nat) (M : IntMat 2 2) : IntMat (n + 2) (n + 2) :=
-  fun i j =>
-    if hi : i.val < n then
-      if i = j then 1 else 0
-    else if hj : j.val < n then
-      0
-    else
-      M ⟨i.val - n, by omega⟩ ⟨j.val - n, by omega⟩
-
-theorem matLast2_mul (n : Nat) (A B : IntMat 2 2) :
-    intMatMul (matLast2 n A) (matLast2 n B) = matLast2 n (intMatMul A B) := by
-  funext i j
-  simp only [intMatMul]
-  rw [intSum_snoc, intSum_snoc]
-  by_cases hi : i.val < n
-  · have h0 : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) =
-        if i = j then 1 else 0 := by
-      let i' : Fin n := ⟨i.val, hi⟩
-      have hterm : ∀ k : Fin n,
-          matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j =
-          if k = i' then (if i = j then 1 else 0) else 0 := by
-        intro k
-        have hk : k.castSucc.castSucc.val < n := k.isLt
-        simp only [matLast2, hi, hk, ↓reduceDIte]
-        by_cases hki : k = i'
-        · subst hki
-          have heq : i = i'.castSucc.castSucc := Fin.ext rfl
-          rw [← heq]; simp
-        · have hne : i ≠ k.castSucc.castSucc := fun h => hki (Fin.ext (congrArg Fin.val h).symm)
-          simp [hki, hne]
-      rw [intSum_congr hterm, intSum_ite_eq i']
-    have hne1 : i ≠ (Fin.last n).castSucc := fun h => by have := congrArg Fin.val h; simp at this; omega
-    have hne2 : i ≠ Fin.last (n + 1) := fun h => by have := congrArg Fin.val h; simp at this; omega
-    simp only [matLast2, hi, ↓reduceDIte, hne1, hne2, Int.zero_mul, Int.add_zero]
-    exact h0
-  · have hpref : intSum (fun k : Fin n => matLast2 n A i k.castSucc.castSucc * matLast2 n B k.castSucc.castSucc j) = 0 :=
-      intSum_eq_zero (fun k => by have hk : k.castSucc.castSucc.val < n := k.isLt; simp [matLast2, hi, hk])
-    rw [hpref, Int.zero_add]
-    by_cases hj : j.val < n
-    · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
-        Nat.lt_irrefl, show ¬(n + 1 < n) by omega, Int.mul_zero, Int.add_zero]
-    · simp only [matLast2, hi, hj, ↓reduceDIte, Fin.val_castSucc, Fin.val_last,
-        Nat.lt_irrefl, show ¬(n + 1 < n) by omega, intSum, Int.add_zero]
-      have h0 : n - n = 0 := Nat.sub_self n
-      have h1 : n + 1 - n = 1 := by omega
-      simp only [h0, h1]
-      rfl
-
-theorem matLast2_id (n : Nat) : matLast2 n (intId 2) = intId (n + 2) := by
-  funext i j
-  simp only [matLast2, intId]
-  by_cases hi : i.val < n
-  · simp [hi]
-  · by_cases hj : j.val < n
-    · have hne : i ≠ j := fun h => hi (h ▸ hj)
-      simp [hi, hj, hne]
-    · simp only [hi, hj, ↓reduceDIte]
-      by_cases heq : i = j
-      · subst heq; simp
-      · have hne : (⟨i.val - n, by omega⟩ : Fin 2) ≠ ⟨j.val - n, by omega⟩ := by
-          intro h; apply heq; apply Fin.ext; have := congrArg Fin.val h; simp at this; omega
-        simp [heq, hne]
-
-def GLZ.last2 (n : Nat) (M : GLZ 2) : GLZ (n + 2) where
-  mat := matLast2 n M.mat
-  inv := matLast2 n M.inv
-  mul_inv := by rw [matLast2_mul, M.mul_inv, matLast2_id]
-  inv_mul := by rw [matLast2_mul, M.inv_mul, matLast2_id]
+      _ = g := hbez
 
 /-- **Primitive-vector reduction in `GL_{n+1}(Z)`:** For every nonzero integer vector
     `v : Fin (n+1) → Int`, there exists `R : GLZ (n+1)` and `g ≠ 0` such that
@@ -874,7 +765,7 @@ theorem exists_glz_last_col_scaled :
         intro h0
         have hnat : Int.gcd g1 b = 0 := Int.ofNat_eq_zero.mp h0
         have : g1 = 0 := by
-          have hdvd : (Int.gcd g1 b : Int) ∣ g1 := Int.gcd_dvd_left
+          have hdvd : (Int.gcd g1 b : Int) ∣ g1 := Int.gcd_dvd_left g1 b
           rw [h0] at hdvd
           exact Int.zero_dvd.mp hdvd
         exact hg1 this
@@ -1009,7 +900,8 @@ theorem exists_glz_last_col_scaled :
       have hb : b ≠ 0 := by
         by_cases hi : i0.val < n + 1
         · exact absurd (hvh0 ⟨i0.val, hi⟩) hi0
-        · have heq : i0 = Fin.last (n + 1) := Fin.ext (by omega)
+        · have hlt := i0.isLt
+          have heq : i0 = Fin.last (n + 1) := Fin.ext (by simp [Fin.last]; omega)
           rw [heq] at hi0; exact hi0
       refine ⟨GLZ.id (n + 2), b, hb, ?_, ?_⟩
       · intro i
@@ -1042,7 +934,8 @@ theorem flattening_rigid_addIsolated {n : Nat} (H : SimpleGraph n)
   -- Let `v` be the last column of `P`. Since `Q * P = c * I`, `v` is nonzero.
   let v : Fin (n + 1) → Int := fun k => P k (Fin.last n)
   have hv_ne : ∃ i, v i ≠ 0 := by
-    by_contra hall
+    apply Classical.byContradiction
+    intro hall
     have hv0 : ∀ k, P k (Fin.last n) = 0 := fun k => by
       by_cases h : P k (Fin.last n) = 0; · exact h; · exact absurd ⟨k, h⟩ hall
     have hdiag := congrFun (congrFun hQP (Fin.last n)) (Fin.last n)

@@ -28,8 +28,6 @@ theorem nat_pow_lt_pow_left {a b k : Nat} (hab : a < b) (hk : 1 ≤ k) : a ^ k <
 
 /-- **Theorem 4.4 (Strict Summand Inequality for `H ⊔ 2K_2` Lift):**
     For any `I_k, P_k` with `0 < I_k < P_k` (where `P_k = p^(m_H^k)`) and any `k < N`,
-    the `(H^{⊗k} ⊗ L^{⊗(N-k)})` summand contributes strictly more invertible slices
-    for `L = L_{2K_2}(p)` than for `L = n_{2K_2}`:
       `I_k^(2^(N - k)) < I_k * P_k^(2^(N - k) - 1)`. -/
 theorem direct_sum_lift_strict_ineq {I_k P_k k N : Nat}
     (hI_pos : 0 < I_k) (hI_lt : I_k < P_k) (hkN : k < N) :
@@ -48,21 +46,19 @@ theorem direct_sum_lift_strict_ineq {I_k P_k k N : Nat}
 /-! ### Section 5.1: Explicit Prime-Parametrized Family `L_{C_5}(d)` for the 5-Cycle `C_5` -/
 
 def E5alt (a b : Fin 5) : IntMat 5 5 :=
-  fun i j => if i = a ∧ j = b then 1 else if i = b ∧ j = a then -1 else 0
+  fun i j => if i.val = a.val ∧ j.val = b.val then 1 else if i.val = b.val ∧ j.val = a.val then -1 else 0
 
--- Standard C_5 slices on cycle 1-2-4-3-5-1 (0-indexed: 0-1-3-2-4-0)
-def G_C5_0 : IntMat 5 5 := E5alt 0 1
-def G_C5_1 : IntMat 5 5 := E5alt 2 3
-def G_C5_2 : IntMat 5 5 := E5alt 1 3
-def G_C5_3 : IntMat 5 5 := E5alt 0 4
-def G_C5_4 : IntMat 5 5 := E5alt 2 4
+def G_C5_0 : IntMat 5 5 := E5alt ⟨0, by decide⟩ ⟨1, by decide⟩
+def G_C5_1 : IntMat 5 5 := E5alt ⟨2, by decide⟩ ⟨3, by decide⟩
+def G_C5_2 : IntMat 5 5 := E5alt ⟨1, by decide⟩ ⟨3, by decide⟩
+def G_C5_3 : IntMat 5 5 := E5alt ⟨0, by decide⟩ ⟨4, by decide⟩
+def G_C5_4 : IntMat 5 5 := E5alt ⟨2, by decide⟩ ⟨4, by decide⟩
 
--- Twisted L_{C_5}(d) slices
-def L_C5_0 : IntMat 5 5 := intMatAdd (E5alt 0 1) (E5alt 2 3)
-def L_C5_1 (d : Int) : IntMat 5 5 := intMatAdd (intMatScale d (E5alt 0 1)) (E5alt 0 2)
-def L_C5_2 : IntMat 5 5 := E5alt 1 2
-def L_C5_3 : IntMat 5 5 := E5alt 3 4
-def L_C5_4 : IntMat 5 5 := E5alt 0 4
+def L_C5_0 : IntMat 5 5 := intMatAdd (E5alt ⟨0, by decide⟩ ⟨1, by decide⟩) (E5alt ⟨2, by decide⟩ ⟨3, by decide⟩)
+def L_C5_1 (d : Int) : IntMat 5 5 := intMatAdd (intMatScale d (E5alt ⟨0, by decide⟩ ⟨1, by decide⟩)) (E5alt ⟨0, by decide⟩ ⟨2, by decide⟩)
+def L_C5_2 : IntMat 5 5 := E5alt ⟨1, by decide⟩ ⟨2, by decide⟩
+def L_C5_3 : IntMat 5 5 := E5alt ⟨3, by decide⟩ ⟨4, by decide⟩
+def L_C5_4 : IntMat 5 5 := E5alt ⟨0, by decide⟩ ⟨4, by decide⟩
 
 def P_d5 (d : Int) : IntMat 5 5 :=
   fun i j =>
@@ -87,7 +83,7 @@ def T_L_C5 (d : Int) : Tensor3 Int 5 5 5 :=
 
 macro "simp_int5" : tactic =>
   `(tactic| (
-    simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum, P_d5,
+    simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_five, P_d5,
       G_C5_0, G_C5_1, G_C5_2, G_C5_3, G_C5_4, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4, E5alt,
       Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add,
       Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
@@ -109,15 +105,18 @@ theorem L_C5_bracket_compat (d : Int) :
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   all_goals (
     funext i j
+    rcases i with ⟨i, hi⟩
+    rcases j with ⟨j, hj⟩
     match i, j with
-    | ⟨0, _⟩, ⟨0, _⟩ | ⟨0, _⟩, ⟨1, _⟩ | ⟨0, _⟩, ⟨2, _⟩ | ⟨0, _⟩, ⟨3, _⟩ | ⟨0, _⟩, ⟨4, _⟩
-    | ⟨1, _⟩, ⟨0, _⟩ | ⟨1, _⟩, ⟨1, _⟩ | ⟨1, _⟩, ⟨2, _⟩ | ⟨1, _⟩, ⟨3, _⟩ | ⟨1, _⟩, ⟨4, _⟩
-    | ⟨2, _⟩, ⟨0, _⟩ | ⟨2, _⟩, ⟨1, _⟩ | ⟨2, _⟩, ⟨2, _⟩ | ⟨2, _⟩, ⟨3, _⟩ | ⟨2, _⟩, ⟨4, _⟩
-    | ⟨3, _⟩, ⟨0, _⟩ | ⟨3, _⟩, ⟨1, _⟩ | ⟨3, _⟩, ⟨2, _⟩ | ⟨3, _⟩, ⟨3, _⟩ | ⟨3, _⟩, ⟨4, _⟩
-    | ⟨4, _⟩, ⟨0, _⟩ | ⟨4, _⟩, ⟨1, _⟩ | ⟨4, _⟩, ⟨2, _⟩ | ⟨4, _⟩, ⟨3, _⟩ | ⟨4, _⟩, ⟨4, _⟩ =>
+    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
       simp_int5
       try (rw [Int.mul_add]; simp only [Int.mul_neg, Int.neg_mul]; omega)
       try (rw [Int.add_mul]; simp only [Int.mul_neg, Int.neg_mul]; omega)
+    | _ + 5, _ | _, _ + 5 => omega
   )
 
 /-- **Section 5.1(2):** Universal trivial flattening SNFs `(1^5, 1^5, 1^5)` for `L_{C_5}(d)`. -/
@@ -133,13 +132,16 @@ theorem L_C5_snf_trivial (d : Int) :
       | 3, 3, 4 => -1
       | _, _, _ => 0, ?_⟩
     intro i i'
+    rcases i with ⟨i, hi⟩; rcases i' with ⟨i', hi'⟩
     match i, i' with
-    | ⟨0, _⟩, ⟨0, _⟩ | ⟨0, _⟩, ⟨1, _⟩ | ⟨0, _⟩, ⟨2, _⟩ | ⟨0, _⟩, ⟨3, _⟩ | ⟨0, _⟩, ⟨4, _⟩
-    | ⟨1, _⟩, ⟨0, _⟩ | ⟨1, _⟩, ⟨1, _⟩ | ⟨1, _⟩, ⟨2, _⟩ | ⟨1, _⟩, ⟨3, _⟩ | ⟨1, _⟩, ⟨4, _⟩
-    | ⟨2, _⟩, ⟨0, _⟩ | ⟨2, _⟩, ⟨1, _⟩ | ⟨2, _⟩, ⟨2, _⟩ | ⟨2, _⟩, ⟨3, _⟩ | ⟨2, _⟩, ⟨4, _⟩
-    | ⟨3, _⟩, ⟨0, _⟩ | ⟨3, _⟩, ⟨1, _⟩ | ⟨3, _⟩, ⟨2, _⟩ | ⟨3, _⟩, ⟨3, _⟩ | ⟨3, _⟩, ⟨4, _⟩
-    | ⟨4, _⟩, ⟨0, _⟩ | ⟨4, _⟩, ⟨1, _⟩ | ⟨4, _⟩, ⟨2, _⟩ | ⟨4, _⟩, ⟨3, _⟩ | ⟨4, _⟩, ⟨4, _⟩ =>
-      simp [T_L_C5, intSum, intId, L_C5_0, L_C5_3, E5alt, intMatAdd]
+    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, E5alt, intMatAdd, Fin.mk.injEq]
+      decide
+    | _ + 5, _ | _, _ + 5 => omega
   have h2 : HasMode2IntRightInv (T_L_C5 d) := by
     refine ⟨fun i k j' =>
       match i.val, k.val, j'.val with
@@ -150,13 +152,16 @@ theorem L_C5_snf_trivial (d : Int) :
       | 3, 3, 4 => 1
       | _, _, _ => 0, ?_⟩
     intro j j'
+    rcases j with ⟨j, hj⟩; rcases j' with ⟨j', hj'⟩
     match j, j' with
-    | ⟨0, _⟩, ⟨0, _⟩ | ⟨0, _⟩, ⟨1, _⟩ | ⟨0, _⟩, ⟨2, _⟩ | ⟨0, _⟩, ⟨3, _⟩ | ⟨0, _⟩, ⟨4, _⟩
-    | ⟨1, _⟩, ⟨0, _⟩ | ⟨1, _⟩, ⟨1, _⟩ | ⟨1, _⟩, ⟨2, _⟩ | ⟨1, _⟩, ⟨3, _⟩ | ⟨1, _⟩, ⟨4, _⟩
-    | ⟨2, _⟩, ⟨0, _⟩ | ⟨2, _⟩, ⟨1, _⟩ | ⟨2, _⟩, ⟨2, _⟩ | ⟨2, _⟩, ⟨3, _⟩ | ⟨2, _⟩, ⟨4, _⟩
-    | ⟨3, _⟩, ⟨0, _⟩ | ⟨3, _⟩, ⟨1, _⟩ | ⟨3, _⟩, ⟨2, _⟩ | ⟨3, _⟩, ⟨3, _⟩ | ⟨3, _⟩, ⟨4, _⟩
-    | ⟨4, _⟩, ⟨0, _⟩ | ⟨4, _⟩, ⟨1, _⟩ | ⟨4, _⟩, ⟨2, _⟩ | ⟨4, _⟩, ⟨3, _⟩ | ⟨4, _⟩, ⟨4, _⟩ =>
-      simp [T_L_C5, intSum, intId, L_C5_0, L_C5_3, E5alt, intMatAdd]
+    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, E5alt, intMatAdd, Fin.mk.injEq]
+      decide
+    | _ + 5, _ | _, _ + 5 => omega
   have h3 : HasMode3IntRightInv (T_L_C5 d) := by
     refine ⟨fun i j k' =>
       match i.val, j.val, k'.val with
@@ -167,13 +172,19 @@ theorem L_C5_snf_trivial (d : Int) :
       | 0, 4, 4 => 1
       | _, _, _ => 0, ?_⟩
     intro k k'
+    rcases k with ⟨k, hk⟩; rcases k' with ⟨k', hk'⟩
     match k, k' with
-    | ⟨0, _⟩, ⟨0, _⟩ | ⟨0, _⟩, ⟨1, _⟩ | ⟨0, _⟩, ⟨2, _⟩ | ⟨0, _⟩, ⟨3, _⟩ | ⟨0, _⟩, ⟨4, _⟩
-    | ⟨1, _⟩, ⟨0, _⟩ | ⟨1, _⟩, ⟨1, _⟩ | ⟨1, _⟩, ⟨2, _⟩ | ⟨1, _⟩, ⟨3, _⟩ | ⟨1, _⟩, ⟨4, _⟩
-    | ⟨2, _⟩, ⟨0, _⟩ | ⟨2, _⟩, ⟨1, _⟩ | ⟨2, _⟩, ⟨2, _⟩ | ⟨2, _⟩, ⟨3, _⟩ | ⟨2, _⟩, ⟨4, _⟩
-    | ⟨3, _⟩, ⟨0, _⟩ | ⟨3, _⟩, ⟨1, _⟩ | ⟨3, _⟩, ⟨2, _⟩ | ⟨3, _⟩, ⟨3, _⟩ | ⟨3, _⟩, ⟨4, _⟩
-    | ⟨4, _⟩, ⟨0, _⟩ | ⟨4, _⟩, ⟨1, _⟩ | ⟨4, _⟩, ⟨2, _⟩ | ⟨4, _⟩, ⟨3, _⟩ | ⟨4, _⟩, ⟨4, _⟩ =>
-      simp [T_L_C5, intSum, intId, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4, E5alt, intMatAdd, intMatScale]
+    | 0, 0 | 0, 1 | 0, 2 | 0, 3 | 0, 4
+    | 1, 0 | 1, 1 | 1, 2 | 1, 3 | 1, 4
+    | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
+    | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
+    | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
+      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4, E5alt,
+        intMatAdd, intMatScale, Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul,
+        Int.mul_one, Int.add_zero, Int.zero_add]
+      try decide
+      try omega
+    | _ + 5, _ | _, _ + 5 => omega
   exact ⟨h1, h2, h3⟩
 
 end GraphIntegralForms
