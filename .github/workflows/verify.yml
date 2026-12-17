@@ -61,12 +61,31 @@ jobs:
         run: |
           lake clean
           lake build
-          OUT=$(lake env lean GraphIntegralForms/Verify.lean)
+          lake env leanchecker --fresh GraphIntegralForms
+          OUT=$(lake env lean GraphIntegralForms/Verify.lean 2>&1)
           echo "$OUT"
-          if echo "$OUT" | grep -E "sorryAx|custom|error"; then
-            echo "Axiom audit failed for Paper 4!"
-            exit 1
-          fi
+          python3 -c '
+          import re, sys
+          out = sys.argv[1]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          normalized = re.sub(r",\n\s+", ", ", out)
+          entries = re.findall(
+              r"^'\''([^'\'']+)'\'' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",
+              normalized,
+              re.MULTILINE,
+          )
+          if len(entries) != 40:
+              sys.exit(f"Expected 40 audited declarations, got {len(entries)}")
+          for name, ax_str in entries:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              bad = axs - allowed
+              if bad:
+                  sys.exit(f"Disallowed axioms in {name}: {sorted(bad)}")
+          for line in out.splitlines():
+              if any(tok in line for tok in ("error:", "warning:", "sorryAx", "ofReduceBool", "trustCompiler")):
+                  sys.exit(f"Unexpected diagnostic in Verify.lean output: {line}")
+          print(f"Axiom audit PASSED: {len(entries)}/40 declarations use only standard axioms {sorted(allowed)}.")
+          ' "$OUT"
 
   python-verification:
     name: Exact Sparse Linear Algebra Cross-Checks

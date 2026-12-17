@@ -38,7 +38,7 @@
 # Exact Python cross-checks (zero external dependencies)
 python3 scripts/verify_integral_forms.py
 
-# Zero-dependency Lean 4.36.0 build & axiom audit (40 declarations)
+# Zero-dependency Lean 4.36.0 build, clean-room kernel replay, and strict 3-axiom audit (40 declarations)
 cd lean
-lake clean && lake build && lake env lean GraphIntegralForms/Verify.lean
+lake clean && lake build && lake env leanchecker --fresh GraphIntegralForms && lake env lean GraphIntegralForms/Verify.lean
 ```
