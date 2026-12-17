@@ -21,18 +21,21 @@ namespace GraphIntegralForms
 
 /-! ### Part 1: Explicit Parametric Matrices for `2K_2, P_4, C_4` (All `d : Int`) -/
 
-def E4alt (a b : Fin 4) : IntMat 4 4 :=
-  fun i j => if i.val = a.val ∧ j.val = b.val then 1 else if i.val = b.val ∧ j.val = a.val then -1 else 0
+def A1_4 : IntMat 4 4 := fun i j => match i.val, j.val with | 0, 1 => 1 | 1, 0 => -1 | _, _ => 0
+def B1_4 : IntMat 4 4 := fun i j => match i.val, j.val with | 2, 3 => 1 | 3, 2 => -1 | _, _ => 0
+def C1_4 : IntMat 4 4 := fun i j => match i.val, j.val with | 1, 3 => 1 | 3, 1 => -1 | _, _ => 0
+def D1_4 : IntMat 4 4 := fun i j => match i.val, j.val with | 0, 2 => 1 | 2, 0 => -1 | _, _ => 0
 
-def A1_4 : IntMat 4 4 := E4alt ⟨0, by decide⟩ ⟨1, by decide⟩
-def B1_4 : IntMat 4 4 := E4alt ⟨2, by decide⟩ ⟨3, by decide⟩
-def C1_4 : IntMat 4 4 := E4alt ⟨1, by decide⟩ ⟨3, by decide⟩
-def D1_4 : IntMat 4 4 := E4alt ⟨0, by decide⟩ ⟨2, by decide⟩
+def A2_4 : IntMat 4 4 := fun i j =>
+  match i.val, j.val with
+  | 0, 1 => 1 | 1, 0 => -1 | 2, 3 => 1 | 3, 2 => -1 | _, _ => 0
 
-def A2_4 : IntMat 4 4 := intMatAdd (E4alt ⟨0, by decide⟩ ⟨1, by decide⟩) (E4alt ⟨2, by decide⟩ ⟨3, by decide⟩)
-def B2_4 (d : Int) : IntMat 4 4 := intMatAdd (intMatScale d (E4alt ⟨0, by decide⟩ ⟨1, by decide⟩)) (E4alt ⟨0, by decide⟩ ⟨2, by decide⟩)
-def C2_4 : IntMat 4 4 := E4alt ⟨1, by decide⟩ ⟨2, by decide⟩
-def D2_4 : IntMat 4 4 := E4alt ⟨0, by decide⟩ ⟨3, by decide⟩
+def B2_4 (d : Int) : IntMat 4 4 := fun i j =>
+  match i.val, j.val with
+  | 0, 1 => d | 1, 0 => -d | 0, 2 => 1 | 2, 0 => -1 | _, _ => 0
+
+def C2_4 : IntMat 4 4 := fun i j => match i.val, j.val with | 1, 2 => 1 | 2, 1 => -1 | _, _ => 0
+def D2_4 : IntMat 4 4 := fun i j => match i.val, j.val with | 0, 3 => 1 | 3, 0 => -1 | _, _ => 0
 
 def P_d (d : Int) : IntMat 4 4 :=
   fun i j =>
@@ -54,17 +57,16 @@ def det3Int (M : IntMat 3 3) : Int :=
   - M ⟨0, by decide⟩ ⟨1, by decide⟩ * (M ⟨1, by decide⟩ ⟨0, by decide⟩ * M ⟨2, by decide⟩ ⟨2, by decide⟩ - M ⟨1, by decide⟩ ⟨2, by decide⟩ * M ⟨2, by decide⟩ ⟨0, by decide⟩)
   + M ⟨0, by decide⟩ ⟨2, by decide⟩ * (M ⟨1, by decide⟩ ⟨0, by decide⟩ * M ⟨2, by decide⟩ ⟨1, by decide⟩ - M ⟨1, by decide⟩ ⟨1, by decide⟩ * M ⟨2, by decide⟩ ⟨0, by decide⟩)
 
-def minor3 (M : IntMat 4 4) (col : Fin 4) : IntMat 3 3 :=
-  fun i j =>
-    let r : Fin 4 := ⟨i.val + 1, by omega⟩
-    let c : Fin 4 := if j.val < col.val then ⟨j.val, by omega⟩ else ⟨j.val + 1, by omega⟩
-    M r c
-
 def det4Int (M : IntMat 4 4) : Int :=
-  M ⟨0, by decide⟩ ⟨0, by decide⟩ * det3Int (minor3 M ⟨0, by decide⟩)
-  - M ⟨0, by decide⟩ ⟨1, by decide⟩ * det3Int (minor3 M ⟨1, by decide⟩)
-  + M ⟨0, by decide⟩ ⟨2, by decide⟩ * det3Int (minor3 M ⟨2, by decide⟩)
-  - M ⟨0, by decide⟩ ⟨3, by decide⟩ * det3Int (minor3 M ⟨3, by decide⟩)
+  let c0 : Fin 4 := ⟨0, by decide⟩
+  let c1 : Fin 4 := ⟨1, by decide⟩
+  let c2 : Fin 4 := ⟨2, by decide⟩
+  let c3 : Fin 4 := ⟨3, by decide⟩
+  let d3 (j0 j1 j2 : Fin 4) : Int :=
+    M c1 j0 * (M c2 j1 * M c3 j2 - M c2 j2 * M c3 j1)
+    - M c1 j1 * (M c2 j0 * M c3 j2 - M c2 j2 * M c3 j0)
+    + M c1 j2 * (M c2 j0 * M c3 j1 - M c2 j1 * M c3 j0)
+  M c0 c0 * d3 c1 c2 c3 - M c0 c1 * d3 c0 c2 c3 + M c0 c2 * d3 c0 c1 c3 - M c0 c3 * d3 c0 c1 c2
 
 def Q_2K2 (d : Int) : IntMat 2 2 :=
   fun i j =>
@@ -95,27 +97,27 @@ def Q_C4 (d : Int) : IntMat 4 4 :=
 
 /-- **Lemma 4.1(1a):** Exact determinant formulas for `P_d` and `Q_d^{(G)}`. -/
 theorem P_d_det (d : Int) : det4Int (P_d d) = d * d := by
-  simp only [det4Int, det3Int, minor3, P_d]
-  simp only [Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add,
-    Int.sub_zero, Int.zero_sub, Int.neg_neg, Int.mul_neg, Int.neg_mul]
+  simp only [det4Int, P_d, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+    Int.add_zero, Int.zero_add, Int.sub_zero, Int.zero_sub, Int.neg_zero,
+    Int.neg_neg, Int.mul_neg, Int.neg_mul]
 
 theorem Q_2K2_det (d : Int) : det2Int (Q_2K2 d) = -(d * (d * d)) := by
   simp only [det2Int, Q_2K2, Int.mul_zero, Int.zero_sub]
 
 theorem Q_P4_det (d : Int) : det3Int (Q_P4 d) = d * (d * (d * d)) := by
   simp only [det3Int, Q_P4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
-    Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg]
+    Int.add_zero, Int.zero_add, Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg]
   rw [Int.mul_assoc]
 
 theorem Q_C4_det (d : Int) : det4Int (Q_C4 d) = d * (d * (d * (d * d))) := by
-  simp only [det4Int, det3Int, minor3, Q_C4, Int.mul_zero, Int.zero_mul, Int.sub_zero,
-    Int.zero_sub, Int.add_zero, Int.zero_add, Int.mul_neg, Int.neg_mul, Int.neg_neg]
+  simp only [det4Int, Q_C4, Int.mul_zero, Int.zero_mul, Int.sub_zero, Int.zero_sub,
+    Int.add_zero, Int.zero_add, Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg]
   rw [Int.mul_assoc, Int.mul_assoc, Int.mul_assoc]
 
 macro "simp_int4" : tactic =>
   `(tactic| (
     simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_four, P_d, A1_4, B1_4, C1_4, D1_4,
-      A2_4, B2_4, C2_4, D2_4, E4alt, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
+      A2_4, B2_4, C2_4, D2_4, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one,
       Int.add_zero, Int.zero_add, Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg,
       Int.neg_one_mul]
     try omega
@@ -189,7 +191,7 @@ theorem L_2K2_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_two, T_L_2K2, intId, A2_4, E4alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_four, intSum_two, T_L_2K2, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h2 : HasMode2IntRightInv (T_L_2K2 d) := by
@@ -200,7 +202,7 @@ theorem L_2K2_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_two, T_L_2K2, intId, A2_4, E4alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_four, intSum_two, T_L_2K2, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h3 : HasMode3IntRightInv (T_L_2K2 d) := by
@@ -212,7 +214,7 @@ theorem L_2K2_snf_trivial (d : Int) :
     intro k k'; rcases k with ⟨k, hk⟩; rcases k' with ⟨k', hk'⟩
     match k, k' with
     | 0, 0 | 0, 1 | 1, 0 | 1, 1 =>
-      simp only [intSum_four, T_L_2K2, intId, A2_4, B2_4, E4alt, intMatAdd, intMatScale,
+      simp only [intSum_four, T_L_2K2, intId, A2_4, B2_4,
         Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
       try decide
       try omega
@@ -229,7 +231,7 @@ theorem L_P4_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_three, T_L_P4, intId, A2_4, E4alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_four, intSum_three, T_L_P4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h2 : HasMode2IntRightInv (T_L_P4 d) := by
@@ -240,7 +242,7 @@ theorem L_P4_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, intSum_three, T_L_P4, intId, A2_4, E4alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_four, intSum_three, T_L_P4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h3 : HasMode3IntRightInv (T_L_P4 d) := by
@@ -255,7 +257,7 @@ theorem L_P4_snf_trivial (d : Int) :
     | 0, 0 | 0, 1 | 0, 2
     | 1, 0 | 1, 1 | 1, 2
     | 2, 0 | 2, 1 | 2, 2 =>
-      simp only [intSum_four, T_L_P4, intId, A2_4, B2_4, C2_4, E4alt, intMatAdd, intMatScale,
+      simp only [intSum_four, T_L_P4, intId, A2_4, B2_4, C2_4,
         Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
       try decide
       try omega
@@ -272,7 +274,7 @@ theorem L_C4_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, T_L_C4, intId, A2_4, E4alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_four, T_L_C4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h2 : HasMode2IntRightInv (T_L_C4 d) := by
@@ -283,7 +285,7 @@ theorem L_C4_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, T_L_C4, intId, A2_4, E4alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_four, T_L_C4, intId, A2_4, Fin.mk.injEq, Int.mul_zero, Int.zero_mul]
       decide
     | _ + 4, _ | _, _ + 4 => omega
   have h3 : HasMode3IntRightInv (T_L_C4 d) := by
@@ -300,7 +302,7 @@ theorem L_C4_snf_trivial (d : Int) :
     | 1, 0 | 1, 1 | 1, 2 | 1, 3
     | 2, 0 | 2, 1 | 2, 2 | 2, 3
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 =>
-      simp only [intSum_four, T_L_C4, intId, A2_4, B2_4, C2_4, D2_4, E4alt, intMatAdd, intMatScale,
+      simp only [intSum_four, T_L_C4, intId, A2_4, B2_4, C2_4, D2_4,
         Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
       try decide
       try omega

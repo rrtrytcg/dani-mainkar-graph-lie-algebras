@@ -45,20 +45,19 @@ theorem direct_sum_lift_strict_ineq {I_k P_k k N : Nat}
 
 /-! ### Section 5.1: Explicit Prime-Parametrized Family `L_{C_5}(d)` for the 5-Cycle `C_5` -/
 
-def E5alt (a b : Fin 5) : IntMat 5 5 :=
-  fun i j => if i.val = a.val ∧ j.val = b.val then 1 else if i.val = b.val ∧ j.val = a.val then -1 else 0
+def G_C5_0 : IntMat 5 5 := fun i j => match i.val, j.val with | 0, 1 => 1 | 1, 0 => -1 | _, _ => 0
+def G_C5_1 : IntMat 5 5 := fun i j => match i.val, j.val with | 2, 3 => 1 | 3, 2 => -1 | _, _ => 0
+def G_C5_2 : IntMat 5 5 := fun i j => match i.val, j.val with | 1, 3 => 1 | 3, 1 => -1 | _, _ => 0
+def G_C5_3 : IntMat 5 5 := fun i j => match i.val, j.val with | 0, 4 => 1 | 4, 0 => -1 | _, _ => 0
+def G_C5_4 : IntMat 5 5 := fun i j => match i.val, j.val with | 2, 4 => 1 | 4, 2 => -1 | _, _ => 0
 
-def G_C5_0 : IntMat 5 5 := E5alt ⟨0, by decide⟩ ⟨1, by decide⟩
-def G_C5_1 : IntMat 5 5 := E5alt ⟨2, by decide⟩ ⟨3, by decide⟩
-def G_C5_2 : IntMat 5 5 := E5alt ⟨1, by decide⟩ ⟨3, by decide⟩
-def G_C5_3 : IntMat 5 5 := E5alt ⟨0, by decide⟩ ⟨4, by decide⟩
-def G_C5_4 : IntMat 5 5 := E5alt ⟨2, by decide⟩ ⟨4, by decide⟩
-
-def L_C5_0 : IntMat 5 5 := intMatAdd (E5alt ⟨0, by decide⟩ ⟨1, by decide⟩) (E5alt ⟨2, by decide⟩ ⟨3, by decide⟩)
-def L_C5_1 (d : Int) : IntMat 5 5 := intMatAdd (intMatScale d (E5alt ⟨0, by decide⟩ ⟨1, by decide⟩)) (E5alt ⟨0, by decide⟩ ⟨2, by decide⟩)
-def L_C5_2 : IntMat 5 5 := E5alt ⟨1, by decide⟩ ⟨2, by decide⟩
-def L_C5_3 : IntMat 5 5 := E5alt ⟨3, by decide⟩ ⟨4, by decide⟩
-def L_C5_4 : IntMat 5 5 := E5alt ⟨0, by decide⟩ ⟨4, by decide⟩
+def L_C5_0 : IntMat 5 5 := fun i j =>
+  match i.val, j.val with | 0, 1 => 1 | 1, 0 => -1 | 2, 3 => 1 | 3, 2 => -1 | _, _ => 0
+def L_C5_1 (d : Int) : IntMat 5 5 := fun i j =>
+  match i.val, j.val with | 0, 1 => d | 1, 0 => -d | 0, 2 => 1 | 2, 0 => -1 | _, _ => 0
+def L_C5_2 : IntMat 5 5 := fun i j => match i.val, j.val with | 1, 2 => 1 | 2, 1 => -1 | _, _ => 0
+def L_C5_3 : IntMat 5 5 := fun i j => match i.val, j.val with | 3, 4 => 1 | 4, 3 => -1 | _, _ => 0
+def L_C5_4 : IntMat 5 5 := fun i j => match i.val, j.val with | 0, 4 => 1 | 4, 0 => -1 | _, _ => 0
 
 def P_d5 (d : Int) : IntMat 5 5 :=
   fun i j =>
@@ -84,7 +83,7 @@ def T_L_C5 (d : Int) : Tensor3 Int 5 5 5 :=
 macro "simp_int5" : tactic =>
   `(tactic| (
     simp only [intMatMul, intMatTrans, intMatAdd, intMatScale, intSum_five, P_d5,
-      G_C5_0, G_C5_1, G_C5_2, G_C5_3, G_C5_4, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4, E5alt,
+      G_C5_0, G_C5_1, G_C5_2, G_C5_3, G_C5_4, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4,
       Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add,
       Int.neg_zero, Int.mul_neg, Int.neg_mul, Int.neg_neg, Int.neg_one_mul]
     try omega
@@ -139,7 +138,8 @@ theorem L_C5_snf_trivial (d : Int) :
     | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
     | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, E5alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, Fin.mk.injEq,
+        Int.mul_zero, Int.zero_mul, Int.add_zero, Int.zero_add]
       decide
     | _ + 5, _ | _, _ + 5 => omega
   have h2 : HasMode2IntRightInv (T_L_C5 d) := by
@@ -159,7 +159,8 @@ theorem L_C5_snf_trivial (d : Int) :
     | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
     | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, E5alt, intMatAdd, Fin.mk.injEq]
+      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_3, Fin.mk.injEq,
+        Int.mul_zero, Int.zero_mul, Int.add_zero, Int.zero_add]
       decide
     | _ + 5, _ | _, _ + 5 => omega
   have h3 : HasMode3IntRightInv (T_L_C5 d) := by
@@ -179,9 +180,8 @@ theorem L_C5_snf_trivial (d : Int) :
     | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, 4
     | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4
     | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 =>
-      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4, E5alt,
-        intMatAdd, intMatScale, Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul,
-        Int.mul_one, Int.add_zero, Int.zero_add]
+      simp only [intSum_five, T_L_C5, intId, L_C5_0, L_C5_1, L_C5_2, L_C5_3, L_C5_4,
+        Fin.mk.injEq, Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero, Int.zero_add]
       try decide
       try omega
     | _ + 5, _ | _, _ + 5 => omega
