@@ -1,0 +1,20 @@
+name = "DaniMainkarGraphLie"
+version = "1.3.0"
+keywords = ["math", "lie-algebra", "graph-theory", "cohomology", "lean4"]
+defaultTargets = ["GraphLie", "GraphLeibniz", "GraphDeformations", "GraphIntegralForms"]
+
+[[lean_lib]]
+name = "GraphLie"
+srcDir = "paper1/lean"
+
+[[lean_lib]]
+name = "GraphLeibniz"
+srcDir = "paper2/lean"
+
+[[lean_lib]]
+name = "GraphDeformations"
+srcDir = "paper3/lean"
+
+[[lean_lib]]
+name = "GraphIntegralForms"
+srcDir = "paper4/lean"

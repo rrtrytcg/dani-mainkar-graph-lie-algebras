@@ -80,12 +80,46 @@ jobs:
       - name: Run Paper 4 integral forms & threshold dichotomy verification
         run: python3 paper4/scripts/verify_integral_forms.py
 
-  paper4-pdf:
-    name: Build Paper 4 PDF
+  reservoir-root-build:
+    name: Lean Reservoir Root Workspace Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build all 4 libraries from root lakefile.toml
+        run: |
+          set -euo pipefail
+          lake build
+          test -f lake-manifest.json
+
+  paper4-pdf:
+    name: Build Papers 2–4 PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Paper 2 LaTeX to PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper2/paper
+          root_file: graph_leibniz_cohomology.tex
+          latexmk_use_lualatex: false
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Compile Paper 3 LaTeX to PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper3/paper
+          root_file: graph_adjoint_deformations.tex
+          latexmk_use_lualatex: false
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
 
       - name: Compile Paper 4 LaTeX to PDF
         uses: xu-cheng/latex-action@v3
@@ -95,7 +129,7 @@ jobs:
           latexmk_use_lualatex: false
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
 
-      - name: Check LaTeX log for undefined references or warnings
+      - name: Check Paper 4 LaTeX log for undefined references or warnings
         working-directory: paper4/paper
         run: |
           if grep -E "LaTeX Warning:.*(undefined|multiply defined)|Undefined control sequence" graph_lie_integral_forms.log; then
@@ -104,10 +138,14 @@ jobs:
           fi
           grep -E "Overfull \\\\hbox|Output written on" graph_lie_integral_forms.log || true
 
-      - name: Upload Paper 4 PDF artifact
+      - name: Upload Papers 2–4 PDF artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: paper4-pdf
+          name: paper-pdfs
           path: |
+            paper2/paper/graph_leibniz_cohomology.pdf
+            paper2/paper/graph_leibniz_cohomology.log
+            paper3/paper/graph_adjoint_deformations.pdf
+            paper3/paper/graph_adjoint_deformations.log
             paper4/paper/graph_lie_integral_forms.pdf
             paper4/paper/graph_lie_integral_forms.log

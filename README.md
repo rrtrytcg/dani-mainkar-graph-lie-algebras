@@ -18,7 +18,7 @@ All 145 top-level audited declarations across all four zero-`sorry` Lean 4 libra
 
 | # | Title | Read PDF | LaTeX | Lean 4 Library | Python Check |
 |---|-------|----------|-------|----------------|--------------|
-| **1** | **The Vicinal Preorder Dictionary for Dani–Mainkar Graph Lie Algebras:** *Derivations, Biderivations, and the Leger–Luks Tower* | [PDF](paper1/paper/graph_lie_vicinal_preorder.pdf) | [.tex](paper1/paper/graph_lie_vicinal_preorder.tex) | [`paper1/lean`](paper1/lean) (`GraphLie`, 35 audited declarations) | [`verify_dimensions.py`](paper1/scripts/verify_dimensions.py) |
+| **1** | **The Vicinal Preorder Dictionary for Dani–Mainkar Graph Lie Algebras:** *Derivations, Biderivations, and the Leger–Luks Tower* ([`arXiv:2612.26226`](https://arxiv.org/abs/2612.26226)) | [PDF](paper1/paper/graph_lie_vicinal_preorder.pdf) | [.tex](paper1/paper/graph_lie_vicinal_preorder.tex) | [`paper1/lean`](paper1/lean) (`GraphLie`, 35 audited declarations) | [`verify_dimensions.py`](paper1/scripts/verify_dimensions.py) |
 | **2** | **Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani–Mainkar Graph Lie Algebras** | [PDF](paper2/paper/graph_leibniz_cohomology.pdf) | [.tex](paper2/paper/graph_leibniz_cohomology.tex) | [`paper2/lean`](paper2/lean) (`GraphLeibniz`, 31 audited declarations) | [`verify_cohomology.py`](paper2/scripts/verify_cohomology.py) |
 | **3** | **Complement Duality, Rigidity, Exact Integrability, and Modular Anomalies in Deformations of Graph Lie Algebras** | [PDF](paper3/paper/graph_adjoint_deformations.pdf) | [.tex](paper3/paper/graph_adjoint_deformations.tex) | [`paper3/lean`](paper3/lean) (`GraphDeformations`, 39 audited declarations) | [`verify_deformations.py`](paper3/scripts/verify_deformations.py) |
 | **4** | **Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani–Mainkar Graph Lie Lattices** | [PDF](paper4/paper/graph_lie_integral_forms.pdf) | [.tex](paper4/paper/graph_lie_integral_forms.tex) | [`paper4/lean`](paper4/lean) (`GraphIntegralForms`, 40 audited declarations) | [`verify_integral_forms.py`](paper4/scripts/verify_integral_forms.py) |
@@ -52,6 +52,10 @@ All four Lean 4 libraries have **zero external dependencies** (no Mathlib downlo
 ### 1. Lean 4 Formal Verification & Axiom Audit
 
 ```bash
+# Build all four libraries at once via the root Lake / Lean Reservoir workspace
+lake build
+
+# Or build, clean-room replay, and audit each paper independently:
 # Paper 1 (GraphLie — 35 audited declarations)
 cd paper1/lean
 lake clean && lake build && lake env leanchecker --fresh GraphLie && lake env lean GraphLie/Verify.lean
@@ -98,11 +102,14 @@ If you use these results or Lean 4 formalizations, you can use GitHub's **"Cite 
 
 ```bibtex
 @misc{Menet2026_VicinalPreorder,
-  author       = {Menet, Julien},
-  title        = {The Vicinal Preorder Dictionary for Dani--Mainkar Graph Lie Algebras: Derivations, Biderivations, and the Leger--Luks Tower},
-  year         = {2026},
-  month        = dec,
-  howpublished = {\url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper1}}
+  author        = {Menet, Julien},
+  title         = {The Vicinal Preorder Dictionary for Dani--Mainkar Graph Lie Algebras: Derivations, Biderivations, and the Leger--Luks Tower},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.26226},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  url           = {https://arxiv.org/abs/2612.26226}
 }
 
 @misc{Menet2026_GraphLeibniz,
@@ -133,4 +140,4 @@ If you use these results or Lean 4 formalizations, you can use GitHub's **"Cite 
 ## License
 
 - **Code** (Lean 4 formalizations and Python verification scripts): [MIT License](LICENSE)
-- **Manuscripts** (LaTeX sources and compiled PDFs): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Manuscripts** (LaTeX sources and compiled PDFs): [CC BY 4.0](LICENSE-MANUSCRIPTS.md)

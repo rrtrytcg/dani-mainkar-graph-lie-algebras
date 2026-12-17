@@ -1,5 +1,4 @@
-MIT License (Code: Lean 4 & Python)
-=====================================
+MIT License
 
 Copyright (c) 2026 Julien Menet
 
@@ -20,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Manuscripts (LaTeX & PDF)
-=========================
-
-The research papers in `paper1/paper/` and `paper2/paper/` are licensed under
-the Creative Commons Attribution 4.0 International License (CC BY 4.0):
-https://creativecommons.org/licenses/by/4.0/

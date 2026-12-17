@@ -36,7 +36,11 @@ references:
         given-names: Julien
     year: 2026
     month: 12
-    url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper1"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.26226"
+        description: "arXiv preprint (math.CO, math.RA)"
+    url: "https://arxiv.org/abs/2612.26226"
   - type: article
     title: "Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani–Mainkar Graph Lie Algebras"
     authors:

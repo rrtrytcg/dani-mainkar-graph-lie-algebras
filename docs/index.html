@@ -345,7 +345,7 @@
         </a>
       </div>
       <div class="pill-row">
-        <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper1/paper/graph_lie_vicinal_preorder.pdf">Read Paper 1 (PDF)</a>
+        <a class="btn primary" href="https://arxiv.org/abs/2612.26226">Paper 1 (arXiv:2612.26226)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper2/paper/graph_leibniz_cohomology.pdf">Read Paper 2 (PDF)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper3/paper/graph_adjoint_deformations.pdf">Read Paper 3 (PDF)</a>
         <a class="btn primary" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/paper4/paper/graph_lie_integral_forms.pdf">Read Paper 4 (PDF)</a>
@@ -593,7 +593,10 @@
 <pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
 cd dani-mainkar-graph-lie-algebras
 
-# Lean 4.36.0 clean build, leanchecker --fresh replay &amp; axiom audit (145 declarations)
+# Build all four libraries at once via the root Lake / Lean Reservoir workspace
+lake build
+
+# Or build, clean-room replay &amp; axiom-audit each paper independently (145 declarations)
 (cd paper1/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphLie &amp;&amp; lake env lean GraphLie/Verify.lean)
 (cd paper2/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphLeibniz &amp;&amp; lake env lean GraphLeibniz/Verify.lean)
 (cd paper3/lean &amp;&amp; lake clean &amp;&amp; lake build &amp;&amp; lake env leanchecker --fresh GraphDeformations &amp;&amp; lake env lean GraphDeformations/Verify.lean)

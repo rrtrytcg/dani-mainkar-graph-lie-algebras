@@ -3,6 +3,7 @@
 **Derivations, Biderivations, and the Leger–Luks Tower**  
 *Julien Menet (December 2026)*
 
+- **arXiv:** [`arXiv:2612.26226`](https://arxiv.org/abs/2612.26226) (`math.CO`, `math.RA`)
 - **Read PDF:** [`paper/graph_lie_vicinal_preorder.pdf`](paper/graph_lie_vicinal_preorder.pdf)
 - **LaTeX Source:** [`paper/graph_lie_vicinal_preorder.tex`](paper/graph_lie_vicinal_preorder.tex)
 - **Lean 4.36.0 Library (`GraphLie`):** [`lean/`](lean/) — zero external dependencies, 35 audited declarations ([Lean-to-LaTeX Audit](../definition_audit.md))

@@ -1,6 +1,7 @@
 # Lean 4 build artifacts
 .lake/
 lake-manifest.json
+!/lake-manifest.json
 
 # Packaging / staging directories (published as GitHub Release assets)
 arxiv_submission/
