@@ -209,8 +209,8 @@ def dim_invariant_sym_forms(G, p):
     return len(vars_s2) - sparse_rank(rows, p)
 
 
-def dim_trivial_leibniz_gap(G, p):
-    """Compute dim HL^2(n_G, k) - dim H^2_CE(n_G, k) directly from d^2."""
+def dim_trivial_cohomology(G, p):
+    """Compute (dim H^2_CE(n_G, k), dim HL^2(n_G, k)) directly from d^2."""
     d = G.dim
     ce2_vars = [(i, j) for i in range(d) for j in range(i + 1, d)]
     ce2_idx = {v: k for k, v in enumerate(ce2_vars)}
@@ -254,7 +254,13 @@ def dim_trivial_leibniz_gap(G, p):
                         rows_ce.append(rce)
     dim_Z2_CE = len(ce2_vars) - sparse_rank(rows_ce, p)
     dim_ZL2 = len(cl2_vars) - sparse_rank(rows_cl, p)
-    return dim_ZL2 - dim_Z2_CE
+    return dim_Z2_CE - G.m, dim_ZL2 - G.m
+
+
+def dim_trivial_leibniz_gap(G, p):
+    """Compute dim HL^2(n_G, k) - dim H^2_CE(n_G, k) directly from d^2."""
+    h2_ce, hl2 = dim_trivial_cohomology(G, p)
+    return hl2 - h2_ce
 
 
 def dim_hom_g_S2(G, p):
@@ -555,7 +561,12 @@ def main():
 
         # F_10007
         assert dim_invariant_sym_forms(G, 10007) == exp_sym, f"sym form fail {n} {edges}"
-        assert dim_trivial_leibniz_gap(G, 10007) == exp_sym, f"triv gap fail {n} {edges}"
+        h2_triv, hl2_triv = dim_trivial_cohomology(G, 10007)
+        exp_h2_triv = G.m_bar + G.z2_triv_neg3
+        exp_hl2_triv = n * n + G.m + sum(len(a) * (len(a) - 1) // 2 for a in G.adj)
+        assert h2_triv == exp_h2_triv, f"H2_CE(n_G, k) fail {n} {edges}"
+        assert hl2_triv == exp_hl2_triv, f"HL^2(n_G, k) fail {n} {edges}"
+        assert hl2_triv - h2_triv == exp_sym, f"triv gap fail {n} {edges}"
         assert dim_hom_g_S2(G, 10007) == exp_hom, f"Hom(S2) fail {n} {edges}"
         assert dim_H2_CE_weight(G, 0, 10007) == exp_w0, f"H2_0 F_10007 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -1, 10007) == G.exp_w_neg1, f"H2_-1 F_10007 fail {n} {edges}"
@@ -564,6 +575,8 @@ def main():
 
         # F_2
         assert dim_invariant_sym_forms(G, 2) == exp_sym, f"sym form F_2 fail {n} {edges}"
+        h2_triv_2, _ = dim_trivial_cohomology(G, 2)
+        assert h2_triv_2 == exp_h2_triv, f"H2_CE(n_G, k) F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, 0, 2) == exp_w0, f"H2_0 F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -1, 2) == G.exp_w_neg1, f"H2_-1 F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -3, 2) == 0, f"H2_-3 F_2 fail {n} {edges}"
