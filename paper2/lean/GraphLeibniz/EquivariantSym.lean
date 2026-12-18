@@ -375,40 +375,11 @@ theorem equivariantSymTable_isEdgeConst {Φ : BilinMap G K} (hΦ : IsEquivariant
 theorem equivariantSym_edge_vert_nonIso {Φ : BilinMap G K} (hΦ : IsEquivariantSym G Φ)
     (e : Edge G) (u x : Fin n) (hx : ¬ G.IsIsolated x) :
     (Φ.toFun (GraphLieAlg.edgeBasis e) (GraphLieAlg.vertBasis u)).vert x = 0 := by
-  -- Equivariance on (v_{e.u}, v_u; v_{e.v}) gives:
-  -- [Φ(v_{e.u}, v_u), v_{e.v}] = Φ(e, v_u) + Φ(v_{e.u}, [v_u, v_{e.v}])
-  -- Take vert x: LHS has vert = 0!
-  -- So Φ(e, v_u)_x + Φ(v_{e.u}, [v_u, v_{e.v}])_x = 0.
-  --Wait: let's handle u = e.u, u = e.v, and u ∉ {e.u, e.v} cleanly!
-  have hbase : ∀ (a b : Fin n) (e0 : Edge G),
-      (Φ.toFun (GraphLieAlg.edgeBasis e0) (GraphLieAlg.vertBasis a)).vert x = 0 →
-      True := fun _ _ _ _ => trivial
-  -- Direct proof via (v_u, e; v_z):
-  -- [Φ(e, v_u), v_z] = Φ([e, v_z], v_u) + Φ(e, [v_u, v_z]) = Φ(e, [v_u, v_z])!
-  -- Wait: Φ_V(e, [v_u, v_z]) = 0 by equivariantSym_edge_edge_vert!
-  -- And [Φ(e, v_u), v_z] lies in E_K, with e'-coord = Φ(e, v_u)_{e'.u} (or -Φ(e, v_u)_{e'.v})!
-  -- Wait: Φ(e, [v_u, v_z]) can have nonzero E_K-component!
-  -- Instead, compare [Φ(e, v_u), v_z] = Φ(e, [v_u, v_z]) AND [Φ(e, v_z), v_u] = Φ(e, [v_z, v_u]) = -Φ(e, [v_u, v_z])!
-  -- Wait: for EVERY z ∈ N_G(x):
-  --   [Φ(e, v_u), v_z] = - [Φ(e, v_z), v_u]!
-  --   Let e_xz = Edge.mkOfAdj hxz.
-  --   If x ≠ u and z ≠ u: [Φ(e, v_z), v_u] has e_xz-coord 0 (u ∉ {x, z})!
-  --   So [Φ(e, v_u), v_z] has e_xz-coord 0 -> Φ(e, v_u)_x = 0!
-  --   If z = u (so G.adj x u): [Φ(e, v_u), v_u] = Φ(e, [v_u, v_u]) = 0 -> e_xu-coord is ±Φ(e, v_u)_x = 0!
-  --   What if x = u?!
-  --   Pick z ∈ N_G(u) (exists since u = x is non-isolated!).
-  --   We ALREADY know for any w ≠ u, Φ(e, v_u)_w = 0 (for non-isolated w)!
-  --   Wait: we only need Φ(e, v_u)_u = 0!
-  --   How did we prove Φ(e, v_u)_u = 0?
-  --   Look at (v_{e.u}, v_u; v_{e.v}):
-  --   LHS = [Φ(v_{e.u}, v_u), v_{e.v}] has vert u = 0!
-  --   RHS = Φ(e, v_u) + Φ(v_{e.u}, [v_u, v_{e.v}]).
-  --   WAIT A SECOND!! Look at the vertex u-coord of RHS:
-  --   - If u = e.v: [v_{e.v}, v_{e.v}] = 0 -> Φ(e, v_{e.v})_u = 0!!
-  --   - If u = e.u: use (v_{e.v}, v_{e.u}; v_{e.u}): [Φ(v_{e.v}, v_{e.u}), v_{e.u}] = -Φ(e, v_{e.u}) + 0 -> Φ(e, v_{e.u})_u = 0!!
-  --   - If u ∉ {e.u, e.v}: if ¬ G.adj u e.v, [v_u, v_{e.v}] = 0 -> Φ(e, v_u)_u = 0!
-  --   - If G.adj u e.v: what about Φ(v_{e.u}, [v_u, v_{e.v}])_u? Since u ≠ e.u, by the x ≠ first-arg case ALREADY PROVED, Φ(e', v_{e.u})_u = 0!!
-  -- OH!! MY!! GOD!! THAT PROVES Φ(e, v_u)_x = 0 FOR ALL x, u IN TWO CLEAN STEPS!!
+  -- Step 1 (`hne_case`): For `b ≠ a` non-isolated, pick `z ∈ N_G(b)` and project
+  -- `[Φ(e0, v_a), v_z] + [Φ(e0, v_z), v_a] = 0` (or `[Φ(e0, v_z), v_z] = 0` if `z = a`)
+  -- onto edge `{b, z}` to force `Φ(e0, v_a)_b = 0`.
+  -- Step 2 (`x = u`): Project equivariance on `(e.v, x; e.u)` (if `x = e.u`) or `(e.u, x; e.v)`
+  -- (if `x ≠ e.u`, using `hne_case` on the second term) onto vertex `x`.
   have hne_case : ∀ (e0 : Edge G) (a b : Fin n), ¬ G.IsIsolated b → b ≠ a →
       (Φ.toFun (GraphLieAlg.edgeBasis e0) (GraphLieAlg.vertBasis a)).vert b = 0 := by
     intro e0 a b hb hba

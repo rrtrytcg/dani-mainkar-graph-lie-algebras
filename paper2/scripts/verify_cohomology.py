@@ -28,14 +28,17 @@ exact sparse Gaussian elimination (zero external dependencies):
        (both ZL^2 / Z^2_CE and ker(d^2 : CR^2 -> CR^3) computed directly!)
 
   3. Over F_2 (char = 2), across ALL 208 non-isomorphic graphs (1 <= |V| <= 6):
+     - Invariant symmetric bilinear forms (S^2 n_G^*)^{n_G}: C(n+1,2) + t(G)
      - H^2_{CE,0}(n_G, n_G) = C(n,2)*|E| - n^2 - |E|^2 + |<=_G|
      - H^2_{CE,-1}(n_G, n_G) = m*(n*m - C(n,3) + i_3(G)) + |<=^cup_G|
      - H^2_{CE,-3}(n_G, n_G) = 0
      - Weight-(-2) rigidity on all antichain graphs
 
-  4. Explicit benchmark verification on classical families including C_5, C_6, C_7,
-     and the 25-dimensional Petersen graph Lie algebra n_P (full H^2_CE = 1320
-     over both F_10007 and F_2, giving HL^2 = 2145 for char != 2).
+  4. Explicit benchmark verification on all Table 3 benchmarks (K_2, P_3, K_3,
+     K_2+K_2, P_4, C_4, K_4, C_5, Petersen) plus C_6 and C_7, including non-antichain
+     weight-(-2) checks over F_10007, F_2 (confirming P_4: 5 -> 6), and F_3
+     (confirming K_3: 6 -> 9, K_4: 10 -> 20), and full 25-dim Petersen verification
+     (H^2_CE = 1320 over F_10007 & F_2, HL^2 = 2145 for char != 2).
 """
 
 from collections import defaultdict
@@ -560,6 +563,7 @@ def main():
         assert G.disj_vic_count >= 2 * G.m_bar, f"disj vic lower bound fail {n} {edges}"
 
         # F_2
+        assert dim_invariant_sym_forms(G, 2) == exp_sym, f"sym form F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, 0, 2) == exp_w0, f"H2_0 F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -1, 2) == G.exp_w_neg1, f"H2_-1 F_2 fail {n} {edges}"
         assert dim_H2_CE_weight(G, -3, 2) == 0, f"H2_-3 F_2 fail {n} {edges}"
@@ -577,7 +581,7 @@ def main():
     print(f"[PASS] All 208 graphs (1 <= |V| <= 6) verified in {time.time() - t1:.2f}s:")
     print("       - F_10007: (S^2 n_G^*)^{n_G}, trivial Pirashvili splitting, Hom_{n_G}(S^2 n_G, n_G),")
     print("                  H^2_{CE,0}, H^2_{CE,-1}, H^2_{CE,-3}=0")
-    print("       - F_2:     H^2_{CE,0}, H^2_{CE,-1}, H^2_{CE,-3}=0")
+    print("       - F_2:     (S^2 n_G^*)^{n_G}, H^2_{CE,0}, H^2_{CE,-1}, H^2_{CE,-3}=0")
     print(f"       - Both F_10007 & F_2: H^2_{{CE,-2}}=0 (and no isolated edges) on all {antichain_count} antichain graphs")
 
     # 2. All 52 graphs (|V| <= 5) over F_10007: full adjoint Pirashvili splitting + H^0_rel
@@ -591,7 +595,23 @@ def main():
     print(f"[PASS] All 52 graphs (1 <= |V| <= 5) verified for full adjoint HL^2 - H^2_CE = H^0_rel "
           f"over F_10007 in {time.time() - t2:.2f}s.")
 
-    # 3. Classical benchmarks including C_5, C_6, C_7 and Petersen graph P (25-dim!)
+    # 3. Table 3 non-antichain weight-(-2) & modular jump verification (F_10007, F_2, F_3)
+    table3_non_antichain = [
+        (GraphLie(2, [(0, 1)], "K2"),                          3, 3,  3),
+        (GraphLie(3, [(0, 1), (1, 2)], "P3"),                  6, 6,  6),
+        (GraphLie(3, [(0, 1), (1, 2), (0, 2)], "K3"),          6, 6,  9),
+        (GraphLie(4, [(0, 1), (2, 3)], "K2+K2"),               6, 6,  6),
+        (GraphLie(4, [(0, 1), (1, 2), (2, 3)], "P4"),          5, 6,  5),
+        (GraphLie(4, [(0, 1), (1, 2), (2, 3), (3, 0)], "C4"),  4, 4,  4),
+        (GraphLie(4, [(i, j) for i in range(4) for j in range(i + 1, 4)], "K4"), 10, 10, 20),
+    ]
+    for G, exp10007, exp2, exp3 in table3_non_antichain:
+        assert dim_H2_CE_weight(G, -2, 10007) == exp10007, f"Table 3 w=-2 F_10007 fail {G.name}"
+        assert dim_H2_CE_weight(G, -2, 2) == exp2, f"Table 3 w=-2 F_2 fail {G.name}"
+        assert dim_H2_CE_weight(G, -2, 3) == exp3, f"Table 3 w=-2 F_3 fail {G.name}"
+    print("[PASS] Table 3 non-antichain weight-(-2) verified over F_10007, F_2 (P4: 5->6), and F_3 (K3: 6->9, K4: 10->20).")
+
+    # 4. Classical benchmarks including C_5, C_6, C_7 and Petersen graph P (25-dim!)
     petersen_edges = [
         (0,1),(1,2),(2,3),(3,4),(4,0),
         (5,7),(7,9),(9,6),(6,8),(8,5),

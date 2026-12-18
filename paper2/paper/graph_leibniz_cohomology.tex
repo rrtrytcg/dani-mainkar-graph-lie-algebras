@@ -10,7 +10,9 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{tcolorbox}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=slate,urlcolor=navy]{hyperref}
+\emergencystretch=2.5em
 
 % Refined academic color palette (matching Paper #1)
 \definecolor{navy}{HTML}{1B365D}
@@ -100,13 +102,7 @@
 \begin{tcolorbox}[mainbox]
 \small
 \textbf{\color{navy}Abstract.}
-To every finite simple graph $G = (V, E)$, the Dani--Mainkar construction associates a $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$ over a field $k$. While trivial-coefficient Lie cohomology $\HCE^*(\nG, k)$ has been extensively investigated by Pouseele--Tirao and Aldi et al., and the degree-$0/1$ operator theory of $\nG$ was organized via the vicinal preorder $\vle$ in~\cite{Menet2026}, the degree-$2$ Leibniz cohomology $\HL^2(\nG, \nG)$ of Loday--Pirashvili~\cite{LodayPirashvili1993}, the relative cohomology $\Hrel^0(\nG, \nG)$ from Pirashvili's long exact sequence~\cite{Pirashvili1994}, and the graded adjoint deformation spaces $\HCE^2(\nG, \nG)_w$ remain largely unexplored for general graphs. In this paper we establish a complete combinatorial--cohomological dictionary governed by three graph invariants—triangles $t(G)$, nontrivial connected components $c_{\ge 2}(G)$, and the vicinal preorder $\vle$ together with its disjunctive extension $\preceq^\cup_G$:
-\begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
-  \item \textbf{Invariant Symmetric Forms \& Universal Pirashvili Splitting ($\charac(k) \neq 2$):} We classify $(S^2 \nG^*)^{\nG} \cong S^2 V_k^* \oplus k^{T(G)}$ of dimension $\binom{|V|+1}{2} + t(G)$ and show that the cochain-level Cartan--Koszul map vanishes identically iff $G$ is triangle-free. For \emph{every} graph $G$, we construct an explicit alternating triangle coboundary lift proving that Pirashvili's connecting homomorphism $\delta : \Hrel^0 \to \HCE^3$~\cite{Pirashvili1994} vanishes identically for both adjoint and trivial coefficients. Consequently, $\HL^2(\nG, \nG) \cong \HCE^2(\nG, \nG) \oplus \Hrel^0(\nG, \nG)$ and $\HL^2(\nG, k) \cong \HCE^2(\nG, k) \oplus (S^2\nG^*)^{\nG}$ split universally, and the Fialowski--Magnin--Mandal coupled-cocycle space~\cite{FialowskiMagninMandal2013} vanishes iff $G$ is triangle-free.
-  \item \textbf{The Two-Step Equivariant Symmetric Tower ($\charac(k) \neq 2$):} Distinguishing $\Hrel^0(\nG, \nG) = \Hom_{\nG}(S^2 \nG, \z(\nG))$ from the full equivariant space $\Hom_{\nG}(S^2\nG, \nG)$, we prove that the nested chain $\ZL^2_0(\nG, \nG) \subseteq \Hrel^0(\nG, \nG) \subseteq \Hom_{\nG}(S^2\nG, \nG)$ peels off $t(G)\dim\z(\nG)$ at the first quotient and $|V| \cdot c_{\ge 2}(G)$ at the second via componentwise linear-form maps $\kappa_{\lambda, C}(x, y) = \lambda(x)\pi_C(y) + \lambda(y)\pi_C(x)$, yielding a degree-$2$ analogue of the centroid connectivity theorem.
-  \item \textbf{Characteristic-Free Graded Adjoint Cohomology (arbitrary field $k$):} Over \emph{any} field $k$ (including $\charac(k) = 2$), we prove $\dim_k \HCE^2(\nG, \nG)_0 = \binom{|V|}{2}|E| - |V|^2 - |E|^2 + |\vle|$, universal vanishing $\HCE^2(\nG, \nG)_{-3} = 0$, and weight-$-2$ rigidity $\HCE^2(\nG, \nG)_{-2} = 0$ whenever $(V, \vle)$ is an antichain. In weight~$-1$, a split exact classification gives $\dim_k \HCE^2(\nG, \nG)_{-1} = |E|\bigl(|V||E| - \binom{|V|}{3} + i_3(G)\bigr) + |\preceq^\cup_G|$, with $|\preceq^\cup_G| \ge 2\bar{m}$ and equality for every graph of girth $\ge 5$ and $\delta(G) \ge 3$. In particular, on the $25$-dimensional Petersen algebra $\mathfrak{n}_{\mathcal{P}}$ we obtain $\dim_k \HCE^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 1320$ over every field $k$, and $\dim_k \HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ for $\charac(k) \neq 2$.
-\end{enumerate}
-The cochain-level structural characterizations, decompositions, vanishing theorems, and explicit splittings are formally machine-checked in a zero-dependency Lean~4.36.0 library \texttt{GraphLeibniz} ($31$ audited top-level theorems, zero \texttt{sorry}s, zero custom axioms); all dimension formulas are proved in the text and computationally cross-checked (not formalized in Lean) by exact sparse Gaussian elimination on all $208$ non-isomorphic graphs with $|V| \le 6$ and on benchmarks up to $\mathfrak{n}_{\mathcal{P}}$.
+For a finite simple graph $G=(V,E)$, the Dani--Mainkar graph Lie algebra $\nG=V_k\oplus E_k$ is $2$-step nilpotent over a field $k$. We determine the degree-$2$ Leibniz cohomology $\HL^2(\nG,\nG)$ and graded adjoint Lie cohomology $\HCE^2(\nG,\nG)_w$ via triangles $t(G)$, nontrivial components $c_{\ge 2}(G)$, and the vicinal preorder $\vle$ with its disjunctive extension $\preceq^\cup_G$. Over any field $k$, invariant symmetric bilinear forms have dimension $\binom{|V|+1}{2}+t(G)$ and the Cartan--Koszul map vanishes iff $G$ is triangle-free. For $\charac(k)\neq 2$, an explicit triangle lift splits Pirashvili's sequence universally for adjoint and trivial coefficients, while $\Hom_{\nG}(S^2\nG,\nG)=\Hrel^0(\nG,\nG)\oplus\mathcal{K}(G)$ isolates $|V|\,c_{\ge 2}(G)$. Over any field $k$, we classify $\HCE^2(\nG,\nG)_w$ in weights $0,-1,-3$ and prove weight-$-2$ vanishing for antichains. Cochain-level characterizations, lifts, decompositions, and vanishing theorems are machine-checked in zero-dependency Lean~4 ($31$ audited declarations), with quotient dimensions and finite sweeps verified computationally.
 \end{tcolorbox}
 
 \vspace{4pt}
@@ -119,17 +115,17 @@ The cochain-level structural characterizations, decompositions, vanishing theore
 \section{Introduction}
 %======================================================================
 
-Two-step nilpotent Lie algebras associated with finite simple graphs were introduced by S.~G.~Dani and M.~G.~Mainkar~\cite{DaniMainkar2005} to construct compact nilmanifolds admitting Anosov automorphisms. Given a finite simple graph $G = (V, E)$ and a field $k$, the graph Lie algebra $\nG = V_k \oplus E_k$ has vertex space $V_k$ in degree~$1$ and edge space $E_k$ in degree~$2$, with Lie bracket spanned by $[v_u, v_v] = e_{uv}$ for edges $\{u, v\} \in E$ (under a fixed orientation) and all brackets involving $E_k$ zero. By Mainkar's isomorphism theorem~\cite{Mainkar2015}, $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ as Lie algebras if and only if $G_1 \cong G_2$ as graphs, turning every Lie-theoretic or cohomological invariant of $\nG$ into an exact graph invariant of $G$.
+Two-step nilpotent Lie algebras associated with finite simple graphs were introduced by S.~G.~Dani and M.~G.~Mainkar~\cite{DaniMainkar2005} to construct compact nilmanifolds admitting Anosov automorphisms. Given a finite simple graph $G = (V, E)$ and a field $k$, the graph Lie algebra $\nG = V_k \oplus E_k$ has vertex space $V_k$ in degree~$1$ and edge space $E_k$ in degree~$2$, with Lie bracket spanned by $[v_u, v_v] = e_{uv}$ for edges $\{u, v\} \in E$ (under a fixed orientation) and all brackets involving $E_k$ zero. Over fields of characteristic $\neq 2$, Mainkar's isomorphism theorem~\cite{Mainkar2015} shows that $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ as Lie algebras if and only if $G_1 \cong G_2$ as graphs, turning every Lie-theoretic or cohomological invariant of $\nG$ into an exact graph invariant of $G$.
 
-The cohomology of $\nG$ with \emph{trivial} coefficients $\HCE^*(\nG, k)$ has attracted substantial interest, notably through Pouseele and Tirao's~\cite{PouseeleTirao2009} determination of symplectic structures and Betti numbers on small and structured families, and the comprehensive study of $\HCE^*(\nG, k)$ by Aldi, Butler, Gardiner, Grandini, Lichtenwalner, and Pan~\cite{AldiEtAl2025}. On the operator-theoretic side, our companion paper~\cite{Menet2026} developed a characteristic-free dictionary for degree-$0$ and degree-$1$ operators on $\nG$—derivations, biderivations, centroids, and the Leger--Luks tower—showing that $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is governed by the \emph{vicinal preorder} $w \vle u \iff N_G(w) \subseteq N_G[u]$, while the centroid and linear commuting maps are governed by the connected components of $G$.
+The cohomology of $\nG$ with \emph{trivial} coefficients $\HCE^*(\nG, k)$ has attracted substantial interest, notably through Pouseele and Tirao's~\cite{PouseeleTirao2009} determination of symplectic structures and Betti numbers on small and structured families, and the comprehensive study of $\HCE^*(\nG, k)$ by Aldi, Butler, Gardiner, Grandini, Lichtenwalner, and Pan~\cite{AldiEtAl2025}, building on the classical cohomological deformation theory of nilpotent Lie algebras~\cite{Vergne1970}. On the operator-theoretic side, building on the vicinal preorder introduced by F\"oldes and Hammer~\cite{FoldesHammer1977,FoldesHammer1978} (see also~\cite{ChvatalHammer1977,MahadevPeled1995,SchochBrandes2016}), nilpotent centroid theory~\cite{Melville1992,BenkartNeher2006}, and the graph-automorphism studies~\cite{DaniMainkar2005,DereMainkar2023,DereWitdouck2023}, our companion paper~\cite{Menet2026} developed a characteristic-free dictionary for degree-$0$ and degree-$1$ operators on $\nG$—derivations, biderivations, centroids, and the Leger--Luks tower—showing that $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is governed by the \emph{vicinal preorder} $w \vle u \iff N_G(w) \subseteq N_G[u]$, while the centroid and linear commuting maps are governed by the connected components of $G$.
 
 The natural next frontier is \emph{degree-$2$ cohomology with adjoint and trivial coefficients}, both in the Lie (Chevalley--Eilenberg) and non-skew-symmetric (Leibniz) settings. For any Lie algebra $\g$ and symmetric $\g$-bimodule $M$ over a field $k$ of characteristic $\neq 2$, Loday and Pirashvili~\cite{LodayPirashvili1993} introduced Leibniz cohomology $\HL^*(\g, M)$, and Pirashvili~\cite{Pirashvili1994} connected it to Chevalley--Eilenberg cohomology via the long exact sequence
 \begin{equation}\label{eq:pirashvili-intro}
   0 \longrightarrow \HCE^2(\g, M) \longrightarrow \HL^2(\g, M) \longrightarrow \Hrel^0(\g, M) \xrightarrow{\;\delta\;} \HCE^3(\g, M),
 \end{equation}
-where $\Hrel^0(\g, M) = \ker(d^2 : \CR^2(\g, M) \to \CR^3(\g, M))$ is Pirashvili's zeroth relative cohomology (see also Feldvoss--Wagemann~\cite{FeldvossWagemann2021}). For the adjoint module $M = \g$ over $\mathbb{C}$ (and more generally any field of characteristic $\neq 2$), Fialowski, Magnin, and Mandal~\cite[Theorem~2]{FialowskiMagninMandal2013} established a concrete splitting of $\HL^2(\g, \g)$ in terms of $\HCE^2(\g, \g)$, central symmetric $2$-cocycles $\ZL^2_0(\g, \g)$, and the \emph{coupled-cocycle space} $C(\g)$ governed by the Cartan--Koszul map on invariant symmetric bilinear forms $(S^2 \g^*)^{\g}$ into $\HCE^3(\g, \g)$.
+where $\Hrel^0(\g, M) = \ker(d^2 : \CR^2(\g, M) \to \CR^3(\g, M))$ is Pirashvili's zeroth relative cohomology (see also Feldvoss--Wagemann~\cite{FeldvossWagemann2021}). For the adjoint module $M = \g$ over $\mathbb{C}$ (and more generally any field of characteristic $\neq 2$), Fialowski, Magnin, and Mandal~\cite{FialowskiMagninMandal2013} established a concrete splitting of $\HL^2(\g, \g)$ in terms of $\HCE^2(\g, \g)$, central symmetric $2$-cocycles $\ZL^2_0(\g, \g)$, and the \emph{coupled-cocycle space} $C(\g)$ governed by the Cartan--Koszul map on invariant symmetric bilinear forms $(S^2 \g^*)^{\g}$ into $\HCE^3(\g, \g)$.
 
-Evaluating this general framework on Dani--Mainkar graph Lie algebras $\nG$ reveals an unexpectedly sharp phenomenon: the connecting map $\delta : \Hrel^0 \to \HCE^3$ \emph{never obstructs} lifting on any graph Lie algebra, while the surrounding symmetric equivariant spaces and graded Chevalley--Eilenberg deformation spaces cleanly separate three fundamental graph invariants.
+Evaluating this general framework on Dani--Mainkar graph Lie algebras $\nG$ reveals a clean structural phenomenon: the connecting map $\delta : \Hrel^0 \to \HCE^3$ \emph{never obstructs} lifting on any graph Lie algebra, while the surrounding symmetric equivariant spaces and graded Chevalley--Eilenberg deformation spaces cleanly separate three fundamental graph invariants.
 
 \subsection{Summary of Main Results}
 
@@ -141,11 +137,11 @@ Let $G = (V, E)$ be a finite simple graph with $n = |V|$, $m = |E|$, $\bar{m} = 
 \label{tab:three-invariants}
 \renewcommand{\arraystretch}{1.24}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}p{0.58\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
 \toprule
 \textbf{\color{navy}Graph Invariant} & \textbf{\color{navy}Field Hyp.} & \textbf{\color{navy}Exact Cohomological Role in $\nG$} \\
 \midrule
-Triangles $t(G)$ & $\charac(k) \neq 2$ & Controls extra invariant symmetric forms $\dim(S^2\nG^*)^{\nG} = \binom{n+1}{2} + t(G)$, the FMM coupled-cocycle space $\dim C(\nG) = t(G)\dim\z(\nG)$, and the first quotient $\Hrel^0 / \ZL^2_0$ (Thms.~\ref{thm:inv-sym}--\ref{thm:fmm-triangle}). \\
+Triangles $t(G)$ & Arbitrary $k$ (Thms.~\ref{thm:inv-sym}, \ref{thm:ck-triangle-free}); $\charac(k) \neq 2$ (Sec.~\ref{sec:pirashvili}) & Controls extra invariant symmetric bilinear forms $\dim(S^2\nG^*)^{\nG} = \binom{n+1}{2} + t(G)$, Cartan--Koszul vanishing, the FMM coupled-cocycle space $\dim C(\nG) = t(G)\dim\z(\nG)$, and the first quotient $\Hrel^0 / \ZL^2_0$. \\
 Nontrivial components $c_{\ge 2}(G)$ & $\charac(k) \neq 2$ & Controls the non-central equivariant symmetric maps $\mathcal{K}(G)$ of dimension $n \cdot c_{\ge 2}(G)$ in the second quotient $\Hom_{\nG}(S^2\nG, \nG) / \Hrel^0$ and the degree-$2$ connectivity theorem (Thms.~\ref{thm:equiv-sym-decomp}--\ref{thm:equiv-connected}). \\
 Vicinal relations $(V, \vle)$ and $\preceq^\cup_G$ & Arbitrary $k$ & Controls weight-$0$ deformations $\dim \HCE^2(\nG, \nG)_0 = \binom{n}{2}m - n^2 - m^2 + |\vle|$, weight-$-2$ rigidity for antichains, and weight-$-1$ cohomology $\dim \HCE^2(\nG, \nG)_{-1} = m\bigl(nm - \binom{n}{3} + i_3(G)\bigr) + |\preceq^\cup_G|$ (Thms.~\ref{thm:weight0}--\ref{thm:weight-neg1}). \\
 \bottomrule
@@ -154,16 +150,16 @@ Vicinal relations $(V, \vle)$ and $\preceq^\cup_G$ & Arbitrary $k$ & Controls we
 
 Our principal results fall into four interlocking theorems (summarized in Table~\ref{tab:three-invariants} and Figure~\ref{fig:tower}):
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-  \item \textbf{Invariant Symmetric Forms \& Cartan--Koszul Rigidity (Section~\ref{sec:inv-forms}, $\charac(k) \neq 2$):}
-  We prove $(S^2 \nG^*)^{\nG} \cong S^2 V_k^* \oplus k^{T(G)}$, hence $\dim_k (S^2 \nG^*)^{\nG} = \binom{n+1}{2} + t(G)$ (Theorem~\ref{thm:inv-sym}). Moreover, the cochain-level Cartan--Koszul map $\Theta(B)(x, y, z) = B([x, y], z)$ vanishes identically on $(S^2\nG^*)^{\nG}$ if and only if $G$ is triangle-free (Theorem~\ref{thm:ck-triangle-free}).
+  \item \textbf{Invariant Symmetric Bilinear Forms \& Cartan--Koszul Rigidity (Section~\ref{sec:inv-forms}, arbitrary field $k$):}
+  Over an arbitrary field $k$ (including $\charac(k) = 2$), we prove $(S^2 \nG^*)^{\nG} \cong \Bil^{\mathrm{sym}}(V_k, k) \oplus k^{T(G)}$, hence $\dim_k (S^2 \nG^*)^{\nG} = \binom{n+1}{2} + t(G)$ (Theorem~\ref{thm:inv-sym}). Moreover, the cochain-level Cartan--Koszul map $\Theta(B)(x, y, z) = B([x, y], z)$ vanishes identically on $(S^2\nG^*)^{\nG}$ if and only if $G$ is triangle-free (Theorem~\ref{thm:ck-triangle-free}).
   \item \textbf{Universal Pirashvili Splitting \& Triangle-Free Rigidity (Section~\ref{sec:pirashvili}, $\charac(k) \neq 2$):}
-  We show $\Hrel^0(\nG, \nG) = \Hom_{\nG}(S^2 \nG, \z(\nG)) \cong (S^2\nG^*)^{\nG} \otimes \z(\nG)$, whereas symmetric adjoint Leibniz $2$-cocycles form $\ZL^2_0(\nG, \nG) \cong S^2 V_k^* \otimes \z(\nG)$ (Proposition~\ref{prop:h0rel-zl20}). Remarkably, for \emph{every} finite simple graph $G$, every triangle Cartan--Koszul $3$-cocycle is explicitly a Chevalley--Eilenberg $3$-coboundary via an explicit alternating $2$-cochain $\eta = \operatorname{triangleLift}(\psi)$ supported on ordered triangles. Hence Pirashvili's connecting map $\delta$ vanishes identically for both adjoint and trivial coefficients (Theorem~\ref{thm:universal-splitting}), giving explicit splittings (depending on the fixed vertex ordering $<$)
+  We show $\Hrel^0(\nG, \nG) = \Hom_{\nG}(S^2 \nG, \z(\nG)) \cong (S^2\nG^*)^{\nG} \otimes \z(\nG)$, whereas symmetric adjoint Leibniz $2$-cocycles form $\ZL^2_0(\nG, \nG) \cong S^2 V_k^* \otimes \z(\nG)$ (Proposition~\ref{prop:h0rel-zl20}). Remarkably, for \emph{every} finite simple graph $G$, every triangle Cartan--Koszul $3$-cocycle is explicitly a Chevalley--Eilenberg $3$-coboundary via an explicit alternating $2$-cochain $\eta = \operatorname{triangleLift}(\psi)$ supported on ordered triangles. Hence Pirashvili's connecting map $\delta$ vanishes identically for both adjoint and trivial coefficients (Theorem~\ref{thm:universal-splitting}), giving explicit splittings (depending on the fixed vertex ordering $<$, or $\operatorname{Aut}_{\mathrm{gr}}(\nG)$-equivariant when $\charac(k) \notin \{2, 3\}$)
   \[
     \HL^2(\nG, \nG) \cong \HCE^2(\nG, \nG) \oplus \Hrel^0(\nG, \nG),
     \qquad
     \HL^2(\nG, k) \cong \HCE^2(\nG, k) \oplus (S^2\nG^*)^{\nG},
   \]
-  with exact dimension gaps $(\binom{n+1}{2} + t(G))\dim\z(\nG)$ and $\binom{n+1}{2} + t(G)$. Evaluating Fialowski--Magnin--Mandal~\cite[Theorem~2]{FialowskiMagninMandal2013} on $\nG$, every adjoint Leibniz $2$-cocycle splits as $\varphi_{\mathrm{Lie}} + \varphi_{\mathrm{sym}}$ (zero coupled cocycles) if and only if $G$ is triangle-free (Theorem~\ref{thm:fmm-triangle}).
+  with exact dimension gaps $(\binom{n+1}{2} + t(G))\dim\z(\nG)$ and $\binom{n+1}{2} + t(G)$. Evaluating Fialowski--Magnin--Mandal~\cite{FialowskiMagninMandal2013} on $\nG$, every adjoint Leibniz $2$-cocycle splits as $\varphi_{\mathrm{Lie}} + \varphi_{\mathrm{sym}}$ (zero coupled cocycles) if and only if $G$ is triangle-free (Theorem~\ref{thm:fmm-triangle}).
   \item \textbf{The Two-Step Equivariant Symmetric Tower (Section~\ref{sec:tower}, $\charac(k) \neq 2$):}
   While $\Hrel^0(\nG, \nG)$ consists of \emph{central-valued} $\nG$-equivariant symmetric bilinear maps, the full equivariant space $\Hom_{\nG}(S^2\nG, \nG)$ strictly contains $\Hrel^0(\nG, \nG)$ whenever $G$ has at least one edge. We prove the exact direct-sum decomposition
   \[
@@ -255,7 +251,7 @@ Let $V_k = \bigoplus_{u \in V} k v_u$ and $E_k = \bigoplus_{e \in E} k e$. The \
 
 Because $[\nG, \nG] = E_k$ and $[\nG, [\nG, \nG]] = 0$, the Jacobi identity holds trivially over every field $k$ (including $\charac(k) = 2$). Assigning $\deg(v_u) = 1$ and $\deg(e) = 2$ makes $\nG = (\nG)_1 \oplus (\nG)_2$ a positively $\mathbb{Z}$-graded Lie algebra. Writing $I = \{u \in V : N_G(u) = \emptyset\}$ for the set of isolated vertices of $G$ and $I_k = \operatorname{span}_k\{v_u : u \in I\}$, the center of $\nG$ is $\z(\nG) = I_k \oplus E_k$, of dimension $|I| + m$ over every field $k$~\cite[Proposition~2.2]{Menet2026}.
 
-Recall from~\cite{Menet2026} (differentiating the neighborhood preorder of~\cite{DaniMainkar2005,DereMainkar2023,DereWitdouck2023}) the \emph{vicinal preorder} $\vle$ on $V$:
+Recall the \emph{vicinal preorder} $\vle$ on $V$, originally introduced in graph theory by F\"oldes and Hammer~\cite{FoldesHammer1977,FoldesHammer1978} (where threshold graphs are characterized by Dilworth number~$1$ alongside Chv\'atal--Hammer~\cite{ChvatalHammer1977} and Mahadev--Peled~\cite{MahadevPeled1995}; see also Schoch--Brandes~\cite{SchochBrandes2016} for network centrality) and connected to the automorphism and derivation theory of $\nG$ in~\cite{DaniMainkar2005,DereMainkar2023,DereWitdouck2023,Menet2026}:
 \[
   w \vle u \;\Longleftrightarrow\; N_G(w) \subseteq N_G[u],
 \]
@@ -313,11 +309,32 @@ Nonzero blocks & $E{\times}E \to V$ & $V{\times}E \to V,\; E{\times}E \to E$ & $
 \end{center}
 Note that $\CCE^2(\nG, \nG)_{+1} = 0$ (since $1 + 1 + 1 = 3$ exceeds the top degree~$2$ of $\nG$), so $\HCE^2(\nG, \nG)$ is supported entirely in weights $w \in \{-3, -2, -1, 0\}$.
 
+\medskip
+\noindent\begin{minipage}{\textwidth}
+\centering
+\textbf{\small\color{navy}Conventions and Edge Cases}\\[4pt]
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}p{0.69\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Topic} & \textbf{\color{navy}Convention / Exact Hypothesis} \\
+\midrule
+Bracket in $\charac(k) = 2$ & Strictly alternating ($[x, x] = 0$, stronger than skew-symmetry); $\CCE^2(\nG, \nG)$ likewise uses strict alternation $\varphi(x, x) = 0$. \\
+Isolated vertices \& center & $V = I \sqcup (V \setminus I)$ with $I = \{u \in V : N_G(u) = \emptyset\}$; $[\nG, \nG] = E_k$ and $\z(\nG) = I_k \oplus E_k$ ($\dim_k \z(\nG) = |I| + m$) over every field $k$. \\
+Characteristic split & Arbitrary $k$ (\texttt{CommField}) for Sections~\ref{sec:prelim}, \ref{sec:inv-forms}, and~\ref{sec:graded} (Thms.~\ref{thm:inv-sym}, \ref{thm:ck-triangle-free}, \ref{thm:weight0}, \ref{thm:weight-neg3}, \ref{thm:weight-neg2}, \ref{thm:weight-neg1}); $\charac(k) \neq 2$ (\texttt{FieldNotTwo}) for Sections~\ref{sec:pirashvili}--\ref{sec:tower} (Pirashvili splitting, $\HL^2$, $\Hom_{\nG}(S^2\nG, \nG)$) and Mainkar's isomorphism theorem~\cite{Mainkar2015}. \\
+Boundary graphs & $|V| = 0$ (vacuous \texttt{IsConnected} in Lean, guarded by nonempty / $n \ge 2$ in prose), $|V| = 1$ ($K_1$ abelian), $E = \emptyset$ ($\nG$ abelian, $\eta_B = 0$), and $K_n$ (free $2$-step nilpotent $\mathfrak{f}_n$). \\
+Formalization boundary & Cochain-level characterizations, lifts, decompositions, and vanishing theorems are machine-checked in Lean~4 ($31$ audited declarations); quotient cohomology spaces, dimension formulas, and finite sweeps are proved in prose and verified in Python. \\
+Companion imports~\cite{Menet2026} & Prop.~2.2 (center $\z(\nG)$), Lemma~2.4 (vicinal preorder), Prop.~2.6 (girth $\ge 5$ antichain), Thm.~3.2 \& Cor.~3.3 ($\Der_0(\nG) \cong \Inc_k(V, \vle)$), and Thms.~5.2--5.3 (centroid / connectivity analogy). \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\medskip
+
 %======================================================================
 \section{Invariant Symmetric Bilinear Forms and Triangles}\label{sec:inv-forms}
 %======================================================================
 
-Throughout Sections~\ref{sec:inv-forms}--\ref{sec:tower}, we assume $\charac(k) \neq 2$. A symmetric bilinear form $B \in S^2 \nG^*$ is \emph{$\nG$-invariant}—written $B \in (S^2 \nG^*)^{\nG}$—if
+Throughout this section, $k$ is an arbitrary field (including $\charac(k) = 2$); the restriction $\charac(k) \neq 2$ enters only in Sections~\ref{sec:pirashvili}--\ref{sec:tower}. We write $(S^2 \nG^*)^{\nG} := \Bil^{\mathrm{sym}}(\nG, k)^{\nG}$ for the space of \emph{$\nG$-invariant symmetric bilinear forms} $B : \nG \times \nG \to k$ ($B(x, y) = B(y, x)$) satisfying
 \begin{equation}\label{eq:inv-form}
   B([x, z], y) + B(x, [y, z]) = 0 \qquad \text{for all } x, y, z \in \nG.
 \end{equation}
@@ -333,7 +350,7 @@ For any symmetric function $S : V \times V \to k$ ($S(u, v) = S(v, u)$) and any 
     0 & \text{otherwise},
   \end{cases}
 \end{equation}
-and define a symmetric bilinear form $B_{S, \tau} \in S^2 \nG^*$ on basis elements by
+and define a symmetric bilinear form $B_{S, \tau} \in \Bil^{\mathrm{sym}}(\nG, k)$ on basis elements by
 \[
   B_{S, \tau}(v_u, v_v) = S(u, v), \qquad
   B_{S, \tau}(e, v_w) = B_{S, \tau}(v_w, e) = \gamma_\tau(e, w), \qquad
@@ -341,18 +358,18 @@ and define a symmetric bilinear form $B_{S, \tau} \in S^2 \nG^*$ on basis elemen
 \]
 
 \begin{theorem}[Invariant Symmetric Bilinear Forms of $\nG$]\label{thm:inv-sym}
-Assume $\charac(k) \neq 2$. For every finite simple graph $G = (V, E)$, the map $(S, \tau) \mapsto B_{S, \tau}$ is a $k$-linear isomorphism
+Let $k$ be an arbitrary field (including $\charac(k) = 2$). For every finite simple graph $G = (V, E)$, the map $(S, \tau) \mapsto B_{S, \tau}$ is a $k$-linear isomorphism
 \[
-  S^2 V_k^* \oplus k^{T(G)} \;\xrightarrow{\;\sim\;}\; (S^2 \nG^*)^{\nG}.
+  \Bil^{\mathrm{sym}}(V_k, k) \oplus k^{T(G)} \;\xrightarrow{\;\sim\;}\; (S^2 \nG^*)^{\nG} := \Bil^{\mathrm{sym}}(\nG, k)^{\nG}.
 \]
-In particular,
+In particular, over every field $k$,
 \[
   \dim_k (S^2 \nG^*)^{\nG} = \binom{n+1}{2} + t(G).
 \]
 \end{theorem}
 
 \begin{proof}
-We verify both directions.
+We verify both directions without ever dividing by~$2$.
 
 \emph{(1) Every $B_{S, \tau}$ is invariant.} By bilinearity, $[\nG, E_k] = 0$, and $B_{S, \tau}(E_k, E_k) = 0$, the invariance identity~\eqref{eq:inv-form} holds whenever $x$, $y$, or $z$ lies in $E_k$ (if $z \in E_k$, both brackets vanish; if $y \in E_k$, $[y, z] = 0$ and $[x, z] \in E_k$, so $B_{S, \tau}([x, z], y) = 0$; symmetrically if $x \in E_k$). Thus it suffices to check~\eqref{eq:inv-form} on vertex basis triples $(v_a, v_b, v_c)$:
 \[
@@ -365,21 +382,20 @@ First, for any two edges $e_1 = (u, v)$ and $e_2$, substituting $x = v_u$, $y = 
 
 Second, let $e = (u, v) \in E$ and $w \in V$.
 \begin{itemize}[nosep,leftmargin=1.5em]
-  \item If $w = u$, setting $(x, y, z) = (v_u, v_u, v_v)$ in~\eqref{eq:inv-form} yields $2 B(e, v_u) = 0$, so $B(e, v_u) = 0$ (using $\charac(k) \neq 2$). Similarly $B(e, v_v) = 0$.
-  \item If $\{u, w\} \notin E$, setting $(x, y, z) = (v_v, v_w, v_u)$ in~\eqref{eq:inv-form} gives $[v_v, v_u] = -e$ and $[v_w, v_u] = 0$, so $-B(e, v_w) = 0$. By symmetry, if $\{v, w\} \notin E$, setting $(x, y, z) = (v_u, v_w, v_v)$ gives $B(e, v_w) = 0$.
+  \item If $\{u, w\} \notin E$ (which includes $w = u$, since $G$ is simple and $[v_u, v_u] = 0$ by strict alternation), setting $(x, y, z) = (v_v, v_w, v_u)$ in~\eqref{eq:inv-form} gives $[v_v, v_u] = -e$ and $[v_w, v_u] = 0$, so $-B(e, v_w) = 0$, hence $B(e, v_w) = 0$. Symmetrically, if $\{v, w\} \notin E$ (including $w = v$), setting $(x, y, z) = (v_u, v_w, v_v)$ gives $B(e, v_w) = 0$.
   \item If $\{u, w\}, \{v, w\} \in E$, then $\{u, v, w\}$ is a triangle with sorted vertices $p < q < r$. Define $\tau(p, q, r) = B(e_{pq}, v_r)$. Applying~\eqref{eq:inv-form} to $(v_p, v_r, v_q)$ gives $B(e_{pq}, v_r) + B(v_p, -e_{qr}) = 0$, so $B(e_{qr}, v_p) = +\tau(p, q, r)$; applying~\eqref{eq:inv-form} to $(v_q, v_r, v_p)$ gives $B(-e_{pq}, v_r) + B(v_q, -e_{pr}) = 0$, so $B(e_{pr}, v_q) = -\tau(p, q, r)$.
 \end{itemize}
 Hence $B(e, v_w) = \gamma_\tau(e, w)$ for all $e \in E$ and $w \in V$. Taking $S(u, v) = B(v_u, v_v)$ gives $B = B_{S, \tau}$. Injectivity is immediate by evaluating $B_{S, \tau}$ on $(v_u, v_v)$ and $(e_{pq}, v_r)$ for $(p, q, r) \in T(G)$.
 \end{proof}
 
-\begin{remark}[Failure in Characteristic~$2$]\label{rem:char2-fail}
-The hypothesis $\charac(k) \neq 2$ in Theorem~\ref{thm:inv-sym} is sharp. Over $\mathbb{F}_2$, the equation $2B(e, v_u) = 0$ becomes vacuous, allowing nonzero invariant symmetric forms supported on $(e_{uv}, v_u)$ even on the single-edge Heisenberg graph $K_2$ (which is triangle-free). For $G = K_2$, $\dim_{\mathbb{F}_2}(S^2 \mathfrak{n}_{K_2}^*)^{\mathfrak{n}_{K_2}} = 5$, whereas $\binom{3}{2} + 0 = 3$.
+\begin{remark}[Characteristic~$2$: Bilinear Forms vs.\ Polynomial Invariants]\label{rem:char2-fail}
+Theorem~\ref{thm:inv-sym} holds in $\charac(k) = 2$ because $(S^2 \nG^*)^{\nG} = \Bil^{\mathrm{sym}}(\nG, k)^{\nG}$ consists of $\nG$-invariant symmetric \emph{bilinear forms} and the bracket is strictly alternating ($[v_u, v_u] = 0$). On the single-edge Heisenberg algebra $\mathfrak{n}_{K_2} = \mathfrak{h}_1$ ($[v_1, v_2] = e$), bilinear invariance gives $B(e, e) = B([v_1, v_2], e) + B(v_1, [e, v_2]) = 0$ and $-B(e, v_1) \allowbreak= B([v_2, v_1], v_1) + B(v_2, [v_1, v_1]) = 0$ (no division by~$2$), giving $\dim_{\mathbb{F}_2}(S^2 \mathfrak{n}_{K_2}^*)^{\mathfrak{n}_{K_2}} = \binom{3}{2} + 0 = 3$. By contrast, in the degree-$2$ polynomial algebra $S^2(\mathfrak{n}_{K_2}^*)$ under the derivation action $z \cdot (fg) = (z \cdot f)g + f(z \cdot g)$, the square $(e^*)^2$ is killed in characteristic~$2$, raising the invariant polynomial dimension to $4$ over $\mathbb{F}_2$. The hypothesis $\charac(k) \neq 2$ first becomes essential in Section~\ref{sec:pirashvili} (for the symmetrization splitting $\CL^2 = \CCE^2 \oplus \Hom_k(S^2 \nG, M)$).
 \end{remark}
 
 Recall that for any Lie algebra $\g$, the \emph{Cartan--Koszul map} sends $B \in (S^2 \g^*)^{\g}$ to the alternating $3$-cocycle $\Theta(B) \in \ZCE^3(\g, k)$ given by $\Theta(B)(x, y, z) = B([x, y], z)$.
 
 \begin{theorem}[Triangle-Free Criterion for the Cartan--Koszul Map]\label{thm:ck-triangle-free}
-Assume $\charac(k) \neq 2$. For a finite simple graph $G$, the cochain-level Cartan--Koszul map $\Theta : (S^2 \nG^*)^{\nG} \to \ZCE^3(\nG, k)$ vanishes identically if and only if $G$ is triangle-free.
+Let $k$ be an arbitrary field (including $\charac(k) = 2$). For a finite simple graph $G$, the cochain-level Cartan--Koszul map $\Theta : (S^2 \nG^*)^{\nG} \to \ZCE^3(\nG, k)$ vanishes identically if and only if $G$ is triangle-free.
 \end{theorem}
 
 \begin{proof}
@@ -390,7 +406,7 @@ By Theorem~\ref{thm:inv-sym}, any $B \in (S^2\nG^*)^{\nG}$ has the form $B_{S, \
 \section{Pirashvili Relative Cohomology and Universal Splitting}\label{sec:pirashvili}
 %======================================================================
 
-Still assuming $\charac(k) \neq 2$, we now determine Pirashvili's relative cohomology $\Hrel^0(\nG, \nG)$ and symmetric Leibniz $2$-cocycles $\ZL^2_0(\nG, \nG)$, and prove that Pirashvili's connecting map $\delta : \Hrel^0 \to \HCE^3$ vanishes identically for \emph{every} graph $G$—despite the Cartan--Koszul cochains $\Theta(B)$ being nonzero whenever $G$ contains triangles!
+Throughout Sections~\ref{sec:pirashvili}--\ref{sec:tower}, we assume $\charac(k) \neq 2$. We now determine Pirashvili's relative cohomology $\Hrel^0(\nG, \nG)$ and symmetric Leibniz $2$-cocycles $\ZL^2_0(\nG, \nG)$, and prove that Pirashvili's connecting map $\delta : \Hrel^0 \to \HCE^3$ vanishes identically for \emph{every} graph $G$—despite the Cartan--Koszul cochains $\Theta(B)$ being nonzero whenever $G$ contains triangles!
 
 \begin{proposition}[Identification of $\Hrel^0(\nG, \nG)$ and $\ZL^2_0(\nG, \nG)$]\label{prop:h0rel-zl20}
 Assume $\charac(k) \neq 2$. For any finite simple graph $G$:
@@ -481,19 +497,25 @@ Thus $d^2(\psi - \eta) = 0$, so $\psi \mapsto [\psi - \operatorname{triangleLift
 For (ii), if $E = \emptyset$ then $\nG$ is abelian, $d^2_{\mathrm{Leib}} = 0$, and $\eta_B = 0$. If $E \neq \emptyset$, pick any edge $e_0 \in E$ and set $\psi = B \otimes e_0 \in \Hrel^0(\nG, \nG)$; extracting the $e_0$-coordinate of $d^2(\psi - \operatorname{triangleLift}(\psi)) = 0$ from (i) immediately yields $d^2_{\mathrm{Leib}}(B - \eta_B) = 0$.
 \end{proof}
 
-\begin{remark}[Geometric Meaning and Ordering Dependence of $\operatorname{triangleLift}$]
+\begin{remark}[Geometric Meaning, Ordering Dependence, and $\operatorname{Aut}_{\mathrm{gr}}(\nG)$-Equivariance]
 Why does every Cartan--Koszul $3$-cocycle $\omega_T$ of a triangle $T = \{u, v, w\}$ die in $\HCE^3(\nG, k)$? Because $\nG$ has an edge basis vector $e_{uv} = [v_u, v_v]$ in degree~$2$ that \emph{explicitly primitives} the wedge $v_u \wedge v_v$: the alternating $2$-cochain $e_{uv}^* \wedge v_w^*$ has Chevalley--Eilenberg coboundary $-v_u^* \wedge v_v^* \wedge v_w^*$, killing $\omega_T$ in cohomology! This contrasts sharply with semisimple Lie algebras (where the Cartan $3$-form $\langle [\cdot, \cdot], \cdot \rangle$ is notoriously nontrivial in $\HCE^3(\g, k)$) and with general $2$-step nilpotent Lie algebras whose relations mix multiple wedges inside a single central generator.
 
-Note that the section $\psi \mapsto [\psi - \operatorname{triangleLift}(\psi)]$ genuinely depends on the chosen vertex ordering $<$ rather than being canonical: on $G = K_3$ ($v_0 < v_1 < v_2$), changing the vertex ordering shifts $\eta$ by $\Delta = e_{01}^* \wedge v_2^* - e_{12}^* \wedge v_0^* \in \ZCE^2(\mathfrak{n}_{K_3}, k)$, which represents a nonzero class in $\HCE^2(\mathfrak{n}_{K_3}, k)$ (since $B^2_{\mathrm{CE}}(\mathfrak{n}_{K_3}, k)$ vanishes on $E_k \times V_k$), and similarly $\Delta \otimes e_{01} \notin B^2_{\mathrm{CE}}(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-1}$. Whenever $\charac(k) \notin \{2, 3\}$, averaging the triangle lift over all three cyclic orientations of each triangle produces an $\operatorname{Aut}(G)$-equivariant (genuinely canonical) splitting.
+Note that the ordered section $\psi \mapsto [\psi - \operatorname{triangleLift}(\psi)]$ in~\eqref{eq:triangle-lift}—which uses the fixed vertex ordering $<$ so that it works over every field of characteristic $\neq 2$, including $\charac(k) = 3$—genuinely depends on $<$: on $G = K_3$ ($v_0 < v_1 < v_2$), changing the vertex ordering shifts $\eta$ by $\Delta = e_{01}^* \wedge v_2^* - e_{12}^* \wedge v_0^* \in \ZCE^2(\mathfrak{n}_{K_3}, k)$, which represents a nonzero class in $\HCE^2(\mathfrak{n}_{K_3}, k)$ (since $B^2_{\mathrm{CE}}(\mathfrak{n}_{K_3}, k)$ vanishes on $E_k \times V_k$), and similarly $\Delta \otimes e_{01} \notin B^2_{\mathrm{CE}}(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-1}$. Whenever $\charac(k) \notin \{2, 3\}$, averaging over the three edges of each triangle yields the explicit order-independent alternating lift
+\[
+  \bar{\eta}(x, y)
+  \;=\; \tfrac{1}{3}\bigl(\psi(\pi_E(x), \pi_V(y)) - \psi(\pi_V(x), \pi_E(y))\bigr)
+  \;=\; \tfrac{1}{3}\sum_{e \in E}\sum_{w \in V} (x_e y_w - x_w y_e)\,\psi(e, v_w),
+\]
+where $\pi_V : \nG \to V_k$ and $\pi_E : \nG \to E_k$ are the canonical graded projections (and analogously $\bar{\eta}_B$ for trivial coefficients). Indeed, for $x, y, z \in V_k$, invariance of $\psi$ gives $(d^2_{\mathrm{CE}}\bar{\eta})(x, y, z) = -\tfrac{1}{3}\psi(x, [y, z]) + \tfrac{1}{3}\psi([x, z], y) - \tfrac{1}{3}\psi([x, y], z) = -\psi(x, [y, z]) = (d^2_{\mathrm{Leib}}\psi)(x, y, z)$, while both sides vanish whenever any argument lies in $E_k$. Because $\pi_V$ and $\pi_E$ commute with every graded Lie automorphism, the averaged splitting $\psi \mapsto [\psi - \bar{\eta}]$ is order-independent and $\operatorname{Aut}_{\mathrm{gr}}(\nG)$-equivariant (in particular $\operatorname{Aut}(G)$-equivariant) whenever $\charac(k) \notin \{2, 3\}$; it still depends on the graded splitting $\nG = V_k \oplus E_k$ and is not claimed to be natural under arbitrary ungraded automorphisms in $\operatorname{Aut}(\nG)$.
 \end{remark}
 
-In~\cite[Theorem~2]{FialowskiMagninMandal2013}, Fialowski, Magnin, and Mandal decomposed $\HL^2(\g, \g) \cong \HCE^2(\g, \g) \oplus \ZL^2_0(\g, \g) \oplus C(\g)$, where $C(\g)$ measures the \emph{coupled Leibniz $2$-cocycles}—those $\varphi \in \ZL^2(\g, \g)$ whose symmetric and alternating parts are neither individually $2$-cocycles (equivalently, $C(\g) \cong \ker(\delta) / \ZL^2_0(\g, \g)$). Evaluating their theorem on $\nG$ via Theorem~\ref{thm:universal-splitting} yields a sharp graph-theoretic rigidity criterion.
+In~\cite{FialowskiMagninMandal2013}, Fialowski, Magnin, and Mandal decomposed $\HL^2(\g, \g) \cong \HCE^2(\g, \g) \oplus \ZL^2_0(\g, \g) \oplus C(\g)$, where $C(\g)$ measures the \emph{coupled Leibniz $2$-cocycles}—those $\varphi \in \ZL^2(\g, \g)$ whose symmetric and alternating parts are neither individually $2$-cocycles (equivalently, $C(\g) \cong \ker(\delta) / \ZL^2_0(\g, \g)$). Evaluating their theorem on $\nG$ via Theorem~\ref{thm:universal-splitting} yields a sharp graph-theoretic rigidity criterion.
 
 \begin{theorem}[Triangle-Free Rigidity / Coupled-Cocycle Criterion]\label{thm:fmm-triangle}
 Assume $\charac(k) \neq 2$. For every finite simple graph $G$:
 \begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
-  \item The coupled-cocycle space $C(\nG) \cong \Hrel^0(\nG, \nG) / \ZL^2_0(\nG, \nG)$ has dimension $t(G)\dim_k \z(\nG)$.
-  \item Every adjoint Leibniz $2$-cocycle $\varphi \in \ZL^2(\nG, \nG)$ decomposes as a sum $\varphi = \varphi_{\mathrm{Lie}} + \varphi_{\mathrm{sym}}$ of a Lie $2$-cocycle $\varphi_{\mathrm{Lie}} \in \ZCE^2(\nG, \nG)$ and a symmetric Leibniz $2$-cocycle $\varphi_{\mathrm{sym}} \in \ZL^2_0(\nG, \nG)$ (i.e., $C(\nG) = 0$) if and only if $G$ is triangle-free.
+  \item The coupled-cocycle space $C(\nG) \cong \Hrel^0(\nG, \nG) / \ZL^2_0(\nG, \nG)$ satisfies $\dim_k C(\nG) = t(G)\dim_k \z(\nG)$.
+  \item Every adjoint Leibniz $2$-cocycle $\varphi \in \ZL^2(\nG, \nG)$ decomposes as $\varphi = \varphi_{\mathrm{Lie}} + \varphi_{\mathrm{sym}}$ with $\varphi_{\mathrm{Lie}} \in \ZCE^2(\nG, \nG)$ a Lie $2$-cocycle and $\varphi_{\mathrm{sym}} \in \ZL^2_0(\nG, \nG)$ a symmetric Leibniz $2$-cocycle (i.e., $C(\nG) = 0$) if and only if $G$ is triangle-free.
 \end{enumerate}
 \end{theorem}
 
@@ -511,7 +533,7 @@ Proposition~\ref{prop:h0rel-zl20} identified $\Hrel^0(\nG, \nG) = \Hom_{\nG}(S^2
 \[
   \Hom_{\nG}(S^2 \nG, \nG) = \bigl\{\Phi \in \Hom_k(S^2 \nG, \nG) : [\Phi(x, y), z] = \Phi([x, z], y) + \Phi(x, [y, z]) \;\;\forall x, y, z\bigr\}?
 \]
-Notice the subtle but vital distinction: on the $3$-dimensional Heisenberg algebra $\mathfrak{h}_1 = \mathfrak{n}_{K_2}$, the map $\kappa_\lambda(x, y) = \lambda(x)\,y + \lambda(y)\,x$ (for $\lambda \in V_k^*$) satisfies $[\kappa_\lambda(x, y), z] = \lambda(x)[y, z] + \lambda(y)[x, z] = \kappa_\lambda([x, z], y) + \kappa_\lambda(x, [y, z])$ (since $\lambda(E_k) = 0$). Thus $\kappa_\lambda \in \Hom_{\mathfrak{h}_1}(S^2 \mathfrak{h}_1, \mathfrak{h}_1)$, yet $\kappa_\lambda$ is \emph{not} central-valued (it has weight~$-1$) and does \emph{not} lie in $\Hrel^0(\mathfrak{h}_1, \mathfrak{h}_1)$ (indeed $\CCE^3(\mathfrak{h}_1, \mathfrak{h}_1)_{-1} = 0$, while $(d^2\kappa_\lambda)(x, x, z) = -2\lambda(x)[x, z] \neq 0$).
+Notice the subtle but vital distinction: on the $3$-dimensional Heisenberg algebra $\mathfrak{h}_1 = \mathfrak{n}_{K_2}$, the map $\kappa_\lambda(x, y) = \lambda(x)\,y + \lambda(y)\,x$ (for $\lambda \in V_k^*$) satisfies $[\kappa_\lambda(x, y), z] = \lambda(x)[y, z] + \lambda(y)[x, z] = \kappa_\lambda([x, z], y) + \kappa_\lambda(x, [y, z])$ (since $\lambda(E_k) = 0$). Thus $\kappa_\lambda \in \Hom_{\mathfrak{h}_1}(S^2 \mathfrak{h}_1, \mathfrak{h}_1)$, yet $\kappa_\lambda$ is \emph{not} central-valued (it has weight~$-1$) and does \emph{not} lie in $\Hrel^0(\mathfrak{h}_1, \mathfrak{h}_1)$: expanding~\eqref{eq:d2} gives $(d^2\kappa_\lambda)(x, y, z) = -\lambda(x)[y, z] + \lambda(y)[x, z] + \lambda(z)[x, y]$, so $\CCE^3(\mathfrak{h}_1, \mathfrak{h}_1)_{-1} = 0$ while $(d^2\kappa_\lambda)(x, y, y) = 2\lambda(y)[x, y] \neq 0$ (failing skew-symmetry in $(y, z)$).
 
 Rather than feeding into $\HCE^3$, these non-central equivariant symmetric maps form the top layer of a clean \emph{two-step tower} that extends the centroid theorem of~\cite{Menet2026} from degree~$1$ to degree~$2$.
 
@@ -690,7 +712,7 @@ For (iii), assume $(V, \vle)$ is an antichain. By Lemma~\ref{lem:antichain-props
   \[
     \varphi(v_u, [v_v, v_w]) + \varphi([v_u, v_w], v_v) - \varphi(e, v_w) = 0.
   \]
-  Take the $w$-vertex coordinate: since every $A_{e'}$ is diagonal and $w \neq u, v$, both $\varphi(v_u, [v_v, v_w])_w = 0$ and $\varphi([v_u, v_w], v_v)_w = 0$, leaving $-\varphi(e, v_w)_w = \varphi(v_w, e)_w = (A_e)_{w, w} = 0$.
+  Take the $w$-vertex coordinate: since every $A_{e'}$ is diagonal and $w \neq u, v$, both $\varphi(v_u, [v_v, v_w])_w$ and $\varphi([v_u, v_w], v_v)_w$ vanish, leaving $-\varphi(e, v_w)_w = \varphi(v_w, e)_w = (A_e)_{w, w} = 0$.
   \item \emph{Endpoint trace vanishes:} Because $\varphi$ is alternating, $\varphi(e, e) = 0$. Projecting~\eqref{eq:neg2-ee} for $e_1 = e_2 = e = (u, v)$ onto $e$ gives $(A_e)_{u, u} + (A_e)_{v, v} = 0$.
   \item \emph{Adjacent-edge killing:} Let $e' = (a', b') \neq e$ be any other edge. Because $\varphi$ is alternating, $\varphi(e', e) + \varphi(e, e') = 0$. Projecting~\eqref{eq:neg2-ee} for $\varphi(e, e')$ onto $e'$ vanishes identically because $A_{e'}$ is diagonal and $e' \neq e$ (each of the four terms pairs a Kronecker delta with an off-diagonal entry of $A_{e'}$, or requires $e' = e$). Meanwhile, projecting~\eqref{eq:neg2-ee} for $\varphi(e', e)$ onto $e'$ gives $(A_e)_{a', a'} + (A_e)_{b', b'} = 0$.
   \item \emph{Use no isolated edges:} By Lemma~\ref{lem:antichain-props}(i), $e = (u, v)$ is not isolated, so it shares an endpoint (say $u$, without loss of generality) with another edge $e' = \{u, x\}$ where $x \notin \{u, v\}$. By Step~1, $(A_e)_{x, x} = 0$; by Step~3, $(A_e)_{u, u} + (A_e)_{x, x} = 0$, forcing $(A_e)_{u, u} = 0$; by Step~2, $(A_e)_{v, v} = 0$ as well.
@@ -817,7 +839,7 @@ Combining Theorems~\ref{thm:inv-sym}, \ref{thm:universal-splitting}, \ref{thm:fm
 
 \begin{table}[ht]
 \centering
-\caption{Exact cohomological invariants of $\nG$ across classical graph families ($\charac(k) \neq 2$ for the symmetric/Leibniz columns; arbitrary $k$ for $\dim H^2_{\mathrm{CE}, 0}$).}
+\caption{Exact cohomological invariants of $\nG$ across classical graph families (arbitrary $k$ for $\dim(S^2\nG^*)^{\nG}$ and $\dim H^2_{\mathrm{CE}, 0}$; $\charac(k) \neq 2$ for the remaining columns).}
 \label{tab:families}
 \renewcommand{\arraystretch}{1.24}
 \scriptsize
@@ -839,7 +861,7 @@ Petersen $\mathcal{P}$ & $25$ & $55$ & $825$ & $0$ & $835$ & $360$ \\
 
 \begin{table}[ht]
 \centering
-\caption{Exact computed dimensions on concrete benchmark graphs, cross-checked directly against sparse Gaussian elimination over $\mathbb{F}_{10007}$ (and over $\mathbb{F}_2$ for every graded Lie cohomology space $\HCE^2(\nG,\nG)_w$, $w \in \{-3, -2, -1, 0\}$, and total $\dim\HCE^2$). For $\mathcal{P}$, Corollary~\ref{cor:girth5-full}(ii) gives the complete closed-form values $\dim\HCE^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 1320$ (arbitrary $k$) and $\dim\HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ ($\charac(k) \neq 2$).}
+\caption{Exact computed dimensions on concrete benchmark graphs, cross-checked directly against sparse Gaussian elimination over $\mathbb{F}_{10007}$ (generic characteristic $\charac(k) \notin \{2, 3\}$). Weights $0$, $-1$, $-3$ and all antichain rows ($C_5, \mathcal{P}$) match $\mathbb{F}_2$ and $\mathbb{F}_3$ identically; non-antichain weight-$-2$ entries exhibit modular jumps ($P_4$: $\dim_{\mathbb{F}_2} H^2_{\mathrm{CE},-2} = 6$, $\dim_{\mathbb{F}_2}\HCE^2 = 43$; $K_3$: $\dim_{\mathbb{F}_3} H^2_{\mathrm{CE},-2} = 9$; $K_4$: $\dim_{\mathbb{F}_3} H^2_{\mathrm{CE},-2} = 20$; cf.\ Remark~\ref{rem:open}). For $\mathcal{P}$, Corollary~\ref{cor:girth5-full}(ii) gives the complete closed-form values $\dim\HCE^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 1320$ (arbitrary $k$) and $\dim\HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ ($\charac(k) \neq 2$).}
 \label{tab:benchmarks}
 \renewcommand{\arraystretch}{1.2}
 \scriptsize
@@ -887,26 +909,27 @@ The Petersen graph $\mathcal{P}$ has $n = 10$ vertices, $m = 15$ edges ($\bar{m}
 \end{example}
 
 \begin{remark}[Open Directions]\label{rem:open}
-With weights $0, -1, -3$ completely classified for every graph and weight~$-2$ vanishing for all vicinal antichains, three natural problems remain open for future investigation: (i) finding a closed combinatorial formula for the non-antichain cases of $\HCE^2(\nG, \nG)_{-2}$ (where modular jumps in characteristic~$2$ or~$3$ may also occur); (ii) determining whether Pirashvili's long exact sequence splits in higher degrees ($\HL^3$, $\Hrel^1$) for all graphs $G$ or whether higher cycles ($C_4, K_4$) create genuine obstructions; and (iii) extending the universal splitting and symmetric-tower analysis to $3$-step graph Lie algebras.
+With weights $0, -1, -3$ classified in closed form for every graph and weight~$-2$ vanishing for all vicinal antichains, three natural problems remain open for future investigation: (i) finding a closed combinatorial formula for the non-antichain cases of $\HCE^2(\nG, \nG)_{-2}$ (where modular jumps in characteristic~$2$ or~$3$ occur, as on $P_4$, $K_3$, and $K_4$ above); (ii) determining whether Pirashvili's long exact sequence splits in higher degrees ($\HL^3$, $\Hrel^1$) for all graphs $G$ or whether higher cycles ($C_4, K_4$) create genuine obstructions; and (iii) extending the universal splitting and symmetric-tower analysis to $3$-step graph Lie algebras.
 \end{remark}
 
 %======================================================================
 \section{Formal Verification in Lean~4 and Computational Cross-Check}\label{sec:lean}
 %======================================================================
 
-The cochain-level structural theorems in Sections~\ref{sec:prelim}--\ref{sec:graded} have been formally machine-checked in Lean~4.36.0 inside a self-contained, zero-dependency library \texttt{GraphLeibniz} (no Mathlib or external packages; \texttt{lake clean \&\& lake build} compiles from scratch in under $10$~seconds; located under \path{paper2/lean/} at release tag \texttt{v1.1.0} of \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras}). Mirroring the exact characteristic hypotheses of the paper, the library uses two abstract field typeclasses: \texttt{CommField K} (arbitrary characteristic, including $\charac(K) = 2$) for the modules \path{Basic}, \path{LieAlgebra}, \path{GradedDeformations}, and \path{WeightNegOne}; and \texttt{FieldNotTwo K} (extending \texttt{CommField K} with $1 + 1 \neq 0$) for \path{InvariantForms}, \path{LeibnizCohomology}, and \path{EquivariantSym}. Every theorem is proved uniformly over all $n \in \mathbb{N}$, all finite simple graphs \texttt{SimpleGraph n} on \texttt{Fin n}, and all fields satisfying the respective typeclass.
+The cochain-level structural theorems in Sections~\ref{sec:prelim}--\ref{sec:graded} have been formally machine-checked in Lean~4.36.0 inside a self-contained, zero-dependency library \texttt{GraphLeibniz} (no Mathlib or external packages; \texttt{lake clean \&\& lake build} compiles from scratch in seconds; located under \path{paper2/lean/} at \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras}). Mirroring the exact characteristic hypotheses of the paper, the library uses two abstract field typeclasses: \texttt{CommField K} (arbitrary characteristic, including $\charac(K) = 2$) for the modules \path{Basic}, \path{LieAlgebra}, \path{InvariantForms}, \path{GradedDeformations}, and \path{WeightNegOne}; and \texttt{FieldNotTwo K} (extending \texttt{CommField K} with $1 + 1 \neq 0$) for \path{LeibnizCohomology} and \path{EquivariantSym}. Every theorem is proved uniformly over all $n \in \mathbb{N}$, all finite simple graphs \texttt{SimpleGraph n} on \texttt{Fin n}, and all fields satisfying the respective typeclass.
 
 \paragraph{Exact Scope of Formalization and Computational Cross-Check.}
-The Lean~4 library comprises $7$ core modules plus the root import and verification audit ($6{,}044$ lines of Lean code total, $100$ definitions/structures/classes, and $212$ theorems/lemmas including internal helper lemmas). Of these, the $31$ top-level declarations listed in Table~\ref{tab:lean} are audited with \texttt{\#print axioms} in \path{GraphLeibniz/Verify.lean} and formally certify the cochain-level characterizations, decompositions, vanishing theorems, and explicit splittings (with \texttt{SimpleGraph.IsConnected} defined as pairwise reachability on \texttt{Fin n}, coinciding with standard connectivity on all nonempty graphs; \path{equivariantSym_decomp} certifying existence of $\Phi = \Psi + \kappa_L$ while direct-sum uniqueness is proved in Theorem~\ref{thm:equiv-sym-decomp}; and \path{weightZero_every_cochain_is_cocycle} proving $d^2\varphi = 0$ on all weight-$0$ bilinear maps). Vector-space dimension formulas $\dim_k(\cdot)$ and quotient cohomology spaces ($\HCE^p$, $\HL^2$) are \emph{not} formalized in Lean: they are proved in the text from the formally verified cochain theorems and independently cross-checked computationally below. A complete side-by-side Lean-to-\LaTeX{} definition and theorem audit covering all $31$ declarations and boundary conventions is maintained in \path{definition_audit.md} in the same repository.
+The Lean~4 library comprises $7$ core modules plus the root import and verification audit ($6{,}014$ lines of Lean code total, $100$ definitions/structures/classes, and $212$ theorems/lemmas including internal helper lemmas). Of these, the $31$ top-level declarations listed in Table~\ref{tab:lean} are audited with \texttt{\#print axioms} in \path{GraphLeibniz/Verify.lean} and formally certify the underlying cochain-level characterizations, explicit lifts, decompositions, and vanishing theorems (with \texttt{SimpleGraph.IsConnected} defined as pairwise reachability on \texttt{Fin n}, coinciding with standard connectivity on all nonempty graphs; \path{equivariantSym_decomp} certifying existence of $\Phi = \Psi + \kappa_L$ while direct-sum uniqueness is proved in Theorem~\ref{thm:equiv-sym-decomp}; and \path{weightZero_every_cochain_is_cocycle} proving $d^2\varphi = 0$ on all weight-$0$ bilinear maps). Quotient cohomology spaces ($\HCE^p$, $\HL^2$) and vector-space dimension formulas $\dim_k(\cdot)$ are \emph{not} formalized in Lean: they are proved in the text from the formally verified cochain theorems and cross-checked computationally below. A complete side-by-side Lean-to-\LaTeX{} definition and theorem audit covering all $31$ declarations and boundary conventions is maintained in \path{definition_audit.md} at the repository root.
 
 As an independent computational cross-check, the zero-dependency Python script \path{paper2/scripts/verify_cohomology.py} in the same repository verifies all closed-form dimension formulas and vanishing theorems directly against exact sparse Gaussian elimination:
 \begin{itemize}[nosep,leftmargin=1.5em]
   \item Over $\mathbb{F}_{10007}$ ($\charac \neq 2$) on all $208$ non-isomorphic graphs with $1 \le |V| \le 6$: exact agreement for $\dim(S^2\nG^*)^{\nG}$, the trivial-coefficient Pirashvili gap $\binom{n+1}{2} + t(G)$, $\dim\Hom_{\nG}(S^2\nG, \nG)$, $\dim\HCE^2(\nG, \nG)_0$, $\dim\HCE^2(\nG, \nG)_{-1}$, universal weight-$-3$ vanishing ($\HCE^2(\nG, \nG)_{-3} = 0$), and weight-$-2$ rigidity ($\HCE^2(\nG, \nG)_{-2} = 0$) on all antichain graphs;
   \item Over $\mathbb{F}_{10007}$ on all $52$ non-isomorphic graphs with $1 \le |V| \le 5$: direct computation of full adjoint $\ZL^2(\nG, \nG)$, $\ZCE^2(\nG, \nG)$, and $\ker(d^2 : \CR^2 \to \CR^3)$, confirming that the adjoint Pirashvili gap equals $\dim\Hrel^0(\nG, \nG) = \bigl(\binom{n+1}{2} + t(G)\bigr)\dim\z(\nG)$ on every graph;
-  \item Over $\mathbb{F}_2$ ($\charac = 2$) on all $208$ non-isomorphic graphs with $1 \le |V| \le 6$: exact agreement for $\dim\HCE^2(\nG, \nG)_0$, $\dim\HCE^2(\nG, \nG)_{-1}$, $\HCE^2(\nG, \nG)_{-3} = 0$, and weight-$-2$ rigidity on all antichain graphs;
-  \item Explicit benchmark verification on $C_5$, $C_6$, $C_7$, and the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ over both $\mathbb{F}_{10007}$ and $\mathbb{F}_2$, confirming $\dim\HCE^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 360 + 960 + 0 + 0 = 1320$ in both characteristics and $\dim\HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ over $\mathbb{F}_{10007}$.
+  \item Over $\mathbb{F}_2$ ($\charac = 2$) on all $208$ non-isomorphic graphs with $1 \le |V| \le 6$: exact agreement for $\dim(S^2\nG^*)^{\nG}$, $\dim\HCE^2(\nG, \nG)_0$, $\dim\HCE^2(\nG, \nG)_{-1}$, $\HCE^2(\nG, \nG)_{-3} = 0$, and weight-$-2$ rigidity on all antichain graphs;
+  \item Explicit benchmark verification on all Table~\ref{tab:benchmarks} non-antichain graphs over $\mathbb{F}_{10007}$, $\mathbb{F}_2$ (confirming the $P_4$ modular jump $5 \to 6$), and $\mathbb{F}_3$ (confirming $K_3: 6 \to 9$ and $K_4: 10 \to 20$), together with $C_5$, $C_6$, $C_7$, and the $25$-dimensional Petersen graph Lie algebra $\mathfrak{n}_{\mathcal{P}}$ over both $\mathbb{F}_{10007}$ and $\mathbb{F}_2$, confirming $\dim\HCE^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 360 + 960 + 0 + 0 = 1320$ in both characteristics and $\dim\HL^2(\mathfrak{n}_{\mathcal{P}}, \mathfrak{n}_{\mathcal{P}}) = 2145$ over $\mathbb{F}_{10007}$.
 \end{itemize}
 
+\clearpage
 \begin{table}[ht]
 \centering
 \caption{Principal results in this paper and their formally verified Lean~4.36.0 declarations in \texttt{GraphLeibniz}. The audit file \texttt{GraphLeibniz/Verify.lean} runs \texttt{\#print axioms} on all $31$ declarations below; every declaration depends only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx} and zero custom axioms.}
@@ -936,18 +959,27 @@ Cor.~\ref{cor:girth5-full} (Girth $\ge 5$, $\delta \ge 3$) & \texttt{Basic} & \t
 \end{tabular}
 \end{table}
 
-\clearpage
-\noindent\textbf{AI Assistance Disclosure.}
+\paragraph{AI Assistance Disclosure.}
 AI-assisted tools were used during the preparation of this manuscript for literature search, exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
 
 %======================================================================
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 \small
 
 \bibitem{AldiEtAl2025}
 M.~Aldi, A.~Butler, J.~Gardiner, D.~Grandini, M.~Lichtenwalner, and K.~Pan,
 \emph{On the cohomology of Lie algebras associated with graphs},
 J.~Pure Appl.\ Algebra \textbf{229} (2025), no.~1, 107838, arXiv:2402.14188.
+
+\bibitem{BenkartNeher2006}
+G.~Benkart and E.~Neher,
+\emph{The centroid of extended affine and root graded Lie algebras},
+J.~Pure Appl.\ Algebra \textbf{205} (2006), no.~1, 117--145.
+
+\bibitem{ChvatalHammer1977}
+V.~Chv\'atal and P.~L.~Hammer,
+\emph{Aggregation of inequalities in integer programming},
+Ann.\ Discrete Math.\ \textbf{1} (1977), 145--162.
 
 \bibitem{DaniMainkar2005}
 S.~G.~Dani and M.~G.~Mainkar,
@@ -974,15 +1006,35 @@ A.~Fialowski, L.~Magnin, and A.~Mandal,
 \emph{About Leibniz cohomology and deformations of Lie algebras},
 J.~Algebra \textbf{383} (2013), 63--77, arXiv:1103.2694.
 
+\bibitem{FoldesHammer1977}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{Split graphs having Dilworth number two},
+Canad.\ J.~Math.\ \textbf{29} (1977), no.~3, 666--672, doi:10.4153/CJM-1977-069-1.
+
+\bibitem{FoldesHammer1978}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{The Dilworth number of a graph},
+Ann.\ Discrete Math.\ \textbf{2} (1978), 211--219, doi:10.1016/S0167-5060(08)70334-0.
+
 \bibitem{LodayPirashvili1993}
 J.-L.~Loday and T.~Pirashvili,
 \emph{Universal enveloping algebras of Leibniz algebras and (co)homology},
 Math.\ Ann.\ \textbf{296} (1993), no.~1, 139--158, doi:10.1007/BF01445099.
 
+\bibitem{MahadevPeled1995}
+N.~V.~R.~Mahadev and U.~N.~Peled,
+\emph{Threshold Graphs and Related Topics},
+Annals of Discrete Mathematics, vol.~56, North-Holland, Amsterdam, 1995.
+
 \bibitem{Mainkar2015}
 M.~G.~Mainkar,
 \emph{Graphs and two-step nilpotent Lie algebras},
 Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65, arXiv:1310.3414.
+
+\bibitem{Melville1992}
+D.~J.~Melville,
+\emph{Centroids of nilpotent Lie algebras},
+Comm.\ Algebra \textbf{20} (1992), no.~12, 3649--3682.
 
 \bibitem{Menet2026}
 J.~Menet,
@@ -998,6 +1050,16 @@ Ann.\ Inst.\ Fourier (Grenoble) \textbf{44} (1994), no.~2, 401--411, doi:10.5802
 H.~Pouseele and P.~Tirao,
 \emph{Compact symplectic nilmanifolds associated with graphs},
 J.~Pure Appl.\ Algebra \textbf{213} (2009), no.~9, 1788--1794.
+
+\bibitem{SchochBrandes2016}
+D.~Schoch and U.~Brandes,
+\emph{Re-conceptualizing centrality in social networks},
+European J.~Appl.\ Math.\ \textbf{27} (2016), no.~6, 971--985, doi:10.1017/S0956792516000401.
+
+\bibitem{Vergne1970}
+M.~Vergne,
+\emph{Cohomologie des alg\`ebres de Lie nilpotentes. Application \`a l'\'etude de la vari\'et\'e des alg\`ebres de Lie nilpotentes},
+Bull.\ Soc.\ Math.\ France \textbf{98} (1970), 81--116.
 
 \end{thebibliography}
 

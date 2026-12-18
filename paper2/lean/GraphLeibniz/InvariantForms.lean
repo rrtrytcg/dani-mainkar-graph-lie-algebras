@@ -3,7 +3,7 @@ import GraphLeibniz.LieAlgebra
 /-!
 # Invariant Symmetric Bilinear Forms `(S^2 n_G^*)^{n_G}` and Triangles
 
-Over any field `K` of characteristic `≠ 2` (`FieldNotTwo K`), we prove:
+Over an arbitrary field `K` (`CommField K`, including `char(K) = 2`), we prove:
 1. `mkInvariantSymForm_isInvariant` and `eq_mkInvariantSymForm`: Exact classification of
    `(S^2 n_G^*)^{n_G} ≅ S^2 V_K^* ⊕ K^{T(G)}` in terms of arbitrary symmetric forms on `V_K`
    and one free scalar per triangle of `G`.
@@ -16,7 +16,7 @@ namespace GraphLeibniz
 
 section InvariantForms
 
-variable {n : Nat} {K : Type u} [FieldNotTwo K] {G : SimpleGraph n}
+variable {n : Nat} {K : Type u} [CommField K] {G : SimpleGraph n}
 
 /-- A bilinear form `B : n_G × n_G → K` is symmetric iff `B(x, y) = B(y, x)`. -/
 def IsSymForm (B : BilinForm G K) : Prop :=

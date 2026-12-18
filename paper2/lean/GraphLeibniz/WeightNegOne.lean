@@ -589,7 +589,6 @@ theorem weightNegOne_isLie2Cocycle_iff (α : Fin n → Fin n → Fin n → K)
   -- Vertex component of `d2CE φ x y z` is always `0` (brackets land in E_K, φ(·, E_K) lands in E_K).
   have hd2_vert : ∀ x y z : GraphLieAlg G K, ∀ w : Fin n, (d2CE φ x y z).vert w = 0 := by
     intro x y z w
-    have hφ_e_v : ∀ a b : GraphLieAlg G K, (φ.toFun a b).vert w = 0 ∨ True := fun _ _ => Or.inr trivial
     have hφ_br_v : ∀ a b c : GraphLieAlg G K,
         (φ.toFun a (GraphLieAlg.bracket b c)).vert w = 0 := by
       intro a b c

@@ -110,9 +110,9 @@ All 105 Lean theorem signatures below were extracted directly from the Lean 4.36
 
 | Lean 4 Definition | Module | Lean 4 Specification | Paper 2 Counterpart | Field Class | Status |
 |---|---|---|---|---|---|
-| `IsInvariantSymForm G B` | `InvariantForms.lean` | `IsSymForm B ∧ ∀ x y z, B([x,z], y) + B(x, [y,z]) = 0` | $`B \in (S^2\mathfrak{n}_G^*)^{\mathfrak{n}_G}`$ (Eq. (6)) | `FieldNotTwo` | **Exact match** |
-| `triCoeff G τ e w` | `InvariantForms.lean` | `+τ e.u e.v w` ($v < w$), `-τ e.u w e.v` ($u < w < v$), `+τ w e.u e.v` ($w < u$) if `{u,w},{v,w} ∈ E`, else `0` | $`\gamma_\tau((u,v), w)`$ (Eq. (7)) | `FieldNotTwo` | **Exact match** |
-| Cartan–Koszul map | `InvariantForms.lean` | Inlined directly as `B.toFun (x.bracket y) z` in `isTriangleFree_iff_cartanKoszul_zero` | $`\Theta(B)(x,y,z) = B([x,y], z)`$ (Thm. 3.3) | `FieldNotTwo` | **Exact match** |
+| `IsInvariantSymForm G B` | `InvariantForms.lean` | `IsSymForm B ∧ ∀ x y z, B([x,z], y) + B(x, [y,z]) = 0` | $`B \in (S^2\mathfrak{n}_G^*)^{\mathfrak{n}_G} := \mathrm{Bil}^{\mathrm{sym}}(\mathfrak{n}_G, k)^{\mathfrak{n}_G}`$ (Eq. (6)) | `CommField` | **Exact match** |
+| `triCoeff G τ e w` | `InvariantForms.lean` | `+τ e.u e.v w` ($v < w$), `-τ e.u w e.v` ($u < w < v$), `+τ w e.u e.v` ($w < u$) if `{u,w},{v,w} ∈ E`, else `0` | $`\gamma_\tau((u,v), w)`$ (Eq. (7)) | `CommField` | **Exact match** |
+| Cartan–Koszul map | `InvariantForms.lean` | Inlined directly as `B.toFun (x.bracket y) z` in `isTriangleFree_iff_cartanKoszul_zero` | $`\Theta(B)(x,y,z) = B([x,y], z)`$ (Thm. 3.3) | `CommField` | **Exact match** |
 | `d2Leibniz ψ x y z` | `LeibnizCohomology.lean` | `([x, ψ(y,z)] + [ψ(x,z), y] - [ψ(x,y), z]) + (ψ(x, [y,z]) + ψ([x,z], y) - ψ([x,y], z))` | $`(d^2\varphi)(x,y,z)`$ (Eq. (3)) | `FieldNotTwo` | **Exact match** |
 | `IsPirashviliRel0 G ψ` | `LeibnizCohomology.lean` | `IsSymBilin ψ ∧ (d²ψ antisymm in (x,y)) ∧ (d²ψ antisymm in (y,z))` | $`\psi \in H^0_{\mathrm{rel}}(\mathfrak{n}_G, \mathfrak{n}_G)`$ (Eq. (5); equivalent to $`d^2\psi \in C^3_{\mathrm{CE}}`$ over `FieldNotTwo`) | `FieldNotTwo` | **Exact match** |
 | `IsSymLeibniz2Cocycle G ψ` | `LeibnizCohomology.lean` | `IsSymBilin ψ ∧ ∀ x y z, d2Leibniz ψ x y z = 0` | $`\psi \in ZL^2_0(\mathfrak{n}_G, \mathfrak{n}_G)`$ (Prop. 4.1(ii)) | `FieldNotTwo` | **Exact match** |
@@ -136,9 +136,9 @@ All 105 Lean theorem signatures below were extracted directly from the Lean 4.36
 | 4 | `SimpleGraph.girth_ge_five_minDeg3_disjVicinal_iff` | none | Cor. 6.9(ii) ($`w \preceq^\cup_G \{b, c\} \iff w \in \{b, c\}`$) | **Exact match** |
 | 5 | `GraphLieAlg.bracket_jacobi` | `CommField` | Def. 2.1 | **Exact match** |
 | 6 | `GraphLieAlg.isCentral_iff` | `CommField` | Sec. 2.1 ($`\mathfrak{z}(\mathfrak{n}_G) = I_k \oplus E_k`$) | **Exact match** |
-| 7 | `mkInvariantSymForm_isInvariant` | `FieldNotTwo` | Thm. 3.1 (forward direction) | **Exact match** |
-| 8 | `eq_mkInvariantSymForm` | `FieldNotTwo` | Thm. 3.1 (surjectivity / reconstruction) | **Exact match** |
-| 9 | `isTriangleFree_iff_cartanKoszul_zero` | `FieldNotTwo` | Thm. 3.3 | **Exact match** |
+| 7 | `mkInvariantSymForm_isInvariant` | `CommField` | Thm. 3.1 (forward direction, arbitrary field $k$) | **Exact match** |
+| 8 | `eq_mkInvariantSymForm` | `CommField` | Thm. 3.1 (surjectivity / reconstruction, arbitrary field $k$) | **Exact match** |
+| 9 | `isTriangleFree_iff_cartanKoszul_zero` | `CommField` | Thm. 3.3 (arbitrary field $k$) | **Exact match** |
 | 10 | `isPirashviliRel0_iff_central_inv` | `FieldNotTwo` | Prop. 4.1(i) | **Exact match** |
 | 11 | `isSymLeibniz2Cocycle_iff` | `FieldNotTwo` | Prop. 4.1(ii) | **Exact match** |
 | 12 | `universal_pirashvili_splitting` | `FieldNotTwo` | Thm. 4.2(i) (cochain-level lift; see Note 4) | **Exact match** |
