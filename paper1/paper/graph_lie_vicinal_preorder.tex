@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,headheight=22pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow}
 \usepackage{enumitem}
@@ -96,13 +96,7 @@
 
 \begin{tcolorbox}[mainbox]
 \textbf{\color{navy}Abstract.}
-While finite-dimensional semisimple Lie algebras are rigid and completely classified, nilpotent Lie algebras exhibit wild moduli past dimension~$7$. The Dani--Mainkar construction associates to every finite simple graph $G = (V, E)$ a $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$ over an arbitrary field $k$ whose isomorphism type faithfully encodes $G$ when $\charac(k) \neq 2$. Starting from a direct, characteristic-free recovery of the derivation algebra $\Der(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}} \ltimes \Hom_k(V_k, E_k)$—the differentiated form of the neighborhood-preorder description of $\operatorname{Aut}(\nG)$ due to Dani--Mainkar~\cite{DaniMainkar2005}, Der\'e--Mainkar~\cite{DereMainkar2020}, and Der\'e--Witdouck~\cite{DereWitdouck2023}, organized by the \emph{vicinal preorder} $w \vle u \iff N_G(w) \subseteq N_G[u]$—we establish a unified combinatorial--algebraic dictionary for the higher-order and generalized operator spaces of $\nG$:
-\begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
-  \item \textbf{Biderivations \& Rigidity:} Over any field $k$, $\Bider(\nG) \cong \Inc_k^{(2)}(V, \vle) \oplus \Bil_k(V_k, V_k; E_k)$ with $\delta(E_k, E_k) = 0$ and $\dim_k \Bider(\nG) = \sum_{w} |U_G(w)|^2 + |V|^2|E|$. When $\charac(k) \neq 2$, we obtain exact dimensions for $\Bider^\pm(\nG)$ and prove that every skew-symmetric biderivation maps into $[\nG, \nG] = E_k$ if and only if $(V, \vle)$ is an \emph{antichain}—which holds for every graph of girth $\ge 5$ and minimum degree $\ge 2$ (such as cycles $C_n$, $n \ge 5$, and the Petersen graph).
-  \item \textbf{Leger--Luks Tower \& Connectivity:} Over any field $k$, we characterize $\QDer(\nG)$; when $\charac(k) \neq 2$, we prove $\QCent(\nG) \subseteq \QDer(\nG)$, collapsing the Leger--Luks decomposition $\GDer = \QDer + \QCent$ to $\GDer(\nG) = \QDer(\nG)$, together with $\QCent(\nG) = \Comm(\nG)$ and exact block decompositions and dimensions for all graphs $G$. For graphs without isolated vertices, $G$ is connected if and only if $\nG$ has small centroid, if and only if every linear commuting map is standard.
-  \item \textbf{Basis-Free Parabolicity \& Threshold Graphs:} Over any field $k$, $\Der_0(\nG) \cong \Inc_k(V, \vle)_{\mathrm{Lie}}$ is a \emph{parabolic} subalgebra of $\gl(V_k)$ (contains a split Borel subalgebra in \emph{some} basis of $V_k$) if and only if $G$ is a \emph{threshold graph} (free of induced $P_4, C_4, 2K_2$); and $\Der_0(\nG)$ is abelian if and only if $(V, \vle)$ is an antichain.
-\end{enumerate}
-All structural characterizations in this paper (except the characteristic-$0$ Levi decomposition in Corollary~\ref{cor:der-dict}(1)) are formally machine-checked in a zero-dependency Lean~4.36.0 library ($35$ audited declarations, zero \texttt{sorry}s, zero custom axioms).
+The Dani--Mainkar construction associates to each finite simple graph $G=(V,E)$ a $2$-step nilpotent Lie algebra $\nG=V_k\oplus E_k$ over any field $k$. Starting from a characteristic-free recovery of $\Der(\nG)$ via the vicinal preorder $w\vle u$ ($N_G(w)\subseteq N_G[u]$), we develop a combinatorial--algebraic dictionary for higher-order and generalized operators on $\nG$. Over any field, we classify $\Bider(\nG)$ and $\QDer(\nG)$ and prove that $\Der_0(\nG)$ is parabolic in $\gl(V_k)$ if and only if $G$ is a threshold graph. When $\charac(k)\neq 2$, skew-symmetric biderivations map into $[\nG,\nG]$ if and only if $(V,\vle)$ is an antichain, $\GDer(\nG)=\QDer(\nG)$, $\QCent(\nG)=\Comm(\nG)$, and for graphs with $|V|\ge 2$ and no isolated vertices, connectivity is equivalent to small centroid and standard commuting maps. The underlying operator characterizations, block decompositions, Leger--Luks collapses, and graph-theoretic equivalences are machine-checked in zero-dependency Lean~4 (35 audited declarations), with dimension formulas and small-graph checks verified computationally.
 \end{tcolorbox}
 
 \vspace{4pt}
@@ -117,11 +111,11 @@ All structural characterizations in this paper (except the characteristic-$0$ Le
 
 The structural theory of finite-dimensional Lie algebras exhibits a sharp dichotomy. Semisimple Lie algebras over algebraically closed fields of characteristic zero are rigid, completely classified by Dynkin diagrams, and have derivation algebras consisting solely of inner derivations. Nilpotent Lie algebras lie at the opposite extreme: beginning in dimension~$7$, continuous families of non-isomorphic nilpotent Lie algebras proliferate, rendering a uniform classification infeasible.
 
-To bring combinatorial control to this wild landscape, S.~G.~Dani and M.~G.~Mainkar~\cite{DaniMainkar2005} introduced a functorial construction assigning to every finite simple graph $G = (V, E)$ a $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$, originally motivated by the search for compact nilmanifolds admitting Anosov diffeomorphisms. Mainkar~\cite{Mainkar2015} proved a landmark rigidity theorem over any field of characteristic~$\neq 2$: for all finite simple graphs $G_1$ and $G_2$ (with no restriction on isolated vertices), $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ as Lie algebras if and only if $G_1 \cong G_2$ as graphs. Consequently, every Lie-theoretic invariant of $\nG$ is a graph invariant of $G$, and Dani--Mainkar algebras have become a fertile testbed for symplectic structures~\cite{PouseeleTirao2009}, almost inner derivations~\cite{BurdeDekimpeVerbeke2018}, automorphism groups~\cite{ChakrabartiMainkarSwiatlowski2020}, rational forms~\cite{DereWitdouck2023}, Lie algebra cohomology~\cite{AldiEtAl2024}, and graded derivations~\cite{GodoyMolinaLagos2024}.
+To bring combinatorial control to this wild landscape, S.~G.~Dani and M.~G.~Mainkar~\cite{DaniMainkar2005} introduced a functorial construction assigning to every finite simple graph $G = (V, E)$ a $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$, originally motivated by the search for compact nilmanifolds admitting Anosov diffeomorphisms. Mainkar~\cite{Mainkar2015} proved a landmark rigidity theorem over any field of characteristic~$\neq 2$: for all finite simple graphs $G_1$ and $G_2$ (with no restriction on isolated vertices), $\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2}$ as Lie algebras if and only if $G_1 \cong G_2$ as graphs. Consequently, every Lie-theoretic invariant of $\nG$ is a graph invariant of $G$, and Dani--Mainkar algebras have become a fertile testbed for symplectic structures~\cite{PouseeleTirao2009}, almost inner derivations~\cite{BurdeDekimpeVerbeke2018} (and more generally in $2$-step nilpotent Lie algebras~\cite{BurdeDekimpeVerbeke2021}), automorphism groups~\cite{ChakrabartiMainkarSwiatlowski2020}, rational forms~\cite{DereWitdouck2023}, Lie algebra cohomology~\cite{AldiEtAl2024}, graded derivations~\cite{GodoyMolinaLagos2024}, and the Lie algebra index~\cite{BurdeDekimpe2026}.
 
-In their foundational work, Dani and Mainkar~\cite{DaniMainkar2005} explicitly determined the Lie automorphism group $\operatorname{Aut}(\nG)$ in terms of vertex neighborhoods, and Der\'e--Mainkar~\cite{DereMainkar2020} and Der\'e--Witdouck~\cite{DereWitdouck2023} exploited the resulting neighborhood preorder on $V$ (including its twin-class $\mathrm{GL}$ factors) to study $\operatorname{Aut}(\nG)$, infra-nilmanifolds, and $K$-forms of graph Lie algebras; more recently, Godoy Molina and Lagos~\cite{GodoyMolinaLagos2024} computed the strata-preserving (graded) derivations for labeled complete bipartite graphs $K_{m,n}$. In characteristic~$0$, the description of $\Der(\nG)$ as the semidirect product of the vicinal incidence algebra with $\Hom_k(V_k, E_k)$ is the differentiated form of the Dani--Mainkar automorphism theorem.
+The underlying neighborhood-inclusion relation $w \vle u \iff N_G(w) \subseteq N_G[u]$ has a rich combinatorial lineage: F\"oldes and Hammer~\cite{FoldesHammer1977,FoldesHammer1978} introduced this \emph{vicinal preorder}, investigated its Dilworth number and its reversal under graph complementation, and characterized threshold graphs as precisely the graphs of Dilworth number~$1$ (alongside Chv\'atal--Hammer~\cite{ChvatalHammer1977} and Mahadev--Peled~\cite{MahadevPeled1995}); Schoch and Brandes~\cite{SchochBrandes2016} later established its foundational role in network centrality. In the Lie-theoretic setting, Dani and Mainkar~\cite{DaniMainkar2005} explicitly determined the Lie automorphism group $\operatorname{Aut}(\nG)$ in terms of vertex neighborhoods, and Der\'e--Mainkar~\cite{DereMainkar2020} and Der\'e--Witdouck~\cite{DereWitdouck2023} exploited the resulting neighborhood preorder on $V$ (including its twin-class $\mathrm{GL}$ factors) to study $\operatorname{Aut}(\nG)$, infra-nilmanifolds, and $K$-forms of graph Lie algebras; more recently, Godoy Molina and Lagos~\cite{GodoyMolinaLagos2024} computed the strata-preserving (graded) derivations for labeled complete bipartite graphs $K_{m,n}$. In characteristic~$0$, the description of $\Der(\nG)$ as the semidirect product of the vicinal incidence algebra with $\Hom_k(V_k, E_k)$ is the differentiated form of the Dani--Mainkar automorphism theorem.
 
-What has not previously been investigated for general graphs is the rich ecosystem of \emph{higher-order and generalized operator spaces} on $\nG$—biderivations $\Bider(\nG)$, quasiderivations $\QDer(\nG)$, generalized derivations $\GDer(\nG)$, the centroid $\Cent(\nG)$, the quasicentroid $\QCent(\nG)$, and linear commuting maps $\Comm(\nG)$ in the sense of Leger--Luks~\cite{LegerLuks2000} and Bre\v{s}ar--Zhao~\cite{BresarZhao2018}—nor the basis-free Lie-theoretic characterization of classical graph families such as \emph{threshold graphs} and \emph{girth-$\ge 5$ graphs} inside $\Der_0(\nG)$ and $\Bider^-(\nG)$.
+Building on this foundation, the present paper systematically determines for arbitrary finite simple graphs the higher-order and generalized operator spaces on $\nG$---biderivations $\Bider(\nG)$, quasiderivations $\QDer(\nG)$, generalized derivations $\GDer(\nG)$, the centroid $\Cent(\nG)$, the quasicentroid $\QCent(\nG)$, and linear commuting maps $\Comm(\nG)$ in the sense of Melville~\cite{Melville1992}, Leger--Luks~\cite{LegerLuks2000}, Benkart--Neher~\cite{BenkartNeher2006}, and Bre\v{s}ar--Zhao~\cite{BresarZhao2018}---together with the basis-free Lie-theoretic characterization of classical graph families such as \emph{threshold graphs} and \emph{girth-$\ge 5$ graphs} inside $\Der_0(\nG)$ and $\Bider^-(\nG)$.
 
 \subsection{Summary of Main Results}
 
@@ -152,7 +146,7 @@ Upper-set sizes $|U_G(w)| = |\{u : w \vle u\}|$ & $\dim_k \Bider(\nG) = \sum_{w 
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:dictionary} summarizes the dictionary established in Sections~3--5. All structural characterizations in Sections~2--5 have been formally verified in Lean~4.36.0 (Section~\ref{sec:lean}), and all dimension formulas have been additionally cross-checked computationally against brute-force linear algebra on small graphs.
+Table~\ref{tab:dictionary} summarizes the dictionary established in Sections~3--5. The underlying operator characterizations, block decompositions, Leger--Luks collapses, and graph-theoretic equivalences in Sections~2--5 are machine-checked in Lean~4.36.0 (Section~\ref{sec:lean}), and all dimension formulas and small-graph checks have been verified computationally against exact linear algebra.
 
 %======================================================================
 \section{Preliminaries: Graph Lie Algebras and the Vicinal Preorder}
@@ -220,7 +214,7 @@ Reflexivity is immediate since $N_G(w) \subseteq N_G(w) \cup \{w\} = N_G[w]$. Fo
 Thus $N_G(x) \subseteq N_G[z]$, proving $x \vle z$. The characterization of $w \vsim u$ follows by splitting on whether $\{w, u\} \in E$: if $\{w, u\} \in E$, then $w \in N_G(u)$ and $u \in N_G(w)$, so $N_G(w) \subseteq N_G[u] \iff N_G[w] \subseteq N_G[u]$; if $\{w, u\} \notin E$, then $u \notin N_G(w)$, so $N_G(w) \subseteq N_G[u] \iff N_G(w) \subseteq N_G(u)$.
 \end{proof}
 
-Recall that a finite simple graph $G$ is a \emph{threshold graph} if it contains no induced subgraph isomorphic to the $4$-vertex path $P_4$, the $4$-cycle $C_4$, or the matching $2K_2$. The following characterization is classical (Chv\'atal--Hammer~\cite{ChvatalHammer1977}; Mahadev--Peled~\cite{MahadevPeled1995}); we include its short proof for completeness and because it forms part of our Lean~4 formalization.
+Recall that a finite simple graph $G$ is a \emph{threshold graph} if it contains no induced subgraph isomorphic to the $4$-vertex path $P_4$, the $4$-cycle $C_4$, or the matching $2K_2$. The following characterization is classical (F\"oldes--Hammer~\cite{FoldesHammer1977,FoldesHammer1978}, where total vicinal preorders are precisely graphs of Dilworth number~$1$; Chv\'atal--Hammer~\cite{ChvatalHammer1977}; Mahadev--Peled~\cite{MahadevPeled1995}); we include its short proof for completeness and because it forms part of our Lean~4 formalization.
 
 \begin{lemma}[Vicinal Characterization of Threshold Graphs~\cite{ChvatalHammer1977,MahadevPeled1995}]\label{lem:threshold-total}
 A finite simple graph $G$ is a threshold graph (no induced $P_4, C_4, 2K_2$) if and only if its vicinal preorder $(V, \vle)$ is total (i.e., $u \vle v$ or $v \vle u$ for all $u, v \in V$).
@@ -307,6 +301,26 @@ If $\{w, u\} \notin E$, then neither $x$ nor $y$ equals $u$, so $x, y \in N_G(w)
 \label{fig:extremes}
 \end{figure}
 
+\medskip
+\begin{center}
+{\small\textbf{\color{navy}Conventions and Edge Cases}}\\[4pt]
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabular}{@{}p{0.25\textwidth}p{0.70\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Topic} & \textbf{\color{navy}Convention / Boundary Behavior} \\
+\midrule
+Bracket in $\charac(k) = 2$ & Strictly alternating ($[x, x] = 0$ for all $x \in \nG$), which is stronger than skew-symmetry and implies $[x, y] = -[y, x]$ in every characteristic. \\
+Isolated vertices \& center & $V_k = V_k^{\mathrm{iso}} \oplus V_k^{\ge 1}$; $[\nG, \nG] = E_k$ and $\mathfrak{z}(\nG) = V_k^{\mathrm{iso}} \oplus E_k$ over any field $k$ (Proposition~\ref{prop:center}). \\
+$\charac(k) \neq 2$ hypotheses & Required for $\Bider^\pm$ splitting, skew-symmetric biderivation rigidity (Theorem~\ref{thm:skew-bider}), $\GDer = \QDer$ via Leger--Luks, $\QCent = \Comm$, $\Cent$, and connectivity equivalences (\texttt{FieldNotTwo} vs.\ arbitrary-characteristic \texttt{CommField} in Lean). \\
+Graph recovery & Mainkar's isomorphism theorem ($\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2} \iff G_1 \cong G_2$) requires $\charac(k) \neq 2$; isolated vertices split off as a central abelian summand $V_k^{\mathrm{iso}}$. \\
+Boundary graphs & $|V| = 0$ (vacuous \texttt{IsConnected} in Lean, guarded by $|V| \ge 2$ in Theorem~\ref{thm:connected} and \texttt{u0 : Fin n} in Lean); $|V| = 1$ ($K_1$ abelian); $E = \emptyset$ ($\nG = V_k$ abelian); $G = K_n$ (free $2$-step nilpotent Lie algebra $\mathfrak{f}_n$). \\
+Formalization boundary & Coordinate-model operator characterizations, block decompositions, Leger--Luks collapses, and graph-theoretic equivalences are verified in Lean~4 ($35$ declarations); explicit $\dim_k(\cdot)$ formulas, $\charac 0$ Levi decomposition, and finite sweeps are verified in prose and Python. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
 %======================================================================
 \section{The Full Derivation Algebra and Parabolicity}
 %======================================================================
@@ -362,7 +376,7 @@ Now let $w, u \in V$ with $w \nvle u$. Then there exists $v \in N_G(w) \setminus
 \]
 Let $e = e_{\{w, v\}} \in \vec{E}$. Because $u \neq v$ and $u \neq w$ (as $\{w, v\} \in E$ and $\{u, v\} \notin E$), the vertex $u$ is not an endpoint of $e$, so the $e$-coordinate of $[u, A(v)]$ is $0$. Meanwhile, the $e$-coordinate of $[A(u), v]$ is $\pm A_{w, u}$. Hence $A_{w, u} = 0$, proving $A \in \Inc_k(V, \vle)$.
 
-$(\Leftarrow)$ Conversely, suppose $C = 0$, $A \in \Inc_k(V, \vle)$, and $F = \widehat{A}$. By bilinearity and centrality of $E_k$, it suffices to check $D([u, v]) = [A(u), v] + [u, A(v)]$ on vertex basis pairs $u, v \in V$. For $\{u, v\} \in E$, this holds by definition of $F = \widehat{A}$. For $\{u, v\} \notin E$, we have $[u, v] = 0$, while for every oriented edge $e' = (a, b) \in \vec{E}$, the $e'$-coordinate of $[A(u), v] + [u, A(v)]$ is
+$(\Leftarrow)$ Conversely, suppose $C = 0$, $A \in \Inc_k(V, \vle)$, and $F = \widehat{A}$. By bilinearity and centrality of $E_k$, it suffices to check $D([u, v]) = [A(u), v] + [u, A(v)]$ on vertex basis pairs $u, v \in V$. For $\{u, v\} \in E$, this holds by definition of $F = \widehat{A}$. For $u = v$, $[u, u] = 0$ by alternation and $[A(u), u] + [u, A(u)] = 0$ by skew-symmetry (which follows from alternation), so $D([u, u]) = 0 = [D(u), u] + [u, D(u)]$; assume now $u \neq v$ with $\{u, v\} \notin E$. Then $[u, v] = 0$, while for every oriented edge $e' = (a, b) \in \vec{E}$, the $e'$-coordinate of $[A(u), v] + [u, A(v)]$ is
 \[
   (A_{a, u} \delta_{v, b} - A_{b, u} \delta_{v, a}) + (\delta_{u, a} A_{b, v} - \delta_{u, b} A_{a, v}).
 \]
@@ -409,6 +423,9 @@ $(\Leftarrow)$ Conversely, suppose $P \in \mathrm{GL}(V_k)$ satisfies $P U P^{-1
 \end{equation}
 For each vertex $u \in V$, since $\sum_{b=1}^n P_{u, b} (P^{-1})_{b, u} = (P P^{-1})_{u, u} = 1 \neq 0$, the set $\{b : (P^{-1})_{b, u} \neq 0\}$ is nonempty; let $r(u)$ be its maximum element. Given any $u, v \in V$, without loss of generality $r(u) \le r(v)$. Suppose for contradiction that $u \nvle v$. Then for every $a \le r(u)$, we have $a \le r(v)$, so~\eqref{eq:borel-key} gives $P_{u, a} (P^{-1})_{r(v), v} = 0$ and hence $P_{u, a} = 0$ (since $(P^{-1})_{r(v), v} \neq 0$ and $k$ is a field). For every $a > r(u)$, maximality of $r(u)$ gives $(P^{-1})_{a, u} = 0$. Therefore $P_{u, a} (P^{-1})_{a, u} = 0$ for all $1 \le a \le n$, contradicting $\sum_{a=1}^n P_{u, a} (P^{-1})_{a, u} = 1$. Hence $u \vle v$, so $(V, \vle)$ is total and $G$ is a threshold graph.
 \end{proof}
+
+\paragraph{Remark (Parabolicity over arbitrary fields).}
+In Theorem~\ref{thm:threshold-parabolic}, parabolicity of $\Der_0(\nG) \subseteq \gl(V_k)$ over an arbitrary field $k$ is defined as containing a split Borel subalgebra in some basis of $V_k$. Because the threshold property of $G$ is purely combinatorial and independent of the ground field, applying Theorem~\ref{thm:threshold-parabolic} over both $k$ and an algebraic closure $\bar{k}$ shows immediately that $\Der_0(\nG)$ contains a split Borel subalgebra over $k$ if and only if the base change $\Der_0(\nG) \otimes_k \bar{k}$ (identified with $\Inc_{\bar{k}}(V, \vle)_{\mathrm{Lie}}$) is a parabolic subalgebra of $\gl(V_{\bar{k}})$ in the standard algebraic-group sense.
 
 %======================================================================
 \section{Biderivations and Skew-Symmetric Rigidity}
@@ -561,7 +578,7 @@ Now let $\psi \in \QCent(\nG)$. Testing $x = e \in \vec{E}$ against $y \in N_G(w
 \label{fig:leger-luks}
 \end{figure}
 
-Recall that a Lie algebra $\mathfrak{g}$ has \emph{small centroid} if $\Cent(\mathfrak{g}) = k \cdot \id_{\mathfrak{g}} \oplus \Hom_k(\mathfrak{g}/[\mathfrak{g},\mathfrak{g}], \mathfrak{z}(\mathfrak{g}))$, and a linear commuting map $\psi \in \Comm(\mathfrak{g})$ is called \emph{standard} if there exists $c \in k$ such that $\psi(x) - c\, x \in \mathfrak{z}(\mathfrak{g})$ for all $x \in \mathfrak{g}$.
+Recall (cf.~\cite{Melville1992,BenkartNeher2006}) that a non-abelian Lie algebra $\mathfrak{g}$ has \emph{small centroid} if $\Cent(\mathfrak{g}) = k \cdot \id_{\mathfrak{g}} \oplus \Hom_k(\mathfrak{g}/[\mathfrak{g},\mathfrak{g}], \mathfrak{z}(\mathfrak{g}))$, and a linear commuting map $\psi \in \Comm(\mathfrak{g})$ is called \emph{standard} if there exists $c \in k$ such that $\psi(x) - c\, x \in \mathfrak{z}(\mathfrak{g})$ for all $x \in \mathfrak{g}$.
 
 \begin{theorem}[Connectivity--Small Centroid--Standard Commuting Map Theorem]\label{thm:connected}
 Assume $\charac(k) \neq 2$, and let $G = (V, E)$ be a finite simple graph with $|V| \ge 2$ and no isolated vertices ($V^{\mathrm{iso}} = \emptyset$). The following are equivalent:
@@ -626,11 +643,12 @@ A natural sequel to this work is to examine how the vicinal preorder dictionary 
 \section{Formal Verification in Lean~4}\label{sec:lean}
 %======================================================================
 
-All structural characterizations in Sections~2--5 (except the characteristic-$0$ Levi decomposition in Corollary~\ref{cor:der-dict}(1)) have been formally verified in Lean~4.36.0 inside a self-contained, zero-dependency library \texttt{GraphLie} (requiring no external packages or Mathlib downloads; \texttt{lake build} compiles from scratch in under $5$~seconds, available in the public repository \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras} under \texttt{paper1/lean/}). The library distinguishes two abstract field typeclasses: \texttt{CommField K} (arbitrary characteristic, including $\charac(K) = 2$) for the Lie algebra axioms, $\Der$, basis-free parabolicity, $\Bider$, and $\QDer$; and \texttt{FieldNotTwo K} (extending \texttt{CommField K} with $1 + 1 \neq 0$) for skew-symmetric biderivation rigidity and the remaining Leger--Luks results. Working over arbitrary finite simple graphs \texttt{SimpleGraph n} on \texttt{Fin n}, the formalization proves all results for \emph{all} $n \in \mathbb{N}$ and \emph{all} such fields simultaneously.
+The underlying operator characterizations, block decompositions, Leger--Luks collapses, and graph-theoretic equivalences in Sections~2--5 (listed explicitly in Table~\ref{tab:lean}) have been formally verified in Lean~4.36.0 inside a self-contained, zero-dependency library \texttt{GraphLie} (requiring no external packages or Mathlib downloads; \texttt{lake build} compiles from scratch in seconds, available in the public repository \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras} under \texttt{paper1/lean/}). The library distinguishes two abstract field typeclasses: \texttt{CommField K} (arbitrary characteristic, including $\charac(K) = 2$) for the Lie algebra axioms, $\Der$, basis-free parabolicity, $\Bider$, and $\QDer$; and \texttt{FieldNotTwo K} (extending \texttt{CommField K} with $1 + 1 \neq 0$) for skew-symmetric biderivation rigidity and the remaining Leger--Luks results. Working over arbitrary finite simple graphs \texttt{SimpleGraph n} on \texttt{Fin n}, the formalization proves all results for \emph{all} $n \in \mathbb{N}$ and \emph{all} such fields simultaneously.
 
 \paragraph{Exact Scope of Formalization and Computational Cross-Check.}
-The Lean~4 library formally verifies every algebraic and graph-theoretic characterization listed in Table~\ref{tab:lean}—including the Lie algebra axioms, center, vicinal preorder, threshold characterization, basis-free parabolicity (Theorem~\ref{thm:threshold-parabolic}), full block characterizations of $\Der$, $\Bider$, $\QDer$, $\GDer$, $\Cent$, $\QCent$, $\Comm$, skew-symmetric biderivation rigidity, girth-$\ge 5$ rigidity (Corollary~\ref{cor:girth5-rigidity}), and the connectivity equivalences. The characteristic-$0$ Levi decomposition (Corollary~\ref{cor:der-dict}(1)) and the explicit finite-dimensional cardinality formulas $\dim_k(\cdot)$ are not formalized in Lean; they follow directly by counting free parameters in the formally verified block parameterizations. As an independent check, the accompanying Python script \texttt{paper1/scripts/verify\_dimensions.py} in the same repository verifies the dimension formulas by exact sparse Gaussian elimination: over $\mathbb{F}_{10007}$ for $\Der$, $\QDer$, $\Cent$, $\QCent$, and $\Comm$ on all $208$ non-isomorphic graphs with $1 \le |V| \le 6$ and for $\Bider$, $\Bider^+$, $\Bider^-$ on all $52$ non-isomorphic graphs with $1 \le |V| \le 5$, as well as over $\mathbb{F}_2$ (characteristic~$2$) for $\Der$ and $\QDer$ on all $208$ graphs with $|V| \le 6$ and $\Bider$ on all $52$ graphs with $|V| \le 5$. A complete side-by-side Lean-to-\LaTeX{} definition and theorem audit (covering all $35$ kernel-checked declarations and boundary conventions) is maintained in \path{definition_audit.md} in the same repository.
+The Lean~4 library formally verifies every declaration listed in Table~\ref{tab:lean}---including the Lie algebra axioms, center, vicinal preorder, threshold characterization, basis-free parabolicity (Theorem~\ref{thm:threshold-parabolic}), full block characterizations of $\Der$, $\Bider$, $\QDer$, $\GDer$, $\Cent$, $\QCent$, $\Comm$, skew-symmetric biderivation rigidity, girth-$\ge 5$ rigidity (Corollary~\ref{cor:girth5-rigidity}), and the connectivity equivalences. The characteristic-$0$ Levi decomposition (Corollary~\ref{cor:der-dict}(1)), the explicit finite-dimensional cardinality formulas $\dim_k(\cdot)$, and three routine algebraic consequences of the formalized block parameterizations---the semidirect $(V_k \to E_k)$-block action in Theorem~\ref{thm:der}, the abelian-versus-diagonal equivalence in Corollary~\ref{cor:der-dict}(2), and the inverse round-trip injectivity and $\Bider^\pm$ splitting in Theorem~\ref{thm:bider}---are verified in prose and computationally rather than in Lean. As an independent check, the accompanying Python script \texttt{paper1/scripts/verify\_dimensions.py} in the same repository verifies the dimension formulas by exact sparse Gaussian elimination: over $\mathbb{F}_{10007}$ for $\Der$, $\QDer$, $\Cent$, $\QCent$, and $\Comm$ on all $208$ non-isomorphic graphs with $1 \le |V| \le 6$ and for unreduced existential $\QDer$ and $\GDer$ as well as $\Bider$, $\Bider^+$, $\Bider^-$ on all $52$ non-isomorphic graphs with $1 \le |V| \le 5$, as well as over $\mathbb{F}_2$ (characteristic~$2$) for $\Der$ and $\QDer$ on all $208$ graphs with $|V| \le 6$ and existential $\QDer$ and $\Bider$ on all $52$ graphs with $|V| \le 5$. A complete side-by-side Lean-to-\LaTeX{} definition and theorem audit (covering all $35$ kernel-checked declarations and boundary conventions) is maintained in \path{definition_audit.md} in the same repository.
 
+\clearpage
 \begin{table}[ht]
 \centering
 \caption{Principal results in this paper and their formally verified Lean~4.36.0 declarations in \texttt{GraphLie}. The audit script \texttt{GraphLie/Verify.lean} runs \texttt{\#print axioms} on $35$ declarations (the $26$ principal theorems below together with $9$ supporting Lie-axiom, closure, and round-trip lemmas); all $35$ depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx} and zero custom axioms.}
@@ -660,10 +678,10 @@ Thm.~\ref{thm:connected} (Connectivity equiv.) & \texttt{GraphLie.CentroidAndGen
 \end{table}
 
 \paragraph{AI Assistance Disclosure.}
-AI-assisted tools were used during the preparation of this manuscript for literature search, exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
+AI-assisted tools were used during manuscript preparation for literature search, exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
 
 %======================================================================
-\begin{thebibliography}{13}
+\begin{thebibliography}{99}
 \small
 
 \bibitem{AldiEtAl2024}
@@ -671,15 +689,30 @@ M.~Aldi, A.~Butler, J.~Gardiner, D.~Grandini, M.~Lichtenwalner, and K.~Pan,
 \emph{On the cohomology of Lie algebras associated with graphs},
 J.~Pure Appl.~Algebra \textbf{229} (2025), no.~1, 107838, arXiv:2402.14188.
 
+\bibitem{BenkartNeher2006}
+G.~Benkart and E.~Neher,
+\emph{The centroid of extended affine and root graded Lie algebras},
+J.~Pure Appl.\ Algebra \textbf{205} (2006), no.~1, 117--145.
+
 \bibitem{BresarZhao2018}
 M.~Bre\v{s}ar and K.~Zhao,
 \emph{Biderivations and commuting linear maps on Lie algebras},
 J.~Lie Theory \textbf{28} (2018), no.~3, 885--900, arXiv:1801.01109.
 
+\bibitem{BurdeDekimpe2026}
+D.~Burde and K.~Dekimpe,
+\emph{The index of nilpotent Lie algebras},
+J.~Lie Theory \textbf{36} (2026), no.~2--3, 447--463, arXiv:2505.08331.
+
 \bibitem{BurdeDekimpeVerbeke2018}
 D.~Burde, K.~Dekimpe, and B.~Verbeke,
 \emph{Almost inner derivations of Lie algebras},
 J.~Algebra Appl.\ \textbf{17} (2018), no.~11, 1850214, arXiv:1704.06159.
+
+\bibitem{BurdeDekimpeVerbeke2021}
+D.~Burde, K.~Dekimpe, and B.~Verbeke,
+\emph{Almost inner derivations of $2$-step nilpotent Lie algebras of genus~$2$},
+Linear Algebra Appl.\ \textbf{608} (2021), 185--202, arXiv:2004.10567.
 
 \bibitem{ChakrabartiMainkarSwiatlowski2020}
 D.~Chakrabarti, M.~G.~Mainkar, and S.~Swiatlowski,
@@ -706,6 +739,16 @@ J.~Der\'e and T.~Witdouck,
 \emph{Classification of $K$-forms in nilpotent Lie algebras associated to graphs},
 Comm.\ Algebra \textbf{51} (2023), no.~12, 5209--5234, arXiv:2201.13385.
 
+\bibitem{FoldesHammer1977}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{Split graphs having Dilworth number two},
+Canad.\ J.~Math.\ \textbf{29} (1977), no.~3, 666--672, doi:10.4153/CJM-1977-069-1.
+
+\bibitem{FoldesHammer1978}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{The Dilworth number of a graph},
+Ann.\ Discrete Math.\ \textbf{2} (1978), 211--219, doi:10.1016/S0167-5060(08)70334-0.
+
 \bibitem{GalloVidela2026}
 A.~L.~Gallo and D.~E.~Videla,
 \emph{Nilpotent Lie algebras of nilpotence class at most three via graphs},
@@ -731,10 +774,20 @@ M.~G.~Mainkar,
 \emph{Graphs and two-step nilpotent Lie algebras},
 Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65, arXiv:1310.3414.
 
+\bibitem{Melville1992}
+D.~J.~Melville,
+\emph{Centroids of nilpotent Lie algebras},
+Comm.\ Algebra \textbf{20} (1992), no.~12, 3649--3682.
+
 \bibitem{PouseeleTirao2009}
 H.~Pouseele and P.~Tirao,
 \emph{Compact symplectic nilmanifolds associated with graphs},
 J.~Pure Appl.\ Algebra \textbf{213} (2009), no.~9, 1788--1794.
+
+\bibitem{SchochBrandes2016}
+D.~Schoch and U.~Brandes,
+\emph{Re-conceptualizing centrality in social networks},
+European J.~Appl.\ Math.\ \textbf{27} (2016), no.~6, 971--985, doi:10.1017/S0956792516000401.
 
 \end{thebibliography}
 

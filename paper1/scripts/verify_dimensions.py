@@ -6,10 +6,12 @@ Ancillary computational verification script for:
 Verifies the closed-form dimension formulas against exact linear algebra:
   - Over F_10007 (char != 2):
       * Der, QDer, Cent, QCent, Comm on all non-isomorphic graphs with 1 <= |V| <= 6 (208 graphs)
+      * Unreduced existential QDer and GDer (directly solving for witnesses D', D'') on all
+        non-isomorphic graphs with 1 <= |V| <= 5 (52 graphs)
       * Bider, Bider+, Bider- on all non-isomorphic graphs with 1 <= |V| <= 5 (52 graphs)
   - Over F_2 (char = 2):
       * Der, QDer on all non-isomorphic graphs with 1 <= |V| <= 6 (208 graphs)
-      * Bider on all non-isomorphic graphs with 1 <= |V| <= 5 (52 graphs)
+      * Unreduced existential QDer and Bider on all non-isomorphic graphs with 1 <= |V| <= 5 (52 graphs)
 
 Zero external dependencies (Python 3 standard library only).
 """
@@ -272,6 +274,89 @@ def check_linear_operators(n, edges, p, check_char_ne_2=True):
     assert dim_comm == pred_qcent, f"Comm mismatch (p={p}) on n={n}, {edges}: {dim_comm} vs {pred_qcent}"
 
 
+def check_existential_qder_gder(n, edges, p, check_gder=True):
+    """Unreduced existential checks for QDer (over (D, D')) and GDer (over (D, D', D'')).
+    Computes projected nullspace dim(pi_D(ker M)) = d^2 - rank(M) + rank(M|_{D=0})
+    without any algebraic elimination of edge pairs."""
+    m = len(edges)
+    dim, br = make_bracket(n, edges)
+    vic_count, _, _, v_iso = graph_invariants(n, edges)
+    d2 = dim * dim
+    pred_qder = vic_count + n * m + m * m + v_iso * m
+
+    def idx(block, r, c):
+        return block * d2 + r * dim + c
+
+    left_br = [[] for _ in range(dim)]
+    right_br = [[] for _ in range(dim)]
+    for (a, b), (k, val) in br.items():
+        left_br[b].append((a, k, val))
+        right_br[a].append((b, k, val))
+
+    # 1. Existential QDer: D'([i, j]) - [D(i), j] - [i, D(j)] = 0 for all i < j
+    eqs_q = []
+    eqs_q_witness = []
+    for i in range(dim):
+        for j in range(i + 1, dim):
+            bij = br.get((i, j))
+            rows_by_k = {}
+            if bij is not None:
+                r0, v0 = bij
+                for k in range(dim):
+                    rows_by_k.setdefault(k, {})[idx(1, k, r0)] = v0
+            for r, k, v in left_br[j]:
+                d = rows_by_k.setdefault(k, {})
+                c = idx(0, r, i)
+                d[c] = d.get(c, 0) - v
+            for r, k, v in right_br[i]:
+                d = rows_by_k.setdefault(k, {})
+                c = idx(0, r, j)
+                d[c] = d.get(c, 0) - v
+            for row in rows_by_k.values():
+                if row:
+                    eqs_q.append(row)
+                    wrow = {c: v for c, v in row.items() if c >= d2}
+                    if wrow:
+                        eqs_q_witness.append(wrow)
+    dim_qder_ex = d2 - rank_mod(eqs_q, p) + rank_mod(eqs_q_witness, p)
+    assert dim_qder_ex == pred_qder, (
+        f"Existential QDer mismatch (p={p}) on n={n}, {edges}: {dim_qder_ex} vs {pred_qder}"
+    )
+
+    if not check_gder:
+        return
+
+    # 2. Existential GDer: D''([i, j]) - [D(i), j] - [i, D'(j)] = 0 for all ordered pairs (i, j)
+    eqs_g = []
+    eqs_g_witness = []
+    for i in range(dim):
+        for j in range(dim):
+            bij = br.get((i, j))
+            rows_by_k = {}
+            if bij is not None:
+                r0, v0 = bij
+                for k in range(dim):
+                    rows_by_k.setdefault(k, {})[idx(2, k, r0)] = v0
+            for r, k, v in left_br[j]:
+                d = rows_by_k.setdefault(k, {})
+                c = idx(0, r, i)
+                d[c] = d.get(c, 0) - v
+            for r, k, v in right_br[i]:
+                d = rows_by_k.setdefault(k, {})
+                c = idx(1, r, j)
+                d[c] = d.get(c, 0) - v
+            for row in rows_by_k.values():
+                if row:
+                    eqs_g.append(row)
+                    wrow = {c: v for c, v in row.items() if c >= d2}
+                    if wrow:
+                        eqs_g_witness.append(wrow)
+    dim_gder_ex = d2 - rank_mod(eqs_g, p) + rank_mod(eqs_g_witness, p)
+    assert dim_gder_ex == pred_qder, (
+        f"Existential GDer mismatch (p={p}) on n={n}, {edges}: {dim_gder_ex} vs {pred_qder}"
+    )
+
+
 def check_biderivations(n, edges, p, check_sym_skew=True):
     m = len(edges)
     dim, br = make_bracket(n, edges)
@@ -378,17 +463,22 @@ def main():
             total_lin += 1
         print(f"  [OK] n = {n}: Der, QDer, Cent, QCent, Comm (F_10007) & Der, QDer (F_2) verified on all {len(graphs_by_n[n])} graphs.")
 
-    # 2. Biderivations up to n = 5 over F_10007 and F_2
+    # 2. Unreduced existential QDer/GDer and Biderivations up to n = 5 over F_10007 and F_2
     total_bider = 0
     for n in range(1, 6):
         for _, edges in graphs_by_n[n]:
+            check_existential_qder_gder(n, edges, p=10007, check_gder=True)
+            check_existential_qder_gder(n, edges, p=2, check_gder=False)
             check_biderivations(n, edges, p=10007, check_sym_skew=True)
             check_biderivations(n, edges, p=2, check_sym_skew=False)
             total_bider += 1
-        print(f"  [OK] n = {n}: Bider, Bider+, Bider- (F_10007) & Bider (F_2) verified on all {len(graphs_by_n[n])} graphs.")
+        print(
+            f"  [OK] n = {n}: Existential QDer/GDer, Bider, Bider+, Bider- (F_10007) "
+            f"& Existential QDer, Bider (F_2) verified on all {len(graphs_by_n[n])} graphs."
+        )
 
     dt = time.time() - t0
-    print(f"\nALL CHECKS PASSED in {dt:.2f}s ({total_lin} graphs for linear ops, {total_bider} graphs for biderivations).")
+    print(f"\nALL CHECKS PASSED in {dt:.2f}s ({total_lin} graphs for linear ops, {total_bider} graphs for existential QDer/GDer & biderivations).")
 
 
 if __name__ == "__main__":

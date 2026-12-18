@@ -1,8 +1,9 @@
 /-!
-# Foundations: Fields of Characteristic ≠ 2, Simple Graphs, and the Vicinal Preorder
+# Foundations: Commutative Fields (Arbitrary Characteristic and Characteristic ≠ 2), Simple Graphs, and the Vicinal Preorder
 
 This file establishes the algebraic and graph-theoretic foundations for our formalization
 of Dani–Mainkar 2-step nilpotent graph Lie algebras:
+- `CommField K`: a commutative field `K` of arbitrary characteristic (including `char(K) = 2`).
 - `FieldNotTwo K`: a commutative field `K` with `1 + 1 ≠ 0`.
 - `finSum`: finite summation over `Fin n` with linearity and Kronecker-delta lemmas.
 - `SimpleGraph n`: finite simple graphs on `Fin n`.

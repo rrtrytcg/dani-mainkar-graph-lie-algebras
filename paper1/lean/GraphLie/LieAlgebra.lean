@@ -3,7 +3,7 @@ import GraphLie.Basic
 /-!
 # The Dani–Mainkar 2-Step Nilpotent Graph Lie Algebra `n_G`
 
-Given a finite simple graph `G` on `Fin n` and a field `K` of characteristic `≠ 2`,
+Given a finite simple graph `G` on `Fin n` and an arbitrary commutative field `K` (including `char(K) = 2`),
 we define the Dani–Mainkar graph Lie algebra `GraphLie G K = V_K ⊕ E_K` with bracket:
 - `[x, y]_V = 0`
 - `[x, y]_e = x_u y_v - x_v y_u` for each oriented edge `e = (u, v)` with `u < v` and `G.adj u v`.
