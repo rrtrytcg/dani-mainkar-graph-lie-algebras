@@ -11,7 +11,7 @@
 \usepackage{hyperref}
 \usepackage{url}
 \usepackage{microtype}
-\emergencystretch=1.5em
+\emergencystretch=3em
 
 \definecolor{navy}{HTML}{1B365D}
 \definecolor{slate}{HTML}{4A607A}
@@ -69,15 +69,7 @@
 \maketitle
 
 \begin{abstract}
-We study the infinitesimal and finite-parameter Lie algebra deformation theory of Dani--Mainkar $2$-step nilpotent graph Lie algebras $\nG = V_k \oplus E_k$ over an arbitrary field $k$ (including $\charac(k) \in \{2, 3\}$), building on the graded Chevalley--Eilenberg cohomological formulas from our companion works. We prove four clusters of results.
-
-First, we establish a universal \emph{complement duality}: $(V, \vlebar) = (V, \vle)^{\mathrm{op}}$ yields an explicit Lie algebra isomorphism $\Der_0(\nG) \cong \Der_0(\nGbar)$ via $A \mapsto -A^\top$, and identifying $\HCE^2(\nG, \nG)_0 \cong T_{K_G}\Gr(\bar{m}, \Lambda^2 V_k)/(\gl(V_k)\cdot K_G)$ upgrades this via transposition to a direct, characteristic-free, $\Aut(G)$-equivariant isomorphism $\HCE^2(\nG, \nG)_0 \cong \HCE^2(\nGbar, \nGbar)_0$. Complement invariance holds in weights $0$ and $-3$ and fails sharply in weights $-1$ and $-2$.
-
-Second, we classify graded $2$-step rigidity and full infinitesimal rigidity over every field $k$: $\HCE^2(\nG, \nG)_0 = 0$ iff $G \in \{K_n, \overline{K_n}\} \cup \{K_2 \sqcup K_1, P_3, 2K_2, C_4\}$ (complement pairs; for $n \ge 5$, no nontrivial graph subspace has an infinitesimally open $\GL_n$-orbit), whereas $\HCE^2(\nG, \nG) = 0$ iff $|V| \le 1$ (since $\dim_k \HCE^2(\nG, \nG) \ge 2m^2 + 2\bar{m} \ge 2$ for $n \ge 2$). In weight $-1$, we prove $2\bar{m} \le |\vlecup| \le n\bar{m}$: pure-$\beta$ exhausts $\HCE^2(\nG, \nG)_{-1}$ iff $G \cong K_n$, while $|\vlecup| = n\bar{m}$ iff every independent triple consists solely of isolated vertices.
-
-Third, we establish exact (non-formal) linear integrability for two explicit subspaces: every weight-$0$ cocycle (directly, since $2$-step brackets with central $E_k$ form a linear space) and every commuting pure-$\beta$ weight-$-1$ cocycle integrates linearly via $\mu_t = [\cdot,\cdot] + t\varphi$ for all $t \in k$ (integrability of nonzero $\alpha$-components in weight~$-1$ and of weight-$-2$ cocycles remains open). For every graph with $m \ge 1$, a rank-$1$ pure-$\beta$ cocycle deforms $\nG$ linearly into a non-nilpotent $2$-step solvable Lie algebra with $\ad_{\mu_t}(v_{u_0})^r(e_0) = t^r e_0 \neq 0$ for all $t \neq 0, r \ge 1$.
-
-Fourth, we resolve the weight-$-2$ sector $\HCE^2(\nG, \nG)_{-2} \cong (Z^2_{\mathrm{triv}}(G) \otimes V_k^{\mathrm{iso}}) \oplus \bigoplus_i \HCE^2(\mathfrak{n}_{C_i}, \mathfrak{n}_{C_i})_{-2}$ over every field $k$. On complete graphs $K_n$ ($n \ge 2$), we prove a complete classification: $\Bilsym(V_k)$ of dimension $\binom{n+1}{2}$ exhausts $\HCE^2(\mathfrak{n}_{K_n}, \mathfrak{n}_{K_n})_{-2}$ whenever $\charac(k) \neq 3$ or $n \ge 5$, whereas in $\charac(k) = 3$ exact anomalies yield $\dim = 6 + 3 = 9$ on $K_3$ (triangle $3$-forms) and $\dim = 10 + 10 = 20$ on $K_4$ (a $10$-dimensional symmetric $4$-form family $\Bilsym^\varepsilon(V_k)$). In $\charac(k) = 2$, generalized leaf-cherry cocycles (obstructed by $2e_{vw_0} = 0$ in $\charac(k) \neq 2$) yield the exact star classification $\dim_k \HCE^2(\mathfrak{n}_{S_r}, \mathfrak{n}_{S_r})_{-2} = r(r+1)$ ($\charac \neq 2$) vs.\ $r\binom{r+1}{2}$ ($\charac = 2$) for all $r \ge 2$ and contribute the modular cocycles on paths $P_n$. All core theorems are machine-checked in zero-dependency Lean~4.36.0 ($39$ audited declarations, zero custom axioms) and cross-checked by exact sparse linear algebra across all $208$ graphs on $|V| \le 6$ over $\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$ and on $K_6, S_5, \mathcal{P}$, and $L(K_5) = \overline{\mathcal{P}}$.
+We study deformations of Dani--Mainkar $2$-step nilpotent graph Lie algebras $\nG=V_k\oplus E_k$ over any field $k$ (including $\charac(k)\in\{2,3\}$). First, complement duality ${(V,\vlebar)}=(V,\vle)^{\mathrm{op}}$ induces $\Der_0(\nG)\cong\Der_0(\nGbar)$ via $A\mapsto -A^\top$ and a characteristic-free, $\Aut(G)$-equivariant isomorphism $\HCE^2(\nG,\nG)_0\cong\HCE^2(\nGbar,\nGbar)_0$ on Grassmannian normal spaces; this fails in weights $-1,-2$. Second, $\HCE^2(\nG,\nG)_0=0$ iff $G\in\{K_n,\overline{K_n},K_2\sqcup K_1,P_3,2K_2,C_4\}$, $\HCE^2(\nG,\nG)=0$ iff $|V|\le 1$, and $2\bar{m}\le|\vlecup|\le n\bar{m}$. Third, weight-$0$ and commuting pure-$\beta$ weight-$-1$ cocycles integrate linearly for all $t\in k$, giving non-nilpotent solvable deformations whenever $m\ge 1$. Fourth, we decompose $\HCE^2(\nG,\nG)_{-2}$ by components and classify $K_n$ ($\charac=3$ jumps on $K_3,K_4$) and stars $S_r$ ($\charac=2$ leaf-cherry jumps). Cochain-level, combinatorial, and $n\ge 5$ rigidity theorems are verified in Lean~4 ($39$ declarations; $n\le 4$ and dimensions checked in Python; scope in Section~\ref{sec:lean}).
 \end{abstract}
 
 \noindent\textbf{Keywords:} Graph Lie algebras, Dani--Mainkar Lie algebras, Chevalley--Eilenberg cohomology, Lie algebra deformations, rigidity, Grassmannian orbit normal space, complement duality, modular cohomology, Lean~4 formalization.\\
@@ -87,13 +79,13 @@ Fourth, we resolve the weight-$-2$ sector $\HCE^2(\nG, \nG)_{-2} \cong (Z^2_{\ma
 \section{Introduction}\label{sec:intro}
 %======================================================================
 
-To every finite simple undirected graph $G = (V, E)$ with $n = |V|$ vertices and $m = |E|$ edges, Dani and Mainkar~\cite{DaniMainkar2005} associate a graded $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$ over a field $k$, where $V_k$ has degree~$1$, $E_k$ has degree~$2$, and the only non-vanishing brackets on the canonical vertex basis $\{v_u : u \in V\}$ are $[v_u, v_v] = e_{uv} \in E_k$ for adjacent pairs $\{u, v\} \in E$ (with $E_k$ central). Introduced to study Anosov automorphisms on compact nilmanifolds~\cite{DaniMainkar2005,Mainkar2015,DereMainkar2023}, these algebras provide a remarkably concrete laboratory in which classical problems of Lie algebra deformation theory~\cite{Gerstenhaber1964,NijenhuisRichardson1966,Vergne1970,GrunewaldOHalloran1988,AldiEtAl2025} become directly governed by combinatorial graph invariants.
+To every finite simple undirected graph $G = (V, E)$ with $n = |V|$ vertices and $m = |E|$ edges, Dani and Mainkar~\cite{DaniMainkar2005} associate a graded $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$ over a field $k$, where $V_k$ has degree~$1$, $E_k$ has degree~$2$, and the only non-vanishing brackets on the canonical vertex basis $\{v_u : u \in V\}$ are $[v_u, v_v] = e_{uv} \in E_k$ for adjacent pairs $\{u, v\} \in E$ (with $E_k$ central). Introduced to study Anosov automorphisms on compact nilmanifolds~\cite{DaniMainkar2005,Mainkar2015,DereMainkar2023}, these algebras provide a concrete laboratory in which classical problems of Lie algebra deformation theory~\cite{Gerstenhaber1964,NijenhuisRichardson1966,Vergne1970,GrunewaldOHalloran1988,AldiEtAl2025} become directly governed by combinatorial graph invariants.
 
-Because $\nG = V_k \oplus E_k$ is positively graded in degrees $1$ and $2$, its adjoint Chevalley--Eilenberg cohomology $\HCE^2(\nG, \nG)$---which parametrizes infinitesimal Lie algebra deformations of $\nG$---splits into exactly four homogeneous weight sectors:
+Because $\nG = V_k \oplus E_k$ is positively graded in degrees $1$ and $2$, its adjoint Chevalley--Eilenberg cohomology $\HCE^2(\nG, \nG)$ (which parametrizes infinitesimal Lie algebra deformations of $\nG$) splits into exactly four homogeneous weight sectors:
 \begin{equation}\label{eq:weight-decomp}
   \HCE^2(\nG, \nG) \;=\; \HCE^2(\nG, \nG)_0 \;\oplus\; \HCE^2(\nG, \nG)_{-1} \;\oplus\; \HCE^2(\nG, \nG)_{-2} \;\oplus\; \HCE^2(\nG, \nG)_{-3}.
 \end{equation}
-In our companion papers~\cite{Menet2026a,Menet2026b}, we showed that the vicinal preorder $w \vle u \iff N_G(w) \subseteq N_G[u]$ governs the graded derivation algebra $\Der_0(\nG) \cong \Inc_k(V, \vle)$~\cite{Menet2026a} as well as three of the four deformation sectors over \emph{every} field $k$~\cite{Menet2026b}:
+In our companion papers~\cite{Menet2026a,Menet2026b}, we showed that the vicinal preorder $w \vle u \iff N_G(w) \subseteq N_G[u]$ (introduced by F\"oldes and Hammer~\cite{FoldesHammer1977,FoldesHammer1978}, alongside threshold characterizations by Chv\'atal--Hammer~\cite{ChvatalHammer1977} and Mahadev--Peled~\cite{MahadevPeled1995} and centrality applications by Schoch--Brandes~\cite{SchochBrandes2016}) governs the graded derivation algebra $\Der_0(\nG) \cong \Inc_k(V, \vle)$~\cite{Menet2026a} as well as three of the four deformation sectors over \emph{every} field $k$~\cite{Menet2026b}:
 \begin{itemize}[nosep,leftmargin=1.5em]
   \item \emph{Weight $-3$:} $\HCE^2(\nG, \nG)_{-3} = 0$ universally~\cite[Theorem~6.3]{Menet2026b}.
   \item \emph{Weight $0$:} $\dim_k \HCE^2(\nG, \nG)_0 = m\bigl(\binom{n}{2} - m\bigr) - n^2 + |\vle|$~\cite[Theorem~6.1]{Menet2026b}.
@@ -109,14 +101,14 @@ This paper takes the next natural step: moving from cohomological dimension form
   \[
     \HCE^2(\nG, \nG)_0 \;\xrightarrow{\;\sim\;}\; \HCE^2(\nGbar, \nGbar)_0
   \]
-  (Theorem~\ref{thm:compl-h20}). Notably, this is a \emph{direct isomorphism} rather than a dual pairing, and it is unique to weights $0$ and $-3$: weights $-1$ and $-2$ break complement symmetry dramatically.
+  (Theorem~\ref{thm:compl-h20}). This is a \emph{direct isomorphism} rather than a dual pairing, and it is unique to weights $0$ and $-3$: weights $-1$ and $-2$ break complement symmetry.
 
   \item \textbf{Complete Rigidity Classifications and Extremality in Weight $-1$ (Section~\ref{sec:rigidity}).}
   Using complement duality to halve the edge-density range to $m \le \tfrac{1}{2}\binom{n}{2}$, we prove a complete characteristic-free classification of graded $2$-step rigidity (Theorem~\ref{thm:graded-rigid}):
   \[
     \HCE^2(\nG, \nG)_0 = 0 \;\iff\; G \in \{K_n, \overline{K_n}\} \cup \{K_2 \sqcup K_1,\; P_3,\; 2K_2,\; C_4\}.
   \]
-  Every rigid graph appears in a complement pair ($K_n \leftrightarrow \overline{K_n}$, $K_2 \sqcup K_1 \leftrightarrow P_3$, $2K_2 \leftrightarrow C_4$). Geometrically, graded $2$-step rigidity means that $\GL(V_k)\cdot K_G$ is infinitesimally open in $\Gr(\bar{m}, \Lambda^2 V_k)$; for $n \ge 5$, no nontrivial graph subspace can have an infinitesimally open $\GL_n$-orbit (and in $\charac(k) = 0$, no open $\GL_n$-orbit). For the weight-$-1$ relation $\vlecup$, we prove the sharp bounds $2\bar{m} \le |\vlecup| \le n\bar{m}$ (Theorem~\ref{thm:disj-bounds}): the pure-$\beta$ summand alone equals $\HCE^2(\nG, \nG)_{-1}$ if and only if $G \cong K_n$, the upper bound $n\bar{m}$ holds if and only if every independent triple consists solely of isolated vertices, and the lower bound $2\bar{m}$ is attained by every graph of girth $\ge 5$ and $\delta(G) \ge 3$. Together with the identity $\dim_k Z^2_{\mathrm{triv}}(G) = 2m + \sum_v \binom{\deg(v)}{2} - t(G) \ge 2m$, this yields the unconditional bound $\dim_k \HCE^2(\nG, \nG) \ge 2m^2 + 2\bar{m} \ge 2$ for every graph on $n \ge 2$ vertices, proving that $\HCE^2(\nG, \nG) = 0$ if and only if $|V| \le 1$ (Corollary~\ref{cor:full-rigidity}).
+  Every rigid graph appears in a complement pair ($K_n \leftrightarrow \overline{K_n}$, $K_2 \sqcup K_1 \leftrightarrow P_3$, $2K_2 \leftrightarrow C_4$). Geometrically, graded $2$-step rigidity means that $\GL(V_k)\cdot K_G$ is infinitesimally open in $\Gr(\bar{m}, \Lambda^2 V_k)$; for $n \ge 5$, no nontrivial graph subspace can have an infinitesimally open $\GL_n$-orbit (and in $\charac(k) = 0$, no open $\GL_n$-orbit). In our Lean~4 library, the infinite $n \ge 5$ classification is machine-checked (\texttt{graded\_two\_step\_rigid\_iff\_of\_ge\_five}), while the $18$ small graphs on $1 \le n \le 4$ are verified directly in the proof of Theorem~\ref{thm:graded-rigid} and exhaustively in Python. For the weight-$-1$ relation $\vlecup$, we prove the sharp bounds $2\bar{m} \le |\vlecup| \le n\bar{m}$ (Theorem~\ref{thm:disj-bounds}): the pure-$\beta$ summand alone equals $\HCE^2(\nG, \nG)_{-1}$ if and only if $G \cong K_n$, the upper bound $n\bar{m}$ holds if and only if every independent triple consists solely of isolated vertices, and the lower bound $2\bar{m}$ is attained by every graph of girth $\ge 5$ and $\delta(G) \ge 3$. Together with the identity $\dim_k Z^2_{\mathrm{triv}}(G) = 2m + \sum_v \binom{\deg(v)}{2} - t(G) \ge 2m$, this yields the unconditional bound $\dim_k \HCE^2(\nG, \nG) \ge 2m^2 + 2\bar{m} \ge 2$ for every graph on $n \ge 2$ vertices, proving that $\HCE^2(\nG, \nG) = 0$ if and only if $|V| \le 1$ (Corollary~\ref{cor:full-rigidity}).
 
   \item \textbf{Exact Linear Integrability and Constructive Non-Nilpotent Deformations (Section~\ref{sec:integrability}).}
   In general Lie algebra deformation theory, infinitesimal deformations in $\HCE^2(\mathfrak{g}, \mathfrak{g})$ can be obstructed at order $t^2$ by Massey squares in $\HCE^3(\mathfrak{g}, \mathfrak{g})$~\cite{Gerstenhaber1964,NijenhuisRichardson1966}. For Dani--Mainkar algebras, \emph{every} weight-$0$ cocycle integrates linearly simply because $2$-step brackets with central $E_k$ form a linear space (Proposition~\ref{prop:int-w0}), and \emph{every} commuting pure-$\beta$ weight-$-1$ cocycle likewise integrates linearly ($\mu_t = [\cdot,\cdot] + t\varphi$) to an exact Lie bracket for every scalar $t \in k$, over every field $k$ (Theorem~\ref{thm:int-beta}), while integrability of nonzero $\alpha$-components in weight~$-1$ and of weight-$-2$ cocycles remains open in general. Choosing the rank-$1$ pure-$\beta$ cocycle $\beta_{e_0}$ supported on a single edge $e_0 = \{u_0, v_0\} \in E$ gives an explicit $1$-parameter exact deformation $\mu_t$ satisfying $\ad_{\mu_t}(v_{u_0})^r(e_0) = t^r e_0 \neq 0$ for every $t \neq 0$ and every $r \ge 1$ (Theorem~\ref{thm:non-nilpotent}): every non-abelian graph Lie algebra deforms constructively out of the nilpotent variety into a $2$-step solvable non-nilpotent Lie algebra.
@@ -158,7 +150,7 @@ $-3$ & $0$ identically & Yes & Yes ($0 = 0$) & Universally trivial \\
 \section{Preliminaries}\label{sec:prelim}
 %======================================================================
 
-Throughout this paper, $k$ denotes an arbitrary commutative field (with no restriction on $\charac(k)$ unless explicitly stated), and $G = (V, E)$ denotes a finite simple undirected graph on vertex set $V$ of size $n = |V|$ with edge set $E$ of size $m = |E|$ and non-edge set $\overline{E} = \{\{u, v\} \subseteq V : u \neq v,\; \{u, v\} \notin E\}$ of size $\bar{m} = \binom{n}{2} - m$. Fix once and for all a total ordering $<$ on $V$ so that every edge $e \in E$ (resp.\ non-edge $\bar{e} \in \overline{E}$) has a canonical orientation $e = (a, b)$ with $a < b$. For $u \in V$, let $N_G(u) = \{x \in V : \{u, x\} \in E\}$ be its open neighborhood and $N_G[u] = N_G(u) \cup \{u\}$ its closed neighborhood. Write $V^{\mathrm{iso}} = \{u \in V : N_G(u) = \emptyset\}$ for the set of isolated vertices and $c_{\ge 2}(G)$ for the number of connected components of $G$ having at least $2$ vertices.
+Throughout this paper, $k$ denotes an arbitrary commutative field (with no restriction on $\charac(k)$ unless explicitly stated), and $G = (V, E)$ denotes a finite simple undirected graph on vertex set $V$ of size $n = |V|$ with edge set $E$ of size $m = |E|$ and non-edge set $\overline{E} = \{\{u, v\} \subseteq V : u \neq v,\; \{u, v\} \notin E\}$ of size $\bar{m} = \binom{n}{2} - m$. Fix a total ordering $<$ on $V$ so that every edge $e \in E$ (resp.\ non-edge $\bar{e} \in \overline{E}$) has a canonical orientation $e = (a, b)$ with $a < b$. For $u \in V$, let $N_G(u) = \{x \in V : \{u, x\} \in E\}$ be its open neighborhood and $N_G[u] = N_G(u) \cup \{u\}$ its closed neighborhood. Write $V^{\mathrm{iso}} = \{u \in V : N_G(u) = \emptyset\}$ for the set of isolated vertices and $c_{\ge 2}(G)$ for the number of connected components of $G$ having at least $2$ vertices.
 
 \begin{definition}[Dani--Mainkar Graph Lie Algebra~\cite{DaniMainkar2005}]\label{def:dm}
 Let $V_k = \bigoplus_{u \in V} k v_u$ and $E_k = \bigoplus_{e \in E} k e$. The \emph{graph Lie algebra} $\nG = V_k \oplus E_k$ is the $\mathbb{Z}$-graded $2$-step nilpotent Lie algebra with $\deg(V_k) = 1$, $\deg(E_k) = 2$, and alternating bilinear bracket $\mu_G = [\cdot, \cdot]$ defined on basis elements by
@@ -197,6 +189,27 @@ We also write $Z^2_{\mathrm{triv}}(G) = \ZCE^2(\nG, k)_{-3}$ for the space of sc
   \beta_0(v_c, [v_a, v_b]) - \beta_0(v_b, [v_a, v_c]) + \beta_0(v_a, [v_b, v_c]) = 0 \qquad (\forall\, a, b, c \in V).
 \end{equation}
 As proved in~\cite[Theorem~6.8]{Menet2026b}, $\dim_k Z^2_{\mathrm{triv}}(G) = nm - \binom{n}{3} + i_3(G) = 2m + \sum_{v \in V}\binom{\deg(v)}{2} - t(G)$ over every field $k$, where $i_3(G)$ and $t(G)$ denote the counts of independent triples ($\overline{K_3}$) and triangles ($K_3$) in $G$.
+
+\medskip
+\noindent\begin{minipage}{\textwidth}
+\centering
+\textbf{\small\color{navy}Conventions, Edge Cases, and Companion Dependencies}\\[4pt]
+\renewcommand{\arraystretch}{1.18}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}p{0.69\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Topic} & \textbf{\color{navy}Convention / Exact Hypothesis} \\
+\midrule
+Bracket in $\charac(k) = 2$ & Strictly alternating ($[x, x] = 0$, stronger than skew-symmetry); $\CCE^2(\nG, \nG)$ likewise uses strict alternation $\varphi(x, x) = 0$. \\
+Notation summary & $V_k, E_k$ vertex/edge spaces ($n = |V|, m = |E|, \bar{m} = \binom{n}{2} - m$); $K_G = \ker(\mu_G) \in \Gr(\bar{m}, \Lambda^2 V_k)$; $\vle$ vicinal preorder, $\vlecup$ disjunctive relation on $V \times \overline{E}$; $Z^2_{\mathrm{triv}}(G) = \ZCE^2(\nG, k)_{-3}$; $\Bilsym(V_k)$ symmetric bilinear forms ($\dim = \binom{n+1}{2}$ in every characteristic). \\
+Boundary graphs & $|V| \le 1$ ($m = \bar{m} = 0$, $\HCE^2 = 0$), $E = \emptyset$ ($\overline{K_n}$, abelian), $K_n$ ($\bar{m} = 0$, free $2$-step nilpotent $\mathfrak{f}_n$), isolated vertices $V^{\mathrm{iso}}$ (decouple as $Z^2_{\mathrm{triv}}(G) \otimes V_k^{\mathrm{iso}}$ in weight $-2$). \\
+Characteristic split & Arbitrary $k$ (\texttt{CommField}) in Secs.~\ref{sec:duality}--\ref{sec:integrability} and Thms.~\ref{thm:neg2-decomp}--\ref{thm:kn-sym}; $\charac(k) = 3$ (\texttt{CharThree}) in Thms.~\ref{thm:char3-tri}--\ref{thm:char3-k4}; $\charac(k) = 2$ (\texttt{CharTwo}) in Thm.~\ref{thm:char2-leaf} and Cor.~\ref{cor:char2-star}. \\
+Formalization boundary & $39$ Lean~4.36.0 declarations audited in \path{Verify.lean}: Thm.~\ref{thm:graded-rigid} is Lean-checked for $n \ge 5$ (the $18$ graphs on $n \le 4$ directly and in Python); the $4$ modular anomaly declarations certify \texttt{WeightNegTwoCocycleEq} ($d^2 = 0$ + skew-symmetry), while non-vanishing and outside-$Z^2_{\mathrm{triv}} \otimes V_k^{\mathrm{iso}}$ membership are proved in prose; quotient dimensions are proved in prose and checked in Python. \\
+Companion imports & From~\cite{Menet2026a}: Prop.~2.2 ($\z(\nG)$), Thm.~3.2 ($\Der_0(\nG) \cong \Inc_k(V, \vle)$). From~\cite{Menet2026b}: Thm.~6.1 (weight $0$), Thm.~6.3 (weight $-3$), Thm.~6.4 \& Cor.~6.5 (weight $-2$ antichains), Thm.~6.8 (weight $-1$ splitting), Cor.~6.9 (girth $\ge 5$, $\delta \ge 3$). \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\medskip
 
 %======================================================================
 \section{Grassmannian Geometry and Complement Self-Duality}\label{sec:duality}
@@ -255,12 +268,16 @@ In particular, $\HCE^2(\nG, \nG)_0$ is canonically the infinitesimal normal spac
 \end{proposition}
 
 \begin{proof}
+We identify $\HCE^2(\nG, \nG)_0$ with the quotient of $\Hom_k(\Lambda^2 V_k, E_k)$ by $E_k$- and $V_k$-endomorphism coboundaries in two steps, first killing values on edges and then recognizing the remaining action on $K_G$.
+
 Every weight-$0$ $2$-cochain $\varphi \in \Hom_k(\Lambda^2 V_k, E_k)$ is automatically a $2$-cocycle, since $d^2\varphi$ vanishes identically by degree grading~\cite[Theorem~6.1]{Menet2026b}. A weight-$0$ $1$-cochain is a pair $f = (A, B) \in \End_k(V_k) \oplus \End_k(E_k)$, with
 \[
   (d^1_0(A, B))(v_u, v_v) = [A v_u, v_v] + [v_u, A v_v] - B([v_u, v_v]).
 \]
 For $A = 0$, $(d^1_0(0, B))(v_a, v_b) = -B(e_{ab})$ on every edge $(a, b) \in E$ and $(d^1_0(0, B))(v_u, v_v) = 0$ on every non-edge $(u, v) \in \overline{E}$. Thus $d^1_0(0, \End_k(E_k))$ consists precisely of all linear maps $\Lambda^2 V_k \to E_k$ vanishing on $K_G$, and restriction to $K_G$ identifies $\ZCE^2(\nG, \nG)_0 / d^1_0(0, \End_k(E_k))$ canonically with $\Hom_k(K_G, E_k) = T_{K_G}\Gr(\bar{m}, \Lambda^2 V_k)$. On every non-edge $\bar{e} = (u, v) \in \overline{E}$, $[v_u, v_v] = 0$, so $(d^1_0(A, B))(v_u, v_v) = [A v_u, v_v] + [v_u, A v_v]$ is independent of $B$ and has $e = (a, b)$-coordinate equal to~\eqref{eq:orbit-tangent}, which is precisely the differential of the $\GL(V_k)$-action on $\Gr(\bar{m}, \Lambda^2 V_k)$ at $K_G$. Quotienting by $\im(A \mapsto A\cdot K_G)$ yields~\eqref{eq:gr-normal}.
 \end{proof}
+
+Before stating the general complement isomorphism, consider the concrete $3$-vertex pair $G = P_3$ ($m = 2$, $\bar{m} = 1$) and $\overline{G} = K_2 \sqcup K_1$ ($m = 1$, $\bar{m} = 2$). Here $\Hom_k(K_{P_3}, E_{P_3}) \cong k^{1 \times 2}$ and $\Hom_k(K_{\overline{G}}, E_{\overline{G}}) \cong k^{2 \times 1}$ are literally swapped by matrix transposition, and the infinitesimal $\gl_3(k)$-orbit tangent vectors match under $A \mapsto A^\top$ entry by entry. The next theorem shows that this transposition duality holds for every finite simple graph over every field.
 
 \begin{theorem}[Universal Complement Self-Duality of $\HCE^2(\nG, \nG)_0$]\label{thm:compl-h20}
 Let $G = (V, E)$ be a finite simple graph and $k$ an arbitrary field. Identify $\Hom_k(K_G, E_k)$ with $k^{\overline{E} \times E}$ and $\Hom_k(K_{\overline{G}}, E_{\overline{G}})$ with $k^{E \times \overline{E}}$ using the canonical vertex basis of $V_k$. Then matrix transposition
@@ -278,6 +295,8 @@ Consequently, $\Phi$ induces an explicit, characteristic-free, $\Aut(G)$-equivar
 \end{theorem}
 
 \begin{proof}
+We verify directly in the vertex basis that matrix transposition intertwines the orbit-tangent formula~\eqref{eq:orbit-tangent} for $G$ and $\overline{G}$ via $A \mapsto A^\top$, and then pass to quotients.
+
 Under the canonical bijection $\overline{E}(\overline{G}) = E(G)$ and $E(\overline{G}) = \overline{E}(G)$, let $e = (a, b) \in E(G) = \overline{E}(\overline{G})$ and $\bar{e} = (u, v) \in \overline{E}(G) = E(\overline{G})$. Evaluating~\eqref{eq:orbit-tangent} for $\overline{G}$ at $A^\top$ gives
 \begin{align*}
   (A^\top \cdot K_{\overline{G}})_{e, \bar{e}}
@@ -290,16 +309,16 @@ Hence~\eqref{eq:compl-intertwine} holds identically over every field $k$ (likewi
 \end{proof}
 
 \begin{remark}[Canonical Grassmannian Interpretation and Boundary of Complement Symmetry]
-In basis-free terms, orthogonal complementation in $\Lambda^2 V_k$ gives a canonical isomorphism $\Gr(\bar{m}, \Lambda^2 V_k) \xrightarrow{\sim} \Gr(m, \Lambda^2 V_k^*)$ sending $R \mapsto R^\perp$, whose differential is a canonical isomorphism $T_R \Gr \cong T_{R^\perp} \Gr$ (not a dual space) carrying orbit tangents under $A \mapsto -A^\top$. Using the canonical vertex basis of $G$ identifies $K_G^\perp$ with $K_{\overline{G}}$ and yields~\eqref{eq:h20-compl-iso}.
+In basis-free terms, orthogonal complementation in $\Lambda^2 V_k$ gives a canonical isomorphism $\Gr(\bar{m}, \Lambda^2 V_k) \xrightarrow{\sim} \Gr(m, \Lambda^2 V_k^*)$ sending $R \mapsto R^\perp$, whose differential is a canonical isomorphism $T_R \Gr \cong T_{R^\perp} \Gr$ (not a dual space) carrying orbit tangents under $A \mapsto -A^\top$. Using the canonical vertex basis of $G$ identifies $K_G^\perp$ with $K_{\overline{G}}$ and yields~\eqref{eq:h20-compl-iso}. Note a positive-characteristic scheme-theoretic subtlety: by~\eqref{eq:orbit-tangent}, $\Der_0(\nG) \cong \ker(A \mapsto A \cdot K_G)$ is always the Lie algebra of the \emph{scheme-theoretic} stabilizer $\mathrm{Stab}_{\GL(V_k)}(K_G)$ (and its cokernel $\HCE^2(\nG, \nG)_0$ is the cokernel of the differential of the orbit map at $K_G$). In $\charac(k) = p > 0$, however, the stabilizer group scheme need not be smooth (reduced), so $\Der_0(\nG)$ can strictly contain the Lie algebra of the reduced stabilizer $\mathrm{Stab}_{\GL(V_k)}(K_G)_{\mathrm{red}}$ and the differential can fail to surject onto the tangent space of the reduced orbit $\GL(V_k)\cdot K_G$ because of inseparability.
 
-Importantly, among the four weights in~\eqref{eq:weight-decomp}, \emph{only weights $0$ and $-3$ are complement-symmetric}: across the $52$ non-isomorphic graphs on $|V| \le 5$, weight $0$ and weight $-3$ match on all $52/52$, whereas weight $-1$ matches on only $10/52$ (for example, $\overline{K_3}$ has $\dim H_{\mathrm{CE}, -1}^2 = 9$ while $K_3$ has $\dim H_{\mathrm{CE}, -1}^2 = 24$) and weight $-2$ matches on only $4/52$. Similarly, the biderivation dimension $\sum_w |U_G(w)|^2 + n^2 m$ from~\cite{Menet2026a} is not complement-invariant, making the exact complement self-duality of $\Der_0(\nG)$ and $\HCE^2(\nG, \nG)_0$ stand out sharply.
+Among the four weights in~\eqref{eq:weight-decomp}, \emph{only weights $0$ and $-3$ are complement-symmetric}: across the $52$ non-isomorphic graphs on $|V| \le 5$, weight $0$ and weight $-3$ match on all $52/52$, whereas weight $-1$ matches on only $10/52$ (for example, $\overline{K_3}$ has $\dim H_{\mathrm{CE}, -1}^2 = 9$ while $K_3$ has $\dim H_{\mathrm{CE}, -1}^2 = 24$) and weight $-2$ matches on only $4/52$. Similarly, the biderivation dimension $\sum_w |U_G(w)|^2 + n^2 m$ from~\cite{Menet2026a} is not complement-invariant, making the exact complement self-duality of $\Der_0(\nG)$ and $\HCE^2(\nG, \nG)_0$ stand out sharply.
 \end{remark}
 
 %======================================================================
 \section{Rigidity Classifications and Extremality in Weight \texorpdfstring{$-1$}{-1}}\label{sec:rigidity}
 %======================================================================
 
-A graded $2$-step nilpotent Lie algebra $\nG$ is \emph{graded $2$-step infinitesimally rigid} if $\HCE^2(\nG, \nG)_0 = 0$---geometrically, by Proposition~\ref{prop:grassmannian}, if and only if the orbit $\GL(V_k)\cdot K_G$ is infinitesimally open in $\Gr(\bar{m}, \Lambda^2 V_k)$. Theorem~\ref{thm:compl-h20} immediately implies that graded $2$-step rigid graphs come in complement pairs and cuts the classification problem in half.
+A graded $2$-step nilpotent Lie algebra $\nG$ is \emph{graded $2$-step infinitesimally rigid} if $\HCE^2(\nG, \nG)_0 = 0$. Geometrically, by Proposition~\ref{prop:grassmannian}, this holds if and only if the orbit $\GL(V_k)\cdot K_G$ is infinitesimally open in $\Gr(\bar{m}, \Lambda^2 V_k)$. Theorem~\ref{thm:compl-h20} immediately implies that graded $2$-step rigid graphs come in complement pairs and cuts the classification problem in half.
 
 \begin{theorem}[Complete Classification of Graded $2$-Step Rigidity]\label{thm:graded-rigid}
 Let $k$ be an arbitrary field (including $\charac(k) = 2$) and $G = (V, E)$ a finite simple graph on $n = |V|$ vertices. Then
@@ -310,6 +329,8 @@ In particular, for every $n \ge 5$, graded $2$-step rigidity holds if and only i
 \end{theorem}
 
 \begin{proof}
+\emph{Strategy.} We translate rigidity into the combinatorial equality $m(M - m) + |\vle| = n^2$ (with $M = \binom{n}{2}$). After checking the trivial families $K_n, \overline{K_n}$ and inspecting all $18$ graphs on $1 \le n \le 4$ directly, we assume $n \ge 5$ and use complement duality (Theorem~\ref{thm:compl-h20}) to reduce to $1 \le m \le M/2$. Elementary lower bounds on $|\vle|$ in the three cases $m = 1$, $m = 2$, and $3 \le m \le M/2$ then force strict inequality $m(M - m) + |\vle| > n^2$.
+
 By~\cite[Theorem~6.1]{Menet2026b}, $\dim_k \HCE^2(\nG, \nG)_0 = m(M - m) + |\vle| - n^2$, where $M = \binom{n}{2}$, so $\HCE^2(\nG, \nG)_0 = 0$ iff $m(M - m) + |\vle| = n^2$. For $G = \overline{K_n}$ ($m = 0$) or $G = K_n$ ($m = M$), every pair of vertices satisfies $w \vle u$, so $|\vle| = n^2$ and $m(M - m) + |\vle| = n^2$.
 
 For $1 \le n \le 4$, direct evaluation of $m(M - m) + |\vle| - n^2$ on all $18$ non-isomorphic graphs shows that the only non-empty, non-complete rigid graphs are the two complement pairs $K_2 \sqcup K_1 \leftrightarrow P_3$ ($n = 3$: $m \in \{1, 2\}$, $m(3-m) = 2$, $|\vle| = 7$, $2 + 7 = 9$) and $2K_2 \leftrightarrow C_4$ ($n = 4$: $m \in \{2, 4\}$, $m(6-m) = 8$, $|\vle| = 8$, $8 + 8 = 16$).
@@ -342,6 +363,9 @@ The four sporadic rigid exceptions in Theorem~\ref{thm:graded-rigid} correspond 
 \begin{remark}[Comparison with Ungraded $k$-Step Rigidity]
 Recently, Barrionuevo and Tirao~\cite{BarrionuevoTirao2025} classified ungraded $k$-step rigidity of graph Lie algebras over $\mathbb{C}$, likewise finding no nontrivial rigid graphs beyond $n = 4$. Theorem~\ref{thm:graded-rigid} establishes the complementary graded infinitesimal classification over an arbitrary field via the vicinal formula and Grassmannian complement duality (where $\overline{K_n}$ remains rigid for all $n$ and the sporadic exceptions pair up under complementation).
 \end{remark}
+
+\paragraph{Contrast with Fixed-Dimension Degenerations.}
+Alfaro Arancibia, Alvarez, and Anza~\cite{AlfaroArancibiaAlvarezAnza2022} studied degenerations of graph Lie algebras inside the fixed-dimension variety of $2$-step nilpotent Lie algebras (specifically in the orbit closure $\overline{\mathcal{O}(\mathfrak{f}_n)} \subset \mathcal{N}^2_{n(n+1)/2}$ of the free $2$-step nilpotent Lie algebra $\mathfrak{f}_n = \mathfrak{n}_{K_n}$, allowing central dimension and graph structure to change across a single ambient dimension). By contrast, Proposition~\ref{prop:grassmannian} and Theorem~\ref{thm:graded-rigid} analyze the \emph{graded} deformation space inside the fixed-rank Grassmannian $\Gr(\bar{m}, \Lambda^2 V_k)$ over an arbitrary field $k$, where complement duality acts directly on the infinitesimal normal space $T_{K_G}\Gr(\bar{m}, \Lambda^2 V_k)/(\gl(V_k)\cdot K_G)$.
 
 We now turn to the weight-$-1$ sector $\HCE^2(\nG, \nG)_{-1}$. Recall from~\cite[Theorem~6.8]{Menet2026b} that for every graph $G$ and every field $k$, there is an explicit split short exact sequence
 \begin{equation}\label{eq:wneg1-ses}
@@ -394,7 +418,7 @@ For (i), since $\dim_k Z^2_{\mathrm{triv}}(G) = 2m + e_2(G) + 2t(G) \ge 2m$ (whe
 \section{Exact Linear Integrability and Non-Nilpotent Deformations}\label{sec:integrability}
 %======================================================================
 
-Infinitesimal non-rigidity ($\HCE^2(\nG, \nG) \neq 0$) does not a priori guarantee genuine finite-parameter deformations, since a $2$-cocycle $\varphi$ can be obstructed by $[\varphi, \varphi]_{\mathrm{NR}} \neq 0$ in $\HCE^3(\nG, \nG)$~\cite{NijenhuisRichardson1966}. We now show that two large explicit subspaces---all of $\HCE^2(\nG, \nG)_0$ and every commuting pure-$\beta$ subspace of $\HCE^2(\nG, \nG)_{-1}$---integrate \emph{linearly} without any higher-order correction terms, over every field $k$ (including $\charac(k) = 2$). By contrast, higher-order integrability of weight-$-1$ cocycles with nonzero $\alpha$-component and of weight-$-2$ cocycles remains open in general.
+Infinitesimal non-rigidity ($\HCE^2(\nG, \nG) \neq 0$) does not a priori guarantee genuine finite-parameter deformations, since a $2$-cocycle $\varphi$ can be obstructed by $[\varphi, \varphi]_{\mathrm{NR}} \neq 0$ in $\HCE^3(\nG, \nG)$~\cite{NijenhuisRichardson1966}. We now show that two large explicit subspaces (all of $\HCE^2(\nG, \nG)_0$ and every commuting pure-$\beta$ subspace of $\HCE^2(\nG, \nG)_{-1}$) integrate \emph{linearly} without any higher-order correction terms, over every field $k$ (including $\charac(k) = 2$). By contrast, higher-order integrability of weight-$-1$ cocycles with nonzero $\alpha$-component and of weight-$-2$ cocycles remains open in general.
 
 First, we record the immediate linearity of weight-$0$ deformations: since alternating bilinear brackets on $V_k \oplus E_k$ landing in $E_k$ and vanishing on $E_k$ automatically form a linear space of $2$-step nilpotent Lie algebras, every weight-$0$ cocycle integrates linearly without obstruction.
 
@@ -412,6 +436,8 @@ Because both $[\cdot, \cdot]$ and $\psi$ are bilinear and alternating ($\mu_t(x,
 
 In weight $-1$, a pure-$\beta$ cochain $\varphi = (0, \beta)$ is specified by a collection of linear endomorphisms $M_u \in \End_k(E_k)$ ($u \in V$) via $\beta(v_u, e) = M_u(e)$, $\beta(e, v_u) = -M_u(e)$, and $\beta|_{V_k \times V_k} = \beta|_{E_k \times E_k} = 0$.
 
+As a low-dimensional guide, take $G = K_2$ with the single edge $e_0 = (u_0, v_0)$. Here $E_k = k e_0$ is $1$-dimensional, so any endomorphisms $M_u \in \End_k(E_k)$ automatically commute, and the linear bracket $\mu_t = [\cdot, \cdot] + t\,\beta$ satisfies the Jacobi identity at both order $t$ and order $t^2$ for every $t \in k$. The next theorem generalizes this unobstructed integrability to every graph whenever the operators $\{M_u\}$ pairwise commute.
+
 \begin{theorem}[Unobstructed Linear Integrability of Commuting Pure-$\beta$ Cocycles]\label{thm:int-beta}
 Let $G = (V, E)$ be a finite simple graph, $k$ an arbitrary field, and $\beta = \{M_u\}_{u \in V} \subseteq \End_k(E_k)$ a pure-$\beta$ weight-$-1$ $2$-cocycle (i.e., each target-edge slice lies in $Z^2_{\mathrm{triv}}(G)$). If the operators $\{M_u\}_{u \in V}$ pairwise commute ($M_u M_v = M_v M_u$ for all $u, v \in V$), then for every scalar $t \in k$,
 \[
@@ -421,6 +447,8 @@ is an exact Lie bracket on $V_k \oplus E_k$.
 \end{theorem}
 
 \begin{proof}
+We expand the Jacobiator of $\mu_t$ as a polynomial in $t$; its linear term vanishes by the cocycle condition~\eqref{eq:z2triv} and its quadratic term vanishes by commutativity of the operators $M_u$.
+
 Bilinearity and $\mu_t(x, x) = 0$ hold for all $t \in k$. For any $x = x_V + x_E$, $y = y_V + y_E$, $z = z_V + z_E \in V_k \oplus E_k$, write $M_{x_V} = \sum_{u \in V} x_u M_u \in \End_k(E_k)$. Because $\im(\mu_t) \subseteq E_k$, we have $[x, \mu_t(y, z)] = 0$ and
 \[
   \mu_t(x, \mu_t(y, z)) = t\,M_{x_V}\bigl([y, z]\bigr) + t^2\,M_{x_V}\bigl(M_{y_V}(z_E) - M_{z_V}(y_E)\bigr).
@@ -435,6 +463,8 @@ which vanishes precisely because each target-edge slice of $\beta$ satisfies~\eq
 \]
 which vanishes identically because $[M_u, M_v] = 0$ for all $u, v \in V$. Hence $\mu_t$ satisfies the Jacobi identity for every $t \in k$.
 \end{proof}
+
+Before proving the general statement, specialize to the $3$-dimensional Heisenberg algebra $\mathfrak{n}_{K_2} = \mathrm{span}_k\{v_{u_0}, v_{v_0}, e_0\}$. Adding $[v_{u_0}, e_0]_t = t e_0$ while keeping $[v_{v_0}, e_0]_t = 0$ produces a $2$-step solvable Lie algebra in which $\ad_{\mu_t}(v_{u_0})$ acts as multiplication by $t$ on $e_0$, so it ceases to be nilpotent as soon as $t \neq 0$. Embedding this single-edge deformation into any graph with $m \ge 1$ yields the following universal result.
 
 \begin{theorem}[Constructive Non-Rigidity and Non-Nilpotent Solvable Deformation]\label{thm:non-nilpotent}
 Let $k$ be an arbitrary field (including $\charac(k) = 2$) and $G = (V, E)$ any finite simple graph with at least one edge $e_0 = (u_0, v_0) \in E$ ($u_0 < v_0$). Define the rank-$1$ pure-$\beta$ cochain $\beta_{e_0}$ by
@@ -476,7 +506,7 @@ Since $\CCE^1(\nG, \nG)_{-2} = 0$, we have $\BCE^2(\nG, \nG)_{-2} = 0$ and $\HCE
     [v_a, \gamma(v_b, e)] - [v_b, \gamma(v_a, e)] = \delta([v_a, v_b], e).
   \end{equation}
 \end{enumerate}
-Triples of type $(V, E, E)$ and $(E, E, E)$ vanish automatically because $E_k$ is central. Notice that~\eqref{eq:w2-vve} splits into a pure $\gamma$-constraint $[v_a, \gamma(v_b, e)] = [v_b, \gamma(v_a, e)]$ on non-edges $\{a, b\} \in \overline{E}$ and an explicit formula determining $\delta(e', e)$ on every edge $e' = [v_a, v_b] \in E$, subject to alternating skew-symmetry $\delta(e, e) = 0$ and $\delta(e', e) = -\delta(e, e')$.
+Triples of type $(V, E, E)$ and $(E, E, E)$ vanish automatically because $E_k$ is central. Equation~\eqref{eq:w2-vve} splits into a pure $\gamma$-constraint $[v_a, \gamma(v_b, e)] = [v_b, \gamma(v_a, e)]$ on non-edges $\{a, b\} \in \overline{E}$ and an explicit formula determining $\delta(e', e)$ on every edge $e' = [v_a, v_b] \in E$, subject to alternating skew-symmetry $\delta(e, e) = 0$ and $\delta(e', e) = -\delta(e, e')$.
 
 \subsection{Exact Isolated-Vertex and Component Decomposition}
 
@@ -519,7 +549,9 @@ Let $k$ be an arbitrary field, $G = K_n$ ($n \ge 2$), and $B \in \Bilsym(V_k)$. 
 \end{theorem}
 
 \begin{proof}
-For (i), since $K_n$ has no non-edges,~\eqref{eq:w2-vve} holds by definition of $\delta_B$ once we verify that $\delta_B$ is alternating ($\delta_B(e, e) = 0$ and $\delta_B(e_2, e_1) = -\delta_B(e_1, e_2)$). Expanding $\delta_B((a, b), (c, d))$ at an edge $f = (p, q)$ gives
+\emph{Strategy.} In (i), we verify directly that symmetry of $B$ forces $\delta_B$ to be alternating and $\gamma_B$ to satisfy~\eqref{eq:w2-vvv}, and recover $B$ by evaluating $\gamma_B$. In (ii), we subtract $\gamma_B$ defined from the entries with $u \in \{a, b\}$, leaving a residual cocycle $\tilde{\gamma}$ whose remaining components satisfy $3\tilde{\gamma} = 0$; this kills $\tilde{\gamma}$ whenever $\charac(k) \neq 3$, and for $n \ge 5$ one or two additional vertices eliminate the residual entries via $2\tilde{\gamma} = 0$ even in $\charac(k) = 3$.
+
+\textbf{Part (i).} Since $K_n$ has no non-edges,~\eqref{eq:w2-vve} holds by definition of $\delta_B$ once we verify that $\delta_B$ is alternating ($\delta_B(e, e) = 0$ and $\delta_B(e_2, e_1) = -\delta_B(e_1, e_2)$). Expanding $\delta_B((a, b), (c, d))$ at an edge $f = (p, q)$ gives
 \[
   \delta_B((a, b), (c, d))_f
   \;=\; B_{bc} D_{ad}(f) - B_{bd} D_{ac}(f) - B_{ac} D_{bd}(f) + B_{ad} D_{bc}(f),
@@ -531,18 +563,27 @@ where $D_{xy}(p, q) = \delta_{xp}\delta_{qy} - \delta_{xq}\delta_{py}$ satisfies
 \]
 confirming~\eqref{eq:w2-vvv}. Injectivity follows by evaluating $\gamma_B(v_u, [v_u, v_w])_w = B(v_u, v_u)$ and, for $u \neq w$, $\gamma_B(v_u, [v_w, v_u])_u = B(v_u, v_w)$.
 
-For (ii), let $(\gamma, \delta) \in \HCE^2(\mathfrak{n}_{K_n}, \mathfrak{n}_{K_n})_{-2}$ and write $\gamma(u; a, b)_w := \gamma(v_u, [v_a, v_b])_w$. Evaluating $\delta((a, b), (a, b)) = 0$ at any edge $(a, w)$ ($w \notin \{a, b\}$) yields $\gamma(b; a, b)_w = 0$; evaluating it at $(a, b)$ yields $\gamma(b; a, b)_b + \gamma(a; a, b)_a = 0$, so $B(a, b) := -\gamma(a; a, b)_a$ is symmetric for $a \neq b$. Evaluating $\delta((a, b), (a, c)) + \delta((a, c), (a, b)) = 0$ at $(b, c)$ (for distinct $a, b, c$) gives $\gamma(a; a, b)_b = \gamma(a; a, c)_c$, so $B(a, a) := \gamma(a; a, b)_b$ is independent of $b \neq a$. Setting $\tilde{\gamma} = \gamma - \gamma_B$ kills all entries $\tilde{\gamma}(u; a, b)_w$ with $u \in \{a, b\}$. For distinct $a, b, c$:
+\textbf{Part (ii), reduction to $\tilde{\gamma}$.} Let $(\gamma, \delta) \in \HCE^2(\mathfrak{n}_{K_n}, \mathfrak{n}_{K_n})_{-2}$ and write $\gamma(u; a, b)_w := \gamma(v_u, [v_a, v_b])_w$. Evaluating $\delta((a, b), (a, b)) = 0$ at any edge $(a, w)$ ($w \notin \{a, b\}$) yields $\gamma(b; a, b)_w = 0$; evaluating it at $(a, b)$ yields $\gamma(b; a, b)_b + \gamma(a; a, b)_a = 0$, so $B(a, b) := -\gamma(a; a, b)_a$ is symmetric for $a \neq b$. Evaluating $\delta((a, b), (a, c)) + \delta((a, c), (a, b)) = 0$ at $(b, c)$ (for distinct $a, b, c$) gives $\gamma(a; a, b)_b = \gamma(a; a, c)_c$, so $B(a, a) := \gamma(a; a, b)_b$ is independent of $b \neq a$.
+
+Setting $\tilde{\gamma} = \gamma - \gamma_B$ kills all entries $\tilde{\gamma}(u; a, b)_w$ with $u \in \{a, b\}$. For distinct $a, b, c$:
 \begin{itemize}[nosep,leftmargin=1.5em]
   \item Evaluating $\tilde{\delta}((a, b), (a, c)) + \tilde{\delta}((a, c), (a, b)) = 0$ at $(a, b)$ gives $\tilde{\gamma}(b; a, c)_b + \tilde{\gamma}(c; a, b)_b = 0$, and swapping $a \leftrightarrow c$ gives $\tilde{\gamma}(a; b, c)_b = -\tilde{\gamma}(b; a, c)_b$. Substituting both into~\eqref{eq:w2-vvv} at target $w = b$ yields $-3\,\tilde{\gamma}(b; a, c)_b = 0$.
   \item For $4$ distinct $a, b, c, w$, evaluating $\delta((a, b), (a, c)) + \delta((a, c), (a, b)) = 0$ at $(a, w)$ gives $\gamma(b; a, c)_w + \gamma(c; a, b)_w = 0$, so $\gamma(a; b, c)_w$ is totally alternating in $(a, b, c)$ and~\eqref{eq:w2-vvv} at $w$ yields $3\,\gamma(a; b, c)_w = 0$.
 \end{itemize}
-Thus when $\charac(k) \neq 3$, $\tilde{\gamma}(b; a, c)_b = 0$ and $\tilde{\gamma}(a; b, c)_w = 0$ ($w \notin \{a, b, c\}$), and evaluating $\delta((a, b), (a, u)) + \delta((a, u), (a, b)) = 0$ at $(a, b)$ confirms $\tilde{\gamma}(u; a, b)_b = \tilde{\gamma}(u; a, b)_a = 0$, so $\tilde{\gamma} = 0$ and $\gamma = \gamma_B$. Finally, when $n \ge 5$ and $\charac(k) = 3$ (so $2 = -1 \neq 0$): for any four distinct vertices $a, b, c, w$, choosing a fifth vertex $z \notin \{a, b, c, w\}$ and evaluating $\tilde{\delta}([v_z, v_a], [v_b, v_c]) + \tilde{\delta}([v_b, v_c], [v_z, v_a]) = 0$ at $[v_z, v_w]$ directly kills $\tilde{\gamma}(a; b, c)_w = 0$. For any three distinct vertices $a, b, c$, choose two distinct vertices $d, z \notin \{a, b, c\}$. For any pair $\{x, y\} \subseteq \{b, d, z\}$, every term of $\tilde{\delta}([v_a, v_c], [v_x, v_y])$ is incident to $a$ or $c$ and therefore has vanishing $[v_x, v_y]$-coordinate, while $\tilde{\delta}([v_x, v_y], [v_a, v_c])_{[v_x, v_y]} = \tilde{\gamma}(x; a, c)_x + \tilde{\gamma}(y; a, c)_y$. Evaluating skew-symmetry on $\{b, d\}$, $\{b, z\}$, and $\{d, z\}$ therefore gives
+
+\textbf{Part (ii), $\charac(k) \neq 3$.} When $\charac(k) \neq 3$, the preceding two relations give $\tilde{\gamma}(b; a, c)_b = 0$ and $\tilde{\gamma}(a; b, c)_w = 0$ ($w \notin \{a, b, c\}$). Evaluating $\delta((a, b), (a, u)) + \delta((a, u), (a, b)) = 0$ at $(a, b)$ confirms $\tilde{\gamma}(u; a, b)_b = \tilde{\gamma}(u; a, b)_a = 0$, so $\tilde{\gamma} = 0$ and $\gamma = \gamma_B$.
+
+\textbf{Part (ii), $n \ge 5$ and $\charac(k) = 3$.} Here $2 = -1 \neq 0$. For any four distinct vertices $a, b, c, w$, choose a fifth vertex $z \notin \{a, b, c, w\}$ and evaluate $\tilde{\delta}([v_z, v_a], [v_b, v_c]) + \tilde{\delta}([v_b, v_c], [v_z, v_a]) = 0$ at $[v_z, v_w]$; this directly kills $\tilde{\gamma}(a; b, c)_w = 0$. For any three distinct vertices $a, b, c$, choose two distinct vertices $d, z \notin \{a, b, c\}$. For any pair $\{x, y\} \subseteq \{b, d, z\}$, every term of $\tilde{\delta}([v_a, v_c], [v_x, v_y])$ is incident to $a$ or $c$ and therefore has vanishing $[v_x, v_y]$-coordinate, while
+\[
+  \tilde{\delta}([v_x, v_y], [v_a, v_c])_{[v_x, v_y]} = \tilde{\gamma}(x; a, c)_x + \tilde{\gamma}(y; a, c)_y.
+\]
+Evaluating skew-symmetry on $\{b, d\}$, $\{b, z\}$, and $\{d, z\}$ therefore gives
 \[
   \tilde{\gamma}(b; a, c)_b + \tilde{\gamma}(d; a, c)_d = 0, \qquad
   \tilde{\gamma}(b; a, c)_b + \tilde{\gamma}(z; a, c)_z = 0, \qquad
   \tilde{\gamma}(d; a, c)_d + \tilde{\gamma}(z; a, c)_z = 0.
 \]
-Adding the first two equations and subtracting the third yields $2\,\tilde{\gamma}(b; a, c)_b = 0$, hence $\tilde{\gamma}(b; a, c)_b = 0$ since $\charac(k) = 3 \neq 2$. Therefore $\tilde{\gamma} = 0$ and $\gamma = \gamma_B$ unconditionally for all $n \ge 5$.
+Adding the first two equations and subtracting the third yields $2\,\tilde{\gamma}(b; a, c)_b = 0$, hence $\tilde{\gamma}(b; a, c)_b = 0$ since $\charac(k) = 3 \neq 2$. Therefore $\tilde{\gamma} = 0$ and $\gamma = \gamma_B$ for every $n \ge 5$.
 \end{proof}
 
 In characteristic~$3$, genuine modular cohomology anomalies appear whenever a triangle $T$ contains the neighborhood of a non-isolated vertex $w_0$:
@@ -557,14 +598,20 @@ Then $(\gamma_{T, w_0}, \delta_{T, w_0})$ is a nonzero element of $\HCE^2(\nG, \
 \end{theorem}
 
 \begin{proof}
-For~\eqref{eq:w2-vvv} on any triple $(x, y, z)$, all terms vanish unless $\{x, y, z\} = \{a, b, c\}$, in which case $\omega_T(z, x, y) - \omega_T(y, x, z) + \omega_T(x, y, z) = \pm(1 + 1 + 1) = 0$ because $\charac(k) = 3$. For the non-edge case of~\eqref{eq:w2-vve}, suppose $\{x, y\} \in \overline{E}$. Since $T$ is a clique, at least one of $x, y$---say $x$---lies outside $T$. Then $\gamma_{T, w_0}(v_x, e) = 0$, and also $x \notin N_G(w_0)$ (since $N_G(w_0) \subseteq T$), so $[v_x, v_{w_0}] = 0$ and $[v_x, \gamma_{T, w_0}(v_y, e)] = 0$; hence both sides of~\eqref{eq:w2-vve} vanish. For alternating skew-symmetry of $\delta_{T, w_0}(e_1, e_2)$, observe that
+Because the pairing $\omega_T$ is supported solely on the triangle $T$, the cocycle equations reduce to a factor of $3$ on vertex triples and vanish outside $T$ on non-edges.
+
+For~\eqref{eq:w2-vvv} on any triple $(x, y, z)$, all terms vanish unless $\{x, y, z\} = \{a, b, c\}$, in which case
+\[
+  \omega_T(z, x, y) - \omega_T(y, x, z) + \omega_T(x, y, z) = \pm(1 + 1 + 1) = 0
+\]
+because $\charac(k) = 3$. For the non-edge case of~\eqref{eq:w2-vve}, suppose $\{x, y\} \in \overline{E}$. Since $T$ is a clique, at least one of $x, y$, say $x$, lies outside $T$. Then $\gamma_{T, w_0}(v_x, e) = 0$, and also $x \notin N_G(w_0)$ (since $N_G(w_0) \subseteq T$), so $[v_x, v_{w_0}] = 0$ and $[v_x, \gamma_{T, w_0}(v_y, e)] = 0$; hence both sides of~\eqref{eq:w2-vve} vanish. For alternating skew-symmetry of $\delta_{T, w_0}(e_1, e_2)$, observe that
 \[
   \delta_{T, w_0}((p, q), (r, s)) = \omega_T(q, r, s)[v_p, v_{w_0}] - \omega_T(p, r, s)[v_q, v_{w_0}].
 \]
-Setting $(p, q) = (r, s)$ gives $\omega_T(q, p, q) = \omega_T(p, p, q) = 0$, so $\delta_{T, w_0}(e, e) = 0$. If any endpoint of $e_1$ or $e_2$ lies outside $T$, both $\delta_{T, w_0}(e_1, e_2)$ and $\delta_{T, w_0}(e_2, e_1)$ vanish (using $[v_x, v_{w_0}] = 0$ for $x \notin T$ and $\omega_T = 0$ outside $T$). For edges inside $T$, direct evaluation on the three pairs $\{(a, b), (a, c)\}$, $\{(a, b), (b, c)\}$, $\{(a, c), (b, c)\}$ gives $\delta_{T, w_0}(e_2, e_1) = -\delta_{T, w_0}(e_1, e_2)$ identically.
+Setting $(p, q) = (r, s)$ gives $\omega_T(q, p, q) = \omega_T(p, p, q) = 0$, so $\delta_{T, w_0}(e, e) = 0$. If any endpoint of $e_1$ or $e_2$ lies outside $T$, both $\delta_{T, w_0}(e_1, e_2)$ and $\delta_{T, w_0}(e_2, e_1)$ vanish (using $[v_x, v_{w_0}] = 0$ for $x \notin T$ and $\omega_T = 0$ outside $T$). For edges inside $T$, direct evaluation on the three pairs $\{(a, b), (a, c)\}$, $\{(a, b), (b, c)\}$, $\{(a, c), (b, c)\}$ gives $\delta_{T, w_0}(e_2, e_1) = -\delta_{T, w_0}(e_1, e_2)$ identically. Finally, $\gamma_{T, w_0}(v_a, [v_b, v_c]) = \omega_T(a, b, c)\,v_{w_0} = v_{w_0} \neq 0$; because $\BCE^2(\nG, \nG)_{-2} = 0$ and $w_0 \in V \setminus V^{\mathrm{iso}}$, the pair $(\gamma_{T, w_0}, \delta_{T, w_0})$ represents a nonzero class in $\HCE^2(\nG, \nG)_{-2}$ lying outside $Z^2_{\mathrm{triv}}(G) \otimes V_k^{\mathrm{iso}}$.
 \end{proof}
 
-On $K_3$, every vertex $w_0 \in \{0, 1, 2\}$ satisfies $N_{K_3}(w_0) \subseteq T$, giving $3$ linearly independent cocycles from Theorem~\ref{thm:char3-tri} that account for the full $6 \to 9$ jump. On $K_4$, however, each $w_0 \in \{0, 1, 2, 3\}$ has neighborhood $N_{K_4}(w_0) = V \setminus \{w_0\}$ of size~$3$, which lies in only the \emph{single} opposite triangle $T = V \setminus \{w_0\}$---so Theorem~\ref{thm:char3-tri} supplies only $4$ of the $+10$ modular dimensions in $10 \to 20$. The next theorem resolves the remaining $+6$ dimensions completely:
+On $K_3$, every vertex $w_0 \in \{0, 1, 2\}$ satisfies $N_{K_3}(w_0) \subseteq T$, giving $3$ linearly independent cocycles from Theorem~\ref{thm:char3-tri} that account for the full $6 \to 9$ jump. On $K_4$, however, each $w_0 \in \{0, 1, 2, 3\}$ has neighborhood $N_{K_4}(w_0) = V \setminus \{w_0\}$ of size~$3$, which lies in only the \emph{single} opposite triangle $T = V \setminus \{w_0\}$, so Theorem~\ref{thm:char3-tri} supplies only $4$ of the $+10$ modular dimensions in $10 \to 20$. The next theorem resolves the remaining $+6$ dimensions completely:
 
 \begin{theorem}[Complete Characteristic-$3$ Classification on $K_3$ and $K_4$]\label{thm:char3-k4}
 Let $k$ be any field with $\charac(k) = 3$.
@@ -586,7 +633,15 @@ Let $k$ be any field with $\charac(k) = 3$.
 \begin{proof}
 Subtracting $\gamma_B$ as in the proof of Theorem~\ref{thm:kn-sym}(ii), any residual cocycle $\tilde{\gamma} = \gamma - \gamma_B$ vanishes whenever $u \in \{x, y\}$ and satisfies $\tilde{\gamma}(u; x, y)_w$ totally alternating in $(u, x, y)$ for every $w \in V$. On $K_3$, this immediately forces $\tilde{\gamma}(u; x, y)_w = c_w\,\omega_T(u, x, y)$ for arbitrary scalars $c_w \in k$ ($w \in \{0, 1, 2\}$), proving (i).
 
-On $K_4$, since $\Lambda^3 V_k^* \cong V_k$ via $\varepsilon$, every tensor $\tilde{\gamma}(u; x, y)_w$ totally alternating in $(u, x, y)$ has the unique form $\tilde{\gamma}(u; x, y)_w = \sum_{c \in V} \varepsilon(c, u, x, y)\,S(c, w)$ for a unique $4 \times 4$ matrix $S$. Equation~\eqref{eq:w2-vvv} holds identically for every $S$ because $\varepsilon(c, z, x, y) - \varepsilon(c, y, x, z) + \varepsilon(c, x, y, z) = 3\varepsilon(c, x, y, z) = 0$ in $\charac(k) = 3$. In~\eqref{eq:w2-vve}, $\delta^\varepsilon_S(e, e) = 0$ and skew-symmetry on adjacent edges hold for all symmetric $S$, while on any pair of disjoint edges $(a, b), (c, d)$ ($\{a, b, c, d\} = V$),
+On $K_4$, since $\Lambda^3 V_k^* \cong V_k$ via $\varepsilon$, every tensor $\tilde{\gamma}(u; x, y)_w$ totally alternating in $(u, x, y)$ has the unique form
+\[
+  \tilde{\gamma}(u; x, y)_w = \sum_{c \in V} \varepsilon(c, u, x, y)\,S(c, w)
+\]
+for a unique $4 \times 4$ matrix $S$. Equation~\eqref{eq:w2-vvv} holds identically for every $S$ because
+\[
+  \varepsilon(c, z, x, y) - \varepsilon(c, y, x, z) + \varepsilon(c, x, y, z) = 3\varepsilon(c, x, y, z) = 0
+\]
+in $\charac(k) = 3$. In~\eqref{eq:w2-vve}, $\delta^\varepsilon_S(e, e) = 0$ and skew-symmetry on adjacent edges hold for all symmetric $S$, while on any pair of disjoint edges $(a, b), (c, d)$ ($\{a, b, c, d\} = V$),
 \[
   \delta^\varepsilon_S((a, b), (c, d)) \;=\; \varepsilon(a, b, c, d)\sum_{w \in V} \bigl(S(a, w)[v_a, v_w] + S(b, w)[v_b, v_w]\bigr),
 \]
@@ -612,10 +667,20 @@ with all other basis evaluations zero. Then $(\gamma_{w_0; a, b}, \delta_{w_0; a
 \end{theorem}
 
 \begin{proof}
-Since $\charac(k) = 2$, we have $-x = x$ and $x + x = 0$ for all $x \in k$, so $\delta_{w_0; a, b}$ is alternating ($\delta_{w_0; a, b}(e, e) = 0$ because $a \neq b \implies e_{va} \neq e_{vb}$, and $\delta_{w_0; a, b}(e_2, e_1) = \delta_{w_0; a, b}(e_1, e_2) = -\delta_{w_0; a, b}(e_1, e_2)$). For~\eqref{eq:w2-vvv} on any triple $(x, y, z)$, only target vertex $w = w_0$ is nonzero; if $\{x, y, z\} = \{v, a, b\}$, since $\{a, b\} \notin E$, equation~\eqref{eq:w2-vvv} reduces to $\gamma_{w_0; a, b}(v_b, e_{va})_{w_0} + \gamma_{w_0; a, b}(v_a, e_{vb})_{w_0} = 1 + 1 = 0$, while for all other triples each term vanishes or cancels in pairs. For~\eqref{eq:w2-vve}, because $N_G(w_0) = \{v\}$, we have $[v_p, v_{w_0}] = e_{vw_0}$ if $p = v$ and $0$ otherwise. Thus $[v_x, \gamma_{w_0; a, b}(v_y, e)] + [v_y, \gamma_{w_0; a, b}(v_x, e)]$ equals $e_{vw_0}$ precisely when either ($e = e_{vb}$ and $\{x, y\} = \{v, a\}$) or ($e = e_{va}$ and $\{x, y\} = \{v, b\}$), matching $\delta_{w_0; a, b}([v_x, v_y], e)$ identically in every case.
+We verify directly that characteristic~$2$ turns the symmetric $3$-entry cochain into an alternating cocycle whose vertex-triple obstruction reduces to $1 + 1 = 0$ and whose mixed-triple bracket hits only the unique edge incident to the leaf $w_0$.
+
+Since $\charac(k) = 2$, we have $-x = x$ and $x + x = 0$ for all $x \in k$, so $\delta_{w_0; a, b}$ is alternating ($\delta_{w_0; a, b}(e, e) = 0$ because $a \neq b \implies e_{va} \neq e_{vb}$):
+\[
+  \delta_{w_0; a, b}(e_2, e_1) = \delta_{w_0; a, b}(e_1, e_2) = -\delta_{w_0; a, b}(e_1, e_2).
+\]
+For~\eqref{eq:w2-vvv} on any triple $(x, y, z)$, only target vertex $w = w_0$ is nonzero; if $\{x, y, z\} = \{v, a, b\}$, since $\{a, b\} \notin E$, equation~\eqref{eq:w2-vvv} reduces to
+\[
+  \gamma_{w_0; a, b}(v_b, e_{va})_{w_0} + \gamma_{w_0; a, b}(v_a, e_{vb})_{w_0} = 1 + 1 = 0,
+\]
+while for all other triples each term vanishes or cancels in pairs. For~\eqref{eq:w2-vve}, because $N_G(w_0) = \{v\}$, we have $[v_p, v_{w_0}] = e_{vw_0}$ if $p = v$ and $0$ otherwise. Thus $[v_x, \gamma_{w_0; a, b}(v_y, e)] + [v_y, \gamma_{w_0; a, b}(v_x, e)]$ equals $e_{vw_0}$ precisely when either ($e = e_{vb}$ and $\{x, y\} = \{v, a\}$) or ($e = e_{va}$ and $\{x, y\} = \{v, b\}$), matching $\delta_{w_0; a, b}([v_x, v_y], e)$ identically in every case. Moreover, $\gamma_{w_0; a, b}(v_a, e_{vb}) = v_{w_0} \neq 0$ and $\BCE^2(\nG, \nG)_{-2} = 0$, so $(\gamma_{w_0; a, b}, \delta_{w_0; a, b})$ is a nonzero element of $\HCE^2(\nG, \nG)_{-2}$.
 \end{proof}
 
-Notice that when $a = w_0$ (so $\{w_0, b\} \notin E$ automatically because $w_0$ is a leaf), Theorem~\ref{thm:char2-leaf} recovers the single-leaf cherry cocycle supported on $\{w_0, v, b\}$. Allowing $w_0$ to range independently over all leaves adjacent to $v$ completely classifies $\HCE^2(\mathfrak{n}_{S_r}, \mathfrak{n}_{S_r})_{-2}$ for every star graph $S_r = K_{1, r}$:
+When $a = w_0$ (so $\{w_0, b\} \notin E$ automatically because $w_0$ is a leaf), Theorem~\ref{thm:char2-leaf} recovers the single-leaf cherry cocycle supported on $\{w_0, v, b\}$. Allowing $w_0$ to range independently over all leaves adjacent to $v$ completely classifies $\HCE^2(\mathfrak{n}_{S_r}, \mathfrak{n}_{S_r})_{-2}$ for every star graph $S_r = K_{1, r}$:
 
 \begin{corollary}[Exact Characteristic Classification on Stars $S_r = K_{1, r}$]\label{cor:char2-star}
 Let $k$ be any field and $G = S_r = K_{1, r}$ ($r \ge 2$) the star with hub $0$ and leaves $L = \{1, \dots, r\}$. Then
@@ -635,6 +700,8 @@ with all other basis evaluations zero.
 \end{corollary}
 
 \begin{proof}
+We reduce the weight-$-2$ cocycle system on the star $S_r$ to a single linear equation relating the leaf-to-leaf entries and the hub-to-hub entries, then compare its solution space in $\charac(k) = 2$ and $\charac(k) \neq 2$.
+
 Write $e_i = (0, i)$ ($i \in L$). For any $(\gamma, \delta) \in \HCE^2(\mathfrak{n}_{S_r}, \mathfrak{n}_{S_r})_{-2}$:
 \begin{itemize}[nosep,leftmargin=1.5em]
   \item Non-edge~\eqref{eq:w2-vve} for $\{i, j\} \subseteq L$ at $e_i$ forces $\gamma(v_j, e)_0 = 0$ for all $j \in L$ and all $e \in E$.
@@ -699,7 +766,7 @@ $L(K_5) = \overline{\mathcal{P}}$ & $10$ & $30$ & $10$ & $0$ & $150$ & $360$ & $
 \end{table}
 
 \begin{remark}[Leaf-Free Characteristic-$2$ Anomalies and Higher-Prime Stability]
-Across all $208$ non-isomorphic graphs on $1 \le |V| \le 6$, exact sparse linear algebra confirms $79$ characteristic-$2$ anomalies and $125$ characteristic-$3$ anomalies in $\HCE^2(\nG, \nG)_{-2}$, with $0$ anomalies over $\mathbb{F}_5$ and $\mathbb{F}_7$. Intriguingly, $3$ of the $79$ characteristic-$2$ anomalies occur on $6$-vertex graphs with minimum degree $\delta(G) \ge 2$ (no leaves!), including the $8$-edge graph with edge set
+Across all $208$ non-isomorphic graphs on $1 \le |V| \le 6$, exact sparse linear algebra confirms $79$ characteristic-$2$ anomalies and $125$ characteristic-$3$ anomalies in $\HCE^2(\nG, \nG)_{-2}$, with $0$ anomalies over $\mathbb{F}_5$ and $\mathbb{F}_7$. Three of the $79$ characteristic-$2$ anomalies occur on $6$-vertex graphs with minimum degree $\delta(G) \ge 2$ (no leaves!), including the $8$-edge graph with edge set
 \[
   \{\{0,1\},\{0,3\},\{0,4\},\{0,5\},\{1,3\},\{1,5\},\{2,3\},\{2,4\}\},
 \]
@@ -713,7 +780,7 @@ for which $\dim_{\mathbb{F}_p} H_{\mathrm{CE}, -2}^2 = 0$ for $p \in \{3, 5, 7, 
 The core algebraic, combinatorial, and modular theorems of Sections~\ref{sec:duality}--\ref{sec:neg2} have been formally machine-checked in Lean~4.36.0 inside the self-contained, zero-dependency library \texttt{GraphDeformations} (no Mathlib or external packages; \texttt{lake clean \&\& lake build} compiles from scratch in under $40$~seconds; located under \path{paper3/lean/} at \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras}). To match the exact characteristic scope of each result, the library uses three minimal field typeclasses: \texttt{CommField K} (arbitrary characteristic, including $\charac(K) = 2, 3$), \texttt{CharTwo K} (extending \texttt{CommField K} with $1 + 1 = 0$), and \texttt{CharThree K} (extending \texttt{CommField K} with $1 + 1 + 1 = 0$).
 
 \paragraph{Exact Scope of Formalization and Computational Cross-Check.}
-The Lean~4 library comprises six core modules (\path{Basic}, \path{LieAlgebra}, \path{WeightNegOne}, \path{Integrability}, \path{WeightNegTwoModular}, and \path{WeightNegTwoComplete}) plus the root import and verification audit (\path{Verify.lean}). All $39$ top-level declarations listed in Table~\ref{tab:lean} are audited with \texttt{\#print axioms} in \path{GraphDeformations/Verify.lean} and depend solely on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx} and zero custom axioms. Note two explicit scope boundaries: in Theorem~\ref{thm:graded-rigid}, Lean proves the infinite classification for all $n \ge 5$ (\texttt{graded\_two\_step\_rigid\_iff\_of\_ge\_five}), while the $18$ small graphs on $1 \le n \le 4$ are verified directly in Theorem~\ref{thm:graded-rigid} and exhaustively in Python; and as in~\cite{Menet2026a,Menet2026b}, vector-space dimensions $\dim_k(\cdot)$ and quotient cohomology groups are proved in the text from the formally verified cochain-level theorems, coordinate identities, and combinatorial count theorems, and are independently cross-checked by exact sparse Gaussian elimination in the zero-dependency Python script \path{paper3/scripts/verify_deformations.py} across all $208$ non-isomorphic graphs on $1 \le |V| \le 6$ over $\mathbb{F}_{10007}$, $\mathbb{F}_2$, $\mathbb{F}_3$, $\mathbb{F}_5$, and $\mathbb{F}_7$ and on $K_6, S_5$, and the benchmark pair $\mathcal{P}$ vs.\ $L(K_5) = \overline{\mathcal{P}}$ (all checks pass with $0$ failures in under $4$~seconds). A complete side-by-side Lean-to-\LaTeX{} definition and theorem audit is maintained in \path{definition_audit.md} in the same repository.
+The Lean~4 library comprises six core modules (\path{Basic}, \path{LieAlgebra}, \path{WeightNegOne}, \path{Integrability}, \path{WeightNegTwoModular}, and \path{WeightNegTwoComplete}) plus the root import and verification audit (\path{Verify.lean}). All $39$ top-level declarations listed in Table~\ref{tab:lean} are audited with \texttt{\#print axioms} in \path{GraphDeformations/Verify.lean} and depend solely on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorryAx} and zero custom axioms. Note three explicit scope boundaries: in Theorem~\ref{thm:graded-rigid}, Lean proves the infinite classification for all $n \ge 5$ (\texttt{graded\_two\_step\_rigid\_iff\_of\_ge\_five}), while the $18$ small graphs on $1 \le n \le 4$ are verified directly in Theorem~\ref{thm:graded-rigid} and exhaustively in Python; the four modular anomaly declarations (\texttt{charThree\_\allowbreak triangle\_\allowbreak weightNegTwo\_\allowbreak isCocycle}, \texttt{charThree\_\allowbreak K4\_\allowbreak sym4Form\_\allowbreak weightNegTwo\_\allowbreak isCocycle}, \texttt{charTwo\_\allowbreak leaf\_\allowbreak weightNegTwo\_\allowbreak isCocycle}, and \texttt{charTwo\_\allowbreak genLeafCherry\_\allowbreak weightNegTwo\_\allowbreak isCocycle}) certify \texttt{WeightNegTwoCocycleEq} ($d^2 = 0$ and alternating skew-symmetry of $\delta$), while non-vanishing (hence nontriviality in $\HCE^2(\nG, \nG)_{-2}$, since $\BCE^2(\nG, \nG)_{-2} = 0$ by grading) and outside-$Z^2_{\mathrm{triv}}(G) \otimes V_k^{\mathrm{iso}}$ membership in Theorem~\ref{thm:char3-tri} are proved in prose in Section~\ref{sec:neg2}; and as in~\cite{Menet2026a,Menet2026b}, vector-space dimensions $\dim_k(\cdot)$ and quotient cohomology groups are proved in the text from the formally verified cochain-level theorems, coordinate identities, and combinatorial count theorems, and are independently cross-checked by exact sparse Gaussian elimination in the zero-dependency Python script \path{paper3/scripts/verify_deformations.py} across all $208$ non-isomorphic graphs on $1 \le |V| \le 6$ over $\mathbb{F}_{10007}$, $\mathbb{F}_2$, $\mathbb{F}_3$, $\mathbb{F}_5$, and $\mathbb{F}_7$ and on $K_6, S_5$, and the benchmark pair $\mathcal{P}$ vs.\ $L(K_5) = \overline{\mathcal{P}}$ (all checks pass with $0$ failures in under $4$~seconds). A complete side-by-side Lean-to-\LaTeX{} definition and theorem audit is maintained in \path{definition_audit.md} at the root of the companion repository.
 
 \begin{table}[!ht]
 \centering
@@ -732,7 +799,7 @@ Thm.~\ref{thm:graded-rigid} (Graded $2$-step rigidity, $n \ge 5$) & \texttt{Basi
 Thm.~\ref{thm:disj-bounds} (Disjunctive bounds \& extremality) & \texttt{Basic} & \texttt{two\_mul\_nonEdgeCount\_le\_disjVicinalCount}, \texttt{disjVicinalCount\_le\_n\_mul\_nonEdgeCount}, \texttt{disjVicinalCount\_zero\_iff\_complete}, \texttt{disjVicinalLe\_all\_iff\_indepTriple\_isolated}, \texttt{isDisjVicinalAntichain\_of\_girth5\_minDeg3}, \texttt{disjVicinalCount\_eq\_two\_mul\_of\_antichain} \\
 Weight $-1$ splitting (self-contained) & \texttt{WeightNegOne} & \texttt{d1NegOne\_injective}, \texttt{gaugeShiftAlpha\_vanishes\_on\_edges}, \texttt{d2CE\_weightNegOne\_vBasis}, \texttt{weightNegOne\_alpha\_in\_disjVicinalInc}, \texttt{weightNegOne\_pureBeta\_iff}, \texttt{liftNegOne\_isCocycle} \\
 Prop.~\ref{prop:int-w0} \& Thms.~\ref{thm:int-beta}--\ref{thm:non-nilpotent} (Exact integrability) & \texttt{Integrability} & \texttt{weightZero\_exact\_deformation}, \texttt{pureBeta\_commuting\_exact\_deformation}, \texttt{explicit\_non\_nilpotent\_deformation} \\
-Thms.~\ref{thm:neg2-decomp}--\ref{thm:char2-leaf} (Weight $-2$, $K_n$ exhaustion, $K_4$ $\charac = 3$, leaf-cherry $\charac = 2$) & \texttt{WeightNegTwoModular}, \texttt{WeightNegTwoComplete} & \texttt{weightNegTwo\_isolated\_block\_decouples}, \texttt{weightNegTwo\_component\_block\_diagonal}, \texttt{complete\_symForm\_weightNegTwo\_isCocycle}, \texttt{complete\_weightNegTwo\_exhaustion\_charNeThree}, \texttt{complete\_weightNegTwo\_exhaustion\_of\_ge\_five}, \texttt{charThree\_triangle\_weightNegTwo\_isCocycle}, \texttt{charThree\_K4\_sym4Form\_weightNegTwo\_isCocycle}, \texttt{charTwo\_leaf\_weightNegTwo\_isCocycle}, \texttt{charTwo\_genLeafCherry\_weightNegTwo\_isCocycle} \\
+Thms.~\ref{thm:neg2-decomp}--\ref{thm:char2-leaf} (Weight $-2$, $K_n$ exhaustion, $K_4$ $\charac = 3$ \& leaf-cherry $\charac = 2$ cocycle eqs.) & \texttt{WeightNegTwoModular}, \texttt{WeightNegTwoComplete} & \texttt{weightNegTwo\_isolated\_block\_decouples}, \texttt{weightNegTwo\_component\_block\_diagonal}, \texttt{complete\_symForm\_weightNegTwo\_isCocycle}, \texttt{complete\_weightNegTwo\_exhaustion\_charNeThree}, \texttt{complete\_weightNegTwo\_exhaustion\_of\_ge\_five}, \texttt{charThree\_triangle\_weightNegTwo\_isCocycle}, \texttt{charThree\_K4\_sym4Form\_weightNegTwo\_isCocycle}, \texttt{charTwo\_leaf\_weightNegTwo\_isCocycle}, \texttt{charTwo\_genLeafCherry\_weightNegTwo\_isCocycle} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -742,7 +809,7 @@ Thms.~\ref{thm:neg2-decomp}--\ref{thm:char2-leaf} (Weight $-2$, $K_n$ exhaustion
 AI-assisted tools were used during the preparation of this manuscript for literature search, exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
 
 %======================================================================
-\begin{thebibliography}{11}
+\begin{thebibliography}{99}
 \small
 
 \bibitem{AldiEtAl2025}
@@ -750,11 +817,22 @@ M.~Aldi, A.~Butler, J.~Gardiner, D.~Grandini, M.~Lichtenwalner, and K.~Pan,
 \emph{On the cohomology of Lie algebras associated with graphs},
 J.~Pure Appl.\ Algebra \textbf{229} (2025), no.~1, 107838, arXiv:2402.14188.
 
+\bibitem{AlfaroArancibiaAlvarezAnza2022}
+B.~Alfaro Arancibia, M.~A.~Alvarez, and Y.~Anza,
+\emph{Degenerations of graph Lie algebras},
+Linear and Multilinear Algebra \textbf{70} (2022), no.~1, 91--100,
+doi:10.1080/03081087.2020.1712317.
+
 \bibitem{BarrionuevoTirao2025}
 J.~Barrionuevo and P.~Tirao,
 \emph{On the rigidity of $k$-step nilpotent graph Lie algebras},
 J.\ Algebra Appl.\ (Online Ready, 2025),
 doi:10.1142/S0219498827500769, arXiv:2507.04063.
+
+\bibitem{ChvatalHammer1977}
+V.~Chv\'atal and P.~L.~Hammer,
+\emph{Aggregation of inequalities in integer programming},
+Ann.\ Discrete Math.\ \textbf{1} (1977), 145--162.
 
 \bibitem{DaniMainkar2005}
 S.~G.~Dani and M.~G.~Mainkar,
@@ -766,6 +844,18 @@ J.~Der\'e and M.~G.~Mainkar,
 \emph{Anosov diffeomorphisms on infra-nilmanifolds associated to graphs},
 Math.\ Nachr.\ \textbf{296} (2023), no.~2, 610--629, arXiv:2008.09717.
 
+\bibitem{FoldesHammer1977}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{Split graphs having Dilworth number two},
+Canad.\ J.~Math.\ \textbf{29} (1977), no.~3, 666--672,
+doi:10.4153/CJM-1977-069-1.
+
+\bibitem{FoldesHammer1978}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{The Dilworth number of a graph},
+Ann.\ Discrete Math.\ \textbf{2} (1978), 211--219,
+doi:10.1016/S0167-5060(08)70334-0.
+
 \bibitem{Gerstenhaber1964}
 M.~Gerstenhaber,
 \emph{On the deformation of rings and algebras},
@@ -775,6 +865,11 @@ Ann.\ of Math.\ (2) \textbf{79} (1964), 59--103.
 F.~Grunewald and J.~O'Halloran,
 \emph{Varieties of nilpotent Lie algebras of dimension less than six},
 J.~Algebra \textbf{112} (1988), no.~2, 315--325.
+
+\bibitem{MahadevPeled1995}
+N.~V.~R.~Mahadev and U.~N.~Peled,
+\emph{Threshold Graphs and Related Topics},
+Annals of Discrete Mathematics, vol.~56, North-Holland, Amsterdam, 1995.
 
 \bibitem{Mainkar2015}
 M.~G.~Mainkar,
@@ -795,6 +890,12 @@ preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie
 A.~Nijenhuis and R.~W.~Richardson, Jr.,
 \emph{Cohomology and deformations in graded Lie algebras},
 Bull.\ Amer.\ Math.\ Soc.\ \textbf{72} (1966), 1--29.
+
+\bibitem{SchochBrandes2016}
+D.~Schoch and U.~Brandes,
+\emph{Re-conceptualizing centrality in social networks},
+European J.~Appl.\ Math.\ \textbf{27} (2016), no.~6, 971--985,
+doi:10.1017/S0956792516000401.
 
 \bibitem{Vergne1970}
 M.~Vergne,
