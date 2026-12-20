@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\emergencystretch=3.5em
+\hbadness=4000
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Alg}{\mathrm{Alg}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\prank}{\operatorname{prank}}
+\newcommand{\srank}{\operatorname{srank}}
+\newcommand{\SNF}{\mathrm{SNF}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\gH}{\mathfrak{g}_H}
+\newcommand{\bmax}{b^{\max}}
+
+\title{Balanced $2\mid 2$ Cut Obstructions, Shifted Borel--Iwasawa Rigidity, and All-Power Border-Restriction Dichotomies for $3$-Uniform Hypergraph $3$-Lie Lattices}
+\author{Julien Menet\\
+\small Independent researcher, Singapore\\
+\small \texttt{julienmenet57@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-1.0em}
+\begin{abstract}
+\small
+We investigate graded commutator-saturated integral $\ZZ$-forms $L_H(G) = \Sat_{\ZZ}(\Lambda^3(G) S_H)$ of $2$-step nilpotent $3$-uniform hypergraph $3$-Lie algebras $\gH = V \oplus E$ through their order-$4$ structure tensors $T \in \ZZ^{n \times n \times n \times m}$ and balanced $2 \mid 2$ bipartition cuts.
+First, via the Borel--Iwasawa (Hermite Normal Form) factorization $\GL_n(\QQ) = \GL_n(\ZZ) \cdot B_n^+(\QQ)$, we prove that every \emph{shifted} $k$-uniform hypergraph $H$ ($k \ge 2$) is graded commutator-saturated $\ZZ$-form rigid under every rational twist $G \in \GL_n(\QQ)$.
+Second, we establish an exact mod-$p$ $1$-shadow and $2$-shadow defect criterion characterizing all seven bipartition flattening Smith Normal Forms (four $1\mid 3$ plus three balanced $2\mid 2$) without SNF computation, and we classify all graded commutator-saturated $\ZZ$-forms of the infinite family $H_r$ ($r \ge 3$) via an explicit four-regime local balanced $2\mid 2$ SNF invariant.
+Across the complete $n \le 6$ census of $2{,}177$ $3$-uniform hypergraphs ($2{,}641$ twists on $n \in \{5,6\}, 2 \le m \le 6$), exact FLINT and CaDiCaL computations identify $22$ Tier-$3$ witnesses ($14$ analytic-rank blind) that share all seven $\ZZ$-SNFs and mod-$2$ mode-$4$ slice-rank profiles with $T_H$, including a minimal $6$-layer-blind witness $\mathrm{W1}$ ($n=5, m=4$) whose exact $\FF_2$ partition rank and slice rank both equal~$4$.
+
+Third, viewing each balanced $2\mid 2$ matricization as a bipartite linear channel with image matrix subspaces $\mathcal{M}_{ab\mid cd}(T) \subseteq \FF_p^{d_c \times d_d}$ and $\mathcal{M}_{cd\mid ab}(T) \subseteq \FF_p^{d_a \times d_b}$, we introduce four exact zero-float obstruction invariants: the product-input bond-dimension profile (with restriction-monotone maximum $\bmax_{ab\mid cd}$), the merged-leg cut-subspace rank distribution, the max-rank translation radical, and the normalized left-multiplication algebra $\Alg_{\FF_p}(J_0^{-1}\mathcal{M})$ versus equal-dimension compression pairs $(U, W)$.
+All $22/22$ Tier-$3$ witnesses separate even after merging two legs under $\GL_{n^2}(\FF_2) \times \GL_n(\FF_2) \times \GL_m(\FF_2)$ ($\mathrm{W1}$: $10$ vs.\ $9$ rank-$1$ operators); $\mathrm{W3}$ exhibits a one-way restriction drop $\bmax_{12\mid 34}: 4 \to 3$ proving $T_{\mathrm{std}} \not\le_{\FF_2} T_{\mathrm{tw}}$; and whenever $\Alg_{\FF_p}(J_1^{-1}\mathcal{M}(T_1)) = M_n(\FF_p)$ while $\mathcal{M}(T_2)$ admits a compression pair $(U, W)$ ($0 < \dim U = \dim W < n$), a short discrete-valuation-ring saturation argument proves $T_1^{\otimes N} \not\trianglelefteq_K T_2^{\otimes N}$ and $T_1^{\otimes N} \not\le_{\ZZ} T_2^{\otimes N}$ for every equal power $N \ge 1$ and every field extension $K/\FF_p$ (including $\overline{\FF}_p$).
+This dichotomy fires on $10/22$ Tier-$3$ witnesses, including analytic-rank-blind $\mathrm{W13}$ and all six oriented $2\mid 2$ cuts of $\mathrm{W21}$ (hence modulo arbitrary $S_4$ mode permutations), while an explicit $2\times 2$ tensor-square counterexample shows why square-reducibility does not automatically block unequal powers $M > N$.
+We also introduce simultaneous two-cut coupling and exact CaDiCaL $\FF_2$ two-cut Pareto frontiers.
+The two abstract obstruction lemmas and all finite $\FF_2$ witness verifications for $\mathrm{W1}$, $\mathrm{W3}$, $\mathrm{W13}$, and $\mathrm{W21}$ ($17$ theorems, zero Mathlib, axiom \texttt{propext} only) are machine-checked in Lean~4.36.0 and independently replayed across five external/paranoid kernels (\textsf{leanchecker}, \textsf{nanoda\_bin}, \textsf{con-leche}, \textsf{con-ron}, \textsf{leanchecker-paranoid}); prose-only algebraic lifts and FLINT/CaDiCaL census scopes are explicitly delineated in Section~\ref{sec:lean}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} $3$-Lie algebras, hypergraph Lie lattices, Smith Normal Form, balanced $2\mid 2$ flattenings, tensor border restriction, shifted hypergraphs, compression subspaces, Lean~4 formalization.\\
+\noindent\textbf{MSC 2020:} 17B30, 17A42, 05C65, 15A69, 11E57, 68V20.
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction and Summary of Results}
+% =====================================================================
+
+\paragraph{Context from Papers 1--4.}
+In~\cite{Menet1,Menet2,Menet3}, we established a characteristic-free dictionary connecting the vicinal preorder of a finite simple graph $G$ to derivations, Leibniz cohomology, and graded deformations of the $2$-step nilpotent Dani--Mainkar graph Lie algebra $\mathfrak{n}_G = V \oplus E$~\cite{DM05,Mainkar15}, showing that threshold graphs correspond to parabolic $\mathrm{Der}_0(\mathfrak{n}_G)$ and that graph complementation yields an isomorphism on weight-$0$ cohomology. In Paper~4~\cite{Menet4}, we lifted that dictionary to the integers $\ZZ$: every threshold graph $G$ is mode-$3$ flattening-SNF rigid, whereas the three minimal non-threshold graphs $2K_2, P_4, C_4$ admit infinite flattening-SNF-trivial equal-power antichains under unconstrained $3$-tensor restriction $\le_{\ZZ}$ detected by the invertibility radical of the mode-$3$ slice space.
+
+Passing from $2$-uniform graphs to $3$-uniform hypergraphs $H = (V, E)$ ($n = |V|$, $m = |E|$) replaces the order-$3$ binary bracket tensor $T_G \in \ZZ^{n \times n \times m}$ by the order-$4$ ternary $3$-Lie structure tensor $T_H \in \ZZ^{n \times n \times n \times m}$ of the $2$-step nilpotent $3$-Lie lattice
+\[
+  \gH(\ZZ) = \ZZ^V \oplus \ZZ^E, \qquad [u, v, w] = \operatorname{sgn}(u,v,w)\, e \quad\text{for } e = \{u,v,w\} \in E.
+\]
+Order-$4$ tensors introduce a new layer of bipartition geometry absent at order~$3$: beyond the four $1 \mid 3$ mode flattenings $F_1, F_2, F_3, F_4$, there are three \emph{balanced $2 \mid 2$ matricizations}
+\[
+  M_{(1,2)\mid(3,4)}(T), \qquad M_{(1,3)\mid(2,4)}(T), \qquad M_{(1,4)\mid(2,3)}(T).
+\]
+This produces a three-tier integral separation hierarchy inside $\gH(\QQ)$: twists invisible to all four $1\mid 3$ SNFs can still carry balanced $2\mid 2$ torsion (Tier~1); twists invisible to all seven bipartition SNFs can still separate on the mod-$p$ mode-$4$ slice-rank profile (Tier~2); and twists invisible to all seven SNFs, the mode-$4$ slice-rank profile, Lovett's analytic rank~\cite{Lovett19}, and even exact $\FF_2$ partition rank~\cite{Naslund20} and slice rank (Tier~3) appear already at $n = 5, m = 4$.
+
+\paragraph{Sharp equal-power vs.\ unequal-power boundary.}
+A central theme of Section~\ref{sec:all-power} is delineating exactly how far square cut-subspace obstructions reach. On equal tensor powers $N = M$ ($N \ge 1$), the full-matrix-algebra versus square-reducibility dichotomy lifts from non-isomorphism to \emph{border restriction} (degeneration) $T_1^{\otimes N} \not\trianglelefteq_K T_2^{\otimes N}$ over every field extension $K/\FF_p$ and hence $T_1^{\otimes N} \not\le_{\ZZ} T_2^{\otimes N}$. For \emph{unequal} powers $M > N$, however, this obstruction breaks cleanly: on the $2 \times 2$ upper-triangular reducible space $\mathcal{M}_2 = \{\bigl(\begin{smallmatrix} a & b \\ 0 & c \end{smallmatrix}\bigr)\} \subset M_2(K)$, the tensor square $\mathcal{M}_2^{\otimes 2} \subset M_4(K)$ projects via rectangular $2 \times 4$ maps (selecting rows $\{(1,1),(1,2)\}$ and columns $\{(1,2),(2,2)\}$) onto the \emph{full} matrix algebra $M_2(K)$ (Remark~\ref{rem:unequal-counterexample}). Separating unequal powers $M > N$ therefore genuinely requires distinct Strassen spectral points in $\Delta(\FF_p)$~\cite{Strassen88}.
+
+\subsection{Main Results}
+
+\begin{enumerate}
+  \item \textbf{Shifted Borel--Iwasawa Rigidity and the $2$-Shadow Defect Hierarchy (Section~\ref{sec:shifted}).}
+  \begin{itemize}
+    \item \emph{Theorem~\ref{thm:shifted-rigidity}:} Every shifted $k$-uniform hypergraph $H$ ($k \ge 2$) is graded commutator-saturated $\ZZ$-form rigid under every rational twist $G \in \GL_n(\QQ)$ of arbitrary determinant and exponent. On $n \le 6$, every link-threshold and intersecting $3$-uniform hypergraph ($48/48$) is shifted, while at $n = 6, m \ge 11$ shifted strictly extends link-threshold and intersecting ($30$ non-intersecting shifted hypergraphs).
+    \item \emph{Proposition~\ref{prop:shadow-defect}:} Exact mod-$p$ $1$-shadow and $2$-shadow defects $\delta_1^{(p)}, \delta_2^{(p)}$ detect $1\mid 3$ and balanced $2\mid 2$ flattening torsion without SNF computation, reproducing the complete $n \le 6$ census of $2{,}177$ $3$-uniform hypergraphs ($2{,}641$ twists on $n \in \{5,6\}, 2 \le m \le 6$: $986$ Tier-1, $1{,}633$ Tier-2, and $22$ Tier-3 across $8$ hypergraphs, $14$ of which are analytic-rank blind).
+    \item \emph{Theorem~\ref{thm:hr-snf}:} For the infinite family $H_r$ ($r \ge 3$, $n = r + 2$), the stabilizer of $S_{H_r}$ is $\GL(A) \times \GL(B)$, all four $1\mid 3$ SNFs remain unimodular on every twist, and the local balanced $2\mid 2$ SNF follows a four-regime formula that injectively recovers the invariant factors $(d_{r-1}, d_r)$ and classifies all graded commutator-saturated $\ZZ$-forms of $\mathfrak{g}_{H_r}(\QQ)$.
+  \end{itemize}
+
+  \item \textbf{Balanced $2\mid 2$ Cut Obstructions and Tier-3 Separations on $\mathrm{W1}$ and $\mathrm{W3}$ (Section~\ref{sec:2v2-cuts}).}
+  Viewing $M_{ab\mid cd}(T) : \FF_p^{d_a} \otimes \FF_p^{d_b} \to \FF_p^{d_c} \otimes \FF_p^{d_d}$ as a bipartite channel with image matrix subspaces $\mathcal{M}_{ab\mid cd}(T) \subseteq \FF_p^{d_c \times d_d}$ and $\mathcal{M}_{cd\mid ab}(T) \subseteq \FF_p^{d_a \times d_b}$:
+  \begin{itemize}
+    \item \emph{Theorem~\ref{thm:bond-monotone}:} The cut-subspace rank profile and max-rank radical $\mathcal{N}_{\max}(\mathcal{M}_{ab\mid cd})$ are invariant under the merged-leg group $\GL_{d_a d_b}(\FF_p) \times \GL_{d_c}(\FF_p) \times \GL_{d_d}(\FF_p)$, while $\rk_{\FF_p}(M_{ab\mid cd}(T))$ and the maximum product-input bond dimension $\bmax_{ab\mid cd}(T) := \max_{u,v}\rk_{\FF_p}(M_{ab\mid cd}(T)(u \otimes v))$ are strictly monotone under unconstrained linear restriction $T' \le_{\FF_p} T$.
+    \item \emph{Theorem~\ref{thm:w1-w3}:} On the minimal $6$-layer-blind witness $\mathrm{W1}$ ($n=5, m=4$, exact $\prank_{\FF_2} = \srank_{\FF_2} = 4$ on both tensors), $\mathcal{M}_{12\mid 34} \subseteq \FF_2^{5\times 4}$ ($\dim = 9$) contains $10$ vs.\ $9$ rank-$1$ operators, certifying merged-leg $\GL_{25}(\FF_2) \times \GL_5(\FF_2) \times \GL_4(\FF_2)$ non-isomorphism. On analytic-rank-blind $\mathrm{W3}$ ($n=6, m=4$), $\bmax_{12\mid 34}$ drops $4 \to 3$, certifying the one-way restriction obstruction $T_{\mathrm{std}} \not\le_{\FF_2} T_{\mathrm{tw}}$ (and hence $T_{\mathrm{std}} \not\le_{\ZZ} T_{\mathrm{tw}}$). Across all $22$ Tier-$3$ witnesses, both product-bond and merged-leg cut-subspace profiles separate $22/22$ ($100\%$).
+  \end{itemize}
+
+  \item \textbf{All-Power ($N \ge 1$) Border-Restriction Dichotomy on $\mathrm{W13}$ and $\mathrm{W21}$ (Section~\ref{sec:all-power}).}
+  \begin{itemize}
+    \item \emph{Theorem~\ref{thm:all-power-border}:} Whenever a square $n \times n$ cut image subspace $\mathcal{M}(T_1)$ contains an invertible matrix $J_1$ with $\Alg_{\FF_p}(J_1^{-1}\mathcal{M}(T_1)) = M_n(\FF_p)$ while $\mathcal{M}(T_2)$ admits an equal-dimension compression pair $(U, W)$ ($0 < \dim U = \dim W < n$, $\mathcal{M}(T_2)(U) \subseteq W$), a self-contained discrete-valuation-ring saturation argument proves that for \emph{every} equal power $N \ge 1$ and \emph{every} field extension $K/\FF_p$ (including $\overline{\FF}_p$),
+    \[
+      T_1^{\otimes N} \not\trianglelefteq_K T_2^{\otimes N}, \qquad T_1^{\otimes N} \not\le_K T_2^{\otimes N}, \qquad T_1^{\otimes N} \not\le_{\ZZ} T_2^{\otimes N}.
+    \]
+    \item \emph{Theorem~\ref{thm:w13-w21}:} This dichotomy fires on $10/22$ Tier-$3$ witnesses, including analytic-rank-blind $\mathrm{W13}$ (where the left $6\times 6$ cut-subspace rank histogram is identical on both tensors, yet $\dim \mathcal{N}$ jumps $0 \to 3$ and $\Alg = M_6(\FF_2)$ vs.\ $\dim U = 3$ across all $3$ balanced cuts) and $\mathrm{W21}$ (where it fires on \emph{all $6$ oriented $2\mid 2$ cuts}, with $\dim U = 3$ on vertex-vertex cuts and $\dim U = 5$ on vertex-edge cuts, giving all-power border non-degenerability even modulo arbitrary $S_4$ mode permutations).
+    \item \emph{Remark~\ref{rem:unequal-counterexample}:} Explicit $2\times 2$ tensor-square counterexample showing why unequal powers $M > N$ do not follow, together with exact $\FF_2$ verification that $\dim\Alg(J_0^{-1}\mathcal{M})$ and multiplicative non-commutative rank match on standard and twisted forms of Paper~4's $P_4, C_4, C_5$.
+  \end{itemize}
+
+  \item \textbf{Simultaneous Two-Cut Coupling and Exact Pareto Frontiers (Section~\ref{sec:two-cut}).}
+  Pairing two distinct balanced $2\mid 2$ cuts simultaneously yields restriction-monotone joint product-bond Pareto envelopes and exact CaDiCaL-verified $\FF_2$ two-cut rank-sum frontiers $\Phi_{C_1, C_2}(T)$ (Proposition~\ref{prop:two-cut-monotone}), including the exact $\FF_2$ identity $\Phi_{C_1, C_2}(\mathrm{SWAP}_2) = \{(0, 4), (1, 1), (4, 0)\}$ (Example~\ref{ex:swap2-pareto}).
+
+  \item \textbf{Zero-Dependency Lean 4.36.0 and 5-Kernel Verification (Section~\ref{sec:lean}).}
+  All $17$ theorems in \texttt{Paper5Tier3Cert.lean} (two zero-axiom abstract obstruction lemmas plus all finite $\FF_2$ witness proofs for $\mathrm{W1}$, $\mathrm{W3}$, $\mathrm{W13}$, $\mathrm{W21}$) use zero Mathlib, zero \texttt{native\_decide}, and observed axiom \texttt{propext} only, and pass independent multi-kernel replay across \texttt{lean~4.36.0}, \texttt{leanchecker -{-}fresh}, \textsf{nanoda\_bin}, \textsf{con-leche}, \textsf{con-ron}, and \textsf{leanchecker-paranoid}.
+\end{enumerate}
+
+% =====================================================================
+\section{Shifted Borel--Iwasawa Rigidity and the \texorpdfstring{$2$}{2}-Shadow Defect Hierarchy}
+\label{sec:shifted}
+% =====================================================================
+
+Let $H = (V, E)$ be a $k$-uniform hypergraph on $V = \{0, \dots, n-1\}$ with $m = |E|$ hyperedges, and let $S_H := \spn_{\ZZ}\{e_{i_1} \wedge \dots \wedge e_{i_k} : \{i_1 < \dots < i_k\} \in E\} \subseteq \Lambda^k \ZZ^n$ be its integral slice subspace. For $G \in \GL_n(\QQ)$, the \emph{graded commutator-saturated $\ZZ$-form} associated with $G$ is the saturated lattice
+\[
+  L_H(G) := \ZZ^n \oplus \Sat_{\ZZ}\!\bigl(\Lambda^k(G) S_H\bigr),
+\]
+where $\Sat_{\ZZ}(M) := (M \otimes_{\ZZ} \QQ) \cap \Lambda^k \ZZ^n$. Two saturated forms $L_H(G_1)$ and $L_H(G_2)$ are graded $\ZZ$-isomorphic if and only if there exists $U \in \GL_n(\ZZ)$ such that $\Lambda^k(U)\Sat_{\ZZ}(\Lambda^k(G_1) S_H) = \Sat_{\ZZ}(\Lambda^k(G_2) S_H)$, i.e.\ $\Lambda^k(U G_1)(S_H \otimes \QQ) = \Lambda^k(G_2)(S_H \otimes \QQ)$.
+
+\begin{definition}[Shifted hypergraph]
+\label{def:shifted}
+A $k$-uniform hypergraph $H = (V, E)$ is \emph{shifted} if there exists a total vertex ordering $v_0 < v_1 < \dots < v_{n-1}$ such that whenever $e \in E$, $v_j \in e$, and $i < j$ with $v_i \notin e$, the shifted hyperedge $(e \setminus \{v_j\}) \cup \{v_i\}$ belongs to $E$. Equivalently, the link-vicinal shift preorder
+\[
+  u \preceq_H v \iff \forall e \in E \text{ with } u \in e,\, v \notin e : (e \setminus \{u\}) \cup \{v\} \in E
+\]
+is a total preorder on $V$.
+\end{definition}
+
+\begin{theorem}[Shifted Borel--Iwasawa Rigidity]
+\label{thm:shifted-rigidity}
+Let $H = (V, E)$ be a shifted $k$-uniform hypergraph ($k \ge 2$) on $n$ vertices. Then for every $G \in \GL_n(\QQ)$ of arbitrary determinant and exponent, $L_H(G) \cong_{\ZZ} \gH(\ZZ)$.
+\end{theorem}
+
+\begin{proof}
+Relabel $V = \{0, \dots, n-1\}$ so that $H$ is downward-closed under the natural order $0 < 1 < \dots < n-1$. Let $B_n^+(\QQ) \subset \GL_n(\QQ)$ denote the upper-triangular Borel subgroup acting on $\QQ^n$ via $b(e_j) = \sum_{i \le j} b_{ij} e_i$ ($b_{jj} \neq 0$). For every $e = \{i_1 < \dots < i_k\} \in E$,
+\[
+  \Lambda^k(b)(e_{i_1} \wedge \dots \wedge e_{i_k}) = \sum_{r_1 \le i_1, \dots, r_k \le i_k} b_{r_1 i_1} \cdots b_{r_k i_k}\, e_{r_1} \wedge \dots \wedge e_{r_k}.
+\]
+Any nonzero term has distinct indices $\{r_1, \dots, r_k\}$, whose sorted tuple $(s_1 < \dots < s_k)$ satisfies $s_t \le i_t$ for all $1 \le t \le k$ and therefore belongs to $E$ by iterated downward shifting. Since $\Lambda^k(b)$ is invertible, $\Lambda^k(b)(S_H \otimes \QQ) = S_H \otimes \QQ$ for all $b \in B_n^+(\QQ)$.
+
+Now let $G \in \GL_n(\QQ)$ be arbitrary. Clearing denominators yields an integral matrix $d G \in M_n(\ZZ) \cap \GL_n(\QQ)$. By the row Hermite Normal Form (Borel--Iwasawa) factorization over $\ZZ$, there exist $U \in \GL_n(\ZZ)$ and an upper-triangular nonsingular matrix $H_{\mathrm{row}} \in B_n^+(\QQ)$ such that $U \cdot (d G) = H_{\mathrm{row}}$, i.e.\ $G = U^{-1} \cdot B$ with $B := d^{-1} H_{\mathrm{row}} \in B_n^+(\QQ)$ (equivalently $G^\top = B^\top U^{-\top} \in B_n^-(\QQ) \cdot \GL_n(\ZZ)$ in the dual column-HNF lattice convention). Hence
+\[
+  \Lambda^k(U G)(S_H \otimes \QQ) = \Lambda^k(B)(S_H \otimes \QQ) = S_H \otimes \QQ,
+\]
+so intersecting with $\Lambda^k \ZZ^n$ gives $\Lambda^k(U)\Sat_{\ZZ}(\Lambda^k(G) S_H) = S_H$, proving $L_H(G) \cong_{\ZZ} \gH(\ZZ)$.
+\end{proof}
+
+\begin{remark}[Shifted vs.\ link-threshold and intersecting hypergraphs]
+\label{rem:shifted-census}
+Across all $2{,}177$ non-isomorphic $3$-uniform hypergraphs on $n \le 6$, exact enumeration in \textsc{nilplie} shows that every link-threshold and intersecting hypergraph ($48/48$) is shifted; however, beginning at $n = 6, m = 11$, shifted strictly extends that class, with $30$ non-intersecting shifted hypergraphs whose disjoint-$2K_3$ twists collapse back to $\gH(\ZZ)$. On $n = 5$ ($34$ hypergraphs), $\ZZ$-form rigidity holds if and only if $H$ is shifted ($16$ shifted rigid, $18$ non-shifted non-rigid).
+\end{remark}
+
+\subsection{The \texorpdfstring{$1$}{1}-Shadow and \texorpdfstring{$2$}{2}-Shadow Defect Criterion (\texorpdfstring{$k = 3$}{k = 3})}
+
+For a $3$-uniform hypergraph $H = (V, E)$, let $\partial_1(H) = \{v \in V : \exists e \in E,\, v \in e\}$ be its $1$-shadow and $\partial_2(H) = \{\{u, v\} \subset V : \exists e \in E,\, \{u,v\} \subset e\}$ its $2$-shadow. For any graded commutator-saturated $\ZZ$-form $L = L_H(G)$ with $\ZZ$-basis $S_{\mathrm{tw}} = \Sat_{\ZZ}(\Lambda^3(G) S_H) \subset \Lambda^3 \ZZ^n$, let $\iota_v : \Lambda^3 \FF_p^n \to \Lambda^2 \FF_p^n$ and $\iota_{u,v} : \Lambda^3 \FF_p^n \to \FF_p^n$ denote interior contraction mod~$p$.
+
+\begin{proposition}[$1$-Shadow and $2$-Shadow Defect Criterion]
+\label{prop:shadow-defect}
+Let $T_L \in \ZZ^{n \times n \times n \times m}$ be the structure tensor of $L = L_H(G)$ and $p$ a prime.
+\begin{enumerate}
+  \item All four $1\mid 3$ flattening SNFs of $T_L$ are $p$-unimodular (matching $T_H$) if and only if
+  \[
+    \delta_1^{(p)}(L) := |\partial_1(H)| - \dim_{\FF_p} \spn_{\FF_p}\{\iota_{u,v}(\omega) : u,v \in \FF_p^n,\, \omega \in S_{\mathrm{tw}} \bmod p\} = 0.
+  \]
+  \item All three balanced $2\mid 2$ flattening SNFs of $T_L$ are $p$-unimodular (matching the standard form $\SNF(M_{2\mid 2}(T_H)) = (1^{|\partial_2(H)|})$) if and only if
+  \[
+    \delta_2^{(p)}(L) := |\partial_2(H)| - \dim_{\FF_p} \spn_{\FF_p}\{\iota_v(\omega) : v \in \FF_p^n,\, \omega \in S_{\mathrm{tw}} \bmod p\} = 0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $S_{\mathrm{tw}}$ is saturated in $\Lambda^3 \ZZ^n$, the mode-$4$ flattening $F_4(T_L)$ always has SNF $(1^m)$. Because $T_L$ is alternating in modes $1, 2, 3$, the three vertex-mode $1\mid 3$ flattenings $F_1, F_2, F_3$ have identical rank over $\QQ$ equal to $|\partial_1(H)|$, and their row space mod~$p$ is spanned by the contractions $\iota_{u,v}(\omega)$ for $\omega \in S_{\mathrm{tw}} \bmod p$. Thus $p$ divides an invariant factor of $F_1, F_2, F_3$ if and only if $\rk_{\FF_p}(F_1) < |\partial_1(H)|$, i.e.\ $\delta_1^{(p)}(L) > 0$. Likewise, all three balanced $2\mid 2$ matricizations have $\QQ$-rank $|\partial_2(H)|$ (identifying $\Lambda^2 \QQ^n$ with skew-symmetric matrices on modes $(1,2)$), and the image of $M_{(3,4)\mid(1,2)}(T_L) \bmod p$ inside $\Lambda^2 \FF_p^n$ is precisely $\spn_{\FF_p}\{\iota_v(\omega) : v \in \FF_p^n,\, \omega \in S_{\mathrm{tw}} \bmod p\}$, so $p$-torsion appears in the balanced $2\mid 2$ SNFs if and only if $\delta_2^{(p)}(L) > 0$.
+\end{proof}
+
+\begin{remark}[Complete $n \le 6$ census hierarchy]
+\label{rem:census-hierarchy}
+Using Proposition~\ref{prop:shadow-defect} in \textsc{nilplie} reproduces $2{,}177/2{,}177$ census classifications on $n \le 6$ ($48$ balanced-$2\mid 2$-caught vs.\ $159$ seven-flattening-blind hypergraphs) in $1.24\,\mathrm{s}$ without SNF calls. Over all $192$ in-scope hypergraphs ($n \in \{5,6\}, 2 \le m \le 6$) and all $2{,}641$ link-quad and disjoint-triple twists at $p = 2$: $986$ twists fall into Tier~1 ($\delta_1^{(2)} = 0 < \delta_2^{(2)}$), $1{,}633$ into Tier~2 ($\delta_1^{(2)} = \delta_2^{(2)} = 0$, separated by mod-$2$ mode-$4$ slice-rank profile), and $22$ into Tier~3 (across $8$ hypergraphs, $14$ of which are also mod-$2$ analytic-rank blind).
+\end{remark}
+
+\subsection{Complete Balanced \texorpdfstring{$2\mid 2$}{2|2} SNF Classification of the Family \texorpdfstring{$H_r$}{H\_r}}
+
+For each $r \ge 3$, let $V = A \oplus B$ with $\dim A = 2$ (basis $u_1, u_2$) and $\dim B = r$ (basis $w_1, \dots, w_r$), and let $H_r$ be the $3$-uniform hypergraph on $n = r + 2$ vertices whose slice space is $S_{H_r} = (\Lambda^2 A \wedge B) \oplus \Lambda^3 B$ (every pair of vertices lies in at least one hyperedge of $H_r$, so $|\partial_2(H_r)| = N_r := \binom{r+2}{2}$).
+
+\begin{theorem}[Complete $2\mid 2$ SNF Classification of $H_r$, $r \ge 3$]
+\label{thm:hr-snf}
+Let $r \ge 3$ and $N_r := \binom{r+2}{2}$.
+\begin{enumerate}
+  \item The rational stabilizer is $\Stab_{\GL_{r+2}(\QQ)}(S_{H_r}) = \GL(A) \times \GL(B)$.
+  \item Every graded commutator-saturated $\ZZ$-form $L = L_{H_r}(G)$ is uniquely parameterized up to $\GL_{r+2}(\ZZ)$-isomorphism by a pair of positive integers $(d_{r-1}, d_r)$ with $d_{r-1} \mid d_r$ (the Smith invariant factors of the projection map $B \to A$ in the rational splitting $V = A' \oplus B'$).
+  \item At every prime $p$ with local $p$-adic valuations $(k_{r-1}, k_r) = (v_p(d_{r-1}), v_p(d_r))$ ($0 \le k_{r-1} \le k_r$), all four $1\mid 3$ flattening SNFs of $T_L$ are $p$-unimodular, while the $p$-local part of each balanced $2\mid 2$ flattening SNF is given by four regimes:
+  \[
+    \SNF_p\!\bigl(M_{2\mid 2}(T_L)\bigr) =
+    \begin{cases}
+      (1^{N_r}), & 0 = k_{r-1} = k_r, \\
+      \bigl(1^{N_r - (r-1)},\, (p^{k_r})^{r-1}\bigr), & 0 = k_{r-1} < k_r, \\
+      \bigl(1^{N_r - (r-1)},\, (p^{k_r - k_{r-1}})^{r-2},\, p^{k_r}\bigr), & 1 \le k_{r-1} < k_r, \\
+      \bigl(1^{N_r - 1},\, p^{k_r}\bigr), & 1 \le k_{r-1} = k_r.
+    \end{cases}
+  \]
+  In particular, the balanced $2\mid 2$ SNF injectively recovers $(d_{r-1}, d_r)$ and is a complete $\ZZ$-isomorphism invariant of graded commutator-saturated $\ZZ$-forms of $\mathfrak{g}_{H_r}(\QQ)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), consider the contraction-kernel locus $Z_2 := \{v \in V \setminus \{0\} : \dim \ker(v \wedge \cdot|_{S_{H_r}}) \ge 2\}$. A direct check shows $\dim \ker(a \wedge \cdot|_{S_{H_r}}) = r \ge 3$ for $a \in A \setminus \{0\}$, $\dim \ker(b \wedge \cdot|_{S_{H_r}}) = 1 + \binom{r-1}{2} \ge 2$ for $b \in B \setminus \{0\}$, and $\dim \ker((a+b) \wedge \cdot|_{S_{H_r}}) = 1$ whenever $a \neq 0, b \neq 0$ (since $a \wedge b \neq 0$ forces the kernel to be spanned by $(a \wedge a' \wedge b)$). Hence $Z_2 \cup \{0\} = A \cup B$ is intrinsically recovered, forcing $\Stab_{\GL(V)}(S_{H_r}) = \GL(A) \times \GL(B)$.
+
+For (2)--(3), any $\GL_{r+2}(\ZZ)$-orbit of splittings $V = A' \oplus B'$ with $\dim A' = 2, \dim B' = r$ is brought by $\GL_{r+2}(\ZZ)$ and $\GL(A') \times \GL(B')$ to $a_1 = u_1, a_2 = u_2$, $b_i = w_i$ ($1 \le i \le r-2$), $b_{r-1} = u_1 + d_{r-1} w_{r-1}$, $b_r = u_2 + d_r w_r$ with $d_{r-1} \mid d_r$. Expanding locally at a prime $p$ with $d_{r-1} = p^{k_{r-1}}$, $d_r = p^{k_r}$ ($1 \le k_{r-1} \le k_r$) yields the sign-exact generators
+\begin{align*}
+  b_i \wedge b_{r-1} \wedge b_r
+  &= u_1 \wedge u_2 \wedge w_i + p^{k_{r-1}}(u_2 \wedge w_i \wedge w_{r-1}) \\
+  &\qquad - p^{k_r}(u_1 \wedge w_i \wedge w_r) + p^{k_{r-1}+k_r}(w_i \wedge w_{r-1} \wedge w_r),
+\end{align*}
+and dividing $b_i \wedge b_{r-1} \wedge b_r - (a_1 \wedge a_2 \wedge b_i)$ by $p^{k_{r-1}}$ produces the primitive saturated generators
+\[
+  \tilde{\omega}_i = u_2 \wedge w_i \wedge w_{r-1} - p^{k_r - k_{r-1}}(u_1 \wedge w_i \wedge w_r) + p^{k_r}(w_i \wedge w_{r-1} \wedge w_r) \qquad (1 \le i \le r-2).
+\]
+Computing the lattice of $2$-forms $\iota_v(S_{\mathrm{tw}})$ inside $\Lambda^2 \ZZ_p^{r+2}$ directly gives unimodular basis vectors for all $N_r - (r-1)$ pairs outside $\{u_1 \wedge w_i (1 \le i \le r-2),\, w_{r-1} \wedge w_r\}$, while the remaining $r - 1$ diagonal pivots are $p^{k_r - k_{r-1}}$ ($r-2$ copies) and $p^{k_r}$ ($1$ copy), collapsing to the four stated regimes when $k_{r-1} = 0$ or $k_{r-1} = k_r$. The map $(k_{r-1}, k_r) \mapsto \SNF_p(M_{2\mid 2}(T_L))$ is visibly injective (the top invariant factor is $p^{k_r}$, and the multiplicity of non-unit factors distinguishes $k_{r-1} = k_r > 0$ from $k_{r-1} < k_r$ while the lower factor recovers $k_r - k_{r-1}$). Finally, all four $1\mid 3$ flattenings remain $p$-unimodular because every vertex $u_1, u_2, w_1, \dots, w_r$ appears with unit coefficient in $\iota_{x,y}(S_{\mathrm{tw}})$.
+\end{proof}
+
+% =====================================================================
+\section{Balanced \texorpdfstring{$2\mid 2$}{2|2} Cut Obstructions and Tier-3 Separations}
+\label{sec:2v2-cuts}
+% =====================================================================
+
+Let $T \in \FF_p^{d_1 \times d_2 \times d_3 \times d_4}$ be an arbitrary order-$4$ tensor (not necessarily skew-symmetric), and fix a balanced $2\mid 2$ cut $C = (a, b) \mid (c, d)$ of $\{1, 2, 3, 4\}$. View the matricization $M_{ab\mid cd}(T) : \FF_p^{d_a} \otimes \FF_p^{d_b} \to \FF_p^{d_c} \otimes \FF_p^{d_d}$ as a bipartite linear channel. Its two \emph{cut image matrix subspaces} are
+\[
+  \mathcal{M}_{ab\mid cd}(T) := \spn_{\FF_p}\!\bigl\{T(i, j, \cdot, \cdot) : 1 \le i \le d_a,\, 1 \le j \le d_b\bigr\} \subseteq \FF_p^{d_c \times d_d},
+\]
+\[
+  \mathcal{M}_{cd\mid ab}(T) := \spn_{\FF_p}\!\bigl\{T(\cdot, \cdot, k, l) : 1 \le k \le d_c,\, 1 \le l \le d_d\bigr\} \subseteq \FF_p^{d_a \times d_b},
+\]
+both of dimension $\rk_{\FF_p}(M_{ab\mid cd}(T))$. For any matrix subspace $\mathcal{M} \subseteq \FF_p^{r \times s}$ with maximum rank $r_{\max} = \max_{X \in \mathcal{M}} \rk_{\FF_p}(X)$, its \emph{max-rank translation radical} is
+\[
+  \mathcal{N}_{\max}(\mathcal{M}) := \{B \in \mathcal{M} : \forall X \in \mathcal{M},\; \rk_{\FF_p}(X + B) = r_{\max} \iff \rk_{\FF_p}(X) = r_{\max}\}.
+\]
+Define also the \emph{product-input maximum bond dimension}
+\[
+  \bmax_{ab\mid cd}(T) := \max_{(u, v) \in \FF_p^{d_a} \times \FF_p^{d_b}} \rk_{\FF_p}\!\bigl(M_{ab\mid cd}(T)(u \otimes v)\bigr).
+\]
+
+\begin{theorem}[Merged-Leg Invariance and Restriction Monotonicity]
+\label{thm:bond-monotone}
+Let $T, T' \in \FF_p^{d_1 \times d_2 \times d_3 \times d_4}$ and fix a balanced cut $(a, b) \mid (c, d)$.
+\begin{enumerate}
+  \item Under any merged-leg equivalence $(g_{ab}, g_c, g_d) \in \GL_{d_a d_b}(\FF_p) \times \GL_{d_c}(\FF_p) \times \GL_{d_d}(\FF_p)$, the cut image subspace transforms as $\mathcal{M}_{ab\mid cd}(T') = g_c\, \mathcal{M}_{ab\mid cd}(T)\, g_d^\top$; hence the full matrix-rank distribution of $\mathcal{M}_{ab\mid cd}(T)$ and $\dim_{\FF_p} \mathcal{N}_{\max}(\mathcal{M}_{ab\mid cd}(T))$ are merged-leg invariants.
+  \item Under any unconstrained linear restriction $T' = (A_1 \otimes A_2 \otimes A_3 \otimes A_4)(T)$ ($A_i \in M_{d_i}(\FF_p)$ not assumed invertible),
+  \[
+    \rk_{\FF_p}(M_{ab\mid cd}(T')) \le \rk_{\FF_p}(M_{ab\mid cd}(T)), \qquad
+    \bmax_{ab\mid cd}(T') \le \bmax_{ab\mid cd}(T).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is immediate because $g_{ab} \in \GL_{d_a d_b}(\FF_p)$ preserves the column space of $M_{ab\mid cd}(T)$, while left/right multiplication by $g_c, g_d^\top$ preserves matrix rank. For~(2), contracting $T' = (A_1 \otimes \dots \otimes A_4)(T)$ against $u \otimes v$ gives
+\[
+  M_{ab\mid cd}(T')(u \otimes v) = A_c\, M_{ab\mid cd}(T)\!\bigl((A_a^\top u) \otimes (A_b^\top v)\bigr)\, A_d^\top,
+\]
+whose rank is at most $\rk_{\FF_p}(M_{ab\mid cd}(T)((A_a^\top u) \otimes (A_b^\top v))) \le \bmax_{ab\mid cd}(T)$. For a finite-dimensional square target factor $A_d^\top$ (as in Theorem~\ref{thm:w1-w3}(2)), the obstruction that a left-invertible product $P_{\mathrm{left}} \cdot (A_c M_{\mathrm{tw}} A_d^\top) = I$ cannot factor through a singular $M_{\mathrm{tw}}$ is formalized constructively in Lean~4 as \texttt{singular\_\allowbreak factor\_\allowbreak blocks\_\allowbreak left\_\allowbreak inverse}.
+\end{proof}
+
+\begin{theorem}[Lean-Certified Tier-3 Separations on $\mathrm{W1}$ and $\mathrm{W3}$]
+\label{thm:w1-w3}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Minimal $6$-layer-blind witness $\mathrm{W1}$:} Let $H_{\mathrm{W1}}$ be the $3$-uniform hypergraph on $n = 5$ vertices with $m = 4$ edges $\{012, 013, 024, 134\}$, and let $T_{\mathrm{tw}}$ be its $2$-adic \emph{link-$2K_2$} twist on quad $(2, 0, 1, 3)$. Then $\mathcal{M}_{12\mid 34}(T_{\mathrm{std}})$ and $\mathcal{M}_{12\mid 34}(T_{\mathrm{tw}}) \subseteq \FF_2^{5\times 4}$ both have dimension $9$, yet contain exactly $10$ and $9$ rank-$1$ operators respectively. Consequently $T_{\mathrm{std}} \not\cong T_{\mathrm{tw}}$ over $\FF_2$ even under the merged-leg group $\GL_{25}(\FF_2) \times \GL_5(\FF_2) \times \GL_4(\FF_2)$ (and hence over $\ZZ$).
+  \item \textbf{One-way restriction obstruction on $\mathrm{W3}$:} Let $H_{\mathrm{W3}}$ be the $3$-uniform hypergraph on $n = 6$ vertices with $m = 4$ edges $\{012, 013, 024, 035\}$, and let $T_{\mathrm{tw}}$ be its $2$-adic \emph{link-$2K_2$} twist on quad $(4, 2, 3, 5)$ (which is $7$-flattening-blind, mode-$4$-slice-blind, and mod-$2$ analytic-rank blind). Then
+  \[
+    \bmax_{12\mid 34}(T_{\mathrm{std}}) = 4 > 3 \ge \bmax_{12\mid 34}(T_{\mathrm{tw}}),
+  \]
+  and therefore $T_{\mathrm{std}} \not\le_{\FF_2} T_{\mathrm{tw}}$ and $T_{\mathrm{std}} \not\le_{\ZZ} T_{\mathrm{tw}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), the Lean~4 theorems \texttt{w1\_\allowbreak std\_\allowbreak cut\_\allowbreak subspace\_\allowbreak span\_\allowbreak and\_\allowbreak indep} and \texttt{w1\_\allowbreak tw\_\allowbreak cut\_\allowbreak subspace\_\allowbreak span\_\allowbreak and\_\allowbreak indep} verify that the nine listed slices of $T_{\mathrm{std}}$ and $T_{\mathrm{tw}}$ are linearly independent and span all $25$ slices $T(i, j, \cdot, \cdot)$, while \texttt{w1\_\allowbreak std\_\allowbreak rank1\_\allowbreak count}, \texttt{w1\_\allowbreak tw\_\allowbreak rank1\_\allowbreak count}, and \texttt{w1\_\allowbreak merged\_\allowbreak leg\_\allowbreak rank1\_\allowbreak separation} prove that the two $9$-dimensional subspaces contain $10$ and $9$ rank-$1$ matrices respectively. Merged-leg non-isomorphism follows from Theorem~\ref{thm:bond-monotone}(1).
+For~(2), \texttt{w3\_\allowbreak std\_\allowbreak product\_\allowbreak bond\_\allowbreak achieves\_\allowbreak rank4} exhibits an explicit $4 \times 6$ left-inverse $P_{\mathrm{left}}$ certifying $P_{\mathrm{left}} \cdot M_{12\mid 34}(T_{\mathrm{std}})(e_0 \otimes (e_1 + e_2 + e_3)) = I_4$, while \texttt{w3\_\allowbreak tw\_\allowbreak all\_\allowbreak 4096\_\allowbreak product\_\allowbreak bonds\_\allowbreak rank\_\allowbreak le\_\allowbreak 3} verifies an explicit nonzero right-kernel vector $w(u, v) \in \FF_2^4 \setminus \{0\}$ for all $4{,}096$ pairs $(u, v) \in \FF_2^6 \times \FF_2^6$. Applying Theorem~\ref{thm:bond-monotone}(2) (and \texttt{singular\_\allowbreak factor\_\allowbreak blocks\_\allowbreak left\_\allowbreak inverse}) yields $T_{\mathrm{std}} \not\le_{\FF_2} T_{\mathrm{tw}}$, hence $T_{\mathrm{std}} \not\le_{\ZZ} T_{\mathrm{tw}}$ by reduction mod~$2$.
+\end{proof}
+
+\begin{remark}[Exact scope of $\mathrm{W1}$ blindness and $\mathrm{W3}$ $N = 1$ drop]
+\label{rem:w3-n1-scope}
+On $\mathrm{W1}$, exact FLINT and CaDiCaL SAT verification in \textsc{nilplie} confirms that $T_{\mathrm{std}}$ and $T_{\mathrm{tw}}$ share all seven $\ZZ$-SNFs, mod-$2$ mode-$4$ slice profile, mod-$2$ analytic rank ($Z = 9920/32768$), and exact $\FF_2$ partition rank and slice rank ($\prank_{\FF_2} = \srank_{\FF_2} = 4$). On $\mathrm{W3}$, the full cut-subspace maximum rank $\max_{X \in \mathcal{M}_{12\mid 34}} \rk_{\FF_2}(X)$ equals $4$ on both $T_{\mathrm{std}}$ and $T_{\mathrm{tw}}$ (entangled inputs $w \in \FF_2^6 \otimes \FF_2^6$ still achieve rank~$4$ on $T_{\mathrm{tw}}$), so $\bmax_{12\mid 34}$ is not submultiplicative on entangled $N \ge 2$ tensor powers; Theorem~\ref{thm:w1-w3}(2) is strictly an $N = 1$ restriction obstruction.
+\end{remark}
+
+% =====================================================================
+\section{All-Power (\texorpdfstring{$N \ge 1$}{N >= 1}) Border-Restriction Dichotomy via Compression Pairs}
+\label{sec:all-power}
+% =====================================================================
+
+To obtain obstructions that survive \emph{all} equal tensor powers $N \ge 1$ and Zariski-closure degenerations (border restriction $\trianglelefteq_K$ in the sense of Strassen~\cite{Strassen88,Strassen91}), we pass from rank histograms to the associative algebra structure of square $n \times n$ cut image subspaces.
+
+\begin{definition}[Equal-dimension compression pair]
+\label{def:compression}
+Let $K$ be a field and $\mathcal{M} \subseteq M_n(K)$ a subspace of $n \times n$ matrices. We say that $\mathcal{M}$ is \emph{square-reducible} if it admits an \emph{equal-dimension compression pair}, i.e.\ subspaces $U, W \subseteq K^n$ with $0 < \dim_K U = \dim_K W < n$ such that $M(U) \subseteq W$ for every $M \in \mathcal{M}$.
+\end{definition}
+
+\begin{lemma}[Base-point independence and tensor-power closure]
+\label{lem:compression-basepoint}
+Let $\mathcal{M} \subseteq M_n(k)$ contain an invertible matrix $J_0 \in \mathcal{M} \cap \GL_n(k)$, and let $\mathcal{A}(\mathcal{M}, J_0) := \Alg_k(J_0^{-1}\mathcal{M}) \subseteq M_n(k)$ be the unital associative $k$-subalgebra generated by $J_0^{-1}\mathcal{M}$.
+\begin{enumerate}
+  \item $\mathcal{M}$ admits an equal-dimension compression pair $(U, W)$ if and only if $\mathcal{A}(\mathcal{M}, J_0)$ stabilizes a proper nonzero subspace $U \subsetneq k^n$.
+  \item For every $N \ge 1$ and every field extension $K/k$, $\mathcal{M}^{\otimes N} \otimes_k K$ contains $J_0^{\otimes N}$ and satisfies
+  \[
+    \mathcal{A}\!\bigl(\mathcal{M}^{\otimes N} \otimes_k K,\, J_0^{\otimes N}\bigr) = \mathcal{A}(\mathcal{M}, J_0)^{\otimes N} \otimes_k K.
+  \]
+  In particular, if $\mathcal{A}(\mathcal{M}, J_0) = M_n(k)$, then $\mathcal{A}(\mathcal{M}^{\otimes N} \otimes_k K, J_0^{\otimes N}) = M_{n^N}(K)$, so $\mathcal{M}^{\otimes N} \otimes_k K$ admits no equal-dimension compression pair for any $N \ge 1$ or any extension $K/k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $M(U) \subseteq W$ for all $M \in \mathcal{M}$ with $\dim U = \dim W$, invertibility of $J_0 \in \mathcal{M}$ forces $J_0(U) = W$, hence $(J_0^{-1}M)(U) \subseteq U$ for all $M \in \mathcal{M}$, so $\mathcal{A}(\mathcal{M}, J_0)$ stabilizes $U$. Conversely, if $\mathcal{A}(\mathcal{M}, J_0)(U) \subseteq U$, set $W := J_0(U)$.
+(2) Since $I_n = J_0^{-1} J_0 \in J_0^{-1}\mathcal{M}$, the generating set $(J_0^{-1}\mathcal{M})^{\otimes N}$ contains $(J_0^{-1}\mathcal{M}) \otimes I_n \otimes \dots \otimes I_n$ in each tensor slot, so the generated subalgebra equals $\mathcal{A}(\mathcal{M}, J_0)^{\otimes N}$. When $\mathcal{A}(\mathcal{M}, J_0) = M_n(k)$, tensoring gives $M_n(K)^{\otimes N} = M_{n^N}(K)$, which acts transitively on nonzero vectors and admits no proper nonzero invariant subspace (Lean-verified abstractly as \texttt{transitive\_\allowbreak algebra\_\allowbreak forbids\_\allowbreak proper\_\allowbreak invariant\_\allowbreak subspace}).
+\end{proof}
+
+\begin{theorem}[All-Power Equal-Power Border-Restriction and $\ZZ$-Restriction Obstruction]
+\label{thm:all-power-border}
+Let $T_1, T_2 \in \ZZ^{d_1 \times d_2 \times d_3 \times d_4}$, let $p$ be a prime, and let $\mathcal{M}(T_i) \subseteq M_n(\FF_p)$ be the same oriented square $n \times n$ cut image subspace (either $\mathcal{M}_{cd\mid ab}$ with $d_a = d_b = n$, or $\mathcal{M}_{ab\mid cd}$ with $d_c = d_d = n$) of $T_i \bmod p$. Suppose:
+\begin{enumerate}
+  \item $\mathcal{M}(T_1)$ contains an invertible matrix $J_1 \in \GL_n(\FF_p)$ such that $\Alg_{\FF_p}(J_1^{-1}\mathcal{M}(T_1)) = M_n(\FF_p)$, and
+  \item $\mathcal{M}(T_2)$ admits an equal-dimension compression pair $(U, W)$ over $\FF_p$ with $0 < d = \dim_{\FF_p} U = \dim_{\FF_p} W < n$.
+\end{enumerate}
+Then for every equal tensor power $N \ge 1$ and every field extension $K/\FF_p$ (including $\overline{\FF}_p$),
+\[
+  T_1^{\otimes N} \not\trianglelefteq_K T_2^{\otimes N}, \qquad
+  T_1^{\otimes N} \not\le_K T_2^{\otimes N}, \qquad
+  T_1^{\otimes N} \not\le_{\ZZ} T_2^{\otimes N}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $N \ge 1$ and a field extension $K/\FF_p$, and set $m_N := n^N$. By multiplicativity of cut image subspaces, $\mathcal{M}(T_i^{\otimes N}) = \mathcal{M}(T_i)^{\otimes N} \otimes_{\FF_p} K \subseteq M_{m_N}(K)$. On $T_2^{\otimes N}$, the subspaces $U_N := (U \otimes_{\FF_p} K) \otimes_K (K^n)^{\otimes(N-1)}$ and $W_N := (W \otimes_{\FF_p} K) \otimes_K (K^n)^{\otimes(N-1)}$ form a compression pair of dimension $d_N := d \cdot n^{N-1}$ ($0 < d_N < m_N$).
+
+Suppose for contradiction that $T_1^{\otimes N} \trianglelefteq_K T_2^{\otimes N}$: over the discrete valuation ring $R = K[[\varepsilon]]$ with fraction field $F = K((\varepsilon))$, there exist maps $A_1(\varepsilon), \dots, A_4(\varepsilon)$ over $F$ such that
+\[
+  T_\varepsilon := (A_1(\varepsilon) \otimes A_2(\varepsilon) \otimes A_3(\varepsilon) \otimes A_4(\varepsilon))(T_2^{\otimes N}) \in R^{d_1^N \times d_2^N \times d_3^N \times d_4^N}
+\]
+satisfies $T_\varepsilon \equiv T_1^{\otimes N} \pmod{\varepsilon}$. Without loss of generality assume $\mathcal{M} = \mathcal{M}_{cd\mid ab}$. Let $\{X_1, \dots, X_r\}$ be a $K$-basis of $\mathcal{M}(T_1^{\otimes N})$ with $X_1 = J_1^{\otimes N} \in \GL_{m_N}(K)$, expressed as fixed $K$-linear combinations of the $(c, d)$-slices of $T_1^{\otimes N}$. Applying the exact same linear combinations to the $(c, d)$-slices of $T_\varepsilon$ yields matrices $X_1(\varepsilon), \dots, X_r(\varepsilon) \in M_{m_N}(R) \cap \mathcal{M}(T_\varepsilon)$ with $X_i(0) = X_i$.
+
+Because $\det X_1(\varepsilon) \equiv \det(J_1^{\otimes N}) \neq 0 \pmod{\varepsilon}$, we have $X_1(\varepsilon) \in \GL_{m_N}(F)$. Since $X_1(\varepsilon) \in A_a(\varepsilon)\mathcal{M}(T_2^{\otimes N}) A_b(\varepsilon)^\top$ and $A_a(\varepsilon), A_b(\varepsilon) \in M_{m_N}(F)$ are \emph{square} matrices of size $m_N \times m_N$, both $A_a(\varepsilon)$ and $A_b(\varepsilon)$ must lie in $\GL_{m_N}(F)$. Define $d_N$-dimensional $F$-subspaces $U_\varepsilon := (A_b(\varepsilon)^\top)^{-1}(U_N \otimes_K F)$ and $W_\varepsilon := A_a(\varepsilon)(W_N \otimes_K F)$ of $F^{m_N}$; then $X_i(\varepsilon)(U_\varepsilon) \subseteq W_\varepsilon$ for all $1 \le i \le r$.
+
+Now intersect with the free $R$-lattice $R^{m_N}$: set $\widetilde{U} := U_\varepsilon \cap R^{m_N}$ and $\widetilde{W} := W_\varepsilon \cap R^{m_N}$. Because $R = K[[\varepsilon]]$ is a PID, $\widetilde{U}$ and $\widetilde{W}$ are saturated free $R$-direct summands of $R^{m_N}$ of rank $d_N$. Since every $X_i(\varepsilon)$ has entries in $R$, we obtain $X_i(\varepsilon)(\widetilde{U}) \subseteq W_\varepsilon \cap R^{m_N} = \widetilde{W}$. Reducing modulo $\varepsilon$ yields $d_N$-dimensional $K$-subspaces $U_0 := \widetilde{U}/\varepsilon \widetilde{U}$ and $W_0 := \widetilde{W}/\varepsilon \widetilde{W}$ of $K^{m_N}$ satisfying $X_i(U_0) \subseteq W_0$ for all $1 \le i \le r$, i.e.\ $\mathcal{M}(T_1^{\otimes N})(U_0) \subseteq W_0$. This contradicts Lemma~\ref{lem:compression-basepoint}(2). Hence $T_1^{\otimes N} \not\trianglelefteq_K T_2^{\otimes N}$, which immediately implies $T_1^{\otimes N} \not\le_K T_2^{\otimes N}$ and (by reduction mod~$p$) $T_1^{\otimes N} \not\le_{\ZZ} T_2^{\otimes N}$.
+\end{proof}
+
+\begin{theorem}[Lean-Certified All-Power Border-Restriction Witnesses $\mathrm{W13}$ and $\mathrm{W21}$]
+\label{thm:w13-w21}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Analytic-rank-blind witness $\mathrm{W13}$:} Let $H_{\mathrm{W13}}$ be the $3$-uniform hypergraph on $n = 6$ vertices with $m = 6$ edges $\{012, 013, 014, 023, 025, 045\}$, and let $T_{\mathrm{tw}}$ be its $2$-adic \emph{link-$C_4$} twist on quad $(1, 2, 4, 5)$. Then across all three balanced $2\mid 2$ cuts (by $S_3$ symmetry), the left $6\times 6$ cut image $\mathcal{M}_{34\mid 12}(T_{\mathrm{std}})$ generates the full matrix algebra $M_6(\FF_2)$, whereas $\mathcal{M}_{34\mid 12}(T_{\mathrm{tw}})$ admits a $3$-dimensional compression pair $(U, W)$ (even though both subspaces share the identical matrix-rank histogram $\{0:1, 2:107, 4:1236, 6:704\}$). Hence $T_{\mathrm{std}}^{\otimes N} \not\trianglelefteq_K T_{\mathrm{tw}}^{\otimes N}$ and $T_{\mathrm{std}}^{\otimes N} \not\le_{\ZZ} T_{\mathrm{tw}}^{\otimes N}$ for every $N \ge 1$ and every $K/\FF_2$.
+  \item \textbf{All-six-oriented-cuts witness $\mathrm{W21}$:} Let $H_{\mathrm{W21}}$ be the $3$-uniform hypergraph on $n = 6$ vertices with $m = 6$ edges $\{012, 013, 023, 124, 145, 245\}$, and let $T_{\mathrm{tw}}$ be its $2$-adic \emph{disjoint-$2K_3$} twist on $(0,1,3,2,4,5)$. Then on \emph{all six} oriented $2\mid 2$ cuts (both left and right of all three balanced cuts), $T_{\mathrm{std}}$ generates $M_6(\FF_2)$, while $T_{\mathrm{tw}}$ admits a compression pair of dimension~$3$ on the three vertex-vertex cuts and dimension~$5$ on the three vertex-edge cuts. Consequently, for every $N \ge 1$, every field extension $K/\FF_2$, and every mode permutation $\sigma \in S_4$,
+  \[
+    T_{\mathrm{std}}^{\otimes N} \not\trianglelefteq_K \sigma\!\bigl(T_{\mathrm{tw}}^{\otimes N}\bigr) \quad\text{and}\quad T_{\mathrm{std}}^{\otimes N} \not\le_{\ZZ} \sigma\!\bigl(T_{\mathrm{tw}}^{\otimes N}\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In \texttt{Paper5Tier3Cert.lean}, the declarations \texttt{w13\_\allowbreak s3\_\allowbreak symmetry} and \texttt{w21\_\allowbreak s3\_\allowbreak symmetry} certify $S_3$-symmetry on modes $\{1,2,3\}$, reducing all three balanced cuts to $((1,2),(3,4))$.
+
+For the full-algebra side, the declarations \texttt{w13\_\allowbreak std\_\allowbreak left\_\allowbreak generates\_\allowbreak full\_\allowbreak M6}, \texttt{w21\_\allowbreak std\_\allowbreak left\_\allowbreak generates\_\allowbreak full\_\allowbreak M6}, and \texttt{w21\_\allowbreak std\_\allowbreak right\_\allowbreak generates\_\allowbreak full\_\allowbreak M6} exhibit an invertible $J_0 \in \mathcal{M}(T_{\mathrm{std}})$, its inverse $J_0^{-1}$, and $36$ words of length $\le 3$ in $J_0^{-1}\mathcal{M}(T_{\mathrm{std}})$ whose flattened $36 \times 36$ matrix has an explicit inverse over $\FF_2$, proving $\Alg_{\FF_2}(J_0^{-1}\mathcal{M}(T_{\mathrm{std}})) = M_6(\FF_2)$.
+
+For the compression-pair side, the declarations \texttt{w13\_\allowbreak tw\_\allowbreak left\_\allowbreak has\_\allowbreak dim3\_\allowbreak compression\_\allowbreak pair}, \texttt{w21\_\allowbreak tw\_\allowbreak left\_\allowbreak has\_\allowbreak dim3\_\allowbreak compression\_\allowbreak pair}, and \texttt{w21\_\allowbreak tw\_\allowbreak right\_\allowbreak has\_\allowbreak dim5\_\allowbreak compression\_\allowbreak pair} exhibit full-rank matrices $U, W \in \FF_2^{6\times d}$ ($P_U U = I_d, P_W W = I_d$, $d \in \{3, 5\}$) together with $d \times d$ matrices $Q_k$ verifying $B_k U = W Q_k$ for all $36$ slices $B_k$ of $T_{\mathrm{tw}}$. Applying Theorem~\ref{thm:all-power-border} completes the proof.
+\end{proof}
+
+\begin{remark}[Exact sharpness boundary: why unequal powers $M > N$ do not follow]
+\label{rem:unequal-counterexample}
+Theorem~\ref{thm:all-power-border} depends on equal square dimensions ($m_N \times m_N$) to force $A_a(\varepsilon), A_b(\varepsilon) \in \GL_{m_N}(F)$. For unequal powers $M > N$, $A_a, A_b$ are rectangular ($n^N \times n^M$) and square-reducibility can be destroyed by projection: let $\mathcal{M}_2 = \{\bigl(\begin{smallmatrix} a & b \\ 0 & c \end{smallmatrix}\bigr)\} \subset M_2(K)$ (square-reducible with $\dim U = 1$). On the tensor square $\mathcal{M}_2^{\otimes 2} \subset M_4(K)$, projecting onto rows $\{(1,1), (1,2)\}$ and columns $\{(1,2), (2,2)\}$ yields the \emph{full} matrix algebra $M_2(K)$ (every entry $(r_1, r_2), (c_1, c_2)$ in that $2\times 2$ block satisfies $r_1 \le c_1$ and $r_2 \le c_2$). Likewise, on Paper~4's order-$3$ graph twists $P_4, C_4, C_5$ over $\FF_2$, exact computation in \textsc{nilplie} confirms that $\dim \Alg_{\FF_2}(J_0^{-1}\mathcal{M})$ and multiplicative non-commutative rank coincide identically on standard and twisted forms ($P_4$: $\dim\Alg = 4, \mathrm{ncrk} = 4$; $C_4$: $\dim\Alg = 8, \mathrm{ncrk} = 4$; $C_5$: no invertible slice, $\mathrm{ncrk} = 5$). Thus separating asymptotic equivalence ($M > N$) requires genuinely distinct Strassen spectral points in $\Delta(\FF_2)$~\cite{Strassen88}.
+\end{remark}
+
+% =====================================================================
+\section{Simultaneous Two-Cut Coupling and Exact \texorpdfstring{$\FF_2$}{F\_2} Pareto Frontiers}
+\label{sec:two-cut}
+% =====================================================================
+
+Beyond evaluating each balanced cut independently, any two distinct balanced cuts $C_1 = (a,b)\mid(c,d)$ and $C_2 = (a,c)\mid(b,d)$ share a mode $a$ and an opposite mode $d$. Define:
+\begin{itemize}
+  \item the \emph{joint two-cut product-bond set}
+  \[
+    \mathcal{P}_{C_1, C_2}(T) := \Bigl\{\bigl(\rk_{\FF_p}(M_{C_1}(u_a \otimes u_b)),\, \rk_{\FF_p}(M_{C_2}(u_a \otimes u_c))\bigr) : u_a, u_b, u_c \neq 0\Bigr\},
+  \]
+  anchored on the same vector $u_a \in \FF_p^{d_a} \setminus \{0\}$;
+  \item the \emph{simultaneous two-cut rank-sum Pareto frontier}
+  \[
+    \Phi_{C_1, C_2}(T) := \Bigl\{(r_1, r_2) \in \ZZ_{\ge 0}^2 : \exists X, Y,\; T = X + Y,\; \rk_{C_1}(X) \le r_1,\; \rk_{C_2}(Y) \le r_2\Bigr\}.
+  \]
+\end{itemize}
+
+\begin{proposition}[Simultaneous Two-Cut Restriction Monotonicity]
+\label{prop:two-cut-monotone}
+If $T' = (A_1 \otimes A_2 \otimes A_3 \otimes A_4)(T)$ is an unconstrained restriction over $\FF_p$, then:
+\begin{enumerate}
+  \item Every pair $(r_1, r_2) \in \mathcal{P}_{C_1, C_2}(T')$ is componentwise dominated by some $(r_1', r_2') \in \mathcal{P}_{C_1, C_2}(T)$ (whenever $A_a^\top u_a, A_b^\top u_b, A_c^\top u_c$ are nonzero, and trivially otherwise).
+  \item $\Phi_{C_1, C_2}(T) \subseteq \Phi_{C_1, C_2}(T')$ and $\min_{(r_1,r_2) \in \Phi_{C_1, C_2}(T')}(r_1 + r_2) \le \min_{(r_1,r_2) \in \Phi_{C_1, C_2}(T)}(r_1 + r_2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), evaluating $T'$ at $(u_a, u_b, u_c)$ contracts $T$ at the shared pulled-back vector $A_a^\top u_a$ together with $A_b^\top u_b$ and $A_c^\top u_c$, and outer multiplication by $A_d^\top$ cannot increase either rank. For~(2), applying $A_1 \otimes \dots \otimes A_4$ to $T = X + Y$ preserves both cut-rank bounds $\rk_{C_1} \le r_1$ and $\rk_{C_2} \le r_2$.
+\end{proof}
+
+\begin{example}[Exact $\FF_2$ two-cut frontier of $\mathrm{SWAP}_2$]
+\label{ex:swap2-pareto}
+Let $\mathrm{SWAP}_2 \in \FF_2^{2\times 2\times 2\times 2}$ be the two-bit register exchange tensor $\mathrm{SWAP}_2(a, b, c, d) = \delta_{a, d}\delta_{b, c}$. Across the time-cut $C_1 = (1,2)\mid(3,4)$ and the space-cut $C_2 = (1,3)\mid(2,4)$, both single-cut ranks equal $4$, yet exact CaDiCaL SAT evaluation (\textsf{balanced\_\allowbreak 2v2\_\allowbreak two\_\allowbreak cut\_\allowbreak pareto\_\allowbreak f2\_\allowbreak sat}) proves that the minimal elements of $\Phi_{C_1, C_2}(\mathrm{SWAP}_2)$ over $\FF_2$ are exactly $\{(0, 4), (1, 1), (4, 0)\}$ (minimum sum~$2$), witnessed algebraically by the $\FF_2$ identity
+\[
+  \mathrm{SWAP}_2(a, b, c, d) = (a \oplus b)(c \oplus d) \oplus (1 \oplus a \oplus c)(1 \oplus b \oplus d).
+\]
+\end{example}
+
+\begin{table}[ht]
+\centering
+\caption{Exact separation coverage across all $22$ Tier-$3$ ($6$-layer-blind) $3$-uniform hypergraph twists ($n \le 6, m \le 6$, $p = 2$, computed in \textsc{nilplie} in $0.49\,\mathrm{s}$).}
+\label{tab:tier3-summary}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Balanced $2\mid 2$ Obstruction Invariant & Symmetry / Strength & Tier-$3$ Sep. \\
+\midrule
+Product-input bond $\rk(M_{ab\mid cd}(u\otimes v))$ & Unconstrained $\GL^4(\FF_2)$ & $22 / 22$ ($100\%$) \\
+Cut-subspace profile $\mathcal{M}_{ab\mid cd}(T)$ & Merged-leg $\GL_{n^2}\times\GL_n\times\GL_m$ & $22 / 22$ ($100\%$) \\
+Max-rank radical $\dim\mathcal{N}_{\max}(\mathcal{M})$ & Merged-leg + translation & $16 / 22$ \\
+Max product bond drop $\bmax_{ab\mid cd}$ & One-way restriction ($N=1$) & $2 / 22$ ($\mathrm{W3}$, $\mathrm{W4}$) \\
+Full $M_6(\FF_2)$ vs.\ compression pair $(U, W)$ & All-power $N \ge 1$ border / $\ZZ$-restr. & $10 / 22$ ($12$ cuts) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Zero-Dependency Lean 4.36.0 Verification and Multi-Kernel Audit}
+\label{sec:lean}
+% =====================================================================
+
+The finite $\FF_2$ witness verifications for $\mathrm{W1}$, $\mathrm{W3}$, $\mathrm{W13}$, and $\mathrm{W21}$, together with the two abstract algebraic obstruction cores, are formalized in a zero-dependency Lean~4.36.0 library (\path{paper5/lean/Paper5Tier3Cert.lean}) using pure structural \textsf{Bool}/\textsf{List Bool} arithmetic, unrolled \texttt{Mat6x4} records, and depth-$6$ balanced binary witness trees (\textsf{BT}). The file contains zero Mathlib imports, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \emph{partial}/\emph{unsafe} declarations.
+
+\paragraph{Verification scope partition.}
+To keep the boundary between machine-checked theorems, prose proofs, and exact CAS computations completely transparent:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Verification Tier & Backing Artifact & Covered Results \\
+\midrule
+Lean~4.36.0 (5 kernels) & \texttt{Paper5Tier3Cert.lean} ($17$ thms) & Abstract cores + $\mathrm{W1}$, $\mathrm{W3}$, $\mathrm{W13}$, $\mathrm{W21}$ (Table~\ref{tab:lean}) \\
+Pure prose proofs & Sections~\ref{sec:shifted}--\ref{sec:two-cut} & Thms.~\ref{thm:shifted-rigidity}, \ref{thm:hr-snf}, \ref{thm:bond-monotone}, \ref{thm:all-power-border}; Props.~\ref{prop:shadow-defect}, \ref{prop:two-cut-monotone}; Rem.~\ref{rem:unequal-counterexample} \\
+FLINT / CaDiCaL (zero float) & \textsc{nilplie} test suite & $2{,}177$ census ($n \le 6$), $\mathrm{W1}$ $\prank = 4$, Table~\ref{tab:tier3-summary}, Ex.~\ref{ex:swap2-pareto} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Multi-Kernel Vault audit.}
+Running \texttt{check\_paranoid.py} (\textsf{MULTI-KERNEL-VAULT-1.0}) on \textsf{Paper5Tier3Cert} yields \textbf{VERDICT: PASS} across all independent kernels, with observed axioms across all $17$ audited theorems strictly \textsf{[\texttt{propext}]} (zero \texttt{Classical.choice}, zero \texttt{Quot.sound}):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Kernel / Checker & Result & Replay Time \\
+\midrule
+\texttt{lean~4.36.0} (\texttt{lake build Paper5Tier3Cert}) & PASS ($17$ theorems, $130$ decls) & $81.0\,\mathrm{s}$ \\
+\texttt{leanchecker -{-}fresh Paper5Tier3Cert} & PASS & $121.6\,\mathrm{s}$ \\
+\textsf{nanoda\_bin} & PASS ($60{,}237$ decls, $0$ errors) & $109.6\,\mathrm{s}$ \\
+\texttt{con-leche -{-}verified} & PASS ($58{,}792$ decls accepted) & $82.5\,\mathrm{s}$ \\
+\texttt{con-ron -{-}verified} & PASS ($58{,}792$ decls accepted) & $89.4\,\mathrm{s}$ \\
+\texttt{leanchecker-paranoid -{-}fresh} & PASS & $132.3\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{table}[ht]
+\centering
+\caption{All $17$ machine-checked theorems in \texttt{Paper5Tier3Cert.lean} (Lean~4.36.0, zero Mathlib, observed axiom \texttt{propext} only, independently accepted by \textsf{leanchecker}, \textsf{nanoda\_bin}, \textsf{con-leche}, \textsf{con-ron}, and \textsf{leanchecker-paranoid}).}
+\label{tab:lean}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ref. & Lean~4 Declaration (\texttt{Paper5Tier3Cert.*}) & Certified Content \\
+\midrule
+Thm.~\ref{thm:bond-monotone}(2) & \texttt{singular\_factor\_blocks\_left\_inverse} & Singular factor forbids left-inverse \\
+Lem.~\ref{lem:compression-basepoint}(2) & \texttt{transitive\_algebra\_forbids\_proper\_invariant\_subspace} & Transitive algebra forbids invariant $U$ \\
+\midrule
+Thm.~\ref{thm:w1-w3}(1) & \texttt{w1\_std\_cut\_subspace\_span\_and\_indep} & $\mathrm{W1}$ STD $9$-dim span \& independence \\
+Thm.~\ref{thm:w1-w3}(1) & \texttt{w1\_tw\_cut\_subspace\_span\_and\_indep} & $\mathrm{W1}$ TW $9$-dim span \& independence \\
+Thm.~\ref{thm:w1-w3}(1) & \texttt{w1\_std\_rank1\_count} & $\mathrm{W1}$ STD has $10$ rank-$1$ slices \\
+Thm.~\ref{thm:w1-w3}(1) & \texttt{w1\_tw\_rank1\_count} & $\mathrm{W1}$ TW has $9$ rank-$1$ slices \\
+Thm.~\ref{thm:w1-w3}(1) & \texttt{w1\_merged\_leg\_rank1\_separation} & $\mathrm{W1}$ rank-$1$ count $10 \neq 9$ \\
+\midrule
+Thm.~\ref{thm:w1-w3}(2) & \texttt{w3\_std\_product\_bond\_achieves\_rank4} & $\mathrm{W3}$ STD rank-$4$ left-inverse witness \\
+Thm.~\ref{thm:w1-w3}(2) & \texttt{w3\_tw\_all\_4096\_product\_bonds\_rank\_le\_3} & $\mathrm{W3}$ TW $4{,}096$ pairs have kernel \\
+\midrule
+Thm.~\ref{thm:w13-w21}(1) & \texttt{w13\_s3\_symmetry} & $\mathrm{W13}$ $S_3$ symmetry on modes $1..3$ \\
+Thm.~\ref{thm:w13-w21}(1) & \texttt{w13\_std\_left\_generates\_full\_M6} & $\mathrm{W13}$ STD left cut generates $M_6(\FF_2)$ \\
+Thm.~\ref{thm:w13-w21}(1) & \texttt{w13\_tw\_left\_has\_dim3\_compression\_pair} & $\mathrm{W13}$ TW left cut dim-$3$ pair $(U, W)$ \\
+\midrule
+Thm.~\ref{thm:w13-w21}(2) & \texttt{w21\_s3\_symmetry} & $\mathrm{W21}$ $S_3$ symmetry on modes $1..3$ \\
+Thm.~\ref{thm:w13-w21}(2) & \texttt{w21\_std\_left\_generates\_full\_M6} & $\mathrm{W21}$ STD left cut generates $M_6(\FF_2)$ \\
+Thm.~\ref{thm:w13-w21}(2) & \texttt{w21\_tw\_left\_has\_dim3\_compression\_pair} & $\mathrm{W21}$ TW left cut dim-$3$ pair $(U, W)$ \\
+Thm.~\ref{thm:w13-w21}(2) & \texttt{w21\_std\_right\_generates\_full\_M6} & $\mathrm{W21}$ STD right cut generates $M_6(\FF_2)$ \\
+Thm.~\ref{thm:w13-w21}(2) & \texttt{w21\_tw\_right\_has\_dim5\_compression\_pair} & $\mathrm{W21}$ TW right cut dim-$5$ pair $(U, W)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{AI Assistance Disclosure.}
+AI-assisted tools were used for literature search, exploratory exact algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical claims, proofs, citations, Lean~4 multi-kernel verifications, and exact computational checks were audited by the author.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{DM05}
+S.~G.~Dani and M.~G.~Mainkar,
+\emph{Anosov automorphisms on compact nilmanifolds associated with graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), no.~6, 2235--2251.
+
+\bibitem{GQSS25}
+J.~A.~Grochow, Y.~Qiao, K.~E.~Stange, and X.~Sun,
+\emph{On the complexity of isomorphism problems for tensors, groups, and polynomials~V: Over commutative rings},
+in Proc.\ 57th Annual ACM Symposium on Theory of Computing (STOC~2025), ACM, 2025, pp.~777--784.
+
+\bibitem{Lovett19}
+S.~Lovett,
+\emph{The analytic rank of tensors and its applications},
+Discrete Analysis \textbf{2019}:7, 10~pp.
+
+\bibitem{Mainkar15}
+M.~G.~Mainkar,
+\emph{Graphs and two-step nilpotent Lie algebras},
+Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65.
+
+\bibitem{Menet1}
+J.~Menet,
+\emph{The Vicinal Preorder Dictionary for Dani--Mainkar Graph Lie Algebras: Derivations, Biderivations, and the Leger--Luks Tower},
+preprint, December 2026, \href{https://arxiv.org/abs/2612.26226}{arXiv:2612.26226} [math.CO, math.RA].
+
+\bibitem{Menet2}
+J.~Menet,
+\emph{Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani--Mainkar Graph Lie Algebras},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper2}.
+
+\bibitem{Menet3}
+J.~Menet,
+\emph{Complement Duality, Rigidity, Exact Integrability, and Modular Anomalies in Deformations of Graph Lie Algebras},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper3}.
+
+\bibitem{Menet4}
+J.~Menet,
+\emph{Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani--Mainkar Graph Lie Lattices},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper4}.
+
+\bibitem{Naslund20}
+E.~Naslund,
+\emph{The partition rank of a tensor and $k$-right corners in $\mathbb{F}_q^n$},
+J.\ Combin.\ Theory Ser.\ A \textbf{174} (2020), 105190, 25~pp., arXiv:1701.04475.
+
+\bibitem{Strassen88}
+V.~Strassen,
+\emph{The asymptotic spectrum of tensors},
+J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Strassen91}
+V.~Strassen,
+\emph{Degeneration and complexity of bilinear maps: some asymptotic spectra},
+J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\end{thebibliography}
+
+\end{document}

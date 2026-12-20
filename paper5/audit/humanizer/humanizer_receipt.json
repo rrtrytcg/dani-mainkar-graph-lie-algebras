@@ -1,0 +1,302 @@
+{
+  "protocol": "HUMANIZER-1.1",
+  "elapsed_ms": 3146,
+  "passed": true,
+  "expository_findings_count": 0,
+  "expository_findings": [],
+  "invariance_gate": {
+    "passed": true,
+    "pre_path": "c:\\Games\\LIE math\\paper5\\audit\\humanizer\\pre_humanize_baseline\\hypergraph_3lie_zforms.pre.tex",
+    "post_path": "c:\\Games\\LIE math\\paper5\\paper\\hypergraph_3lie_zforms.tex",
+    "pre_display_count": 26,
+    "post_display_count": 26,
+    "promoted_displays_added": 0,
+    "added_prose_delta": {
+      "strategy_blocks": [
+        {
+          "scope": "proof:thm:hr-snf",
+          "line": 252,
+          "kind": "signposted_strategy",
+          "text": "\\emph{Strategy.} We first isolate the splitting $V = A \\oplus B$ intrinsically via the locus of vectors whose exterior-wedge kernel on $S_{H_r}$ has dimension at least~$2$, pinning down the rational stabilizer as $\\GL(A) \\times \\GL(B)$. Using this stabilizer to bring any rational splitting into diagonal Smith normal form $(d_{r-1}, d_r)$ with $d_{r-1} \\mid d_r$, we write down explicit saturated $p$-local generators of $\\Lambda^3(G)S_{H_r}$ and read off the exact diagonal pivots of the contraction lattice $\\iota_v(S_{\\mathrm{tw}})$ inside $\\Lambda^2 \\ZZ_p^{r+2}$."
+        },
+        {
+          "scope": "proof:thm:all-power-border",
+          "line": 390,
+          "kind": "signposted_strategy",
+          "text": "\\emph{Strategy.} Fix $N \\ge 1$ and $K/\\FF_p$, and suppose $T_1^{\\otimes N}$ degenerates from $T_2^{\\otimes N}$ over $R = K[[\\varepsilon]]$. We lift a basis of $\\mathcal{M}(T_1^{\\otimes N})$ containing the invertible element $J_1^{\\otimes N}$ to $R$-integral slices of the degeneration, use equal square dimension $m_N \\times m_N$ to force both flanking maps $A_a(\\varepsilon), A_b(\\varepsilon)$ into $\\GL_{m_N}(F)$, and then saturate the resulting generic compression pair $(U_\\varepsilon, W_\\varepsilon)$ inside $R^{m_N}$ so that reduction mod~$\\varepsilon$ contradicts Lemma~\\ref{lem:compression-basepoint}(2)."
+        }
+      ],
+      "anchor_blocks": [
+        {
+          "before_target": "theorem:thm:shifted-rigidity",
+          "line": 172,
+          "text": "\\emph{Concrete intuition ($n = 4, k = 3$).} For the $2$-edge shifted hypergraph $E = \\{\\{0,1,2\\}, \\{0,1,3\\}\\}$, any upper-triangular change of basis $b \\in B_4^+(\\QQ)$ maps $e_0 \\wedge e_1 \\wedge e_3$ into a linear combination of $e_0 \\wedge e_1 \\wedge e_3$ and $e_0 \\wedge e_1 \\wedge e_2$, preserving $S_H \\otimes \\QQ$; factoring any $G \\in \\GL_4(\\QQ)$ by row Hermite Normal Form absorbs the $\\GL_4(\\ZZ)$ factor into a lattice isomorphism and collapses the Borel factor into the stabilizer of $S_H$."
+        },
+        {
+          "before_target": "theorem:thm:all-power-border",
+          "line": 371,
+          "text": "\\emph{Concrete intuition ($n = 2, N = 1$).} An irreducible matrix algebra such as $M_2(K)$ cannot arise as a Zariski limit of two-sided conjugates $A_a(\\varepsilon)\\mathcal{M}_2 A_b(\\varepsilon)^\\top$ of upper-triangular matrices $\\mathcal{M}_2$: invertibility of the limit forces both $A_a(\\varepsilon)$ and $A_b(\\varepsilon)$ to be invertible generically, and the invariant flag $(U_\\varepsilon, W_\\varepsilon)$ passes to a limit flag $(U_0, W_0)$ via saturation over $K[[\\varepsilon]]$."
+        }
+      ],
+      "notation_rows": [
+        {
+          "table_line": 137,
+          "symbol": "Symbol",
+          "description": "Role",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$H = (V, E)$, $S_H \\subseteq \\Lambda^k \\ZZ^n$",
+          "description": "$k$-uniform hypergraph ($n = |V|, m = |E|$) and its integral slice subspace",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$L_H(G) = \\ZZ^n \\oplus \\Sat_{\\ZZ}(\\Lambda^k(G) S_H)$",
+          "description": "Graded commutator-saturated $\\ZZ$-form associated with $G \\in \\GL_n(\\QQ)$",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$M_{ab\\mid cd}(T)$, $\\mathcal{M}_{ab\\mid cd}(T)$",
+          "description": "Balanced $2\\mid 2$ matricization and cut image matrix subspace in $\\FF_p^{d_c \\times d_d}$",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$\\bmax_{ab\\mid cd}(T)$, $\\mathcal{N}_{\\max}(\\mathcal{M})$",
+          "description": "Max product-input bond dimension and max-rank translation radical",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$J_0, J_1 \\in \\mathcal{M} \\cap \\GL_n(\\FF_p)$",
+          "description": "Invertible basepoint matrices defining $\\mathcal{A}(\\mathcal{M}, J_0) = \\Alg_{\\FF_p}(J_0^{-1}\\mathcal{M})$",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$P_{\\mathrm{left}}, P_U, P_W$",
+          "description": "Explicit left-inverse matrices certifying full column rank over $\\FF_2$",
+          "scope": ""
+        },
+        {
+          "table_line": 137,
+          "symbol": "$K / \\FF_p$, $R = K[[\\varepsilon]]$, $F = K((\\varepsilon))$",
+          "description": "Arbitrary field extension and its formal power-series DVR / Laurent field",
+          "scope": ""
+        },
+        {
+          "table_line": 512,
+          "symbol": "Verification Tier",
+          "description": "Backing Artifact",
+          "scope": "Covered Results"
+        },
+        {
+          "table_line": 512,
+          "symbol": "Lean~4.36.0 (5 kernels)",
+          "description": "\\texttt{Paper5Tier3Cert.lean} ($17$ thms)",
+          "scope": "Abstract cores + $\\mathrm{W1}$, $\\mathrm{W3}$, $\\mathrm{W13}$, $\\mathrm{W21}$ (Table~\\ref{tab:lean})"
+        },
+        {
+          "table_line": 512,
+          "symbol": "Pure prose proofs",
+          "description": "Sections~\\ref{sec:shifted}--\\ref{sec:two-cut}",
+          "scope": "Thms.~\\ref{thm:shifted-rigidity}, \\ref{thm:hr-snf}, \\ref{thm:bond-monotone}, \\ref{thm:all-power-border}; Props.~\\ref{prop:shadow-defect}, \\ref{prop:two-cut-monotone}; Rem.~\\ref{rem:unequal-counterexample}"
+        },
+        {
+          "table_line": 512,
+          "symbol": "FLINT / CaDiCaL (zero float)",
+          "description": "\\textsc{nilplie} test suite",
+          "scope": "$2{,}177$ census ($n \\le 6$), $\\mathrm{W1}$ $\\prank = 4$, Table~\\ref{tab:tier3-summary}, Ex.~\\ref{ex:swap2-pareto}"
+        },
+        {
+          "table_line": 528,
+          "symbol": "Kernel / Checker",
+          "description": "Result",
+          "scope": "Replay Time"
+        },
+        {
+          "table_line": 528,
+          "symbol": "\\texttt{lean~4.36.0} (\\texttt{lake build Paper5Tier3Cert})",
+          "description": "PASS ($17$ theorems, $130$ decls)",
+          "scope": "$81.0\\,\\mathrm{s}$"
+        },
+        {
+          "table_line": 528,
+          "symbol": "\\texttt{leanchecker -{-}fresh Paper5Tier3Cert}",
+          "description": "PASS",
+          "scope": "$121.6\\,\\mathrm{s}$"
+        },
+        {
+          "table_line": 528,
+          "symbol": "\\textsf{nanoda\\_bin}",
+          "description": "PASS ($60{,}237$ decls, $0$ errors)",
+          "scope": "$109.6\\,\\mathrm{s}$"
+        },
+        {
+          "table_line": 528,
+          "symbol": "\\texttt{con-leche -{-}verified}",
+          "description": "PASS ($58{,}792$ decls accepted)",
+          "scope": "$82.5\\,\\mathrm{s}$"
+        },
+        {
+          "table_line": 528,
+          "symbol": "\\texttt{con-ron -{-}verified}",
+          "description": "PASS ($58{,}792$ decls accepted)",
+          "scope": "$89.4\\,\\mathrm{s}$"
+        },
+        {
+          "table_line": 528,
+          "symbol": "\\texttt{leanchecker-paranoid -{-}fresh}",
+          "description": "PASS",
+          "scope": "$132.3\\,\\mathrm{s}$"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "name": "pure_ascii",
+        "passed": true,
+        "summary": "0 non-ASCII bytes in humanized .tex (arXiv pdfLaTeX-ready).",
+        "details": []
+      },
+      {
+        "name": "locked_statements_100pct",
+        "passed": true,
+        "summary": "All 11/11 locked statements (theorem, proposition, lemma, corollary, definition, conjecture) survived 100% verbatim.",
+        "details": []
+      },
+      {
+        "name": "alpha_map_capture_and_inline_consistency",
+        "passed": true,
+        "summary": "Validated 0 proof-local alpha-map scope(s): 0 statement shadows, 0 symbol captures, 100% inline+display rename consistency.",
+        "details": []
+      },
+      {
+        "name": "structure_counters_refs_bib",
+        "passed": true,
+        "summary": "0 numbering shifts (6 sections, 0 numbered equations, 2 numbered table(s), 11 bibitems, 0 dangling refs).",
+        "details": []
+      },
+      {
+        "name": "displayed_identities_100pct",
+        "passed": true,
+        "summary": "All 26 pre-humanized display blocks (40 atomic clauses) survived 100% intact; post has 26 display blocks (40 clauses).",
+        "details": []
+      },
+      {
+        "name": "lean_cross_references",
+        "passed": true,
+        "summary": "All 45/45 \\texttt{...} tokens preserved, and 18 Lean declaration(s) verified in Paper5Tier3Cert.lean.",
+        "details": []
+      },
+      {
+        "name": "added_prose_delta_audit",
+        "passed": true,
+        "summary": "Extracted & audited added prose delta: 2 roadmap/lead-in block(s), 2 concrete anchor(s), 19 notation row(s).",
+        "details": []
+      },
+      {
+        "name": "meshugah_claim_ledger_diff",
+        "passed": true,
+        "summary": "All 17/17 MESHUGAH Claim Ledger rows verified against post.tex.",
+        "details": []
+      },
+      {
+        "name": "tectonic_compile_gate",
+        "passed": true,
+        "summary": "tectonic compiled hypergraph_3lie_zforms.pdf (217,021 bytes) with 0 warnings and 0 overfull/bad boxes.",
+        "details": []
+      }
+    ],
+    "ledger_line_updates": [
+      {
+        "claim_id": "CL-01",
+        "old_location": "Thm. 2.2",
+        "post_line_span": "L231\u2013274"
+      },
+      {
+        "claim_id": "CL-02",
+        "old_location": "Rem. 2.3",
+        "post_line_span": "L194\u2013197"
+      },
+      {
+        "claim_id": "CL-03",
+        "old_location": "Prop. 2.4",
+        "post_line_span": "L203\u2013220"
+      },
+      {
+        "claim_id": "CL-04",
+        "old_location": "Rem. 2.5",
+        "post_line_span": "L222\u2013225"
+      },
+      {
+        "claim_id": "CL-05",
+        "old_location": "Thm. 2.6",
+        "post_line_span": "L231\u2013274"
+      },
+      {
+        "claim_id": "CL-06",
+        "old_location": "Thm. 3.1",
+        "post_line_span": "L297\u2013316"
+      },
+      {
+        "claim_id": "CL-07",
+        "old_location": "Thm. 3.2",
+        "post_line_span": "L318\u2013334"
+      },
+      {
+        "claim_id": "CL-08",
+        "old_location": "Thm. 3.2",
+        "post_line_span": "L318\u2013334"
+      },
+      {
+        "claim_id": "CL-09",
+        "old_location": "Rem. 3.3",
+        "post_line_span": "L336\u2013339"
+      },
+      {
+        "claim_id": "CL-10",
+        "old_location": "Lemma 4.2",
+        "post_line_span": "L353\u2013369"
+      },
+      {
+        "claim_id": "CL-11",
+        "old_location": "Thm. 4.3",
+        "post_line_span": "L374\u2013410"
+      },
+      {
+        "claim_id": "CL-12",
+        "old_location": "Thm. 4.4",
+        "post_line_span": "L412\u2013436"
+      },
+      {
+        "claim_id": "CL-13",
+        "old_location": "Thm. 4.4",
+        "post_line_span": "L412\u2013436"
+      },
+      {
+        "claim_id": "CL-14",
+        "old_location": "Rem. 4.5",
+        "post_line_span": "L438\u2013441"
+      },
+      {
+        "claim_id": "CL-15",
+        "old_location": "Prop. 5.1",
+        "post_line_span": "L461\u2013472"
+      },
+      {
+        "claim_id": "CL-16",
+        "old_location": "Table 1",
+        "post_line_span": "L482\u2013498"
+      },
+      {
+        "claim_id": "CL-17",
+        "old_location": "Table 2",
+        "post_line_span": "L543\u2013575"
+      }
+    ]
+  }
+}

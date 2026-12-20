@@ -1,0 +1,110 @@
+{
+  "protocol": "MULTI-KERNEL-VAULT-1.0",
+  "verdict": "PASS",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "target": {
+    "lean_file": null,
+    "lake_dir": "C:/Games/LIE math/outputs/v040_partition_rank/paper5_tier3_lean_cert",
+    "module": "Paper5Tier3Cert",
+    "file_count": 1,
+    "constructive_mode": false
+  },
+  "timings_ms": {
+    "build_ms": 0,
+    "kernel_replay_ms": 121638,
+    "axiom_audit_ms": 1509,
+    "spec_check_ms": 0,
+    "external_replay_ms": 132384,
+    "fact_or_fiction_ms": 0,
+    "total_ms": 132527
+  },
+  "gates": [
+    {
+      "gate": "source_hygiene",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 62,
+      "summary": "Scanned 1 Lean file(s): 0 sorry/admit/native_decide/custom-axiom violations.",
+      "errors": [],
+      "details": {
+        "files": [
+          "C:/Games/LIE math/outputs/v040_partition_rank/paper5_tier3_lean_cert/Paper5Tier3Cert.lean"
+        ]
+      }
+    },
+    {
+      "gate": "dependency_build",
+      "passed": true,
+      "skipped": true,
+      "elapsed_ms": 0,
+      "summary": "SKIPPED (--skip-build set).",
+      "errors": [],
+      "details": {}
+    },
+    {
+      "gate": "leanchecker_fresh_replay",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 121638,
+      "summary": "`lake env leanchecker --fresh Paper5Tier3Cert` passed in 121638 ms.",
+      "errors": [],
+      "details": {
+        "module": "Paper5Tier3Cert"
+      }
+    },
+    {
+      "gate": "kernel_axiom_allowlist",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 1509,
+      "summary": "Audited 17 theorem(s): axioms ['propext'] strictly within ['Classical.choice', 'Quot.sound', 'propext'].",
+      "errors": [],
+      "details": {
+        "allowlist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "observed_axioms": [
+          "propext"
+        ],
+        "audited_theorems": 17,
+        "total_declarations": 130
+      }
+    },
+    {
+      "gate": "external_multi_kernel_replay",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 132384,
+      "summary": "All 4 independent external kernel(s) accepted 'Paper5Tier3Cert': nanoda_bin, con-leche, con-ron, leanchecker-paranoid.",
+      "errors": [],
+      "details": {
+        "toolchain_bin": "c:/Users/julie/.elan/toolchains/leanprover--lean4---v4.36.0/bin",
+        "accepted_kernels": [
+          "nanoda_bin",
+          "con-leche",
+          "con-ron",
+          "leanchecker-paranoid"
+        ],
+        "kernel_summaries": {
+          "nanoda_bin": "Checked 60237 declarations with no typechecker errors, 1 pretty printer errors: [",
+          "con-leche": "con-leche: accepted 58792 declarations (--verified)",
+          "con-ron": "con-ron: accepted 58792 declarations (--verified)",
+          "leanchecker-paranoid": "accepted Paper5Tier3Cert (--fresh)"
+        },
+        "timings_ms": {
+          "leanexport_ms": 12554,
+          "nanoda_bin_ms": 109560,
+          "con_leche_ms": 82481,
+          "con_ron_ms": 89350,
+          "leanchecker_paranoid_ms": 132315
+        }
+      }
+    }
+  ]
+}

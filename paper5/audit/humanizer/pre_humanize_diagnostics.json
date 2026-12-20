@@ -1,0 +1,29 @@
+{
+  "protocol": "HUMANIZER-1.1",
+  "target": "c:\\Games\\LIE math\\paper5\\audit\\humanizer\\pre_humanize_baseline\\hypergraph_3lie_zforms.pre.tex",
+  "elapsed_ms": 56,
+  "passed": false,
+  "findings_count": 2,
+  "findings": [
+    {
+      "pillar": "R",
+      "rule_id": "missing-proof-roadmap",
+      "severity": "ERROR",
+      "line": 226,
+      "scope": "proof:thm:hr-snf",
+      "message": "Long/multi-part proof of 'thm:hr-snf' (~21.7 rendered lines, multi_block=False) requires an explicit '\\emph{Strategy.}' roadmap paragraph.",
+      "suggestion": "Prepend a 2-4 sentence '\\emph{Strategy.}' paragraph explaining the proof's game plan before introducing local variables or ':= ' binders."
+    },
+    {
+      "pillar": "R",
+      "rule_id": "missing-proof-roadmap",
+      "severity": "ERROR",
+      "line": 352,
+      "scope": "proof:thm:all-power-border",
+      "message": "Long/multi-part proof of 'thm:all-power-border' (~20.2 rendered lines, multi_block=False) requires an explicit '\\emph{Strategy.}' roadmap paragraph.",
+      "suggestion": "Prepend a 2-4 sentence '\\emph{Strategy.}' paragraph explaining the proof's game plan before introducing local variables or ':= ' binders."
+    }
+  ],
+  "bindings_count": 27,
+  "notation_table_latex": "\\begin{center}\n\\footnotesize\n\\begin{tabular}{@{}lll@{}}\n\\toprule\nSymbol & Mathematical role & Scope \\\\\n\\midrule\n$B$ & vector subspace & Sec.~2 \\\\\n$C_2}$ & vector subspace & Sec.~5 \\\\\n$F$ & vector subspace & Sec.~4 \\\\\n$H$ & vector subspace & Sec.~2 \\\\\n$J_1$ & matrix & Sec.~1, Sec.~4 \\\\\n$L_H$ & vector subspace & Sec.~2 \\\\\n$N_r$ & vector subspace & Sec.~2 \\\\\n$S_H$ & vector subspace & Sec.~2 \\\\\n$T_\\varepsilon$ & vector subspace & Sec.~4 \\\\\n$U$ & vector subspace & Sec.~4 \\\\\n$V$ & vector subspace & Sec.~2 \\\\\n$W$ & vector subspace & Sec.~4 \\\\\n$Z_2$ & vector subspace & Sec.~2 \\\\\n$\\mathcal{A}$ & vector subspace & Sec.~4 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}"
+}

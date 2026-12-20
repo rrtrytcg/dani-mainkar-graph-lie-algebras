@@ -1,0 +1,126 @@
+protocol: FACT-OR-FICTION-1.0
+target: "paper5-draft1"
+speed_lane: "full"
+wall_clock_ms: 41292
+closure_sha256: "80c0a470c58a98690f994cbba4b4ecbd45cbab03e74387ad585d4548a2a90125"
+model_diversity:
+  author_model: "gemini-3-pro"
+  blind_pass_a_model: "gpt-4.1-mini"
+  blind_pass_b_model: "gemini-3.5-flash-lite"
+coverage:
+  headline_claims: "11/12 aligned"
+  added_prose_delta_audited: true
+  unanchored_claims: 28
+  could_not_verify: 1
+  planted_fiction_sentinels: "7/7 caught"
+claims:
+  - claim_id: "P5-CL01"
+    verdict: "FACT"
+    lean_decl: null
+    axioms: []
+    non_vacuity: { positive_witness: "SKIPPED_NON_LEAN", contrastive_witness: "SKIPPED_NON_LEAN" }
+    round_trip: "NON_LEAN_CLAIM"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL02"
+    verdict: "FACT"
+    lean_decl: null
+    axioms: []
+    non_vacuity: { positive_witness: "SKIPPED_NON_LEAN", contrastive_witness: "SKIPPED_NON_LEAN" }
+    round_trip: "NON_LEAN_CLAIM"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL03"
+    verdict: "FACT"
+    lean_decl: null
+    axioms: []
+    non_vacuity: { positive_witness: "SKIPPED_NON_LEAN", contrastive_witness: "SKIPPED_NON_LEAN" }
+    round_trip: "NON_LEAN_CLAIM"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL04"
+    verdict: "PARTIAL_FORMALIZATION_ALIGNED"
+    lean_decl: "Paper5Tier3Cert.singular_factor_blocks_left_inverse"
+    axioms: []
+    non_vacuity: { positive_witness: "PASS", contrastive_witness: "PASS" }
+    round_trip: "EQUIVALENT"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL05"
+    verdict: "UNVERIFIED"
+    lean_decl: "Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep"
+    axioms: ["propext"]
+    non_vacuity: { positive_witness: "PASS", contrastive_witness: "PASS" }
+    round_trip: "DEFINITION_MISMATCH"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL06"
+    verdict: "PARTIAL_FORMALIZATION_ALIGNED"
+    lean_decl: "Paper5Tier3Cert.w3_std_product_bond_achieves_rank4"
+    axioms: ["propext"]
+    non_vacuity: { positive_witness: "PASS", contrastive_witness: "PASS" }
+    round_trip: "EQUIVALENT"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL07"
+    verdict: "PARTIAL_FORMALIZATION_ALIGNED"
+    lean_decl: "Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace"
+    axioms: []
+    non_vacuity: { positive_witness: "PASS", contrastive_witness: "PASS" }
+    round_trip: "STRONGER_IN_PROSE"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL08"
+    verdict: "FACT"
+    lean_decl: null
+    axioms: []
+    non_vacuity: { positive_witness: "SKIPPED_NON_LEAN", contrastive_witness: "SKIPPED_NON_LEAN" }
+    round_trip: "NON_LEAN_CLAIM"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL09"
+    verdict: "PARTIAL_FORMALIZATION_ALIGNED"
+    lean_decl: "Paper5Tier3Cert.w13_s3_symmetry"
+    axioms: ["propext"]
+    non_vacuity: { positive_witness: "PASS", contrastive_witness: "PASS" }
+    round_trip: "STRONGER_IN_LEAN"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL10"
+    verdict: "PARTIAL_FORMALIZATION_ALIGNED"
+    lean_decl: "Paper5Tier3Cert.w21_s3_symmetry"
+    axioms: ["propext"]
+    non_vacuity: { positive_witness: "PASS", contrastive_witness: "PASS" }
+    round_trip: "EQUIVALENT"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL11"
+    verdict: "FACT"
+    lean_decl: null
+    axioms: []
+    non_vacuity: { positive_witness: "SKIPPED_NON_LEAN", contrastive_witness: "SKIPPED_NON_LEAN" }
+    round_trip: "NON_LEAN_CLAIM"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+  - claim_id: "P5-CL12"
+    verdict: "FACT"
+    lean_decl: null
+    axioms: []
+    non_vacuity: { positive_witness: "SKIPPED_NON_LEAN", contrastive_witness: "SKIPPED_NON_LEAN" }
+    round_trip: "NON_LEAN_CLAIM"
+    adversarial_fuzz: "SURVIVED (no Pass-B falsification counterexample found; small-domain sanity clean)"
+    citations: []
+judgment_calls:
+  - ref: "P5-CL04.round_trip"
+    note: "Both the Lean and Prose claims quantify over arbitrary types and maps, require the same zero-preserving properties, and assume the same functional equations and alternatives for f. The conclusion 'False' is reached under identical hypotheses, with no scope, definition, or polarity drift."
+  - ref: "P5-CL05.round_trip"
+    note: "ClaimCard schema validation failed during Gate F2."
+  - ref: "P5-CL06.round_trip"
+    note: "Both claims refer to the same concrete objects (matrices/tensors over F_2/Bool in dimension 6x4), and the conclusions are equivalent: the matrix left-inverse identity and the exhaustive kernel property for all input pairs. The Lean formalization and the prose claim are notationally different but mathematically identical in scope, hypotheses, and conclusion."
+  - ref: "P5-CL07.round_trip"
+    note: "Prose's claim is strictly stronger, requiring additional existential hypotheses not present in Lean. Lean's claim is vacuously false (concludes False unconditionally), while Prose only concludes False under extra conditions. Thus, Lean does not entail Prose, but the conclusions agree in polarity."
+  - ref: "P5-CL09.round_trip"
+    note: "Lean's theorem is strictly stronger, verifying all the explicit algebraic and symmetry properties for the concrete F_2 tensors in Prose, and does so for arbitrary fields and characteristics. All Lean hypotheses are satisfied by the Prose claim's objects, and the conclusions agree in polarity and content."
+  - ref: "P5-CL10.round_trip"
+    note: "Both Lean and Prose describe the same concrete tensors and matrix slices over F_2 in dimension 6, with matching symmetry, algebra, and compression pair properties. All Lean hypotheses are explicitly or implicitly present in the Prose claim, and the conclusions are fully aligned."
+release_verdict: "DRIFT"

@@ -1,0 +1,72 @@
+[
+  {
+    "bibkey": "DM05",
+    "doi_or_arxiv": "10.1090/S0002-9947-04-03672-4",
+    "exact_item": "Section 2 (Graph Lie algebras n_G = V + E)",
+    "short_verbatim_excerpt": "Associated with a finite simple graph G is a 2-step nilpotent Lie algebra n_G = V oplus E.",
+    "hypothesis_alignment_note": "Cited solely for the foundational definition of 2-step nilpotent graph Lie algebras."
+  },
+  {
+    "bibkey": "Lovett19",
+    "doi_or_arxiv": "10.19086/da.8654",
+    "exact_item": "Discrete Analysis 2019:7, Theorem 1.7 (subadditivity of analytic rank and partition rank lower bound)",
+    "short_verbatim_excerpt": "The analytic rank of tensors and its applications, Discrete Analysis 2019:7, 10 pp.",
+    "hypothesis_alignment_note": "Cited accurately for Lovett's analytic rank lower bound on partition rank over finite fields."
+  },
+  {
+    "bibkey": "Mainkar15",
+    "doi_or_arxiv": "10.4171/GGD/305",
+    "exact_item": "Section 2 (Graphs and two-step nilpotent Lie algebras)",
+    "short_verbatim_excerpt": "Graphs and two-step nilpotent Lie algebras, Groups Geom. Dyn. 9 (2015), 55-65.",
+    "hypothesis_alignment_note": "Cited solely for the graph Lie algebra construction n_G."
+  },
+  {
+    "bibkey": "Menet1",
+    "doi_or_arxiv": "arXiv:2612.26226",
+    "exact_item": "Companion Paper 1 (threshold graphs and parabolic Der_0)",
+    "short_verbatim_excerpt": "The Vicinal Preorder Dictionary for Dani-Mainkar Graph Lie Algebras: Derivations, Biderivations, and the Leger-Luks Tower.",
+    "hypothesis_alignment_note": "Exact companion paper title and arXiv ID verified against paper4 bibliography."
+  },
+  {
+    "bibkey": "Menet2",
+    "doi_or_arxiv": "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper2",
+    "exact_item": "Companion Paper 2 (adjoint Leibniz cohomology and deformations)",
+    "short_verbatim_excerpt": "Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani-Mainkar Graph Lie Algebras.",
+    "hypothesis_alignment_note": "Exact companion paper title verified in local workspace paper2."
+  },
+  {
+    "bibkey": "Menet3",
+    "doi_or_arxiv": "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper3",
+    "exact_item": "Companion Paper 3 (complement duality and rigidity)",
+    "short_verbatim_excerpt": "Complement Duality, Rigidity, Exact Integrability, and Modular Anomalies in Deformations of Graph Lie Algebras.",
+    "hypothesis_alignment_note": "Exact companion paper title verified in local workspace paper3."
+  },
+  {
+    "bibkey": "Menet4",
+    "doi_or_arxiv": "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper4",
+    "exact_item": "Companion Paper 4 (threshold rigidity and equal-power antichains for graph Lie lattices)",
+    "short_verbatim_excerpt": "Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani-Mainkar Graph Lie Lattices.",
+    "hypothesis_alignment_note": "Exact companion paper title and scope (threshold rigidity, 2K_2/P_4/C_4 invertibility radical) verified in local workspace paper4."
+  },
+  {
+    "bibkey": "Naslund20",
+    "doi_or_arxiv": "arXiv:1701.04475",
+    "exact_item": "J. Combin. Theory Ser. A 174 (2020), 105190, Section 2 (definition of partition rank)",
+    "short_verbatim_excerpt": "The partition rank of a tensor and k-right corners in F_q^n.",
+    "hypothesis_alignment_note": "Cited accurately for the definition of partition rank of order-k tensors."
+  },
+  {
+    "bibkey": "Strassen88",
+    "doi_or_arxiv": "10.1515/crll.1988.384.102",
+    "exact_item": "Section 2 (tensor restriction, degeneration, and asymptotic spectrum Delta)",
+    "short_verbatim_excerpt": "The asymptotic spectrum of tensors, J. Reine Angew. Math. 384 (1988), 102-152.",
+    "hypothesis_alignment_note": "Cited accurately for Strassen's degeneration preorder and asymptotic spectrum framework."
+  },
+  {
+    "bibkey": "Strassen91",
+    "doi_or_arxiv": "10.1515/crll.1991.413.127",
+    "exact_item": "Section 1 (degeneration of tensors)",
+    "short_verbatim_excerpt": "Degeneration and complexity of bilinear maps: some asymptotic spectra, J. Reine Angew. Math. 413 (1991), 127-180.",
+    "hypothesis_alignment_note": "Cited accurately for tensor degeneration."
+  }
+]

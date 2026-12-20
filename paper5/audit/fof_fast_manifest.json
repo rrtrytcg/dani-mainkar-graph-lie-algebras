@@ -1,0 +1,1566 @@
+{
+  "protocol": "FACT-OR-FICTION-1.0",
+  "target": "paper5-draft1",
+  "speed_lane": "fast",
+  "wall_clock_ms": 34720,
+  "closure_sha256": "80c0a470c58a98690f994cbba4b4ecbd45cbab03e74387ad585d4548a2a90125",
+  "closure_components": {
+    "config:lakefile.toml": "7afaa627c8ad6e884c198838e9b18e8af1830ca23ad0940421754af716782c58",
+    "config:lake-manifest.json": "8f767d9ac66941cf86fc7ddd1cfd0b8fb9649d5114240f8309342da78453e925",
+    "config:lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean:Paper5Tier3Cert.lean": "66bba4391e0eb53b48e7a86f4397e2e473e7ff83fbdc551c41b0481f2c5dfc07",
+    "decl_closure:Paper5Tier3Cert.BMat": "76452a6bb9a096f17ea3af6964f430335fa28055a331e1e23b7c8918cf82507b",
+    "decl_closure:Paper5Tier3Cert.BT": "920a21a1a73fbb4a8030da6761d09de72ff039d2d95d0662b16de53a4cf1b498",
+    "decl_closure:Paper5Tier3Cert.BT.below": "37b88fdf7441409ee9c39408c8a92f39bc6e22290d201c2507529730cbb97be6",
+    "decl_closure:Paper5Tier3Cert.BT.brecOn": "34f7b33fe9c788377679a212966a899c5bf50b3d5de261a3671c43f58554c2c4",
+    "decl_closure:Paper5Tier3Cert.BT.brecOn.eq": "c1beff3bfe4e572bc7f0b138df8bc0e5dd1656a6cfab492844ab1359dbb0b1d0",
+    "decl_closure:Paper5Tier3Cert.BT.brecOn.go": "3dbdbca52ae8aad40634adb29fabbc8abce5bc28d3128ec56f186abf19daa58e",
+    "decl_closure:Paper5Tier3Cert.BT.casesOn": "cfd21af3a65420beb2d4ddd3d964a7d83a086ebce177a597fc73b304c095dbe4",
+    "decl_closure:Paper5Tier3Cert.BT.ctorElim": "9b64cd17ee5a3f074a4f8c6bbdf3fb8ab58a65736bfef612537a02ed8a988c32",
+    "decl_closure:Paper5Tier3Cert.BT.ctorElimType": "b9b46b1de178590e584d855486e41294c6f232b9b3553109acf2a27ace9d8e4b",
+    "decl_closure:Paper5Tier3Cert.BT.ctorIdx": "38ad2ea8fce03b7b5b8f91f801d1f46ffc702a3fad4a472e2e9352ba4964ea19",
+    "decl_closure:Paper5Tier3Cert.BT.leaf.elim": "775bf698a39225228680b63eed2578048e8c50e22885c87e8db4a1abd7987c26",
+    "decl_closure:Paper5Tier3Cert.BT.leaf.inj": "841db5c47861bb5dd6862eb7c8ee2943ec3347cb8c3a51954f149352874f617a",
+    "decl_closure:Paper5Tier3Cert.BT.leaf.injEq": "60680e5c73f02993035247ba6bc2264b6feaf1c12cba23ebf7e889c329c6ff47",
+    "decl_closure:Paper5Tier3Cert.BT.leaf.noConfusion": "d697e7bbaa9d3cff990729d68781f6426e214969df567eff3a79daa025fddf13",
+    "decl_closure:Paper5Tier3Cert.BT.leaf.sizeOf_spec": "67926273dafa5e6724a95c0b9c2713341dee9495831013dcdc949220c11bd0e2",
+    "decl_closure:Paper5Tier3Cert.BT.noConfusion": "71e8ef08e62eabb3efb257e90f8355884400dbea87086b905e66262a5727db42",
+    "decl_closure:Paper5Tier3Cert.BT.noConfusionType": "bf11fae1388834fa869b1dd76dd2e2daa3f0c178ee2d4177cdd567e43fa8a750",
+    "decl_closure:Paper5Tier3Cert.BT.node.elim": "bea8799f593b30812cbaa297b33c00a7c32a75fdde4bf8cc6e1c1f7a606296ac",
+    "decl_closure:Paper5Tier3Cert.BT.node.inj": "6daf5ff5057a93ee5235c2048634d3bd259f3028f84f183e1747585d489ba9c1",
+    "decl_closure:Paper5Tier3Cert.BT.node.injEq": "f313e95b2988cfd1edc746accdcbc8c2c6655de6246edd7872e07892eed8d33d",
+    "decl_closure:Paper5Tier3Cert.BT.node.noConfusion": "5345189e1d23d6f0686428fa3a4da4e98e079fb9bfa4a81c2e0d1f697eefee8f",
+    "decl_closure:Paper5Tier3Cert.BT.node.sizeOf_spec": "fa30b25c07bf5b05d71d27cdda3ca89be74f7b8d277e5b49cd7397e509ee2651",
+    "decl_closure:Paper5Tier3Cert.BT.recOn": "a1ac71f757169f9d6b838721375768338b809a96e435a9d144f4e5c167b38888",
+    "decl_closure:Paper5Tier3Cert.BVec": "3b418aa6d5ae4bb30ab18b898808d41e528e47632480461aafb23a4724f64803",
+    "decl_closure:Paper5Tier3Cert.Mat6x4": "15bc346f4996863a93f7cbd24fc5ee71dbb5c3a36485c496b8162d570ae3fe4f",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.c0": "cb2766cba5da6084e2538689282a95ea89178821a0712f88925a56eaa7a1aa5d",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.c1": "4afd46a1345b6606b0a606ebd678e21ef0f7a56e457521fb1aebb4dabc987deb",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.c2": "e00bd6eb9f9780cb688f840c61948b991fb9ff96fc200d7820ee36205545aa72",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.c3": "31b982e8b035acdc2d4cd46175567e1520f9b898dee213c59acc825aaf5c739e",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.casesOn": "c13a12c9e7a6a6557187cd5bf2b03579819203675f04e3cea16c4914cdba511d",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.ctorIdx": "aee721c7946e5da01841dd3d2aa5ab228986bf7f68e588e3dbc6deb58318ada7",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.mk.inj": "2960c9f54376a1780c0a860fa24d0bb0377005a48861f68ce19cf68da0a53dc1",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.mk.injEq": "b57b4f4da98d9b2e2d9d6778537251436895810da5c5a4be6b29094e01634347",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.mk.noConfusion": "c4e694c956d53ad660bf3cb313493c7d2679c1af6b4f2c5d58b6817ac378ebac",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.mk.sizeOf_spec": "445568fd08bfd7d4a5c3c8bfc721db165821731e94e45bd09037915e47691137",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.noConfusion": "9e4b9cc97a3fe6c91a465bcbbcc5549205031e8551f5ad7b892cdaa2273137e8",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.noConfusionType": "a36db245acf826a7d5efc729a51984df85a9bbf90f88c0303ffdde31af2e398e",
+    "decl_closure:Paper5Tier3Cert.Mat6x4.recOn": "c3ba6848681f471d0d714138c23299c5693d37ea346c365373f064142539546a",
+    "decl_closure:Paper5Tier3Cert.Vec4": "a6987f5335daa961ca2df2dea05bb8779e2d766371fda3299329cb53882c193a",
+    "decl_closure:Paper5Tier3Cert.Vec4.casesOn": "a41152007cdfc333da99c5bdbe9a10845230488a6b78c597a4c78f8208a7cbae",
+    "decl_closure:Paper5Tier3Cert.Vec4.ctorIdx": "147effc12521fb842ce82c34d5d902850364430709a226e0cadb528b45469b69",
+    "decl_closure:Paper5Tier3Cert.Vec4.mk.inj": "f2c58fdf40c01da11620d74737bfeb531bea7a2579d32812add9eaacf90e70a7",
+    "decl_closure:Paper5Tier3Cert.Vec4.mk.injEq": "248a5f398e8eb27fa527bce7154220a82f7a6a3131b793c9601141259bb1d7ae",
+    "decl_closure:Paper5Tier3Cert.Vec4.mk.noConfusion": "099ce902a35de27caf48f89d8a87413fbd3b64869b54da029b52f0bed025dbeb",
+    "decl_closure:Paper5Tier3Cert.Vec4.mk.sizeOf_spec": "00f45f9f96bd76871f17d9811aa96235fc155fff17760e233ad008243c3e1f28",
+    "decl_closure:Paper5Tier3Cert.Vec4.noConfusion": "7bcb6e31a1dc9e93d2037a48833e0b1ffdf71b59b5151f054d15440dbea6f48f",
+    "decl_closure:Paper5Tier3Cert.Vec4.noConfusionType": "122fe1cc3f503d9365f471de7ae598b7998c2712b6c252977d0442ba5ed9b260",
+    "decl_closure:Paper5Tier3Cert.Vec4.recOn": "6bd5aeab0df5d63fd036719fe1366446a2cf11ff4353d7222b4f48ef362a8249",
+    "decl_closure:Paper5Tier3Cert.Vec4.w0": "e475f6eb9b42b4ef2b62179a2b5f6dda1a0ae5ae66a08fe9aac33f4c79090091",
+    "decl_closure:Paper5Tier3Cert.Vec4.w1": "b62fb5511a73c713954ceb73f2ac1cad99fbde7b1c5eeccad912f56217bfd65d",
+    "decl_closure:Paper5Tier3Cert.Vec4.w2": "544a99cb4679b37d3cd6dd89c193e00f51b69b73bfe4ebaf62c36fe42fdfcb8f",
+    "decl_closure:Paper5Tier3Cert.Vec4.w3": "50d7e3f87393206432d15db90d3fd779f45965da06e8c598e2e03bd88863e46d",
+    "decl_closure:Paper5Tier3Cert.Vec6": "82d879d91f4d9d5bc62eb3535d3493a8c3ec201e0dd1024ace2e77543ead062a",
+    "decl_closure:Paper5Tier3Cert.Vec6.b0": "ecb6fc08041d55401dd230f4c942fc8b7c56cdb79ea70743722ff95d92a3a018",
+    "decl_closure:Paper5Tier3Cert.Vec6.b1": "f798a09c1dd027801362e80249188ffe24ca554d327864f74af41f5392cac2e8",
+    "decl_closure:Paper5Tier3Cert.Vec6.b2": "ae86f734b56144b6ddb2aff128ea0bac6e981d45c21044f57aa783500b388a59",
+    "decl_closure:Paper5Tier3Cert.Vec6.b3": "07c3d279c3f97b7740b4fa65af615f736cf2c66039c97500741f8eeb40d6f6ff",
+    "decl_closure:Paper5Tier3Cert.Vec6.b4": "452da7a49e96dcd465c1d170f007782bc19773e53d3a66559ca1dda416a02ff1",
+    "decl_closure:Paper5Tier3Cert.Vec6.b5": "b8417e16f5287ed5de8d46291a4391c07434a9ee6e228675890554b17ad7b7e3",
+    "decl_closure:Paper5Tier3Cert.Vec6.casesOn": "724de0eb4a7e813f22c3537f0b026ed798525f6859f42f47c530d344ef63fd40",
+    "decl_closure:Paper5Tier3Cert.Vec6.ctorIdx": "aa1d25012e3f134f03b3c9a242bc6d4bebc6c5ebd8aead07a173e23717e02d69",
+    "decl_closure:Paper5Tier3Cert.Vec6.mk.inj": "92ca28e89e6f6b321eecf0718a2854efc4c5bee738c8e99d0ccf2ce8e69002ec",
+    "decl_closure:Paper5Tier3Cert.Vec6.mk.injEq": "3273d97018e5a1ff68713d7c7aabf768c3ff58dd32ed582c04cd3f9d28846d60",
+    "decl_closure:Paper5Tier3Cert.Vec6.mk.noConfusion": "a10ceaf9153a7a67eb62cac56d59c7fad2c8717b05ce0a48b30b6d651b192208",
+    "decl_closure:Paper5Tier3Cert.Vec6.mk.sizeOf_spec": "a315955c844bcc28cb34e48dfcef46bc13a31967e65f14ec43e56ab9d7af3bbd",
+    "decl_closure:Paper5Tier3Cert.Vec6.noConfusion": "5aad6b6acae8fe334dfcb27c67c4c636deae1e2d303e5ee74785bfa374a9350d",
+    "decl_closure:Paper5Tier3Cert.Vec6.noConfusionType": "7afe2b493f3f55a3750b09b5a59e38fd865fd1e29c3f9cf6de1279e2a197a3b2",
+    "decl_closure:Paper5Tier3Cert.Vec6.recOn": "40c65a58ddb2f0ba3f654de7e920f4c30e85b1fba92646f42e2b69b25a03200e",
+    "decl_closure:Paper5Tier3Cert.allLeftSlices": "78e3351b2fd9c211f7677c88354f8602c0a1d8b53b03361a1b61f81d8402908a",
+    "decl_closure:Paper5Tier3Cert.allRightSlices": "d16f427c6c869071c6a42b9e353ebec3387de3e19f2f9c895726651ba39966fc",
+    "decl_closure:Paper5Tier3Cert.bmatAdd": "7df9b132e3311ceed61c0603c398d09a27f67a57a1ac600b1928f79f5b7fe63d",
+    "decl_closure:Paper5Tier3Cert.bmatAdd.match_1": "dc1828d96eb34e6e930add748af9239cd8474236836c74e1b95b2f8c11f568de",
+    "decl_closure:Paper5Tier3Cert.bmatEq": "fe12b9f7ec581da9c1aef4ebd894b99b681d62c4361cab1980cddbd69073fecf",
+    "decl_closure:Paper5Tier3Cert.bmatEq.match_1": "5de368875bc73b0ef13ec9d69d99f2d25171d08bf5798a8458e0bc8e09479202",
+    "decl_closure:Paper5Tier3Cert.bmatEye": "bad54041c26e2b476efcecdcc9be8c41a481f929433a4b82f17bdb1e1e3bb626",
+    "decl_closure:Paper5Tier3Cert.bmatEye.go": "d30426ef27b7189efe9e2ffbb375522db382b7aec8ff619021abe8f78da1f0f4",
+    "decl_closure:Paper5Tier3Cert.bmatLinComb": "ffef604f47cd96d68365ce509c37585168f9562df90a373973c831bd5e8cf13d",
+    "decl_closure:Paper5Tier3Cert.bmatLinComb.match_1": "be770840f8aa36bcc78dfda39812736cb48f12eb6364bc46613e83629712390a",
+    "decl_closure:Paper5Tier3Cert.bmatMul": "5175420e401acd94d2d11e3b9537d8c961e158915aa623575e0c0837b18b7dc0",
+    "decl_closure:Paper5Tier3Cert.bmatSumIdxs": "5d5db4b1ab0dd3923dfba197b5182f809fd5141d3e666fa87c5545612cef5699",
+    "decl_closure:Paper5Tier3Cert.bmatSumIdxs.match_1": "b6403937f944c579d02ece405de9262c70c93da8a0d37d0c52c5ccba9cfe32f7",
+    "decl_closure:Paper5Tier3Cert.bmatToMat6x4": "345598fb0d27a28c036e7510ccb5b4754132f6c1e514cabffd243adc7256054b",
+    "decl_closure:Paper5Tier3Cert.bmatVec": "0fb61325b9d89e75d095fa679791eb4b6cf3b16fdaa6277d41fca12266d808b8",
+    "decl_closure:Paper5Tier3Cert.bmatZero": "763695f9719b019a480c353a355d261f646c4902c36d5e51fbb6a746e4a365a6",
+    "decl_closure:Paper5Tier3Cert.bmatZero.match_1": "c61f40f3cda31b57e686c3fe86a02859d719650217f4a3ce6121bc18fa021aac",
+    "decl_closure:Paper5Tier3Cert.checkAllProductBondsKernel6x4": "8ecdc37424bbbee25d1c693b6d7b8c4a97174bbfbd22360041c355755420244a",
+    "decl_closure:Paper5Tier3Cert.checkAllU6": "754a0fb4f5e2439c38de82cb053788ed15a649e7de5f1a1bde925689dd0f9406",
+    "decl_closure:Paper5Tier3Cert.checkAllU6.match_1": "3ce3509b63c49854d9ee43dfbec23680c0b811bde3810f7f8c8f5b973f987e62",
+    "decl_closure:Paper5Tier3Cert.checkAllV6": "41908894c55e9298d089baea2c575512617b44a368423c36eb8eb4d34aadabf7",
+    "decl_closure:Paper5Tier3Cert.checkAllV6.match_1": "119ef0a0c59864d37c3cdc2b17f55d32eb3f8d0660d03cbf2168448a5f741651",
+    "decl_closure:Paper5Tier3Cert.checkCompressionPair6": "76c58be72da34e38195eec0dcfd36464e1f6ecf58a0f43321afa8e123a8fdc7f",
+    "decl_closure:Paper5Tier3Cert.checkFullMatrixAlgebra6": "0b89a88a47f221cfeabd4d01072ebc9928c30111b34006e7e60b32dd251b01cb",
+    "decl_closure:Paper5Tier3Cert.checkS3Symmetry": "8683fc08d45c0b042787ea8430c4e03e2c044b9e3d0a3c2bba70a123650b3b37",
+    "decl_closure:Paper5Tier3Cert.checkSpanAndIndep": "2a56166ee6434a35cbf2d13168c28a5072857b4c229ce6431f3c6ccd629e6d08",
+    "decl_closure:Paper5Tier3Cert.countRankOneRec": "abe00ae5755c0f8cdfe30042afe7922baaaecd0f11e5fbf72e59ba898d216404",
+    "decl_closure:Paper5Tier3Cert.countRankOneRec.match_1": "4284b4dfb78f62e09ec08574170f50a5846c7558f50d19bd6ee8716e7f2fa335",
+    "decl_closure:Paper5Tier3Cert.countRankOneSubspace": "0dd231a6aa4a1a3a8e71b3ac59abab46eeb120b6991e7a9ff0d5aa184d7b18d8",
+    "decl_closure:Paper5Tier3Cert.evalWordF2": "6c87fd00a7613333a2d0ae5c3a1641c11bee8cd8f487503d3a46a9fc3dd88a59",
+    "decl_closure:Paper5Tier3Cert.evalWordF2.go": "056a5f02751ef105cd6a8b39a0ade668520e50dc900ca0f29df9789693a86c8c",
+    "decl_closure:Paper5Tier3Cert.extractPivotSubmat": "fa5b633cb29fd9c750cf86ce431562ea43c383f85782f524cb2501dde75c1d90",
+    "decl_closure:Paper5Tier3Cert.firstNonzeroRow": "5b058f7d0062f3619675098bf1ed3711be3f5f05867d9d8ff70d85c022948433",
+    "decl_closure:Paper5Tier3Cert.flattenMat": "f1ec5c5852444b3391cec95c0925e660d69bd61b5a47128d5ef01035c3e90d55",
+    "decl_closure:Paper5Tier3Cert.flattenMat.match_1": "dfb6cc9e4baf6d06ed7e433b67f58f60287335fd2fc7cb65543abe76657144d6",
+    "decl_closure:Paper5Tier3Cert.isRankOneBMat": "50adc365497e63786ed3d3c4ac89519e6736488c2ce8a61c747d0e90be12682f",
+    "decl_closure:Paper5Tier3Cert.listAll": "adbb8662cb260ebe24164d26f598812e476efb4d7cf602c5f3bfbeb1193d0201",
+    "decl_closure:Paper5Tier3Cert.listAll.match_1": "4eeb015aad4abb9b05b60e4124d25b0b427e37c572d1e34eb20e400181cf1b5b",
+    "decl_closure:Paper5Tier3Cert.listAny": "86fb14a5c90280fd253cb72c403acbb978f991556c72cac58c269b7ac41b8f7a",
+    "decl_closure:Paper5Tier3Cert.mat6x4Add": "3ad23e34cadfb426a6023526953c1ed01a4eba1f190db0ab7db74635aaadb26d",
+    "decl_closure:Paper5Tier3Cert.mat6x4MulVec": "0ef6efec3a68340582a91e798a462681cedda6f7a49641805e164c52b3a9b424",
+    "decl_closure:Paper5Tier3Cert.mat6x4Zero": "b9d102210edaa6930a08feeed7450bf0970b9e45f5284962e7f05054d185c1a1",
+    "decl_closure:Paper5Tier3Cert.natEq": "8cd271cb8159723b84acd748b56bb79161dd6d0c62e12c30a6208a633988767a",
+    "decl_closure:Paper5Tier3Cert.natEq.match_1": "bb81a45a337aff6cd41ab168c3bea865ad671b09586321a8465eeb563baf4889",
+    "decl_closure:Paper5Tier3Cert.nthD": "79dc888e5318c2cb842b23c0b044e861850599bdb1e1f169af8a6904a58f8efc",
+    "decl_closure:Paper5Tier3Cert.nthD.match_1": "8e05ffcef685aff21280ec6807bdf579a93920cc86b105cecf7de08d193ba024",
+    "decl_closure:Paper5Tier3Cert.prodContract6x4": "01fe5e23c9baea9206c12f4f0ececd95b76e8952e406ae44537bed7fdaa701ad",
+    "decl_closure:Paper5Tier3Cert.rangeNat": "3e5171a2decc29232caf764b646252a7afd31b36964aaa84cb33e17d34bb289a",
+    "decl_closure:Paper5Tier3Cert.rangeNat.go": "08c1ee36359e28419fe4c5aa3fc43ad484f5cff932f8b361d24ff4165147127c",
+    "decl_closure:Paper5Tier3Cert.singular_factor_blocks_left_inverse": "f826baeca6e36d21778bfe2a1366d4a43bbbf076e72c11cd8447350e5374f2a3",
+    "decl_closure:Paper5Tier3Cert.sliceGrid6x6": "6b04cdbefb452798b4a6b7b00a97b88effb80ea1358989b55ca679d7f0184dd1",
+    "decl_closure:Paper5Tier3Cert.tensor4Has": "716c47c9f7892b796fc54758ca87b149db5a64f6495b349252e919b86a7688fc",
+    "decl_closure:Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace": "e2feeb5daea05d2a685347670fcdb1d832f0dc7deb7b31e4fff69f3373fa0e70",
+    "decl_closure:Paper5Tier3Cert.unitVec": "27e93d9caf881badfba6ac607357aea0b14fda4b5cd88550e7ddd433d218c3ea",
+    "decl_closure:Paper5Tier3Cert.unitVec.go": "61839d529e105885dcd015ef65c027dca0947d476956e04332b309fdee930e04",
+    "decl_closure:Paper5Tier3Cert.vec4Nonzero": "9bff32d669bbe4859f71fcc6c33fdf53c005010c396166456fcf37879eebf2fb",
+    "decl_closure:Paper5Tier3Cert.vec6IsZero": "048b6a45f060bc7229fc45fce420bb525c966863c066f9a8a709a5374cc9c5fc",
+    "decl_closure:Paper5Tier3Cert.vec6Xor": "6f488105a2404ecc465eb2ebcd742ed0a56d6f92425a9aa6986562c71381f24b",
+    "decl_closure:Paper5Tier3Cert.vec6Zero": "cc0b23138609c902dbfef7e9f059f896f8e765741853ef8e7d423ac2f0185f48",
+    "decl_closure:Paper5Tier3Cert.vecDot": "0a9d7e350a0f5134fcbc84e588f42ca6dcb2f11c8e4d05f8b42b93c7f89e9a29",
+    "decl_closure:Paper5Tier3Cert.vecEq": "61c257b5838cf76f62a2322762258f0300149dc6158a4003dd4cc12ca9326ee2",
+    "decl_closure:Paper5Tier3Cert.vecEq.match_1": "b3caa46ea919374d812f755af1a0a8e4dcca9522d5dd23c13b2184d9a2f8bfd6",
+    "decl_closure:Paper5Tier3Cert.vecIsZero": "f7884bbb021e90299572352d1ab8158e8bb1ff6e5311167877f6e39e607e1fb9",
+    "decl_closure:Paper5Tier3Cert.vecIsZero.match_1": "5763b1206b0cc371e24fec9d8b003d480945967b96c626bb6a8bf63afe8f6320",
+    "decl_closure:Paper5Tier3Cert.vecXor": "22c1f7e86c4b7380522ece67c2c87126589243a13933a67e379fff874d00be26",
+    "decl_closure:Paper5Tier3Cert.vecXor.match_1": "328f1410db66591db9c57ee3b809537e0615ce36607b7ee666cf2117858e0f3b",
+    "decl_closure:Paper5Tier3Cert.vecZero": "9e912138898351bde303d7d423812e17f061542699edd506cd47d456607647a7",
+    "decl_closure:Paper5Tier3Cert.vecZero.match_1": "3302e79512a2fb5861dcd8b0c74515884d9708792ca025bd644784439cd42d72",
+    "decl_closure:Paper5Tier3Cert.w13StdCInv": "de4da54d44e2b120731dff81eb6922e1a69c32e2726c710efae86603fdce3eb6",
+    "decl_closure:Paper5Tier3Cert.w13StdLeftSlices": "8d18a5401286bca1449a711f33da0ab4e2d8d86f7c88c0f2d68e98de4c297d72",
+    "decl_closure:Paper5Tier3Cert.w13StdPts": "be34c529b7311ae900bd9b8ebc6b0435fcadc6fc9be47ba076e3ae3435256d56",
+    "decl_closure:Paper5Tier3Cert.w13StdS0Idxs": "4ae81c5666e5f7903ebb3ba266fe14065bcf5a7bd7a7af1bc44662a49826e6d0",
+    "decl_closure:Paper5Tier3Cert.w13StdS0Inv": "e9b85fe829e586ab0f7e742d6150002a116a3d146667b5543e026a9b11a0e122",
+    "decl_closure:Paper5Tier3Cert.w13StdSrcIdxs": "39a02e9bc40c0f00d4f10b1d4a7da5ddcf019bae57ff979fc03be57c302d84cc",
+    "decl_closure:Paper5Tier3Cert.w13StdWords": "b624a1d21f6ddb9e5cf64320f9666447498479c95571b1b1bee4659a6c02ca26",
+    "decl_closure:Paper5Tier3Cert.w13TwLU": "ab87bf71dd80ebb511a70b6c998bfee5f1e3dc5480ebd8e345a8a2d0fbc560a2",
+    "decl_closure:Paper5Tier3Cert.w13TwLW": "ca375b21537ec5fc47c0195fc31ff6cbbf2fdfcc6c65959ed43928bfa735e118",
+    "decl_closure:Paper5Tier3Cert.w13TwLeftSlices": "dcffe9a03a61d7aef2a5d7324be7a3c40d1e9af1b66569c5912e9ea1d383ba8c",
+    "decl_closure:Paper5Tier3Cert.w13TwPts": "3daab520cdd6fc0f1e2152e44984e08648aa1cd8c66305f6279905ee666a4517",
+    "decl_closure:Paper5Tier3Cert.w13TwQMats": "9d070114765a20645fe03931b4968d7afac77da902acf9aee460973b81879a8a",
+    "decl_closure:Paper5Tier3Cert.w13TwU": "0ace5d69f5376c4f577999c2523d23bd0e8df938145917d7a762b576c38d94f0",
+    "decl_closure:Paper5Tier3Cert.w13TwW": "4192f830db2964e7d1a7c64c5e0398b7606072856ec68d812519f9e9e80edf26",
+    "decl_closure:Paper5Tier3Cert.w13_s3_symmetry": "2cb7c334adf9536626f152a826b3a665a08e147d20a9bb0747177728b9d739ff",
+    "decl_closure:Paper5Tier3Cert.w13_std_left_generates_full_M6": "a9e2276cb422b5b8344cd87d39365ca02b0666cf60b2fe919ce8773771c3d55d",
+    "decl_closure:Paper5Tier3Cert.w13_tw_left_has_dim3_compression_pair": "d9c297b90592174cefe3ec37ea536a071a4c85a68f2f5177233964c9c4916593",
+    "decl_closure:Paper5Tier3Cert.w1StdBasis": "4503aec1cd4c53fa5484db56228d7ba2e34c9080e624d267950ea8343310f7ec",
+    "decl_closure:Paper5Tier3Cert.w1StdPivCols": "8085dd27d259a18209db8fa12789d9a80a03ade0a05fd78f01e0836e836f0948",
+    "decl_closure:Paper5Tier3Cert.w1StdPts": "86bdc48227cd6c9612124fd395616d8105f6555179bac9e1faae1b5b1373bdbe",
+    "decl_closure:Paper5Tier3Cert.w1StdRawCoeffs": "ab4b5c771c4118132e733d9319f2681a801ddc3f1499264e63cf13bc8e90cdd2",
+    "decl_closure:Paper5Tier3Cert.w1StdRawSlices": "a8c799bb271d74d0f071a181b16f6d6bd18148fe94b8e480865503cdb07e5952",
+    "decl_closure:Paper5Tier3Cert.w1StdSrcIdxs": "b2c248c02aa82cc7296b1fd513977c1345bf08ed884ba9b4f043d1208a3dbbe3",
+    "decl_closure:Paper5Tier3Cert.w1StdSubInv": "604e98570d8d8de7939aaba33d184263668c313f6d14e76c4c90e107ffbeaf25",
+    "decl_closure:Paper5Tier3Cert.w1TwBasis": "7b08899a48a3a94fa596441f05a280d55a76138f3206310e85b41d4e005598dd",
+    "decl_closure:Paper5Tier3Cert.w1TwPivCols": "2b3c44811d29b804cb7c188e0fb13718adf256de48fb078b0bb2e266aa6fd71b",
+    "decl_closure:Paper5Tier3Cert.w1TwPts": "15d985c82d59d80728bd267f823c7f72ad1b203ee588e78a6b8deea7b024d6cd",
+    "decl_closure:Paper5Tier3Cert.w1TwRawCoeffs": "42abebd4654ea71384c3d889c98aa2b4b897d5b23159f8d17a881beae469058f",
+    "decl_closure:Paper5Tier3Cert.w1TwRawSlices": "58b24ca59afcb07775c1d6dba010d656ad6b313ea226907f201fdf4db9cc862f",
+    "decl_closure:Paper5Tier3Cert.w1TwSrcIdxs": "c109ac3b3e7b4833feae04d4f5bd0775a1497bc51b88fc2c46a128136756de7e",
+    "decl_closure:Paper5Tier3Cert.w1TwSubInv": "4d7ee75aa52abd8773afe0d096209cf80602f3cd7f5be81ddb84302dfafd21d4",
+    "decl_closure:Paper5Tier3Cert.w1_merged_leg_rank1_separation": "cd92ee0f79232fdbedb1f50f11b7e221c1fc49e1d11561669442b69cc52d1afe",
+    "decl_closure:Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep": "8622fa20009ff7aaab131292e492b50eae107721760505bf5ef3c2393c29a356",
+    "decl_closure:Paper5Tier3Cert.w1_std_rank1_count": "2783442da4c0d6ea15e3968ba7cff6abb5284f6a99ffc6477fa97b5e5add0804",
+    "decl_closure:Paper5Tier3Cert.w1_tw_cut_subspace_span_and_indep": "038c8f3e8378127eb7bdb653e3c78b90bce19126636ffab45fdcaff9cacc4530",
+    "decl_closure:Paper5Tier3Cert.w1_tw_rank1_count": "50cc30e1d8e3853b47861b5f1d13052471a2f32ea5e4d3c808ede786b37ea3fb",
+    "decl_closure:Paper5Tier3Cert.w21StdLCInv": "7e21a74d2a31d1f0301ad0e1f272609bf52d010addf80348bc9d65f094958d27",
+    "decl_closure:Paper5Tier3Cert.w21StdLS0Idxs": "24601e117f6a834c47eadc9228ac1508f626f60a95b4028ff116f2cb3d3a16a6",
+    "decl_closure:Paper5Tier3Cert.w21StdLS0Inv": "474e983792d5f499821bb27d5d47f08b9406c8b3743b496804c00a92723b9129",
+    "decl_closure:Paper5Tier3Cert.w21StdLSrcIdxs": "6acaaa4152ee9ff416f289a96f50509eb4c38d544898ff8e6174f4d3476429a8",
+    "decl_closure:Paper5Tier3Cert.w21StdLWords": "6e22dc72bf39ce6091334feaf7d47a37325832fa1c6d4517980914117b3c0776",
+    "decl_closure:Paper5Tier3Cert.w21StdLeftSlices": "4d6605b2c7dad1daef58c0154cad6a6b36689d33bfea7bf3c23552e19fe54a53",
+    "decl_closure:Paper5Tier3Cert.w21StdPts": "e89aa465b85563bb9e2f4e13eb98df06553c20356497c032859000ad81ec25f9",
+    "decl_closure:Paper5Tier3Cert.w21StdRCInv": "75eebc9d4e7250ffc99e4150b8bf96a6ed3ff8f912b52dc75873b3ec03392cee",
+    "decl_closure:Paper5Tier3Cert.w21StdRS0Idxs": "c8adf595af7458be1afb510d1c3abfa656962d468c73b2246133f91d5d7f4dfd",
+    "decl_closure:Paper5Tier3Cert.w21StdRS0Inv": "8a9f2e75ee10904f8d467da972c22737c18c9d3360376019a6480d1bfa4e50a4",
+    "decl_closure:Paper5Tier3Cert.w21StdRSrcIdxs": "4f628a9e02b60c7da3c64161b121c42106891dbeac45e2af50f1cbf23972cf7f",
+    "decl_closure:Paper5Tier3Cert.w21StdRWords": "1e90f5601a1075ad17609adb18d0edd96c296dffeb5285bb2292a6a9dfbafed9",
+    "decl_closure:Paper5Tier3Cert.w21StdRightSlices": "86c4b2ad7d34fade3c2a3f9254180546397de4ccea7da55a3d10ff39464644e3",
+    "decl_closure:Paper5Tier3Cert.w21TwLLU": "019a657e680764b40999cd1ae365504e4527de71dd3e2bee075fab43c03eeb2f",
+    "decl_closure:Paper5Tier3Cert.w21TwLLW": "217c722dd2decb9f0aecd09e37f122849ac40e93a85994d597b6c199f9e0c289",
+    "decl_closure:Paper5Tier3Cert.w21TwLQMats": "0af7a74301abf320868204496f6a3d484bffa58d54efbe0da385e82434d809ff",
+    "decl_closure:Paper5Tier3Cert.w21TwLU_mat": "c0f6de7c2bc9642035d4b6b42cd156b9a82427767e51e16a49445f886f74150f",
+    "decl_closure:Paper5Tier3Cert.w21TwLW_mat": "1bc72e01d8679483024b41dcc964f8dbb4156ac483b38311331f704ee1571602",
+    "decl_closure:Paper5Tier3Cert.w21TwLeftSlices": "6dcb18dedd56babf73d6a94a566a7dc1faa60ef6add42162ea64dcd3b6186205",
+    "decl_closure:Paper5Tier3Cert.w21TwPts": "4c1a564e6ed950c521cbcd36ef40542bd1d7b3379c6149274c59c0dd8bb288dd",
+    "decl_closure:Paper5Tier3Cert.w21TwRLU": "40097bed0b6fde8010bafcb69619f1edf262a1f25d97b785b1a28cfbb9a8bb85",
+    "decl_closure:Paper5Tier3Cert.w21TwRLW": "be967425c53916e98f52e44e59f3bfb5bf94c589edc641dd054acbf1c4ef9984",
+    "decl_closure:Paper5Tier3Cert.w21TwRQMats": "91bfcfc70a224906fcb1a6508f2891d0db74a1ee48fdec839a11ae6c7c777f0f",
+    "decl_closure:Paper5Tier3Cert.w21TwRU_mat": "0cc8db4bea613769184fb61e6bb41ed1dc83f74aef01e4b71219e07e4d60d5f6",
+    "decl_closure:Paper5Tier3Cert.w21TwRW_mat": "68f960b5c3c9f8d49bda64388a6cb622ae93259e9eeef8864dc61e918974168a",
+    "decl_closure:Paper5Tier3Cert.w21TwRightSlices": "5059c596ecbf3efb2870f437d975878dff805e1bcbe56c79d7800f54d175ba2e",
+    "decl_closure:Paper5Tier3Cert.w21_s3_symmetry": "2ccf88e4308ac177cd63220cc7cca92f2cde2cf521ff92f9f6728a7e0eaee7ae",
+    "decl_closure:Paper5Tier3Cert.w21_std_left_generates_full_M6": "d2329ce286c5bd75bfcc35a974de5b15e56b22dedf95a6b6bb19167e5c81216d",
+    "decl_closure:Paper5Tier3Cert.w21_std_right_generates_full_M6": "283375266af9059471653ca603193d1250fc3ab04a0b6b7ebc3c4f5d347e0a82",
+    "decl_closure:Paper5Tier3Cert.w21_tw_left_has_dim3_compression_pair": "5d889bcc9e61855fc0cfb35af87079fad456a9eb2edde04a24f1814801a94389",
+    "decl_closure:Paper5Tier3Cert.w21_tw_right_has_dim5_compression_pair": "c73ec5a4fd63d0ed18ff3a495ac40674156ab9fd598a3f3e85af57a08368d4cf",
+    "decl_closure:Paper5Tier3Cert.w3StdLeftInv": "1a09a5ef677c1435527b98840cc97ac283a5696addc273d63697dc357b08410d",
+    "decl_closure:Paper5Tier3Cert.w3StdPts": "071b2f8b8ab65e28cc283c69c0e75a7ef4f6b6f22522750aaa43810c5e16b39d",
+    "decl_closure:Paper5Tier3Cert.w3StdRawSlices": "84b7b827ede7743f639440c3e58ac71f53a904d70e47606c00f9a3978c5f4ce2",
+    "decl_closure:Paper5Tier3Cert.w3TwKernelTree": "f7827aa954950ad6929d4ba9efadda3e9fc7ca059d2f84015b4765552b8463db",
+    "decl_closure:Paper5Tier3Cert.w3TwPts": "08b1b0e559ba43d0c4a719cbdb26f5526c156b04ef81ca102da3b96b3b68fe87",
+    "decl_closure:Paper5Tier3Cert.w3TwRawSlices": "13d929178a64fae9e13e71988f864ebeb2512e772b729cd3c39844d40a6289a8",
+    "decl_closure:Paper5Tier3Cert.w3_std_product_bond_achieves_rank4": "3f1bbbf39b4cc76520c2ed3d818e8f30d82a8d230925090effc1e91d616aa80a",
+    "decl_closure:Paper5Tier3Cert.w3_tw_all_4096_product_bonds_rank_le_3": "ee6328c1c857e780259f6472e8f725b441fa18d2955eeaa2eb1ac5b426f7634b",
+    "decl_closure:Paper5Tier3Cert.xorSelectedRows": "bd7872cfe53914c5694b70f1b86da2691174b6a5c95890ee1401677ae3a215c7",
+    "decl_closure:Paper5Tier3Cert.xorSelectedRows.match_1": "7672ca42d5bbe8dc920c8acba083576c3db1969551393d93a6e8bfeab858209c"
+  },
+  "model_diversity": {
+    "author_model": "unknown",
+    "blind_pass_a_model": "skipped-fast-lane",
+    "blind_pass_b_model": "skipped-fast-lane",
+    "warnings": []
+  },
+  "coverage": {
+    "headline_claims": "12/12 aligned",
+    "added_prose_delta_audited": false,
+    "unanchored_claims": 0,
+    "could_not_verify": 0,
+    "planted_fiction_sentinels": "skipped (fast lane)"
+  },
+  "claims": [
+    {
+      "claim_id": "P5-CL01",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "PROSE_AUDITED",
+      "formalization_scope": "full",
+      "lean_decl": null,
+      "lean_decls": [],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "SKIPPED_NON_LEAN",
+        "contrastive_witness": "SKIPPED_NON_LEAN",
+        "details": [
+          "Non-Lean claim routed to F3/F4/F5."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL02",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "PROSE_AUDITED",
+      "formalization_scope": "full",
+      "lean_decl": null,
+      "lean_decls": [],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "SKIPPED_NON_LEAN",
+        "contrastive_witness": "SKIPPED_NON_LEAN",
+        "details": [
+          "Non-Lean claim routed to F3/F4/F5."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL03",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "PROSE_AUDITED",
+      "formalization_scope": "full",
+      "lean_decl": null,
+      "lean_decls": [],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "SKIPPED_NON_LEAN",
+        "contrastive_witness": "SKIPPED_NON_LEAN",
+        "details": [
+          "Non-Lean claim routed to F3/F4/F5."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL04",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decl": "Paper5Tier3Cert.singular_factor_blocks_left_inverse",
+      "lean_decls": [
+        "Paper5Tier3Cert.singular_factor_blocks_left_inverse"
+      ],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "PASS",
+        "contrastive_witness": "PASS",
+        "details": [
+          "Conditional theorem (1 hypothesis binder(s)); no vacuity red flags found; small-carrier witness satisfiability passed static + carrier check."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL05",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "full",
+      "lean_decl": "Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep",
+      "lean_decls": [
+        "Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep",
+        "Paper5Tier3Cert.w1_tw_cut_subspace_span_and_indep",
+        "Paper5Tier3Cert.w1_std_rank1_count",
+        "Paper5Tier3Cert.w1_tw_rank1_count",
+        "Paper5Tier3Cert.w1_merged_leg_rank1_separation"
+      ],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [
+        "propext"
+      ],
+      "non_vacuity": {
+        "positive_witness": "PASS",
+        "contrastive_witness": "PASS",
+        "details": [
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL06",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "full",
+      "lean_decl": "Paper5Tier3Cert.w3_std_product_bond_achieves_rank4",
+      "lean_decls": [
+        "Paper5Tier3Cert.w3_std_product_bond_achieves_rank4",
+        "Paper5Tier3Cert.w3_tw_all_4096_product_bonds_rank_le_3"
+      ],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [
+        "propext"
+      ],
+      "non_vacuity": {
+        "positive_witness": "PASS",
+        "contrastive_witness": "PASS",
+        "details": [
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL07",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decl": "Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace",
+      "lean_decls": [
+        "Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace"
+      ],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "PASS",
+        "contrastive_witness": "PASS",
+        "details": [
+          "Conditional theorem (2 hypothesis binder(s)); no vacuity red flags found; small-carrier witness satisfiability passed static + carrier check."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL08",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "PROSE_AUDITED",
+      "formalization_scope": "full",
+      "lean_decl": null,
+      "lean_decls": [],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "SKIPPED_NON_LEAN",
+        "contrastive_witness": "SKIPPED_NON_LEAN",
+        "details": [
+          "Non-Lean claim routed to F3/F4/F5."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL09",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "full",
+      "lean_decl": "Paper5Tier3Cert.w13_s3_symmetry",
+      "lean_decls": [
+        "Paper5Tier3Cert.w13_s3_symmetry",
+        "Paper5Tier3Cert.w13_std_left_generates_full_M6",
+        "Paper5Tier3Cert.w13_tw_left_has_dim3_compression_pair"
+      ],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [
+        "propext"
+      ],
+      "non_vacuity": {
+        "positive_witness": "PASS",
+        "contrastive_witness": "PASS",
+        "details": [
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL10",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "full",
+      "lean_decl": "Paper5Tier3Cert.w21_s3_symmetry",
+      "lean_decls": [
+        "Paper5Tier3Cert.w21_s3_symmetry",
+        "Paper5Tier3Cert.w21_std_left_generates_full_M6",
+        "Paper5Tier3Cert.w21_tw_left_has_dim3_compression_pair",
+        "Paper5Tier3Cert.w21_std_right_generates_full_M6",
+        "Paper5Tier3Cert.w21_tw_right_has_dim5_compression_pair"
+      ],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [
+        "propext"
+      ],
+      "non_vacuity": {
+        "positive_witness": "PASS",
+        "contrastive_witness": "PASS",
+        "details": [
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+          "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL11",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "PROSE_AUDITED",
+      "formalization_scope": "full",
+      "lean_decl": null,
+      "lean_decls": [],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "SKIPPED_NON_LEAN",
+        "contrastive_witness": "SKIPPED_NON_LEAN",
+        "details": [
+          "Non-Lean claim routed to F3/F4/F5."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    },
+    {
+      "claim_id": "P5-CL12",
+      "verdict": "FAST_LANE_PASS",
+      "is_headline": true,
+      "backing": "PROSE_AUDITED",
+      "formalization_scope": "full",
+      "lean_decl": null,
+      "lean_decls": [],
+      "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": [],
+      "non_vacuity": {
+        "positive_witness": "SKIPPED_NON_LEAN",
+        "contrastive_witness": "SKIPPED_NON_LEAN",
+        "details": [
+          "Non-Lean claim routed to F3/F4/F5."
+        ]
+      },
+      "round_trip": "SKIPPED_FAST_LANE",
+      "adversarial_fuzz": "SKIPPED_FAST_LANE",
+      "citations": [],
+      "issues": []
+    }
+  ],
+  "judgment_calls": [],
+  "gates": {
+    "F0": {
+      "gate": "F0_manifest_and_closure_lock",
+      "passed": true,
+      "elapsed_ms": 20,
+      "closure_sha256": "80c0a470c58a98690f994cbba4b4ecbd45cbab03e74387ad585d4548a2a90125",
+      "closure_components": {
+        "config:lakefile.toml": "7afaa627c8ad6e884c198838e9b18e8af1830ca23ad0940421754af716782c58",
+        "config:lake-manifest.json": "8f767d9ac66941cf86fc7ddd1cfd0b8fb9649d5114240f8309342da78453e925",
+        "config:lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+        "lean:Paper5Tier3Cert.lean": "66bba4391e0eb53b48e7a86f4397e2e473e7ff83fbdc551c41b0481f2c5dfc07",
+        "decl_closure:Paper5Tier3Cert.BMat": "76452a6bb9a096f17ea3af6964f430335fa28055a331e1e23b7c8918cf82507b",
+        "decl_closure:Paper5Tier3Cert.BT": "920a21a1a73fbb4a8030da6761d09de72ff039d2d95d0662b16de53a4cf1b498",
+        "decl_closure:Paper5Tier3Cert.BT.below": "37b88fdf7441409ee9c39408c8a92f39bc6e22290d201c2507529730cbb97be6",
+        "decl_closure:Paper5Tier3Cert.BT.brecOn": "34f7b33fe9c788377679a212966a899c5bf50b3d5de261a3671c43f58554c2c4",
+        "decl_closure:Paper5Tier3Cert.BT.brecOn.eq": "c1beff3bfe4e572bc7f0b138df8bc0e5dd1656a6cfab492844ab1359dbb0b1d0",
+        "decl_closure:Paper5Tier3Cert.BT.brecOn.go": "3dbdbca52ae8aad40634adb29fabbc8abce5bc28d3128ec56f186abf19daa58e",
+        "decl_closure:Paper5Tier3Cert.BT.casesOn": "cfd21af3a65420beb2d4ddd3d964a7d83a086ebce177a597fc73b304c095dbe4",
+        "decl_closure:Paper5Tier3Cert.BT.ctorElim": "9b64cd17ee5a3f074a4f8c6bbdf3fb8ab58a65736bfef612537a02ed8a988c32",
+        "decl_closure:Paper5Tier3Cert.BT.ctorElimType": "b9b46b1de178590e584d855486e41294c6f232b9b3553109acf2a27ace9d8e4b",
+        "decl_closure:Paper5Tier3Cert.BT.ctorIdx": "38ad2ea8fce03b7b5b8f91f801d1f46ffc702a3fad4a472e2e9352ba4964ea19",
+        "decl_closure:Paper5Tier3Cert.BT.leaf.elim": "775bf698a39225228680b63eed2578048e8c50e22885c87e8db4a1abd7987c26",
+        "decl_closure:Paper5Tier3Cert.BT.leaf.inj": "841db5c47861bb5dd6862eb7c8ee2943ec3347cb8c3a51954f149352874f617a",
+        "decl_closure:Paper5Tier3Cert.BT.leaf.injEq": "60680e5c73f02993035247ba6bc2264b6feaf1c12cba23ebf7e889c329c6ff47",
+        "decl_closure:Paper5Tier3Cert.BT.leaf.noConfusion": "d697e7bbaa9d3cff990729d68781f6426e214969df567eff3a79daa025fddf13",
+        "decl_closure:Paper5Tier3Cert.BT.leaf.sizeOf_spec": "67926273dafa5e6724a95c0b9c2713341dee9495831013dcdc949220c11bd0e2",
+        "decl_closure:Paper5Tier3Cert.BT.noConfusion": "71e8ef08e62eabb3efb257e90f8355884400dbea87086b905e66262a5727db42",
+        "decl_closure:Paper5Tier3Cert.BT.noConfusionType": "bf11fae1388834fa869b1dd76dd2e2daa3f0c178ee2d4177cdd567e43fa8a750",
+        "decl_closure:Paper5Tier3Cert.BT.node.elim": "bea8799f593b30812cbaa297b33c00a7c32a75fdde4bf8cc6e1c1f7a606296ac",
+        "decl_closure:Paper5Tier3Cert.BT.node.inj": "6daf5ff5057a93ee5235c2048634d3bd259f3028f84f183e1747585d489ba9c1",
+        "decl_closure:Paper5Tier3Cert.BT.node.injEq": "f313e95b2988cfd1edc746accdcbc8c2c6655de6246edd7872e07892eed8d33d",
+        "decl_closure:Paper5Tier3Cert.BT.node.noConfusion": "5345189e1d23d6f0686428fa3a4da4e98e079fb9bfa4a81c2e0d1f697eefee8f",
+        "decl_closure:Paper5Tier3Cert.BT.node.sizeOf_spec": "fa30b25c07bf5b05d71d27cdda3ca89be74f7b8d277e5b49cd7397e509ee2651",
+        "decl_closure:Paper5Tier3Cert.BT.recOn": "a1ac71f757169f9d6b838721375768338b809a96e435a9d144f4e5c167b38888",
+        "decl_closure:Paper5Tier3Cert.BVec": "3b418aa6d5ae4bb30ab18b898808d41e528e47632480461aafb23a4724f64803",
+        "decl_closure:Paper5Tier3Cert.Mat6x4": "15bc346f4996863a93f7cbd24fc5ee71dbb5c3a36485c496b8162d570ae3fe4f",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.c0": "cb2766cba5da6084e2538689282a95ea89178821a0712f88925a56eaa7a1aa5d",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.c1": "4afd46a1345b6606b0a606ebd678e21ef0f7a56e457521fb1aebb4dabc987deb",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.c2": "e00bd6eb9f9780cb688f840c61948b991fb9ff96fc200d7820ee36205545aa72",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.c3": "31b982e8b035acdc2d4cd46175567e1520f9b898dee213c59acc825aaf5c739e",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.casesOn": "c13a12c9e7a6a6557187cd5bf2b03579819203675f04e3cea16c4914cdba511d",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.ctorIdx": "aee721c7946e5da01841dd3d2aa5ab228986bf7f68e588e3dbc6deb58318ada7",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.mk.inj": "2960c9f54376a1780c0a860fa24d0bb0377005a48861f68ce19cf68da0a53dc1",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.mk.injEq": "b57b4f4da98d9b2e2d9d6778537251436895810da5c5a4be6b29094e01634347",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.mk.noConfusion": "c4e694c956d53ad660bf3cb313493c7d2679c1af6b4f2c5d58b6817ac378ebac",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.mk.sizeOf_spec": "445568fd08bfd7d4a5c3c8bfc721db165821731e94e45bd09037915e47691137",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.noConfusion": "9e4b9cc97a3fe6c91a465bcbbcc5549205031e8551f5ad7b892cdaa2273137e8",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.noConfusionType": "a36db245acf826a7d5efc729a51984df85a9bbf90f88c0303ffdde31af2e398e",
+        "decl_closure:Paper5Tier3Cert.Mat6x4.recOn": "c3ba6848681f471d0d714138c23299c5693d37ea346c365373f064142539546a",
+        "decl_closure:Paper5Tier3Cert.Vec4": "a6987f5335daa961ca2df2dea05bb8779e2d766371fda3299329cb53882c193a",
+        "decl_closure:Paper5Tier3Cert.Vec4.casesOn": "a41152007cdfc333da99c5bdbe9a10845230488a6b78c597a4c78f8208a7cbae",
+        "decl_closure:Paper5Tier3Cert.Vec4.ctorIdx": "147effc12521fb842ce82c34d5d902850364430709a226e0cadb528b45469b69",
+        "decl_closure:Paper5Tier3Cert.Vec4.mk.inj": "f2c58fdf40c01da11620d74737bfeb531bea7a2579d32812add9eaacf90e70a7",
+        "decl_closure:Paper5Tier3Cert.Vec4.mk.injEq": "248a5f398e8eb27fa527bce7154220a82f7a6a3131b793c9601141259bb1d7ae",
+        "decl_closure:Paper5Tier3Cert.Vec4.mk.noConfusion": "099ce902a35de27caf48f89d8a87413fbd3b64869b54da029b52f0bed025dbeb",
+        "decl_closure:Paper5Tier3Cert.Vec4.mk.sizeOf_spec": "00f45f9f96bd76871f17d9811aa96235fc155fff17760e233ad008243c3e1f28",
+        "decl_closure:Paper5Tier3Cert.Vec4.noConfusion": "7bcb6e31a1dc9e93d2037a48833e0b1ffdf71b59b5151f054d15440dbea6f48f",
+        "decl_closure:Paper5Tier3Cert.Vec4.noConfusionType": "122fe1cc3f503d9365f471de7ae598b7998c2712b6c252977d0442ba5ed9b260",
+        "decl_closure:Paper5Tier3Cert.Vec4.recOn": "6bd5aeab0df5d63fd036719fe1366446a2cf11ff4353d7222b4f48ef362a8249",
+        "decl_closure:Paper5Tier3Cert.Vec4.w0": "e475f6eb9b42b4ef2b62179a2b5f6dda1a0ae5ae66a08fe9aac33f4c79090091",
+        "decl_closure:Paper5Tier3Cert.Vec4.w1": "b62fb5511a73c713954ceb73f2ac1cad99fbde7b1c5eeccad912f56217bfd65d",
+        "decl_closure:Paper5Tier3Cert.Vec4.w2": "544a99cb4679b37d3cd6dd89c193e00f51b69b73bfe4ebaf62c36fe42fdfcb8f",
+        "decl_closure:Paper5Tier3Cert.Vec4.w3": "50d7e3f87393206432d15db90d3fd779f45965da06e8c598e2e03bd88863e46d",
+        "decl_closure:Paper5Tier3Cert.Vec6": "82d879d91f4d9d5bc62eb3535d3493a8c3ec201e0dd1024ace2e77543ead062a",
+        "decl_closure:Paper5Tier3Cert.Vec6.b0": "ecb6fc08041d55401dd230f4c942fc8b7c56cdb79ea70743722ff95d92a3a018",
+        "decl_closure:Paper5Tier3Cert.Vec6.b1": "f798a09c1dd027801362e80249188ffe24ca554d327864f74af41f5392cac2e8",
+        "decl_closure:Paper5Tier3Cert.Vec6.b2": "ae86f734b56144b6ddb2aff128ea0bac6e981d45c21044f57aa783500b388a59",
+        "decl_closure:Paper5Tier3Cert.Vec6.b3": "07c3d279c3f97b7740b4fa65af615f736cf2c66039c97500741f8eeb40d6f6ff",
+        "decl_closure:Paper5Tier3Cert.Vec6.b4": "452da7a49e96dcd465c1d170f007782bc19773e53d3a66559ca1dda416a02ff1",
+        "decl_closure:Paper5Tier3Cert.Vec6.b5": "b8417e16f5287ed5de8d46291a4391c07434a9ee6e228675890554b17ad7b7e3",
+        "decl_closure:Paper5Tier3Cert.Vec6.casesOn": "724de0eb4a7e813f22c3537f0b026ed798525f6859f42f47c530d344ef63fd40",
+        "decl_closure:Paper5Tier3Cert.Vec6.ctorIdx": "aa1d25012e3f134f03b3c9a242bc6d4bebc6c5ebd8aead07a173e23717e02d69",
+        "decl_closure:Paper5Tier3Cert.Vec6.mk.inj": "92ca28e89e6f6b321eecf0718a2854efc4c5bee738c8e99d0ccf2ce8e69002ec",
+        "decl_closure:Paper5Tier3Cert.Vec6.mk.injEq": "3273d97018e5a1ff68713d7c7aabf768c3ff58dd32ed582c04cd3f9d28846d60",
+        "decl_closure:Paper5Tier3Cert.Vec6.mk.noConfusion": "a10ceaf9153a7a67eb62cac56d59c7fad2c8717b05ce0a48b30b6d651b192208",
+        "decl_closure:Paper5Tier3Cert.Vec6.mk.sizeOf_spec": "a315955c844bcc28cb34e48dfcef46bc13a31967e65f14ec43e56ab9d7af3bbd",
+        "decl_closure:Paper5Tier3Cert.Vec6.noConfusion": "5aad6b6acae8fe334dfcb27c67c4c636deae1e2d303e5ee74785bfa374a9350d",
+        "decl_closure:Paper5Tier3Cert.Vec6.noConfusionType": "7afe2b493f3f55a3750b09b5a59e38fd865fd1e29c3f9cf6de1279e2a197a3b2",
+        "decl_closure:Paper5Tier3Cert.Vec6.recOn": "40c65a58ddb2f0ba3f654de7e920f4c30e85b1fba92646f42e2b69b25a03200e",
+        "decl_closure:Paper5Tier3Cert.allLeftSlices": "78e3351b2fd9c211f7677c88354f8602c0a1d8b53b03361a1b61f81d8402908a",
+        "decl_closure:Paper5Tier3Cert.allRightSlices": "d16f427c6c869071c6a42b9e353ebec3387de3e19f2f9c895726651ba39966fc",
+        "decl_closure:Paper5Tier3Cert.bmatAdd": "7df9b132e3311ceed61c0603c398d09a27f67a57a1ac600b1928f79f5b7fe63d",
+        "decl_closure:Paper5Tier3Cert.bmatAdd.match_1": "dc1828d96eb34e6e930add748af9239cd8474236836c74e1b95b2f8c11f568de",
+        "decl_closure:Paper5Tier3Cert.bmatEq": "fe12b9f7ec581da9c1aef4ebd894b99b681d62c4361cab1980cddbd69073fecf",
+        "decl_closure:Paper5Tier3Cert.bmatEq.match_1": "5de368875bc73b0ef13ec9d69d99f2d25171d08bf5798a8458e0bc8e09479202",
+        "decl_closure:Paper5Tier3Cert.bmatEye": "bad54041c26e2b476efcecdcc9be8c41a481f929433a4b82f17bdb1e1e3bb626",
+        "decl_closure:Paper5Tier3Cert.bmatEye.go": "d30426ef27b7189efe9e2ffbb375522db382b7aec8ff619021abe8f78da1f0f4",
+        "decl_closure:Paper5Tier3Cert.bmatLinComb": "ffef604f47cd96d68365ce509c37585168f9562df90a373973c831bd5e8cf13d",
+        "decl_closure:Paper5Tier3Cert.bmatLinComb.match_1": "be770840f8aa36bcc78dfda39812736cb48f12eb6364bc46613e83629712390a",
+        "decl_closure:Paper5Tier3Cert.bmatMul": "5175420e401acd94d2d11e3b9537d8c961e158915aa623575e0c0837b18b7dc0",
+        "decl_closure:Paper5Tier3Cert.bmatSumIdxs": "5d5db4b1ab0dd3923dfba197b5182f809fd5141d3e666fa87c5545612cef5699",
+        "decl_closure:Paper5Tier3Cert.bmatSumIdxs.match_1": "b6403937f944c579d02ece405de9262c70c93da8a0d37d0c52c5ccba9cfe32f7",
+        "decl_closure:Paper5Tier3Cert.bmatToMat6x4": "345598fb0d27a28c036e7510ccb5b4754132f6c1e514cabffd243adc7256054b",
+        "decl_closure:Paper5Tier3Cert.bmatVec": "0fb61325b9d89e75d095fa679791eb4b6cf3b16fdaa6277d41fca12266d808b8",
+        "decl_closure:Paper5Tier3Cert.bmatZero": "763695f9719b019a480c353a355d261f646c4902c36d5e51fbb6a746e4a365a6",
+        "decl_closure:Paper5Tier3Cert.bmatZero.match_1": "c61f40f3cda31b57e686c3fe86a02859d719650217f4a3ce6121bc18fa021aac",
+        "decl_closure:Paper5Tier3Cert.checkAllProductBondsKernel6x4": "8ecdc37424bbbee25d1c693b6d7b8c4a97174bbfbd22360041c355755420244a",
+        "decl_closure:Paper5Tier3Cert.checkAllU6": "754a0fb4f5e2439c38de82cb053788ed15a649e7de5f1a1bde925689dd0f9406",
+        "decl_closure:Paper5Tier3Cert.checkAllU6.match_1": "3ce3509b63c49854d9ee43dfbec23680c0b811bde3810f7f8c8f5b973f987e62",
+        "decl_closure:Paper5Tier3Cert.checkAllV6": "41908894c55e9298d089baea2c575512617b44a368423c36eb8eb4d34aadabf7",
+        "decl_closure:Paper5Tier3Cert.checkAllV6.match_1": "119ef0a0c59864d37c3cdc2b17f55d32eb3f8d0660d03cbf2168448a5f741651",
+        "decl_closure:Paper5Tier3Cert.checkCompressionPair6": "76c58be72da34e38195eec0dcfd36464e1f6ecf58a0f43321afa8e123a8fdc7f",
+        "decl_closure:Paper5Tier3Cert.checkFullMatrixAlgebra6": "0b89a88a47f221cfeabd4d01072ebc9928c30111b34006e7e60b32dd251b01cb",
+        "decl_closure:Paper5Tier3Cert.checkS3Symmetry": "8683fc08d45c0b042787ea8430c4e03e2c044b9e3d0a3c2bba70a123650b3b37",
+        "decl_closure:Paper5Tier3Cert.checkSpanAndIndep": "2a56166ee6434a35cbf2d13168c28a5072857b4c229ce6431f3c6ccd629e6d08",
+        "decl_closure:Paper5Tier3Cert.countRankOneRec": "abe00ae5755c0f8cdfe30042afe7922baaaecd0f11e5fbf72e59ba898d216404",
+        "decl_closure:Paper5Tier3Cert.countRankOneRec.match_1": "4284b4dfb78f62e09ec08574170f50a5846c7558f50d19bd6ee8716e7f2fa335",
+        "decl_closure:Paper5Tier3Cert.countRankOneSubspace": "0dd231a6aa4a1a3a8e71b3ac59abab46eeb120b6991e7a9ff0d5aa184d7b18d8",
+        "decl_closure:Paper5Tier3Cert.evalWordF2": "6c87fd00a7613333a2d0ae5c3a1641c11bee8cd8f487503d3a46a9fc3dd88a59",
+        "decl_closure:Paper5Tier3Cert.evalWordF2.go": "056a5f02751ef105cd6a8b39a0ade668520e50dc900ca0f29df9789693a86c8c",
+        "decl_closure:Paper5Tier3Cert.extractPivotSubmat": "fa5b633cb29fd9c750cf86ce431562ea43c383f85782f524cb2501dde75c1d90",
+        "decl_closure:Paper5Tier3Cert.firstNonzeroRow": "5b058f7d0062f3619675098bf1ed3711be3f5f05867d9d8ff70d85c022948433",
+        "decl_closure:Paper5Tier3Cert.flattenMat": "f1ec5c5852444b3391cec95c0925e660d69bd61b5a47128d5ef01035c3e90d55",
+        "decl_closure:Paper5Tier3Cert.flattenMat.match_1": "dfb6cc9e4baf6d06ed7e433b67f58f60287335fd2fc7cb65543abe76657144d6",
+        "decl_closure:Paper5Tier3Cert.isRankOneBMat": "50adc365497e63786ed3d3c4ac89519e6736488c2ce8a61c747d0e90be12682f",
+        "decl_closure:Paper5Tier3Cert.listAll": "adbb8662cb260ebe24164d26f598812e476efb4d7cf602c5f3bfbeb1193d0201",
+        "decl_closure:Paper5Tier3Cert.listAll.match_1": "4eeb015aad4abb9b05b60e4124d25b0b427e37c572d1e34eb20e400181cf1b5b",
+        "decl_closure:Paper5Tier3Cert.listAny": "86fb14a5c90280fd253cb72c403acbb978f991556c72cac58c269b7ac41b8f7a",
+        "decl_closure:Paper5Tier3Cert.mat6x4Add": "3ad23e34cadfb426a6023526953c1ed01a4eba1f190db0ab7db74635aaadb26d",
+        "decl_closure:Paper5Tier3Cert.mat6x4MulVec": "0ef6efec3a68340582a91e798a462681cedda6f7a49641805e164c52b3a9b424",
+        "decl_closure:Paper5Tier3Cert.mat6x4Zero": "b9d102210edaa6930a08feeed7450bf0970b9e45f5284962e7f05054d185c1a1",
+        "decl_closure:Paper5Tier3Cert.natEq": "8cd271cb8159723b84acd748b56bb79161dd6d0c62e12c30a6208a633988767a",
+        "decl_closure:Paper5Tier3Cert.natEq.match_1": "bb81a45a337aff6cd41ab168c3bea865ad671b09586321a8465eeb563baf4889",
+        "decl_closure:Paper5Tier3Cert.nthD": "79dc888e5318c2cb842b23c0b044e861850599bdb1e1f169af8a6904a58f8efc",
+        "decl_closure:Paper5Tier3Cert.nthD.match_1": "8e05ffcef685aff21280ec6807bdf579a93920cc86b105cecf7de08d193ba024",
+        "decl_closure:Paper5Tier3Cert.prodContract6x4": "01fe5e23c9baea9206c12f4f0ececd95b76e8952e406ae44537bed7fdaa701ad",
+        "decl_closure:Paper5Tier3Cert.rangeNat": "3e5171a2decc29232caf764b646252a7afd31b36964aaa84cb33e17d34bb289a",
+        "decl_closure:Paper5Tier3Cert.rangeNat.go": "08c1ee36359e28419fe4c5aa3fc43ad484f5cff932f8b361d24ff4165147127c",
+        "decl_closure:Paper5Tier3Cert.singular_factor_blocks_left_inverse": "f826baeca6e36d21778bfe2a1366d4a43bbbf076e72c11cd8447350e5374f2a3",
+        "decl_closure:Paper5Tier3Cert.sliceGrid6x6": "6b04cdbefb452798b4a6b7b00a97b88effb80ea1358989b55ca679d7f0184dd1",
+        "decl_closure:Paper5Tier3Cert.tensor4Has": "716c47c9f7892b796fc54758ca87b149db5a64f6495b349252e919b86a7688fc",
+        "decl_closure:Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace": "e2feeb5daea05d2a685347670fcdb1d832f0dc7deb7b31e4fff69f3373fa0e70",
+        "decl_closure:Paper5Tier3Cert.unitVec": "27e93d9caf881badfba6ac607357aea0b14fda4b5cd88550e7ddd433d218c3ea",
+        "decl_closure:Paper5Tier3Cert.unitVec.go": "61839d529e105885dcd015ef65c027dca0947d476956e04332b309fdee930e04",
+        "decl_closure:Paper5Tier3Cert.vec4Nonzero": "9bff32d669bbe4859f71fcc6c33fdf53c005010c396166456fcf37879eebf2fb",
+        "decl_closure:Paper5Tier3Cert.vec6IsZero": "048b6a45f060bc7229fc45fce420bb525c966863c066f9a8a709a5374cc9c5fc",
+        "decl_closure:Paper5Tier3Cert.vec6Xor": "6f488105a2404ecc465eb2ebcd742ed0a56d6f92425a9aa6986562c71381f24b",
+        "decl_closure:Paper5Tier3Cert.vec6Zero": "cc0b23138609c902dbfef7e9f059f896f8e765741853ef8e7d423ac2f0185f48",
+        "decl_closure:Paper5Tier3Cert.vecDot": "0a9d7e350a0f5134fcbc84e588f42ca6dcb2f11c8e4d05f8b42b93c7f89e9a29",
+        "decl_closure:Paper5Tier3Cert.vecEq": "61c257b5838cf76f62a2322762258f0300149dc6158a4003dd4cc12ca9326ee2",
+        "decl_closure:Paper5Tier3Cert.vecEq.match_1": "b3caa46ea919374d812f755af1a0a8e4dcca9522d5dd23c13b2184d9a2f8bfd6",
+        "decl_closure:Paper5Tier3Cert.vecIsZero": "f7884bbb021e90299572352d1ab8158e8bb1ff6e5311167877f6e39e607e1fb9",
+        "decl_closure:Paper5Tier3Cert.vecIsZero.match_1": "5763b1206b0cc371e24fec9d8b003d480945967b96c626bb6a8bf63afe8f6320",
+        "decl_closure:Paper5Tier3Cert.vecXor": "22c1f7e86c4b7380522ece67c2c87126589243a13933a67e379fff874d00be26",
+        "decl_closure:Paper5Tier3Cert.vecXor.match_1": "328f1410db66591db9c57ee3b809537e0615ce36607b7ee666cf2117858e0f3b",
+        "decl_closure:Paper5Tier3Cert.vecZero": "9e912138898351bde303d7d423812e17f061542699edd506cd47d456607647a7",
+        "decl_closure:Paper5Tier3Cert.vecZero.match_1": "3302e79512a2fb5861dcd8b0c74515884d9708792ca025bd644784439cd42d72",
+        "decl_closure:Paper5Tier3Cert.w13StdCInv": "de4da54d44e2b120731dff81eb6922e1a69c32e2726c710efae86603fdce3eb6",
+        "decl_closure:Paper5Tier3Cert.w13StdLeftSlices": "8d18a5401286bca1449a711f33da0ab4e2d8d86f7c88c0f2d68e98de4c297d72",
+        "decl_closure:Paper5Tier3Cert.w13StdPts": "be34c529b7311ae900bd9b8ebc6b0435fcadc6fc9be47ba076e3ae3435256d56",
+        "decl_closure:Paper5Tier3Cert.w13StdS0Idxs": "4ae81c5666e5f7903ebb3ba266fe14065bcf5a7bd7a7af1bc44662a49826e6d0",
+        "decl_closure:Paper5Tier3Cert.w13StdS0Inv": "e9b85fe829e586ab0f7e742d6150002a116a3d146667b5543e026a9b11a0e122",
+        "decl_closure:Paper5Tier3Cert.w13StdSrcIdxs": "39a02e9bc40c0f00d4f10b1d4a7da5ddcf019bae57ff979fc03be57c302d84cc",
+        "decl_closure:Paper5Tier3Cert.w13StdWords": "b624a1d21f6ddb9e5cf64320f9666447498479c95571b1b1bee4659a6c02ca26",
+        "decl_closure:Paper5Tier3Cert.w13TwLU": "ab87bf71dd80ebb511a70b6c998bfee5f1e3dc5480ebd8e345a8a2d0fbc560a2",
+        "decl_closure:Paper5Tier3Cert.w13TwLW": "ca375b21537ec5fc47c0195fc31ff6cbbf2fdfcc6c65959ed43928bfa735e118",
+        "decl_closure:Paper5Tier3Cert.w13TwLeftSlices": "dcffe9a03a61d7aef2a5d7324be7a3c40d1e9af1b66569c5912e9ea1d383ba8c",
+        "decl_closure:Paper5Tier3Cert.w13TwPts": "3daab520cdd6fc0f1e2152e44984e08648aa1cd8c66305f6279905ee666a4517",
+        "decl_closure:Paper5Tier3Cert.w13TwQMats": "9d070114765a20645fe03931b4968d7afac77da902acf9aee460973b81879a8a",
+        "decl_closure:Paper5Tier3Cert.w13TwU": "0ace5d69f5376c4f577999c2523d23bd0e8df938145917d7a762b576c38d94f0",
+        "decl_closure:Paper5Tier3Cert.w13TwW": "4192f830db2964e7d1a7c64c5e0398b7606072856ec68d812519f9e9e80edf26",
+        "decl_closure:Paper5Tier3Cert.w13_s3_symmetry": "2cb7c334adf9536626f152a826b3a665a08e147d20a9bb0747177728b9d739ff",
+        "decl_closure:Paper5Tier3Cert.w13_std_left_generates_full_M6": "a9e2276cb422b5b8344cd87d39365ca02b0666cf60b2fe919ce8773771c3d55d",
+        "decl_closure:Paper5Tier3Cert.w13_tw_left_has_dim3_compression_pair": "d9c297b90592174cefe3ec37ea536a071a4c85a68f2f5177233964c9c4916593",
+        "decl_closure:Paper5Tier3Cert.w1StdBasis": "4503aec1cd4c53fa5484db56228d7ba2e34c9080e624d267950ea8343310f7ec",
+        "decl_closure:Paper5Tier3Cert.w1StdPivCols": "8085dd27d259a18209db8fa12789d9a80a03ade0a05fd78f01e0836e836f0948",
+        "decl_closure:Paper5Tier3Cert.w1StdPts": "86bdc48227cd6c9612124fd395616d8105f6555179bac9e1faae1b5b1373bdbe",
+        "decl_closure:Paper5Tier3Cert.w1StdRawCoeffs": "ab4b5c771c4118132e733d9319f2681a801ddc3f1499264e63cf13bc8e90cdd2",
+        "decl_closure:Paper5Tier3Cert.w1StdRawSlices": "a8c799bb271d74d0f071a181b16f6d6bd18148fe94b8e480865503cdb07e5952",
+        "decl_closure:Paper5Tier3Cert.w1StdSrcIdxs": "b2c248c02aa82cc7296b1fd513977c1345bf08ed884ba9b4f043d1208a3dbbe3",
+        "decl_closure:Paper5Tier3Cert.w1StdSubInv": "604e98570d8d8de7939aaba33d184263668c313f6d14e76c4c90e107ffbeaf25",
+        "decl_closure:Paper5Tier3Cert.w1TwBasis": "7b08899a48a3a94fa596441f05a280d55a76138f3206310e85b41d4e005598dd",
+        "decl_closure:Paper5Tier3Cert.w1TwPivCols": "2b3c44811d29b804cb7c188e0fb13718adf256de48fb078b0bb2e266aa6fd71b",
+        "decl_closure:Paper5Tier3Cert.w1TwPts": "15d985c82d59d80728bd267f823c7f72ad1b203ee588e78a6b8deea7b024d6cd",
+        "decl_closure:Paper5Tier3Cert.w1TwRawCoeffs": "42abebd4654ea71384c3d889c98aa2b4b897d5b23159f8d17a881beae469058f",
+        "decl_closure:Paper5Tier3Cert.w1TwRawSlices": "58b24ca59afcb07775c1d6dba010d656ad6b313ea226907f201fdf4db9cc862f",
+        "decl_closure:Paper5Tier3Cert.w1TwSrcIdxs": "c109ac3b3e7b4833feae04d4f5bd0775a1497bc51b88fc2c46a128136756de7e",
+        "decl_closure:Paper5Tier3Cert.w1TwSubInv": "4d7ee75aa52abd8773afe0d096209cf80602f3cd7f5be81ddb84302dfafd21d4",
+        "decl_closure:Paper5Tier3Cert.w1_merged_leg_rank1_separation": "cd92ee0f79232fdbedb1f50f11b7e221c1fc49e1d11561669442b69cc52d1afe",
+        "decl_closure:Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep": "8622fa20009ff7aaab131292e492b50eae107721760505bf5ef3c2393c29a356",
+        "decl_closure:Paper5Tier3Cert.w1_std_rank1_count": "2783442da4c0d6ea15e3968ba7cff6abb5284f6a99ffc6477fa97b5e5add0804",
+        "decl_closure:Paper5Tier3Cert.w1_tw_cut_subspace_span_and_indep": "038c8f3e8378127eb7bdb653e3c78b90bce19126636ffab45fdcaff9cacc4530",
+        "decl_closure:Paper5Tier3Cert.w1_tw_rank1_count": "50cc30e1d8e3853b47861b5f1d13052471a2f32ea5e4d3c808ede786b37ea3fb",
+        "decl_closure:Paper5Tier3Cert.w21StdLCInv": "7e21a74d2a31d1f0301ad0e1f272609bf52d010addf80348bc9d65f094958d27",
+        "decl_closure:Paper5Tier3Cert.w21StdLS0Idxs": "24601e117f6a834c47eadc9228ac1508f626f60a95b4028ff116f2cb3d3a16a6",
+        "decl_closure:Paper5Tier3Cert.w21StdLS0Inv": "474e983792d5f499821bb27d5d47f08b9406c8b3743b496804c00a92723b9129",
+        "decl_closure:Paper5Tier3Cert.w21StdLSrcIdxs": "6acaaa4152ee9ff416f289a96f50509eb4c38d544898ff8e6174f4d3476429a8",
+        "decl_closure:Paper5Tier3Cert.w21StdLWords": "6e22dc72bf39ce6091334feaf7d47a37325832fa1c6d4517980914117b3c0776",
+        "decl_closure:Paper5Tier3Cert.w21StdLeftSlices": "4d6605b2c7dad1daef58c0154cad6a6b36689d33bfea7bf3c23552e19fe54a53",
+        "decl_closure:Paper5Tier3Cert.w21StdPts": "e89aa465b85563bb9e2f4e13eb98df06553c20356497c032859000ad81ec25f9",
+        "decl_closure:Paper5Tier3Cert.w21StdRCInv": "75eebc9d4e7250ffc99e4150b8bf96a6ed3ff8f912b52dc75873b3ec03392cee",
+        "decl_closure:Paper5Tier3Cert.w21StdRS0Idxs": "c8adf595af7458be1afb510d1c3abfa656962d468c73b2246133f91d5d7f4dfd",
+        "decl_closure:Paper5Tier3Cert.w21StdRS0Inv": "8a9f2e75ee10904f8d467da972c22737c18c9d3360376019a6480d1bfa4e50a4",
+        "decl_closure:Paper5Tier3Cert.w21StdRSrcIdxs": "4f628a9e02b60c7da3c64161b121c42106891dbeac45e2af50f1cbf23972cf7f",
+        "decl_closure:Paper5Tier3Cert.w21StdRWords": "1e90f5601a1075ad17609adb18d0edd96c296dffeb5285bb2292a6a9dfbafed9",
+        "decl_closure:Paper5Tier3Cert.w21StdRightSlices": "86c4b2ad7d34fade3c2a3f9254180546397de4ccea7da55a3d10ff39464644e3",
+        "decl_closure:Paper5Tier3Cert.w21TwLLU": "019a657e680764b40999cd1ae365504e4527de71dd3e2bee075fab43c03eeb2f",
+        "decl_closure:Paper5Tier3Cert.w21TwLLW": "217c722dd2decb9f0aecd09e37f122849ac40e93a85994d597b6c199f9e0c289",
+        "decl_closure:Paper5Tier3Cert.w21TwLQMats": "0af7a74301abf320868204496f6a3d484bffa58d54efbe0da385e82434d809ff",
+        "decl_closure:Paper5Tier3Cert.w21TwLU_mat": "c0f6de7c2bc9642035d4b6b42cd156b9a82427767e51e16a49445f886f74150f",
+        "decl_closure:Paper5Tier3Cert.w21TwLW_mat": "1bc72e01d8679483024b41dcc964f8dbb4156ac483b38311331f704ee1571602",
+        "decl_closure:Paper5Tier3Cert.w21TwLeftSlices": "6dcb18dedd56babf73d6a94a566a7dc1faa60ef6add42162ea64dcd3b6186205",
+        "decl_closure:Paper5Tier3Cert.w21TwPts": "4c1a564e6ed950c521cbcd36ef40542bd1d7b3379c6149274c59c0dd8bb288dd",
+        "decl_closure:Paper5Tier3Cert.w21TwRLU": "40097bed0b6fde8010bafcb69619f1edf262a1f25d97b785b1a28cfbb9a8bb85",
+        "decl_closure:Paper5Tier3Cert.w21TwRLW": "be967425c53916e98f52e44e59f3bfb5bf94c589edc641dd054acbf1c4ef9984",
+        "decl_closure:Paper5Tier3Cert.w21TwRQMats": "91bfcfc70a224906fcb1a6508f2891d0db74a1ee48fdec839a11ae6c7c777f0f",
+        "decl_closure:Paper5Tier3Cert.w21TwRU_mat": "0cc8db4bea613769184fb61e6bb41ed1dc83f74aef01e4b71219e07e4d60d5f6",
+        "decl_closure:Paper5Tier3Cert.w21TwRW_mat": "68f960b5c3c9f8d49bda64388a6cb622ae93259e9eeef8864dc61e918974168a",
+        "decl_closure:Paper5Tier3Cert.w21TwRightSlices": "5059c596ecbf3efb2870f437d975878dff805e1bcbe56c79d7800f54d175ba2e",
+        "decl_closure:Paper5Tier3Cert.w21_s3_symmetry": "2ccf88e4308ac177cd63220cc7cca92f2cde2cf521ff92f9f6728a7e0eaee7ae",
+        "decl_closure:Paper5Tier3Cert.w21_std_left_generates_full_M6": "d2329ce286c5bd75bfcc35a974de5b15e56b22dedf95a6b6bb19167e5c81216d",
+        "decl_closure:Paper5Tier3Cert.w21_std_right_generates_full_M6": "283375266af9059471653ca603193d1250fc3ab04a0b6b7ebc3c4f5d347e0a82",
+        "decl_closure:Paper5Tier3Cert.w21_tw_left_has_dim3_compression_pair": "5d889bcc9e61855fc0cfb35af87079fad456a9eb2edde04a24f1814801a94389",
+        "decl_closure:Paper5Tier3Cert.w21_tw_right_has_dim5_compression_pair": "c73ec5a4fd63d0ed18ff3a495ac40674156ab9fd598a3f3e85af57a08368d4cf",
+        "decl_closure:Paper5Tier3Cert.w3StdLeftInv": "1a09a5ef677c1435527b98840cc97ac283a5696addc273d63697dc357b08410d",
+        "decl_closure:Paper5Tier3Cert.w3StdPts": "071b2f8b8ab65e28cc283c69c0e75a7ef4f6b6f22522750aaa43810c5e16b39d",
+        "decl_closure:Paper5Tier3Cert.w3StdRawSlices": "84b7b827ede7743f639440c3e58ac71f53a904d70e47606c00f9a3978c5f4ce2",
+        "decl_closure:Paper5Tier3Cert.w3TwKernelTree": "f7827aa954950ad6929d4ba9efadda3e9fc7ca059d2f84015b4765552b8463db",
+        "decl_closure:Paper5Tier3Cert.w3TwPts": "08b1b0e559ba43d0c4a719cbdb26f5526c156b04ef81ca102da3b96b3b68fe87",
+        "decl_closure:Paper5Tier3Cert.w3TwRawSlices": "13d929178a64fae9e13e71988f864ebeb2512e772b729cd3c39844d40a6289a8",
+        "decl_closure:Paper5Tier3Cert.w3_std_product_bond_achieves_rank4": "3f1bbbf39b4cc76520c2ed3d818e8f30d82a8d230925090effc1e91d616aa80a",
+        "decl_closure:Paper5Tier3Cert.w3_tw_all_4096_product_bonds_rank_le_3": "ee6328c1c857e780259f6472e8f725b441fa18d2955eeaa2eb1ac5b426f7634b",
+        "decl_closure:Paper5Tier3Cert.xorSelectedRows": "bd7872cfe53914c5694b70f1b86da2691174b6a5c95890ee1401677ae3a215c7",
+        "decl_closure:Paper5Tier3Cert.xorSelectedRows.match_1": "7672ca42d5bbe8dc920c8acba083576c3db1969551393d93a6e8bfeab858209c"
+      },
+      "tarball_parity_checked": 0,
+      "claim_count": 12,
+      "dirty_claim_ids": [
+        "P5-CL01",
+        "P5-CL02",
+        "P5-CL03",
+        "P5-CL04",
+        "P5-CL05",
+        "P5-CL06",
+        "P5-CL07",
+        "P5-CL08",
+        "P5-CL09",
+        "P5-CL10",
+        "P5-CL11",
+        "P5-CL12"
+      ],
+      "alpha_map_checked": false,
+      "tex_ast_verified": true,
+      "errors": [],
+      "warnings": [],
+      "claims": [
+        {
+          "claim_id": "P5-CL01",
+          "latex_label": null,
+          "lean_decl": null,
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "PROSE_AUDITED",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL02",
+          "latex_label": null,
+          "lean_decl": null,
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "PROSE_AUDITED",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL03",
+          "latex_label": null,
+          "lean_decl": null,
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "PROSE_AUDITED",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL04",
+          "latex_label": null,
+          "lean_decl": "Paper5Tier3Cert.singular_factor_blocks_left_inverse",
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [
+            "Paper5Tier3Cert.singular_factor_blocks_left_inverse"
+          ],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "BACKED_BY_LEAN",
+          "formalization_scope": "subclause",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL05",
+          "latex_label": null,
+          "lean_decl": "Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep",
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [
+            "Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep",
+            "Paper5Tier3Cert.w1_tw_cut_subspace_span_and_indep",
+            "Paper5Tier3Cert.w1_std_rank1_count",
+            "Paper5Tier3Cert.w1_tw_rank1_count",
+            "Paper5Tier3Cert.w1_merged_leg_rank1_separation"
+          ],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "BACKED_BY_LEAN",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL06",
+          "latex_label": null,
+          "lean_decl": "Paper5Tier3Cert.w3_std_product_bond_achieves_rank4",
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [
+            "Paper5Tier3Cert.w3_std_product_bond_achieves_rank4",
+            "Paper5Tier3Cert.w3_tw_all_4096_product_bonds_rank_le_3"
+          ],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "BACKED_BY_LEAN",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL07",
+          "latex_label": null,
+          "lean_decl": "Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace",
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [
+            "Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace"
+          ],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "BACKED_BY_LEAN",
+          "formalization_scope": "subclause",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL08",
+          "latex_label": null,
+          "lean_decl": null,
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "PROSE_AUDITED",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL09",
+          "latex_label": null,
+          "lean_decl": "Paper5Tier3Cert.w13_s3_symmetry",
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [
+            "Paper5Tier3Cert.w13_s3_symmetry",
+            "Paper5Tier3Cert.w13_std_left_generates_full_M6",
+            "Paper5Tier3Cert.w13_tw_left_has_dim3_compression_pair"
+          ],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "BACKED_BY_LEAN",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL10",
+          "latex_label": null,
+          "lean_decl": "Paper5Tier3Cert.w21_s3_symmetry",
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [
+            "Paper5Tier3Cert.w21_s3_symmetry",
+            "Paper5Tier3Cert.w21_std_left_generates_full_M6",
+            "Paper5Tier3Cert.w21_tw_left_has_dim3_compression_pair",
+            "Paper5Tier3Cert.w21_std_right_generates_full_M6",
+            "Paper5Tier3Cert.w21_tw_right_has_dim5_compression_pair"
+          ],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "BACKED_BY_LEAN",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL11",
+          "latex_label": null,
+          "lean_decl": null,
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "PROSE_AUDITED",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        },
+        {
+          "claim_id": "P5-CL12",
+          "latex_label": null,
+          "lean_decl": null,
+          "prose_text": "",
+          "prose_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lean_decls": [],
+          "scope": "manual",
+          "is_headline": true,
+          "backing": "PROSE_AUDITED",
+          "formalization_scope": "full",
+          "axiom_policy": "standard",
+          "expected_citations": [],
+          "compute_anchor": null,
+          "software_anchor": null,
+          "dirty": true
+        }
+      ]
+    },
+    "F1": {
+      "gate": "F1_introspect_and_anti_vacuity",
+      "passed": true,
+      "elapsed_ms": 38,
+      "claim_audits": [
+        {
+          "claim_id": "P5-CL01",
+          "lean_decl": null,
+          "passed": true,
+          "verdict_hint": "NON_LEAN_CLAIM",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "SKIPPED_NON_LEAN",
+            "contrastive_witness": "SKIPPED_NON_LEAN",
+            "details": [
+              "Non-Lean claim routed to F3/F4/F5."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL02",
+          "lean_decl": null,
+          "passed": true,
+          "verdict_hint": "NON_LEAN_CLAIM",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "SKIPPED_NON_LEAN",
+            "contrastive_witness": "SKIPPED_NON_LEAN",
+            "details": [
+              "Non-Lean claim routed to F3/F4/F5."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL03",
+          "lean_decl": null,
+          "passed": true,
+          "verdict_hint": "NON_LEAN_CLAIM",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "SKIPPED_NON_LEAN",
+            "contrastive_witness": "SKIPPED_NON_LEAN",
+            "details": [
+              "Non-Lean claim routed to F3/F4/F5."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL04",
+          "lean_decl": "Paper5Tier3Cert.singular_factor_blocks_left_inverse",
+          "passed": true,
+          "verdict_hint": "FACT",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [
+            {
+              "typePP": "Type",
+              "name": "\u03b1",
+              "binderInfo": "implicit"
+            },
+            {
+              "typePP": "Type",
+              "name": "\u03b2",
+              "binderInfo": "implicit"
+            },
+            {
+              "typePP": "Type",
+              "name": "\u03b3",
+              "binderInfo": "implicit"
+            },
+            {
+              "typePP": "\u03b1",
+              "name": "zeroA",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u03b2",
+              "name": "zeroB",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u03b3",
+              "name": "zeroC",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u03b1 \u2192 \u03b2",
+              "name": "f",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u03b2 \u2192 \u03b3",
+              "name": "g",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u03b3 \u2192 \u03b1",
+              "name": "L",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Eq (f zeroA) zeroB",
+              "name": "hf_zero",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Eq (g zeroB) zeroC",
+              "name": "hg_zero",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Eq (L zeroC) zeroA",
+              "name": "hL_zero",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u2200 (a : \u03b1), Eq (L (g (f a))) a",
+              "name": "hL_inv",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Or (\u2200 (b : \u03b2), Exists fun a => Eq (f a) b) (Exists fun a => And (Ne a zeroA) (Eq (f a) zeroB))",
+              "name": "h_fin_dichotomy",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u03b2",
+              "name": "w",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Ne w zeroB",
+              "name": "hw_ne",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Eq (g w) zeroC",
+              "name": "hg_w",
+              "binderInfo": "explicit"
+            }
+          ],
+          "non_vacuity": {
+            "positive_witness": "PASS",
+            "contrastive_witness": "PASS",
+            "details": [
+              "Conditional theorem (1 hypothesis binder(s)); no vacuity red flags found; small-carrier witness satisfiability passed static + carrier check."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL05",
+          "lean_decl": "Paper5Tier3Cert.w1_std_cut_subspace_span_and_indep",
+          "passed": true,
+          "verdict_hint": "FACT",
+          "axioms": [
+            "propext"
+          ],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "PASS",
+            "contrastive_witness": "PASS",
+            "details": [
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL06",
+          "lean_decl": "Paper5Tier3Cert.w3_std_product_bond_achieves_rank4",
+          "passed": true,
+          "verdict_hint": "FACT",
+          "axioms": [
+            "propext"
+          ],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "PASS",
+            "contrastive_witness": "PASS",
+            "details": [
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL07",
+          "lean_decl": "Paper5Tier3Cert.transitive_algebra_forbids_proper_invariant_subspace",
+          "passed": true,
+          "verdict_hint": "FACT",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [
+            {
+              "typePP": "Type",
+              "name": "V",
+              "binderInfo": "implicit"
+            },
+            {
+              "typePP": "Type",
+              "name": "Alg",
+              "binderInfo": "implicit"
+            },
+            {
+              "typePP": "V \u2192 Prop",
+              "name": "U",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "V \u2192 Bool",
+              "name": "\u03b3",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Alg \u2192 V \u2192 V",
+              "name": "act",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u2200 (A : Alg) (u : V), U u \u2192 U (act A u)",
+              "name": "hU_closed",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "\u2200 (u : V), U u \u2192 Eq (\u03b3 u) Bool.false",
+              "name": "h\u03b3_vanish",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "V",
+              "name": "u0",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "U u0",
+              "name": "hu0",
+              "binderInfo": "explicit"
+            },
+            {
+              "typePP": "Exists fun A => Eq (\u03b3 (act A u0)) Bool.true",
+              "name": "h_unit",
+              "binderInfo": "explicit"
+            }
+          ],
+          "non_vacuity": {
+            "positive_witness": "PASS",
+            "contrastive_witness": "PASS",
+            "details": [
+              "Conditional theorem (2 hypothesis binder(s)); no vacuity red flags found; small-carrier witness satisfiability passed static + carrier check."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL08",
+          "lean_decl": null,
+          "passed": true,
+          "verdict_hint": "NON_LEAN_CLAIM",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "SKIPPED_NON_LEAN",
+            "contrastive_witness": "SKIPPED_NON_LEAN",
+            "details": [
+              "Non-Lean claim routed to F3/F4/F5."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL09",
+          "lean_decl": "Paper5Tier3Cert.w13_s3_symmetry",
+          "passed": true,
+          "verdict_hint": "FACT",
+          "axioms": [
+            "propext"
+          ],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "PASS",
+            "contrastive_witness": "PASS",
+            "details": [
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL10",
+          "lean_decl": "Paper5Tier3Cert.w21_s3_symmetry",
+          "passed": true,
+          "verdict_hint": "FACT",
+          "axioms": [
+            "propext"
+          ],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "PASS",
+            "contrastive_witness": "PASS",
+            "details": [
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected).",
+              "Unconditional theorem over inhabited standard carrier (no vacuous hypotheses detected)."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL11",
+          "lean_decl": null,
+          "passed": true,
+          "verdict_hint": "NON_LEAN_CLAIM",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "SKIPPED_NON_LEAN",
+            "contrastive_witness": "SKIPPED_NON_LEAN",
+            "details": [
+              "Non-Lean claim routed to F3/F4/F5."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "claim_id": "P5-CL12",
+          "lean_decl": null,
+          "passed": true,
+          "verdict_hint": "NON_LEAN_CLAIM",
+          "axioms": [],
+          "axiom_policy": "standard",
+          "binders": [],
+          "non_vacuity": {
+            "positive_witness": "SKIPPED_NON_LEAN",
+            "contrastive_witness": "SKIPPED_NON_LEAN",
+            "details": [
+              "Non-Lean claim routed to F3/F4/F5."
+            ]
+          },
+          "degenerate_checklist": {
+            "covered_edges": [],
+            "uncovered_edges": [
+              "n=0",
+              "n=1",
+              "n=2",
+              "empty_edge_set",
+              "char=2",
+              "char=3",
+              "non_alg_closed_F2_F3_Q"
+            ],
+            "collision_warnings": []
+          },
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "errors": []
+    },
+    "F2": null,
+    "F3": null,
+    "F4": null,
+    "F5": null,
+    "sentinels": null
+  },
+  "release_verdict": "FAST_LANE_PASS"
+}
