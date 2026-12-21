@@ -1,0 +1,19 @@
+# Zenodo & Release Lock-In Receipt (`2026-12-21`)
+
+Status: **5 of 5 published and REST-API verified (`200 OK` on every Concept DOI and Version DOI, exact byte & MD5/SHA-256 parity across all 15 uploaded files).**
+
+## Summary Table
+
+| Item | Status | Record URL | Concept DOI | Version DOI | Files (Bytes) | SHA-256 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`nilplie v0.5.0`** | **Published (`200 OK`, `302` redirect)** | https://zenodo.org/records/25473798 | `10.5281/zenodo.25403231` | `10.5281/zenodo.25473798` | `nilplie-v0.5.0.tar.gz` (`971736`)<br>`nilplie-v0.5.0.zip` (`1006424`)<br>`RELEASE_SHA256SUMS.txt` (`173`) | `601bf1f74ea2cc677ede281f502308ef7973bb7419f387d6a06f49b9800ffd18`<br>`47e05f19d32e7cc573f4737dc6806a08d168ad46ebabba9e91eec00cf761e9a4`<br>`7529cdc7b7a5d42bef2ecf0a867344cfe0d01b648970bd740cfa334d3ffaf0c3` |
+| **Paper 3** | **Published (`200 OK`, `302` redirect)** | https://zenodo.org/records/25474216 | `10.5281/zenodo.25474215` | `10.5281/zenodo.25474216` | `graph_adjoint_deformations.pdf` (`273458`)<br>`paper3_arxiv_submission.tar.gz` (`101182`)<br>`SHA256SUMS.txt` (`194`) | `ce387abf76797555be1114f910d6eac62ab66f6d81a254e38615ada18811d811`<br>`fda94b7d98af62ae37b8c6e6c0aae576a208eac0723def2539c60f6e903d2d9a`<br>`70f8b4ca936259a5a9497c12980f8065b95f6cf2beb4bf1fbc0f056d1110150a` |
+| **Paper 4** | **Published (`200 OK`, `302` redirect)** | https://zenodo.org/records/25474365 | `10.5281/zenodo.25474364` | `10.5281/zenodo.25474365` | `graph_lie_integral_forms.pdf` (`253161`)<br>`paper4_arxiv_submission.tar.gz` (`72111`)<br>`SHA256SUMS.txt` (`192`) | `4f7154032ebe63813459dd2f6f52f4e0dfc252b86bbe7dea1a8122ad1734e460`<br>`a3e15a46793079befd4dffed3d9240cddf1cb236f1e7bdd436dda0d7d34901ba`<br>`205c0e6bf8c782e4509a6fccd510206a121c8e96d889b895c7f7617facb0b5c4` |
+| **Paper 5** | **Published (`200 OK`, `302` redirect)** | https://zenodo.org/records/25484414 | `10.5281/zenodo.25484413` | `10.5281/zenodo.25484414` | `hypergraph_3lie_zforms.pdf` (`222298`)<br>`paper5_arxiv_submission.tar.gz` (`32303`)<br>`SHA256SUMS.txt` (`190`) | `68f96d0760b79a137ffe1731ffcdd0ca9b1403d7c090509a3be01ce792e5d79d`<br>`d2aa0e3200ff3449f05dcc0fbe46ecde850b271acd9584a7a975ecc8c15c86aa`<br>`381d69fd285c763d750f923bdf3bf3c4732538c97a966a9464d481b3e571aefc` |
+| **Paper 6** | **Published (`200 OK`, `302` redirect)** | https://zenodo.org/records/25484662 | `10.5281/zenodo.25484661` | `10.5281/zenodo.25484662` | `graph_lie_filtered_deformations.pdf` (`303582`)<br>`paper6_arxiv_submission.tar.gz` (`123490`)<br>`SHA256SUMS.txt` (`199`) | `1fda8de4cc6f9af4eb09f0be51f9408758d61a5de99d4d76fbeedad5194626b1`<br>`98496199b24663d7b911ccc6a1d2819c7c7c7f43e5ce12a4e9c1ca9e72fa7fc5`<br>`8df7c9c7bdb5ea15c4cdb35a374ac27fa4efa0901857f62891a56f67c2d21a49` |
+
+## Additional Release & Verification Details
+- **GitHub Release (`nilplie v0.5.0`):** https://github.com/rrtrytcg/nilplie/releases/tag/v0.5.0 (tag `v0.5.0` frozen on `a4d15f1`, Linux CI 100% green including 107/107 Lean 4 theorems; `README.md` and `CITATION.cff` synced on `main` at `2ee1cbf`; Zenodo description preserves the `980/980` (`|V| <= 7`) and `191/191` (`|V| = 8, m <= 8`) census counts for Paper 4's Concept-DOI citation).
+- **Preprint Bundle Hygiene:** Every `.tar.gz` archive (Papers 3, 4, 5, and 6) was audited for zero `.lake/`, zero `lake-manifest.json`, zero `__pycache__/`, zero `scratch/`, and zero local Windows paths (`C:\Users\...` / `c:\Games\...`).
+- **REST API Parity:** All 5 Zenodo records returned HTTP `200 OK` on both Version and Concept endpoints (`https://zenodo.org/api/records/<id>`), with exact byte-length and MD5 parity across all 15 uploaded files matching local SHA-256 receipts.
+- **Scope Guardrails:** `paper1/`, `paper2/`, `plucker_qder_note`, and all frozen skills were left untouched.

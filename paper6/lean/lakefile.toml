@@ -1,0 +1,6 @@
+name = "GraphDeform"
+version = "0.1.0"
+defaultTargets = ["GraphDeform"]
+
+[[lean_lib]]
+name = "GraphDeform"

@@ -1,0 +1,1048 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\emergencystretch=3em
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{4A607A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+  pdftitle={Filtered Lie Algebras, Higher Obstructions, and Modular Non-Liftable Deformations of Dani--Mainkar Graph Lie Algebras},
+  pdfauthor={Julien Menet}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\nG}{\mathfrak{n}_G}
+\newcommand{\HCE}{{H_{\mathrm{CE}}}}
+\newcommand{\ZCE}{{Z_{\mathrm{CE}}}}
+\newcommand{\BCE}{{B_{\mathrm{CE}}}}
+\newcommand{\CCE}{{C_{\mathrm{CE}}}}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\NR}{\mathrm{NR}}
+\newcommand{\Tor}{\mathrm{Tor}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\charac}{\mathrm{char}}
+\newcommand{\Bilsym}{\mathrm{Bil}_{\mathrm{sym}}}
+\newcommand{\vle}{\preceq_G}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\pslthree}{\mathfrak{psl}_3}
+
+\title{\textbf{\color{navy}Filtered Lie Algebras, Higher Obstructions, and Modular Non-Liftable Deformations of Dani--Mainkar Graph Lie Algebras}}
+\author{Julien Menet\\
+\small Independent researcher, Singapore\\
+\small \texttt{julienmenet57@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study negative-weight filtered deformations of Dani--Mainkar $2$-step nilpotent graph Lie algebras $\nG = V_k \oplus E_k$ over any field $k$. First, for every connected graph $G$ with $\delta(G) \ge 2$ over $k$ with $\charac(k) \neq 3$ (or $G$ triangle-free when $\charac(k) = 3$), we classify $\HCE^2(\nG, \nG)_{-2}$ and prove $\Sq \equiv 0$, so every weight-$-2$ cocycle integrates linearly. Second, modular jumps in $\HCE^2_{-2}$ match $\Tor_1^{\mathbb{Z}}(\HCE^3_{-2}(\nG(\mathbb{Z})), \mathbb{F}_p)$; we construct targets admitting no weight-$-2$ lift over $\mathbb{Q}$, including $\sltwo(\mathbb{F}_3) \ltimes Z_0(1)$ on $K_3$ and a $12$-dimensional perfect algebra with quotient $\pslthree(\mathbb{F}_3)$ on a characteristic-$0$-rigid graph. Third, we classify graphs with unobstructed weight-$-1$ primary square ($\{K_2, K_3\}$ for $\charac \neq 3$; $\{K_2\}$ for $\charac = 3$) and exhibit a $2$-entry $K_3$ cocycle with a mod-$3$ primary obstruction, a $\charac \neq 3, 5$ order-$3$ Massey obstruction, and an $\mathbb{F}_5$ integration into $W(1; \underline{1}) \oplus \mathbb{F}_5$. Core theorems, regime Lie algebras, and finite witnesses are checked in Lean~4 ($58$ declarations; Section~\ref{sec:lean}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Graph Lie algebras, Dani--Mainkar Lie algebras, filtered Lie algebras, Lie algebra deformations, Gerstenhaber obstructions, Massey products, modular Lie algebras, universal coefficient theorem, Lean~4 formalization.\\
+\noindent\textbf{MSC 2020:} 17B56, 17B30, 17B50, 17B70, 05C25, 68V20.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Take the $4$-vertex path $P_4$ with edges $\{0, 1\}, \{1, 2\}, \{2, 3\}$, and build a $7$-dimensional Lie algebra $\mathfrak{n}_{P_4}$ over a field $k$ spanned by vertex generators $v_0, v_1, v_2, v_3$ (degree~$1$) and central edge generators $e_{01}, e_{12}, e_{23}$ (degree~$2$), with brackets
+\[
+  [v_0, v_1] = e_{01}, \qquad [v_1, v_2] = e_{12}, \qquad [v_2, v_3] = e_{23},
+\]
+and all other brackets among basis elements equal to zero. Now try to perturb this bracket by adding a degree-lowering bilinear term $\psi$ that maps vertex-edge pairs back into the vertex span and edge-edge pairs into the edge span, so that the perturbed bracket $[\cdot, \cdot] + t\psi$ remains a Lie bracket for all $t \in k$. Over $\mathbb{Q}$, the space of first-order (infinitesimal) such perturbations has dimension~$5$, yet not all of them extend to exact Lie brackets: an explicit integer perturbation has Jacobiator $4\,v_0$ on the triple $(v_1, e_{01}, e_{12})$, and the greatest common divisor of all Jacobiator entries over $\mathbb{Z}$ is~$4$. Reducing modulo~$2$ annihilates every rational obstruction while simultaneously opening a sixth perturbation direction from integral $2$-torsion; over $\mathbb{F}_2$, every nonzero perturbation in this $6$-dimensional space integrates linearly to an exact Lie bracket.
+
+On the triangle $K_3$ (vertices $0, 1, 2$ and all three edges), characteristic~$3$ produces a sharper contrast. Over $\mathbb{Q}$, the corresponding $6$-dimensional space of degree-lowering perturbations is unobstructed and deforms $\mathfrak{n}_{K_3}$ into classical orthogonal extensions $\mathfrak{so}(3, B) \ltimes \mathbb{Q}^3$ (centerless when $B$ is nondegenerate, and solvable or nilpotent when $B$ is degenerate). Over $\mathbb{F}_3$, integral $3$-torsion enlarges the infinitesimal space from dimension~$6$ to~$9$; the exact Jacobi condition cuts out a pair of planes inside the $3$-dimensional new sector, and every nonzero point on those planes integrates linearly to a $6$-dimensional \emph{perfect} Lie algebra with a $1$-dimensional center. No degree-lowering deformation of $\mathfrak{n}_{K_3}$ over $\mathbb{Q}$ can be both perfect and centrally extended.
+
+\paragraph{General Setting and Series Boundary.}
+In general, Dani and Mainkar~\cite{DaniMainkar2005,Mainkar2015} attach to any finite simple graph $G = (V, E)$ with $n = |V|$ vertices and $m = |E|$ edges the graded $2$-step nilpotent Lie algebra $\nG = V_k \oplus E_k$ over a field $k$, defined by $[v_x, v_y] = e_{xy}$ for $\{x, y\} \in E$ (with $x < y$) and all remaining brackets zero. Its infinitesimal Lie algebra deformations are classified by adjoint Chevalley--Eilenberg cohomology $\HCE^2(\nG, \nG)$, which splits by degree shift (weight) into four summands:
+\[
+  \HCE^2(\nG, \nG) \;=\; \HCE^2(\nG, \nG)_0 \;\oplus\; \HCE^2(\nG, \nG)_{-1} \;\oplus\; \HCE^2(\nG, \nG)_{-2} \;\oplus\; \HCE^2(\nG, \nG)_{-3}.
+\]
+In companion papers~\cite{Menet2026a,Menet2026b,Menet2026c}, we computed the infinitesimal dimensions of these sectors, proved $\HCE^2(\nG, \nG)_{-3} = 0$ over every field, showed that every weight-$0$ cocycle integrates linearly inside the $2$-step nilpotent variety, and observed modular dimension jumps in weight~$-2$ over $\mathbb{F}_2$ and $\mathbb{F}_3$. In particular, the exact integrability results of~\cite{Menet2026c} cover only weight~$0$ and commuting pure-$\beta$ subspaces in weight~$-1$, leaving weight-$-2$ integrability and $\alpha$-coupled weight-$-1$ integrability open. The central question left by that infinitesimal theory (resolved here) is \emph{integrability}: which negative-weight cocycles integrate to genuine Lie brackets, and why do positive-characteristic obstructions and modular targets admitting no weight-$-2$ lift over $\mathbb{Q}$ appear precisely where they do?
+
+Because $\nG$ is supported in degrees $1$ and $2$, negative-weight formal deformations truncate automatically to polynomials (degree~$1$ in weight~$-2$, controlled by the characteristic-free Gerstenhaber squaring map $\Sq : \HCE^2_{-2} \to \CCE^3_{-4}$; degree at most~$3$ in weight~$-1$). They correspond precisely to \emph{filtered Lie algebras} $\mathfrak{g}$ whose associated graded algebra satisfies $\mathrm{gr}(\mathfrak{g}) \cong \nG$. Keeping the associated graded symbol $\nG$ fixed excludes weight-$0$ perturbations by definition; studying the full local geometry of the variety $\mathcal{L}_{n+m}$ of Lie algebra laws at $\nG$ additionally introduces weight-$0$/negative-weight cross-terms, which lie outside the scope of this paper.
+
+\paragraph{Positioning in the Literature.}
+Rigidity and degenerations of Dani--Mainkar algebras inside varieties of $s$-step nilpotent Lie algebras over algebraically closed fields of characteristic~$0$ have been studied by Alfaro Arancibia, Alvarez, and Anza~\cite{AlfaroArancibiaAlvarezAnza2022}, Barrionuevo, Tirao, and Sulca~\cite{BarrionuevoTiraoSulca2023}, and Barrionuevo and Tirao~\cite{BarrionuevoTirao2025}; generic operadic deformation complexes preserving $s$-step nilpotency were developed by Goze and Remm~\cite{GozeRemm2015}. In parallel, Aldi et al.~\cite{AldiEtAl2025} computed trivial-coefficient cohomology $H^*(\nG, \mathbb{C})$, while positive-characteristic Lie algebra deformation theory has focused largely on restricted simple and Heisenberg-type algebras~\cite{Viviani2008,EhretMakhlouf2025}. Using the classical deformation framework of Gerstenhaber~\cite{Gerstenhaber1964}, Nijenhuis--Richardson~\cite{NijenhuisRichardson1966}, and Vergne~\cite{Vergne1970}, we classify weight-$-2$ filtered Lie algebras with symbol $\nG$ outside characteristic~$3$, identify modular jumps with integral degree-$3$ torsion, and settle the weight-$-1$ primary obstruction problem for all graphs.
+
+\paragraph{Main Results and Verification Scope.}
+We establish three main mathematical results, each accompanied by explicit machine-checked and computational verification boundaries detailed in Section~\ref{sec:lean}.
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Weight-$-2$ Classification and Linear Integrability for $\delta(G) \ge 2$ (Theorem~\ref{thm:w2-main}, Section~\ref{sec:w2}).}
+  Let $G$ be a connected finite simple graph with minimum degree $\delta(G) \ge 2$, and let $k$ be a field with $\charac(k) \neq 3$ (or any field if $G$ is triangle-free). We classify $\HCE^2(\nG, \nG)_{-2}$ explicitly into four mutually exclusive structural regimes when $\charac(k) \neq 2$ and into a direct sum of hub and disjoint bipartite-block subspaces when $\charac(k) = 2$. In every case, $\Sq(\psi) = 0$ identically on $\HCE^2(\nG, \nG)_{-2}$, so every weight-$-2$ cocycle integrates linearly to an exact filtered Lie bracket. Neither hypothesis can be dropped in general, as witnessed by $P_3$ ($\delta = 1$, obstructed in weight~$-2$ over every field including $\mathbb{F}_2$), $P_4$ ($\delta = 1$, obstructed over every field with $\charac(k) \neq 2$), and $K_3$ ($\delta = 2$, triangle, obstructed over $\mathbb{F}_3$).
+  \emph{Scope:} Lean~4 verifies the reduction to the vertex action, support localization, scalar identities, disjointness of local hubs, the characteristic-$2$ disjointness lemmas, and the explicit Lie algebra structures of all three weight-$-2$ regimes for all $n$; exhaustiveness of the Step~4 classification and the $\charac(k) = 2$ direct-sum polarization are proved deductively in Section~\ref{sec:w2} and cross-checked across all $587$ graphs ($583$ connected) with $\delta(G) \ge 2$ on $3 \le n \le 7$ in \texttt{verify\_deformations.py}.
+
+  \item \textbf{Integral Torsion and Modular Non-Liftable Targets (Proposition~\ref{prop:uct} and Theorem~\ref{thm:uct-exhibits}, Section~\ref{sec:modular}).}
+  Because weight-$-2$ coboundaries vanish identically, the universal coefficient theorem identifies the mod-$p$ jump in $\HCE^2_{-2}$ canonically with $p$-torsion in integral degree-$3$ cohomology:
+  \begin{align*}
+    \HCE^2(\nG(\mathbb{F}_p), \nG(\mathbb{F}_p))_{-2} &\big/ \bigl(\HCE^2(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2} \otimes_{\mathbb{Z}} \mathbb{F}_p\bigr) \\
+    &\;\cong\;
+    \Tor_1^{\mathbb{Z}}\bigl(\HCE^3(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2},\, \mathbb{F}_p\bigr).
+  \end{align*}
+  We verify this isomorphism across all $33$ graphs on $2 \le n \le 5$ with $\delta(G) \ge 1$ plus a leaf-free $6$-vertex example, finding torsion invariant factors exclusively in $\{2, 3, 6\}$. Beyond $P_4/\mathbb{F}_2$ and $K_3/\mathbb{F}_3$ (giving the non-split extension $\sltwo(\mathbb{F}_3) \ltimes Z_0(1)$ by the $3$-dimensional baby Verma module $Z_0(1)$), we construct a $4$-dimensional unobstructed $\mathbb{F}_3$-family on a characteristic-$0$ weight-$-2$-rigid $5$-vertex graph whose sum yields a $12$-dimensional perfect Lie algebra with $7$-dimensional simple quotient $\pslthree(\mathbb{F}_3)$ (having zero Killing form), and a $14$-dimensional $4$-step solvable $\mathbb{F}_2$-deformation on a leaf-free characteristic-$0$-rigid $6$-vertex graph.
+  \emph{Scope:} Lean~4 certifies every finite deformed Lie bracket, the $P_4$ char-$\neq 2$ obstruction, the $K_3/\mathbb{F}_3$ quadric, and perfectness; integral Smith normal forms, derived series, and simplicity of the $7$-dimensional quotient are verified in exact FLINT arithmetic in \texttt{verify\_deformations.py}.
+
+  \item \textbf{All-$n$ Weight-$-1$ Primary Dichotomy and Higher Massey Obstruction on $K_3$ (Theorems~\ref{thm:w1-dichotomy} and~\ref{thm:k3-massey}, Section~\ref{sec:w1}).}
+  For every graph $G$ on $n \ge 2$ vertices with $\delta(G) \ge 1$ and every field $k$, the primary obstruction $[\Sq(\varphi)] \in \HCE^3(\nG, \nG)_{-2}$ vanishes for all weight-$-1$ cocycles $\varphi$ if and only if $G \in \{K_2, K_3\}$ when $\charac(k) \neq 3$, and if and only if $G = K_2$ when $\charac(k) = 3$. For all $n \ge 4$, explicit $2$-entry cocycles paired against $1$- or $2$-term integral dual functionals certify obstructions unconditionally over every field. On the boundary graph $K_3$, a single $2$-entry integral cocycle exhibits a mod-$3$ primary obstruction (from integral $3$-torsion), a secondary order-$3$ Massey obstruction over every field of characteristic $\neq 3, 5$ (including $\mathbb{Q}$ and $\mathbb{F}_2$), and a characteristic-$5$ rescue integrating to $W(1; \underline{1}) \oplus \mathbb{F}_5$ (the $5$-dimensional simple Witt algebra plus a $1$-dimensional center; Remark~\ref{rem:k3-char5}).
+  \emph{Scope:} Both Theorems~\ref{thm:w1-dichotomy} and~\ref{thm:k3-massey}, together with the $\mathbb{F}_5$ Witt-algebra integration, are verified in full generality in Lean~4 (with the $K_3$ char-$\neq 3$ vanishing checked via exact integer Smith normal form in Python).
+\end{enumerate}
+
+%======================================================================
+\section{Preliminaries, Filtered Deformations, and Conventions}\label{sec:prelim}
+%======================================================================
+
+Let $G = (V, E)$ be a finite simple undirected graph on $n = |V|$ vertices with $m = |E|$ edges. Fix a total order on $V$ (identifying $V = \{0, 1, \dots, n - 1\}$ in explicit computations), and represent each undirected edge $\{x, y\} \in E$ with $x < y$ by the canonical basis element $e_{xy} \in E_k$. For convenience, write $[v_x, v_y] := e_{xy}$ if $x < y$, $[v_x, v_y] := -e_{yx}$ if $y < x$, and $[v_x, v_y] := 0$ if $\{x, y\} \notin E$.
+
+\begin{definition}[Dani--Mainkar Graph Lie Algebra]\label{def:dm}
+Over any commutative ring $R$ (in particular $R = \mathbb{Z}$ or a field $k$), the \emph{Dani--Mainkar Lie algebra} $\nG(R)$ is the free $R$-module $V_R \oplus E_R$ with basis $\{v_x : x \in V\}$ in degree~$1$ and $\{e_{xy} : \{x, y\} \in E,\, x < y\}$ in degree~$2$, equipped with the unique $R$-bilinear alternating bracket $\mu_0$ satisfying
+\[
+  \mu_0(v_x, v_y) \;=\; [v_x, v_y] \in E_R \quad (x, y \in V),
+  \qquad
+  \mu_0(V_R, E_R) \;=\; \mu_0(E_R, E_R) \;=\; 0.
+\]
+\end{definition}
+
+When $R = k$ is a field we write $\nG = \nG(k)$. Because $[v_x, v_x] = 0$ by definition and $E_k$ is central, $\nG$ is a strictly alternating $2$-step nilpotent Lie algebra in every characteristic, including $\charac(k) = 2$.
+
+\subsection{Strictly Alternating Chevalley--Eilenberg Complex and Gerstenhaber Square}
+
+To handle $\charac(k) = 2$ without dividing by~$2$, we work throughout with \emph{strictly alternating} $r$-cochains: $\CCE^r(\nG, \nG)$ consists of multilinear maps $f : \nG^{\times r} \to \nG$ that vanish whenever two arguments coincide ($f(\dots, x, \dots, x, \dots) = 0$). A cochain $f \in \CCE^r(\nG, \nG)$ is homogeneous of \emph{weight} $w \in \mathbb{Z}$ if
+\[
+  \deg f(x_1, \dots, x_r) \;=\; \deg(x_1) + \dots + \deg(x_r) + w
+\]
+for all homogeneous $x_1, \dots, x_r \in V_k \cup E_k$. The Chevalley--Eilenberg coboundary $d^r : \CCE^r(\nG, \nG)_w \to \CCE^{r+1}(\nG, \nG)_w$ preserves weight and is given in degrees~$1$ and~$2$ by
+\begin{align*}
+  (d^1 \theta)(x, y) &\;=\; \mu_0(x, \theta(y)) - \mu_0(y, \theta(x)) - \theta(\mu_0(x, y)), \\
+  (d^2 \omega)(x, y, z) &\;=\; \mu_0(x, \omega(y, z)) + \mu_0(y, \omega(z, x)) + \mu_0(z, \omega(x, y)) \\
+  &\qquad - \omega(\mu_0(x, y), z) - \omega(\mu_0(y, z), x) - \omega(\mu_0(z, x), y).
+\end{align*}
+
+For any alternating $2$-cochain $\omega \in \CCE^2(\nG, \nG)$, the \emph{Gerstenhaber square} $\Sq(\omega) \in \CCE^3(\nG, \nG)$ is defined without dividing by~$2$ by
+\begin{equation}\label{eq:sq-def}
+  \Sq(\omega)(x, y, z) \;=\; \omega(\omega(x, y), z) + \omega(\omega(y, z), x) + \omega(\omega(z, x), y).
+\end{equation}
+For two $2$-cochains $\omega_1, \omega_2 \in \CCE^2(\nG, \nG)$, the polarized \emph{Nijenhuis--Richardson bracket} is
+\begin{equation}\label{eq:nr-def}
+  [\omega_1, \omega_2]_{\NR}(x, y, z) \;=\; \sum_{\mathrm{cyc}(x, y, z)} \bigl(\omega_1(\omega_2(x, y), z) + \omega_2(\omega_1(x, y), z)\bigr).
+\end{equation}
+Expanding directly gives $\Sq(\omega_1 + \omega_2) = \Sq(\omega_1) + [\omega_1, \omega_2]_{\NR} + \Sq(\omega_2)$ in every characteristic, and $[\omega, \omega]_{\NR} = 2\,\Sq(\omega)$.
+
+\begin{proposition}[Filtered Deformations and Finite Truncation]\label{prop:truncation}
+Let $G$ be a finite simple graph and $k$ any field.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textup{(Weight~$-2$ exact cochain quadric.)} One has $\CCE^1(\nG, \nG)_{-2} = 0$ and $\CCE^2(\nG, \nG)_{-4} = 0$, hence $\HCE^2(\nG, \nG)_{-2} = \ZCE^2(\nG, \nG)_{-2}$ and $\BCE^3(\nG, \nG)_{-4} = 0$. Consequently, for a weight-$-2$ cochain $\psi = (\gamma, \eta) \in \CCE^2(\nG, \nG)_{-2}$, the linear deformation $\mu_t = \mu_0 + t\psi$ defines a strictly alternating Lie bracket for every $t \in k$ if and only if $d^2\psi = 0$ and $\Sq(\psi) = 0$ identically as a cochain in $\CCE^3(\nG, \nG)_{-4}$. No higher-order terms can arise in weight~$-2$.
+  \item \textup{(Weight~$-1$ finite polynomial ladder.)} Because $\CCE^2(\nG, \nG)_w = 0$ for all $w \le -4$ and $\CCE^3(\nG, \nG)_w = 0$ for all $w \le -6$, every formal filtered deformation starting with a weight-$-1$ cocycle $\varphi_1 \in \ZCE^2(\nG, \nG)_{-1}$ truncates to a polynomial of degree at most~$3$:
+  \[
+    \mu_t \;=\; \mu_0 + t\varphi_1 + t^2\varphi_2 + t^3\varphi_3,
+    \qquad
+    \varphi_s \in \CCE^2(\nG, \nG)_{-s} \;\; (s = 1, 2, 3),
+  \]
+  whose exact Jacobi equations split by weight into the four conditions
+  \begin{align*}
+    \text{weight } -2:\quad & d^2\varphi_2 \;=\; \Sq(\varphi_1), \\
+    \text{weight } -3:\quad & d^2\varphi_3 \;=\; [\varphi_1, \varphi_2]_{\NR}, \\
+    \text{weight } -4:\quad & \Sq(\varphi_2) + [\varphi_1, \varphi_3]_{\NR} \;=\; 0, \\
+    \text{weight } -5:\quad & [\varphi_2, \varphi_3]_{\NR} \;=\; 0.
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\nG$ is supported in degrees $1$ and $2$, a $1$-cochain shifts degree by at least $1 - 2 = -1$, a $2$-cochain shifts degree by at least $1 - (2 + 2) = -3$, and a $3$-cochain shifts degree by at least $1 - (2 + 2 + 2) = -5$. Thus $\CCE^1_{-2} = 0$, $\CCE^2_w = 0$ for $w \le -4$, and $\CCE^3_w = 0$ for $w \le -6$. Expanding the Jacobi identity $\Sq(\mu_0 + \sum_{s \ge 1} t^s \varphi_s) = 0$ in powers of $t$ using $[\mu_0, \omega]_{\NR} = -d^2\omega$ gives the four displayed equations for $\varphi_s$ of weight $-s$, and reduces directly to $d^2\psi = 0$ and $\Sq(\psi) = 0$ when only weight $-2$ is present.
+\end{proof}
+
+\begin{remark}[Sign Convention in the Jacobi Expansion]\label{rem:signs}
+For $\mu_t = \mu_0 + t\varphi_1 + t^2\varphi_2 + t^3\varphi_3$, expanding $\mu_t(\mu_t(x, y), z) + \text{cyc} = 0$ gives
+\begin{align*}
+  t\bigl(-d^2\varphi_1\bigr) + t^2\bigl(-d^2\varphi_2 + \Sq(\varphi_1)\bigr) &+ t^3\bigl(-d^2\varphi_3 + [\varphi_1, \varphi_2]_{\NR}\bigr) \\
+  &+ t^4\bigl(\Sq(\varphi_2) + [\varphi_1, \varphi_3]_{\NR}\bigr) + t^5[\varphi_2, \varphi_3]_{\NR} \;=\; 0.
+\end{align*}
+Hence $d^2\varphi_2 = \Sq(\varphi_1)$ and $d^2\varphi_3 = [\varphi_1, \varphi_2]_{\NR}$ hold with identical positive sign conventions on both sides, matching \texttt{deformedBracket\_jacobi\_iff} and \texttt{k3Phi1\_massey\_obstructed} in Lean~4.
+\end{remark}
+
+\subsection{Explicit Coordinate Equations for Weight~\texorpdfstring{$-2$}{-2} Cocycles}\label{subsec:w2-coords}
+
+A weight-$-2$ cochain $\psi \in \CCE^2(\nG, \nG)_{-2}$ is a pair $(\gamma, \eta)$ consisting of a bilinear map $\gamma : V_k \times E_k \to V_k$ (extending $\psi(v_a, e) = \gamma(v_a, e) = -\psi(e, v_a)$) and an alternating bilinear map $\eta : \Lambda^2 E_k \to E_k$ ($\eta(e, e) = 0$). Writing $D_e \in \End_k(V_k)$ for the linear operator $D_e(v_a) := \gamma(v_a, e)$, the cocycle equation $d^2\psi = 0$ splits into two component equations~\cite{Menet2026c}:
+\begin{align}
+  \textup{(a)}\quad & \gamma(v_a, [v_b, v_c]) + \gamma(v_b, [v_c, v_a]) + \gamma(v_c, [v_a, v_b]) \;=\; 0
+  \qquad (a, b, c \in V), \label{eq:coc-a} \\
+  \textup{(b)}\quad & \eta([v_a, v_b], e) \;=\; [v_a, \gamma(v_b, e)] - [v_b, \gamma(v_a, e)]
+  \qquad (a, b \in V,\; e \in E). \label{eq:coc-b}
+\end{align}
+Because $\{[v_a, v_b] : \{a, b\} \in E\}$ spans $E_k$, equation~\eqref{eq:coc-b} determines $\eta$ uniquely from $\gamma$ and imposes three compatibility constraints on $\gamma$: the right-hand side of~\eqref{eq:coc-b} must vanish on every non-edge $\{a, b\} \notin E$, vanish on every diagonal pair $e = [v_a, v_b]$, and be skew-symmetric in the two edges $e_1 = [v_a, v_b]$ and $e_2 = [v_x, v_y]$.
+
+Likewise, the Gerstenhaber square $\Sq(\psi) \in \CCE^3(\nG, \nG)_{-4}$ splits into a $V \wedge E \wedge E \to V$ component $\Sq_{VEE}(\psi)$ and an $E \wedge E \wedge E \to E$ component $\Sq_{EEE}(\psi)$:
+\begin{align}
+  \Sq_{VEE}(\psi)(v_a, e_1, e_2) &\;=\; \bigl(D_{e_2} D_{e_1} - D_{e_1} D_{e_2} - D_{\eta(e_1, e_2)}\bigr)(v_a), \label{eq:sq-vee} \\
+  \Sq_{EEE}(\psi)(e_1, e_2, e_3) &\;=\; \eta(\eta(e_1, e_2), e_3) + \eta(\eta(e_2, e_3), e_1) + \eta(\eta(e_3, e_1), e_2). \label{eq:sq-eee}
+\end{align}
+Equation~\eqref{eq:sq-vee} states that $e \mapsto -D_e$ (equivalently $e \mapsto D_e$ with opposite bracket) is a representation of $(E_k, \eta)$ on $V_k$.
+
+\subsection{Notation Summary and Conventions}
+
+We consolidate all recurring symbols and boundary conventions in two unnumbered reference tables.
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Symbol} & \textbf{\color{navy}Fixed Meaning Throughout Paper} \\
+\midrule
+$G = (V, E)$, $n, m, \delta(G), \nu(G)$ & Finite simple graph, $|V|$, $|E|$, minimum degree, matching number \\
+$N_G(u)$, $N_G[u]$ & Open neighborhood $\{v : \{u, v\} \in E\}$ and closed neighborhood $N_G(u) \cup \{u\}$ \\
+$U$, $Q$ & Set of universal vertices $\{u \in V : N_G[u] = V\}$; connected component of $G - x$ or $G - \{x, y\}$ \\
+$k$, $w$, $t$ & Ground field; cochain grading weight; formal deformation parameter \\
+$\varphi = (\alpha, \beta)$ & Weight-$-1$ cochain ($\alpha : \Lambda^2 V_k \to V_k$, $\beta : V_k \otimes E_k \to E_k$) \\
+$\psi = (\gamma, \eta)$, $D_e$ & Weight-$-2$ cochain ($\gamma : V_k \otimes E_k \to V_k$, $\eta : \Lambda^2 E_k \to E_k$); $D_e(v_a) = \gamma(v_a, e)$ \\
+$c(u; x, y)$, $\sigma(x, y)$, $\rho(x, y)$ & Scalars $\gamma(v_u, [v_x, v_y])_u$, $\gamma(v_x, [v_x, v_y])_x$, and $\gamma(v_x, [v_x, v_y])_y$ \\
+$\Sq(\omega)$, $[\omega_1, \omega_2]_{\NR}$ & Characteristic-free Gerstenhaber square~\eqref{eq:sq-def} and Nijenhuis--Richardson bracket~\eqref{eq:nr-def} \\
+$\lambda$, $\kappa$, $J(G, \mathbb{F}_p)$ & Dual obstruction functional; Killing form; pure-jump complement in $\HCE^2_{-2}(\mathbb{F}_p)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Convention / Edge Case} & \textbf{\color{navy}Rule Adopted in This Paper} \\
+\midrule
+Characteristic~$2$ alternation & Every Lie bracket and $r$-cochain is strictly alternating ($[x, x] = 0$, $\eta(e, e) = 0$); $\Sq$ is defined by~\eqref{eq:sq-def} without dividing by~$2$. \\
+Closed neighborhoods in char~$2$ & Identity~\eqref{eq:I5} forces $\sigma(x, y) = 0$ whenever $N_G[x] \neq N_G[y]$ (non-twin endpoints); $\mathbb{F}_2$ components satisfy $Q \subseteq N_G[x] \triangle N_G[y]$ (never open neighborhoods). \\
+Characteristic splits & Theorem~\ref{thm:w2-main} covers all $k$ with $\charac(k) \neq 3$, and also $\charac(k) = 3$ for triangle-free $G$. Theorem~\ref{thm:w1-dichotomy} covers every field $k$; Theorem~\ref{thm:k3-massey} holds for every $\charac(k) \neq 3, 5$ (with $\charac(k) = 3$ primary obstruction and $\charac(k) = 5$ order-$3$ rescue). \\
+Filtered vs.\ $\mathcal{L}_N$ scope & Negative-weight deformations classify filtered Lie algebras $\mathfrak{g}$ with $\mathrm{gr}(\mathfrak{g}) \cong \nG$ (weight~$0$ fixed). Studying local geometry of $\mathcal{L}_N$ additionally includes weight-$0$ cross-terms $[\varphi_0, \psi_w]_{\NR}$. \\
+Companion paper imports & We import $\HCE^2(\nG, \nG)_{-3} = 0$ from~\cite[Theorem~6.3]{Menet2026b} and the weight-$-2$ component decomposition and $K_n$/$S_r$ modular jump dimensions from~\cite{Menet2026c}. \\
+Formalization boundary & Lean~4 certifies the textbook bridge, Step~1, \textsf{S1}, \textsf{I1}--\textsf{I6c}, disjoint local hubs, Lemma~\ref{lem:f2-disjoint}, all three explicit weight-$-2$ regime Lie algebras, all of Theorem~\ref{thm:w1-dichotomy}, Theorem~\ref{thm:k3-massey}, the $\mathbb{F}_5$ Witt-algebra rescue, and all finite witnesses. Exhaustiveness of Step~4 in Theorem~\ref{thm:w2-main} and the atlas sweeps are verified in prose and \texttt{verify\_deformations.py} (details in Section~\ref{sec:lean}). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\section{Weight-\texorpdfstring{$-2$}{-2} Classification and Universal Linear Integrability for \texorpdfstring{$\delta(G) \ge 2$}{delta(G) >= 2}}\label{sec:w2}
+%======================================================================
+
+Before stating the general theorem for all connected graphs with $\delta(G) \ge 2$, it helps to keep four small anchor graphs in mind. On the $4$-cycle $C_4 = K_{2,2}$ (bipartite universal core), every edge connects a universal vertex of one part to the other, giving a $4$-dimensional family of Kantor--Koecher--Tits deformations. On the $5$-vertex house graph (a $C_4$ sharing one edge $\{x, y\}$ with a triangle $\{x, y, t\}$), the single shared edge supports a $1$-dimensional weight-$-2$ deformation over $\mathbb{Q}$. On the diamond $K_4 - e$ ($|U| = 2$), the two universal vertices carry the $3$-dimensional space $\Bilsym(U_k)$ of orthogonal deformations. Finally, on a graph built by gluing two triangles along a shared cut-vertex $x$ (the bowtie, $|U| = 1$), each triangle forms a local hub $(x, Q)$ around $x$, contributing two disjoint $1$-dimensional families. Theorem~\ref{thm:w2-main} proves that these four regimes exhaust $\HCE^2(\nG, \nG)_{-2}$ for every connected graph with $\delta(G) \ge 2$ outside characteristic~$3$ (and on all triangle-free graphs even in characteristic~$3$), and that every cocycle in every regime has $\Sq(\psi) = 0$.
+
+\begin{definition}[Structural Graph Motifs]\label{def:motifs}
+Let $G = (V, E)$ be a connected graph with $\delta(G) \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \emph{Bipartite universal core:} If $G$ is bipartite with bipartition $V = V_0 \sqcup V_1$, set $V_0^{\mathrm{u}} := \{x \in V_0 : N_G(x) = V_1\}$ and $V_1^{\mathrm{u}} := \{y \in V_1 : N_G(y) = V_0\}$.
+  \item \emph{House-bridge edge:} An edge $\{x, y\} \in E$ is a \emph{house-bridge edge} if, setting $T := N_G(x) \cap N_G(y)$, $M_y := N_G(y) \setminus N_G[x]$, $M_x := N_G(x) \setminus N_G[y]$, and $O_{xy} := V \setminus (N_G[x] \cup N_G[y])$, we have $M_y, M_x, T \neq \emptyset$, $O_{xy} = \emptyset$, both $M_y$ and $M_x$ are independent sets, and $N_G(T) \subseteq \{x, y\} \cup T$.
+  \item \emph{Local hub:} A pair $(x, Q)$ is a \emph{local hub} if $x \in V$ and $Q$ is a connected component of $G - x$ satisfying $Q \subseteq N_G(x)$. Write $\mathcal{H}(G)$ for the set of all local hubs of $G$.
+  \item \emph{Characteristic-$2$ bipartite-block pair:} A pair $(e, Q)$ with $e = \{x, y\} \in E$ and $Q$ a connected component of $G - \{x, y\}$ is an \emph{$\mathbb{F}_2$-bipartite-block pair} if $Q \subseteq N_G[x] \triangle N_G[y]$, both $Q_y := Q \cap N_G(y)$ and $Q_x := Q \cap N_G(x)$ are nonempty, and both $Q_y$ and $Q_x$ are independent sets. Write $\mathcal{B}_2(G)$ for the set of all such pairs.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Classification and Linear Integrability for $\delta(G) \ge 2$]\label{thm:w2-main}
+Let $G = (V, E)$ be a connected finite simple graph with $\delta(G) \ge 2$, and let $k$ be a field such that either $\charac(k) \neq 3$ or $G$ is triangle-free.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textup{(Classification for $\charac(k) \neq 2$.)} If $\charac(k) \neq 2$, then $\HCE^2(\nG, \nG)_{-2}$ falls into one of four mutually exclusive regimes:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+    \item If $G$ is bipartite, then $\dim_k \HCE^2(\nG, \nG)_{-2} = |V_0^{\mathrm{u}}|\,|V_1^{\mathrm{u}}|$.
+    \item If $G$ has a house-bridge edge, that edge is unique, $U = \emptyset$, $\mathcal{H}(G) = \emptyset$, and $\dim_k \HCE^2(\nG, \nG)_{-2} = 1$.
+    \item Otherwise, if $|U| \ge 2$, then $\HCE^2(\nG, \nG)_{-2} \cong \Bilsym(U_k)$ has dimension $\binom{|U| + 1}{2}$.
+    \item Otherwise ($|U| \le 1$), distinct pairs in $\mathcal{H}(G)$ have pairwise disjoint vertex supports, and $\dim_k \HCE^2(\nG, \nG)_{-2} = |\mathcal{H}(G)|$.
+  \end{enumerate}
+  \item \textup{(Classification for $\charac(k) = 2$.)} If $\charac(k) = 2$, then $\HCE^2(\nG, \nG)_{-2}$ decomposes as a direct sum
+  \[
+    \HCE^2(\nG, \nG)_{-2} \;=\; H^{\mathrm{hub}}(G) \;\oplus\; \bigoplus_{S} H^{\mathrm{bip}}(S),
+  \]
+  where $\dim_k H^{\mathrm{hub}}(G) = \binom{|U|+1}{2}$ if $|U| \ge 2$ and $|\mathcal{H}(G)|$ if $|U| \le 1$, and the second sum ranges over distinct vertex subsets $S = Q \cup e$ arising from $(e, Q) \in \mathcal{B}_2(G)$, yielding total dimension $\dim_k H^{\mathrm{hub}}(G) + |\mathcal{B}_2(G)|$.
+  \item \textup{(Universal linear integrability.)} Under the hypotheses of either \textup{(i)} or \textup{(ii)}, $\Sq(\psi) = 0$ identically in $\CCE^3(\nG, \nG)_{-4}$ for every $\psi \in \HCE^2(\nG, \nG)_{-2}$. In particular, $\mu_0 + t\psi$ is a strictly alternating Lie bracket for every $\psi \in \HCE^2(\nG, \nG)_{-2}$ and every $t \in k$.
+\end{enumerate}
+\end{theorem}
+
+The proof proceeds in five self-contained steps. Steps~1--3, the Disjoint Local-Hub Lemma, Lemma~\ref{lem:f2-disjoint}, and the explicit cocycle, $\Sq = 0$, and Lie algebra verifications for all three weight-$-2$ regimes are formally verified in Lean~4 in \texttt{GraphDeform/WeightNegTwo.lean} and \texttt{GraphDeform/Regimes.lean}; exhaustiveness of the Step~4 classification and the $\charac(k) = 2$ direct-sum polarization are proved deductively below and verified exhaustively across all $583$ connected $\delta(G) \ge 2$ graphs on $3 \le n \le 7$ in \texttt{verify\_deformations.py}.
+
+\subsection{Step 1: \texorpdfstring{$V$}{V}-Representation Reduction}
+
+\begin{lemma}[$V$-Representation Reduction; Lean: \texttt{step1\_vRep\_reduction}]\label{lem:step1}
+Let $G$ be any finite simple graph, $k$ any field (arbitrary characteristic), and $\psi = (\gamma, \eta) \in \ZCE^2(\nG, \nG)_{-2}$. If $\Sq_{VEE}(\psi) = 0$, then $\Sq_{EEE}(\psi) = 0$.
+\end{lemma}
+
+\begin{proof}
+Cocycle identity~\eqref{eq:coc-b} expresses each edge bracket against an edge as a derivation of the graph bracket on its two endpoints, which pulls the edge-triple Jacobi sum back to the vertex-action relation.
+
+Write $e_3 = [v_a, v_b]$ and let $e_1, e_2 \in E$. By~\eqref{eq:coc-b}, for any $e \in E$ we have $\eta(e_3, e) = [v_a, D_e(v_b)] - [v_b, D_e(v_a)]$. Applying~\eqref{eq:coc-b} a second time against $e' \in E$ gives
+\begin{align*}
+  \eta(\eta(e_3, e), e') &\;=\; \bigl([v_a, D_{e'} D_e(v_b)] - [D_e(v_b), D_{e'}(v_a)]\bigr) \\
+  &\qquad - \bigl([v_b, D_{e'} D_e(v_a)] - [D_e(v_a), D_{e'}(v_b)]\bigr).
+\end{align*}
+Evaluating at $(e, e') = (e_1, e_2)$ and subtracting $(e, e') = (e_2, e_1)$, the cross-terms cancel identically by skew-symmetry of $[\cdot, \cdot]$:
+\[
+  -[D_{e_1}(v_b), D_{e_2}(v_a)] + [D_{e_1}(v_a), D_{e_2}(v_b)]
+  + [D_{e_2}(v_b), D_{e_1}(v_a)] - [D_{e_2}(v_a), D_{e_1}(v_b)] \;=\; 0.
+\]
+For the remaining cyclic term, skew-symmetry and~\eqref{eq:coc-b} yield
+\[
+  \eta(\eta(e_1, e_2), e_3) \;=\; -\eta(e_3, \eta(e_1, e_2)) \;=\; -[v_a, D_{\eta(e_1, e_2)}(v_b)] + [v_b, D_{\eta(e_1, e_2)}(v_a)].
+\]
+Summing all three cyclic terms of $\Sq_{EEE}(\psi)(e_1, e_2, e_3)$ produces
+\[
+  \Sq_{EEE}(\psi)(e_1, e_2, e_3)
+  \;=\; \bigl[v_a,\, \Sq_{VEE}(\psi)(v_b, e_1, e_2)\bigr]
+  - \bigl[v_b,\, \Sq_{VEE}(\psi)(v_a, e_1, e_2)\bigr] \;=\; 0. \qedhere
+\]
+\end{proof}
+
+\subsection{Step 2: Vicinal Preorder and Support Localization (\textsf{S1})}
+
+For $u, v \in V$, recall the vicinal preorder $u \vle v \iff N_G(u) \subseteq N_G[v]$~\cite{FoldesHammer1978,Menet2026a}.
+
+\begin{lemma}[Vicinal Support and Localization \textsf{S1}]\label{lem:s1}
+Let $G$ be a finite simple graph, $k$ a field, and $\psi = (\gamma, \eta) \in \ZCE^2(\nG, \nG)_{-2}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item For every $b, z \in V$ and every $e \in E$, if $\gamma(v_b, e)_z \neq 0$, then $z \vle b$, that is, $N_G(z) \subseteq N_G[b]$.
+  \item Suppose $\delta(G) \ge 2$, and suppose either $\charac(k) \neq 3$ or $G$ is triangle-free. Then for every edge $\{x, y\} \in E$, every $b \in V$, and every $z \notin \{b, x, y\}$,
+  \[
+    \gamma(v_b, [v_x, v_y])_z \;=\; 0.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Strategy.} Part~(i) extracts a single bracket coefficient from the non-edge compatibility equation~\eqref{eq:coc-b}. Part~(ii) combines Part~(i) with $\delta(G) \ge 2$: any off-triple output vertex $z \notin \{b, x, y\}$ must have at least two distinct neighbors, which forces $z$ to be adjacent to two vertices among $\{b, x, y\}$, forming a triangle in the triangle-free case and forcing $3\,\gamma(v_b, [v_x, v_y])_z = 0$ from~\eqref{eq:coc-a} when $\charac(k) \neq 3$.
+
+\textbf{Proof of (i).} Let $r \in N_G(z)$ with $r \neq b$. If $\{r, b\} \notin E$, evaluating~\eqref{eq:coc-b} on the non-edge $\{r, b\}$ against $e$ gives $[v_r, \gamma(v_b, e)] - [v_b, \gamma(v_r, e)] = 0$. Taking the $[v_r, v_z]$-coefficient (which is nonzero because $\{r, z\} \in E$ and $b \notin \{r, z\}$) forces $\gamma(v_b, e)_z = 0$, a contradiction. Thus $r \in N_G[b]$.
+
+\textbf{Proof of (ii).} Suppose for contradiction that $\gamma(v_b, [v_x, v_y])_z \neq 0$ for some $z \notin \{b, x, y\}$. If $r \in N_G(z)$ lies outside $\{b, x, y\}$, then $r \in N_G(b)$ by~(i). Because $z \notin \{b, x, y\}$ and $r \notin \{x, y\}$, neither $[v_x, \gamma(v_y, [v_r, v_b])]$ nor $[v_y, \gamma(v_x, [v_r, v_b])]$ contributes to the $[v_r, v_z]$-coordinate. Hence the $[v_r, v_z]$-coefficient of the edge-pair skew-symmetry equation from~\eqref{eq:coc-b} for $(\{r, b\}, \{x, y\})$ reduces to $\pm \gamma(v_b, [v_x, v_y])_z = 0$, a contradiction. Therefore $N_G(z) \subseteq \{b, x, y\}$.
+
+Since $\delta(G) \ge 2$ and $z \notin \{b, x, y\}$, the set $N_G(z)$ contains at least two distinct elements of $\{b, x, y\}$. If $b \in \{x, y\}$, then $\{b, x, y\} = \{x, y\}$ has size~$2$, so $N_G(z) = \{x, y\}$; this already yields a triangle $\{x, y, z\}$ (impossible when $G$ is triangle-free), while the $[v_y, v_z]$-coefficient of~\eqref{eq:coc-b} on $(\{x, y\}, \{x, y\})$ (using $\eta([v_x, v_y], [v_x, v_y]) = 0$) reads $\gamma(v_x, [v_x, v_y])_z = 0$ directly.
+
+The vertices $b, x, y$ are therefore pairwise distinct. If $z$ is adjacent to $x$ (or $y$), then $z \vle b$ from~(i) forces $b$ to be adjacent to $x$ (or $y$) as well. Because $|N_G(z)| \ge 2$ and $N_G(z) \subseteq \{b, x, y\}$, there exists a triangle containing $z$ and two vertices of $\{b, x, y\}$:
+\begin{itemize}[leftmargin=1.6em]
+  \item If $G$ is triangle-free, this is an immediate contradiction.
+  \item If $\charac(k) \neq 3$, pick any two vertices in $N_G(z) \subseteq \{b, x, y\}$. For any permutation $(p, q, r)$ of $(b, x, y)$ with $\{p, q\}, \{q, r\} \in E$ and $z \in N_G(q) \cap N_G(r)$, taking the $[v_q, v_z]$-coefficient of the edge-pair equation~\eqref{eq:coc-b} on $(\{p, q\}, \{q, r\})$ gives $\gamma(v_p, [v_q, v_r])_z = \gamma(v_r, [v_p, v_q])_z$. Applying this around the two adjacent pairs in $\{b, x, y\}$ equates all three terms of~\eqref{eq:coc-a} at $(b, x, y)$ on coordinate $v_z$, yielding $3\,\gamma(v_b, [v_x, v_y])_z = 0$, contradicting $\charac(k) \neq 3$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Step 3: Scalar Identities \textup{(I0)}--\textup{(I6c)}}
+
+Under Lemma~\ref{lem:s1}(ii), every operator $D_{[v_x, v_y]}$ is supported on $\{v_b, v_x, v_y\}$ when acting on $v_b$. Define three scalar functions on edges $\{x, y\} \in E$ and vertices $u \in V$:
+\[
+  c(u; x, y) \;:=\; \gamma(v_u, [v_x, v_y])_u,
+  \qquad
+  \sigma(x, y) \;:=\; \gamma(v_x, [v_x, v_y])_x,
+  \qquad
+  \rho(x, y) \;:=\; \gamma(v_x, [v_x, v_y])_y.
+\]
+Note that $c(u; y, x) = -c(u; x, y)$ by skew-symmetry of $[v_x, v_y]$.
+
+\begin{lemma}[Scalar Identities \textup{(I0)}--\textup{(I6c)}]\label{lem:identities}
+Let $G$ be any finite simple graph, $k$ any field, and $\psi = (\gamma, \eta) \in \ZCE^2(\nG, \nG)_{-2}$. Then for every edge $\{x, y\} \in E$:
+\begin{align}
+  \textup{(I0)}\quad & \gamma(v_r, [v_x, v_y]) = 0 \quad \text{for every } r \in V \setminus (N_G[x] \cup N_G[y]). \label{eq:I0} \\
+  \textup{(I1)}\quad & c(x; x, y) + c(y; x, y) = 0, \quad \text{equivalently } \sigma(y, x) = \sigma(x, y). \label{eq:I1} \\
+  \textup{(I2)}\quad & \gamma(v_b, [v_x, v_y])_y = 0 \quad \text{for all } b \notin \{x, y\} \text{ with } \{b, x\} \notin E. \label{eq:I2} \\
+  \textup{(I3)}\quad & \gamma(v_b, [v_x, v_y])_y = c(y; b, x) - \sigma(b, x) \quad \text{for all } b \notin \{x, y\} \text{ with } \{b, x\} \in E. \label{eq:I3} \\
+  \textup{(I4)}\quad & c(a; x, y) + c(b; x, y) = 0 \quad \text{for every edge } \{a, b\} \in E \text{ disjoint from } \{x, y\}. \label{eq:I4} \\
+  \textup{(I5)}\quad & 2\,c(b; x, y) = \sigma(x, y) \quad \text{for every } b \in N_G(y) \setminus N_G[x]. \label{eq:I5} \\
+  \textup{(I6a)}\quad & \rho(x, y) = 0 \quad \text{whenever } N_G(y) \setminus N_G[x] \neq \emptyset. \label{eq:I6a} \\
+  \textup{(I6b)}\quad & 3\,c(t; x, y) = 0 \quad \text{for every common neighbor } t \in N_G(x) \cap N_G(y). \label{eq:I6b} \\
+  \textup{(I6c)}\quad & \rho(x, y) = \rho(x, z) \quad \text{for every triangle } \{x, y, z\} \text{ in } G. \label{eq:I6c}
+\end{align}
+In particular, if $\charac(k) = 2$, then~\eqref{eq:I5} implies $\sigma(x, y) = 0$ whenever $N_G[x] \neq N_G[y]$ (Lean: \texttt{identity\_I5\_charTwo\_closed\_twins}); and if $\charac(k) \neq 3$, then~\eqref{eq:I6b} implies $c(t; x, y) = 0$ on every triangle $\{t, x, y\}$ (Lean: \texttt{identity\_I6b\_triangle\_diag\_zero}).
+\end{lemma}
+
+\begin{proof}
+Each identity reads off a single basis coefficient from~\eqref{eq:coc-a} or from the compatibility constraints induced by~\eqref{eq:coc-b}.
+
+\textbf{Identities~\eqref{eq:I0}--\eqref{eq:I4}.} Evaluating~\eqref{eq:coc-a} on $(r, x, y)$ kills $[v_x, v_r] = [v_y, v_r] = 0$, leaving~\eqref{eq:I0}. Taking the $[v_x, v_y]$-coefficient of~\eqref{eq:coc-b} on $(\{x, y\}, \{x, y\})$ using $\eta([v_x, v_y], [v_x, v_y]) = 0$ gives~\eqref{eq:I1}, and on the non-edge $\{b, x\}$ against $\{x, y\}$ gives~\eqref{eq:I2}. Taking the $[v_x, v_y]$-coefficient of the edge-pair skew-symmetry equation from~\eqref{eq:coc-b} on $(\{b, x\}, \{x, y\})$ and applying~\eqref{eq:I1} to $\{b, x\}$ gives~\eqref{eq:I3}; taking the $[v_a, v_b]$-coefficient on $(\{a, b\}, \{x, y\})$ gives~\eqref{eq:I4}.
+
+\textbf{Identities~\eqref{eq:I5}--\eqref{eq:I6c}.} For~\eqref{eq:I5}, equation~\eqref{eq:coc-a} on $(b, x, y)$ at $v_b$ gives $\gamma(v_x, [v_b, v_y])_b = c(b; x, y)$ since $\{b, x\} \notin E$; substituting this and~\eqref{eq:I1} into the $[v_b, v_y]$-coefficient of the edge-pair equation on $(\{b, y\}, \{x, y\})$ yields $2c(b; x, y) - \sigma(x, y) = 0$. For~\eqref{eq:I6a}, picking $b \in N_G(y) \setminus N_G[x]$ and taking the $[v_b, v_y]$-coefficient of~\eqref{eq:coc-b} on the non-edge $\{b, x\}$ and $\{x, y\}$ kills $\rho(x, y)$. For~\eqref{eq:I6b}, substituting~\eqref{eq:I3} twice into~\eqref{eq:coc-a} on $(t, x, y)$ at $v_t$ cancels $\sigma(x, y)$ and leaves $3c(t; x, y) = 0$. Taking the $[v_y, v_z]$-coefficient of the edge-pair equation on $(\{x, y\}, \{x, z\})$ yields~\eqref{eq:I6c}.
+\end{proof}
+
+\subsection{Step 4: Deductive Classification and Disjointness Lemmas}
+
+We first record the structural disjointness lemma for local hubs when $|U| \le 1$, which removes any possibility of nested or overlapping local-hub supports.
+
+\begin{lemma}[Disjoint Local-Hub Lemma; Lean: \texttt{disjoint\_local\_hubs}]\label{lem:disjoint-hubs}
+Let $G$ be a connected graph with $|U| \le 1$. If $(x_1, Q_1), (x_2, Q_2) \in \mathcal{H}(G)$ have $x_1 \neq x_2$, then $x_2 \notin Q_1$, $x_1 \notin Q_2$, and $Q_1 \cap Q_2 = \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $x_2 \in Q_1$. Pick any $u \in Q_2$; then $\{x_2, u\} \in E$, so either $u = x_1$ (giving $x_1 \in Q_2$) or $u \in Q_1 \subseteq N_G(x_1)$ (giving $\{u, x_1\} \in E$ with $x_1 \neq x_2$, again forcing $x_1 \in Q_2$).
+
+Now take any $v \in V \setminus \{x_2\}$. If $v \in Q_1$, then $\{x_1, v\} \in E$, so $v \in Q_2$. If $v \notin Q_1$, follow a path in $G$ from $x_1$ to $v$: any step leaving $Q_1$ passes through $x_1 \in Q_2$, so by induction every vertex outside $Q_1$ lies in $Q_2$ (as $x_2 \in Q_1$ cannot occur outside $Q_1$). Hence $Q_2 = V \setminus \{x_2\} \subseteq N_G(x_2)$, giving $x_2 \in U$. Symmetrically $x_1 \in U$, contradicting $|U| \le 1$. Thus $x_2 \notin Q_1$ and $x_1 \notin Q_2$. Finally, if $u \in Q_1 \cap Q_2$, then $\{u, x_2\} \in E$ with $x_2 \neq x_1$ forces $x_2 \in Q_1$, a contradiction.
+\end{proof}
+
+We also need the corresponding disjointness properties for $\mathbb{F}_2$-bipartite-block pairs.
+
+\begin{lemma}[Characteristic-$2$ Disjointness Lemmas; Lean: \texttt{local\_hub\_f2\_block\_disjoint}, \texttt{bipartite\_block\_disjointness}]\label{lem:f2-disjoint}
+Let $G$ be a connected graph with $\delta(G) \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textup{(Local-hub vs.\ $\mathbb{F}_2$-block disjointness.)} For every $(z, Q') \in \mathcal{H}(G)$ and every $(e, Q) \in \mathcal{B}_2(G)$ with $e = \{x, y\}$, we have $z \notin Q$ and $Q' \cap (Q \cup \{x, y\}) = \emptyset$.
+  \item \textup{(Bipartite-block disjointness.)} If $(e_1, Q_1), (e_2, Q_2) \in \mathcal{B}_2(G)$ satisfy $Q_1 \cap Q_2 \neq \emptyset$, then $Q_1 \cup e_1 = Q_2 \cup e_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Strategy.} In~(i), any vertex of $Q$ lacks one of $x, y$ as a neighbor, preventing $Q$ or $\{x, y\}$ from lying inside a local-hub neighborhood $N_G(z)$. In~(ii), because $Q_1 \cup e_1$ is a bipartite block whose only boundary to $V \setminus (Q_1 \cup e_1)$ is $e_1$, any overlapping pair $(e_2, Q_2)$ must keep $e_2$ inside $Q_1 \cup e_1$, which forces every vertex of $Q_1 \cup e_1$ into $Q_2 \cup e_2$.
+
+\textbf{Proof of (i).} Suppose $z \in Q_y := Q \cap N_G(y)$. Then $N_G(z) \subseteq \{y\} \cup Q_x$ (since $Q_y$ is independent and $Q$ is a component of $G - \{x, y\}$), and $x \notin N_G(z)$. Every vertex in $\{y\} \cup Q_x$ is adjacent to $x$, so no connected component $Q'$ of $G - z$ can lie inside $N_G(z)$, contradicting $(z, Q') \in \mathcal{H}(G)$. Symmetrically $z \notin Q_x$, so $z \notin Q$.
+
+Now suppose $u \in Q' \cap (Q \cup \{x, y\})$. If $z \notin \{x, y\}$, then $Q \cup \{x, y\}$ is a connected subgraph of $G - z$, forcing $Q \cup \{x, y\} \subseteq Q' \subseteq N_G(z)$; thus $z \in N_G(x) \cap N_G(y)$ is adjacent to $Q$, placing $z$ in the same component of $G - \{x, y\}$ as $Q$ and contradicting $z \notin Q$. If instead $z = x$, then $Q_y \cap N_G(x) = \emptyset$, and every vertex of $\{y\} \cup Q_x$ has a neighbor in $Q_y$ (using $Q_y \neq \emptyset$ for $y$, and $\delta(G) \ge 2$ with $Q_x$ independent for $b \in Q_x$), so no vertex of $Q \cup \{y\}$ can lie in $Q' \subseteq N_G(x)$. The case $z = y$ is symmetric.
+
+\textbf{Proof of (ii).} Write $e_1 = \{x_1, y_1\}$, $e_2 = \{x_2, y_2\}$, and pick $u \in Q_1 \cap Q_2$. If $e_1 = e_2$, then $Q_1 = Q_2$ as components of $G - e_1$. Assume $e_1 \neq e_2$. Since $u \in Q_2 \subseteq N_G[x_2] \triangle N_G[y_2]$, $u$ is adjacent to one endpoint of $e_2$, say $x_2$; because $u \in Q_1$, every neighbor of $u$ lies in $Q_1 \cup e_1$, so $x_2 \in Q_1 \cup e_1$.
+
+We claim $y_2 \in Q_1 \cup e_1$. If $x_2 \in Q_1$, then its neighbor $y_2$ lies in $Q_1 \cup e_1$. If instead $x_2 \in e_1$ (say $x_2 = x_1$) and $y_2 \notin Q_1 \cup e_1$, then $u \in Q_{1, x}$ has a neighbor $v \in Q_{1, y}$ (since $\delta(G) \ge 2$ and $Q_{1, x}$ is independent); then $v \notin e_2$, so $v \in Q_2 \subseteq N_G[x_2] \triangle N_G[y_2]$ with $v \notin N_G[x_1] = N_G[x_2]$ forces $\{v, y_2\} \in E$, whence $y_2 \in Q_1 \cup e_1$. Thus $e_2 \subseteq Q_1 \cup e_1$, and symmetrically $e_1 \subseteq Q_2 \cup e_2$.
+
+The induced subgraph on $Q_1 \cup e_1$ is bipartite with parts $V_0 := \{x_1\} \cup Q_{1, y}$ and $V_1 := \{y_1\} \cup Q_{1, x}$, and $e_2$ has one endpoint in $V_0$ and one in $V_1$. If $e_1 \cap e_2 = \emptyset$, then $x_1, y_1 \in Q_2$, so every $b \in Q_{1, x}$ (adjacent to $x_1$) and every $a \in Q_{1, y}$ (adjacent to $y_1$) lies in $Q_2 \cup e_2$. If instead $|e_1 \cap e_2| = 1$, say $x_2 = x_1$ and $y_2 \in Q_{1, x}$, then $y_1 \in Q_2$, forcing $Q_{1, y} \subseteq Q_2$; every $b \in Q_{1, x} \setminus \{y_2\}$ has a neighbor in $Q_{1, y} \subseteq Q_2$, so $b \in Q_2$. In both cases $Q_1 \cup e_1 \subseteq Q_2 \cup e_2$, and symmetry yields equality.
+\end{proof}
+
+We now complete Step~4 (deductive classification) and Step~5 (verification of $\Sq(\psi) = 0$) of Theorem~\ref{thm:w2-main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:w2-main}]
+\emph{Strategy.} Under Lemma~\ref{lem:s1}(ii) and Lemma~\ref{lem:identities}, any $\psi \in \ZCE^2(\nG, \nG)_{-2}$ is determined by the scalar arrays $(c, \sigma, \rho)$. When $\charac(k) \neq 2$, we split according to whether $c \not\equiv 0$ (which forces $O_{xy} = \emptyset$ and yields either the bipartite universal-core regime or a unique house-bridge edge) or $c \equiv 0$ (which restricts $\sigma$ to $U$ and $\rho$ to local hubs, yielding $\Bilsym(U_k)$ when $|U| \ge 2$ and disjoint local hubs when $|U| \le 1$). When $\charac(k) = 2$, $\sigma$ decouples from $c$ by~\eqref{eq:I5}, splitting $\HCE^2_{-2}$ into $H^{\mathrm{hub}}$ plus pairwise disjoint bipartite blocks $H^{\mathrm{bip}}(S)$ by Lemma~\ref{lem:f2-disjoint}. Finally, we verify $\Sq_{VEE}(\psi) = 0$ directly on each block and invoke Lemma~\ref{lem:step1}.
+
+\medskip
+\noindent\textbf{Step 4A: Classification for $\charac(k) \neq 2$ (with $\charac(k) \neq 3$ or $G$ triangle-free).}
+For any edge $e = \{x, y\} \in E$, partition $V$ into $\{x, y\}$, $T := N_G(x) \cap N_G(y)$, $M_y := N_G(y) \setminus N_G[x]$, $M_x := N_G(x) \setminus N_G[y]$, and $O_{xy} := V \setminus (N_G[x] \cup N_G[y])$. By Lemma~\ref{lem:s1}(ii) and~\eqref{eq:I2}--\eqref{eq:I3}, for $u \notin \{x, y\}$:
+\begin{equation}\label{eq:gamma-decomp}
+  \gamma(v_u, [v_x, v_y]) \;=\; c(u; x, y)\,v_u
+  + \mathbf{1}_{\{u, x\} \in E}\bigl(c(y; u, x) - \sigma(u, x)\bigr)\,v_y
+  - \mathbf{1}_{\{u, y\} \in E}\bigl(c(x; u, y) - \sigma(u, y)\bigr)\,v_x.
+\end{equation}
+
+\emph{Subcase A1: $c(u; x, y) \neq 0$ for some edge $\{x, y\}$ and some $u \notin \{x, y\}$.}
+By~\eqref{eq:I0} and~\eqref{eq:I6b} (using $\charac(k) \neq 3$ or $T = \emptyset$), $c(\cdot; x, y)$ vanishes on $O_{xy} \cup T$, so $u \in M_y \sqcup M_x$. By~\eqref{eq:I5}, $2c(a; x, y) = \sigma(x, y)$ for all $a \in M_y$, and swapping $x \leftrightarrow y$ gives $2c(b; x, y) = -\sigma(x, y)$ for all $b \in M_x$. Since $\charac(k) \neq 2$ and $c(u; x, y) \neq 0$, we obtain $\sigma(x, y) \neq 0$, with $c(\cdot; x, y) = +\tfrac{1}{2}\sigma(x, y)$ on all of $M_y$ and $-\tfrac{1}{2}\sigma(x, y)$ on all of $M_x$.
+
+By~\eqref{eq:I4}, no edge can join two vertices with the same nonzero $c$-value (as $\charac(k) \neq 2$), and no edge can join a vertex in $M_y \cup M_x$ to a vertex in $T \cup O_{xy}$ (where $c = 0$). Hence $M_y$ and $M_x$ are independent sets, and $N_G(M_y \cup M_x) \cap (T \cup O_{xy}) = \emptyset$. Next, for any $t \in T$, evaluating the $[v_x, v_t]$-coefficient of the edge-pair equation~\eqref{eq:coc-b} on $(\{x, t\}, \{x, y\})$ gives
+\[
+  c(t; x, y) + \sigma(x, y) + \gamma(v_y, [v_x, v_t])_t \;=\; 0.
+\]
+Since $c(t; x, y) = 0$ and $\sigma(x, y) \neq 0$, we get $\gamma(v_y, [v_x, v_t])_t = -\sigma(x, y) \neq 0$. By Lemma~\ref{lem:s1}(i), $N_G(t) \subseteq N_G[y]$; symmetrically $N_G(t) \subseteq N_G[x]$, so $N_G(t) \subseteq N_G[x] \cap N_G[y] = \{x, y\} \cup T$. Therefore $O_{xy}$ has no edges to $\{x, y\} \cup M_y \cup M_x \cup T$, so connectivity of $G$ forces $O_{xy} = \emptyset$. Moreover, since $\delta(G) \ge 2$ and $M_y \cup M_x \neq \emptyset$ with $M_y, M_x$ independent and disjoint from $N_G(T)$, every vertex of $M_y$ has a neighbor in $M_x$ and vice versa, so $M_y \neq \emptyset$ and $M_x \neq \emptyset$.
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Regime (a) ($T = \emptyset$, bipartite universal core).} Here $V = V_0 \sqcup V_1$ with $V_0 := \{x\} \cup M_y$ and $V_1 := \{y\} \cup M_x$ is a bipartition of $G$, and $x \in V_0^{\mathrm{u}}$, $y \in V_1^{\mathrm{u}}$. For any bipartite graph $G$ with $\delta(G) \ge 2$, every edge $\{x', y'\}$ has $N_G(y') \setminus \{x'\} \neq \emptyset$, so~\eqref{eq:I6a} forces $\rho \equiv 0$, and~\eqref{eq:I5} forces $\sigma(x', y') = 0$ whenever $c(\cdot; x', y') \equiv 0$. By the argument above, $c(\cdot; x', y') \not\equiv 0$ forces $x' \in V_0^{\mathrm{u}}$ and $y' \in V_1^{\mathrm{u}}$. Setting $c_{x'y'} := \tfrac{1}{2}\sigma(x', y')$ for $(x', y') \in V_0^{\mathrm{u}} \times V_1^{\mathrm{u}}$ (and $c_{uv} := 0$ outside $V_0^{\mathrm{u}} \times V_1^{\mathrm{u}}$),~\eqref{eq:gamma-decomp} reduces identically for every edge $e_{uv} = [v_u, v_v]$ ($u \in V_0, v \in V_1$) to
+  \begin{equation}\label{eq:bipartite-cocycle}
+    D_{e_{uv}}(v_a) \;=\; c_{uv}\,v_a + c_{av}\,v_u \quad (a \in V_0),
+    \qquad
+    D_{e_{uv}}(v_b) \;=\; -c_{uv}\,v_b - c_{ub}\,v_v \quad (b \in V_1).
+  \end{equation}
+  Conversely, direct substitution shows that~\eqref{eq:bipartite-cocycle} satisfies~\eqref{eq:coc-a} and~\eqref{eq:coc-b} for every matrix $(c_{xy}) \in k^{V_0^{\mathrm{u}} \times V_1^{\mathrm{u}}}$, with edge bracket
+  \begin{equation}\label{eq:bipartite-eta}
+    \eta([v_{u_1}, v_{v_1}], [v_{u_2}, v_{v_2}]) \;=\; -c_{u_2 v_1}\,[v_{u_1}, v_{v_2}] + c_{u_1 v_2}\,[v_{u_2}, v_{v_1}],
+  \end{equation}
+  where $[v_u, v_v] = 0$ whenever $\{u, v\} \notin E$. (Whenever $\{u_1, v_2\} \notin E$, we have $u_1 \notin V_0^{\mathrm{u}}$ and $v_2 \notin V_1^{\mathrm{u}}$, so $c_{u_1 v_2} = 0$ while $[v_{u_1}, v_{v_2}] = 0$ in both orientations.) Thus $\dim_k \HCE^2(\nG, \nG)_{-2} = |V_0^{\mathrm{u}}|\,|V_1^{\mathrm{u}}|$.
+
+  \item \textbf{Regime (b) ($T \neq \emptyset$, house-bridge edge).} Here $\{x, y\}$ is a house-bridge edge of $G$. We verify three structural facts:
+  \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.6em]
+    \item \emph{No universal vertices and no local hubs:} Because $M_y, M_x, T \neq \emptyset$, each of $x, y, M_y, M_x, T$ misses at least one other part, so $U = \emptyset$. Deleting any vertex $z \in V$ leaves a connected graph: if $z \in M_y$ (or $M_x$), $\{x, y\} \cup T \cup M_x$ is connected and remaining vertices of $M_y$ attach to $y$; if $z = x$ (or $y$), $y$ connects to $M_y \cup T$ and every vertex of $M_x$ has a neighbor in $M_y$ (since $\delta(G) \ge 2$); if $z \in T$, $\{x, y\} \cup M_y \cup M_x$ is connected and $T \setminus \{z\}$ attaches to $x$. Hence $\mathcal{H}(G) = \emptyset$.
+    \item \emph{Uniqueness of $\{x, y\}$:} Any edge inside $\{x, y\} \cup T$ other than $\{x, y\}$ misses all of $M_y \cup M_x \neq \emptyset$ in its outside set; any edge $\{a, b\}$ ($a \in M_y, b \in M_x$) has $T \neq \emptyset$ in its outside set; any edge $\{x, b\}$ ($b \in M_x$) has $N_G(x) \cap N_G(b) = \emptyset$, and symmetrically for $\{y, a\}$. Hence $\{x, y\}$ is the unique house-bridge edge.
+    \item \emph{Explicit $1$-dimensional span:} Every other edge has $c \equiv 0$, $\sigma = 0$ (by~\eqref{eq:I5} and Subcase~A2 below, since $U = \emptyset$), and $\rho \equiv 0$ (since $\mathcal{H}(G) = \emptyset$). Setting $\lambda_0 := \tfrac{1}{2}\sigma(x, y)$,~\eqref{eq:gamma-decomp} gives the unique $1$-dimensional family $\psi^{\mathrm{hb}} = \lambda_0 \psi^{\mathrm{hb}}_1$:
+    \begin{equation}\label{eq:house-cocycle}
+      \begin{aligned}
+        D_{e_{xy}}(v_x) &= 2v_x, & D_{e_{xy}}(v_y) &= -2v_y, \\
+        D_{e_{xy}}(v_a) &= v_a \;\;(a \in M_y), & D_{e_{xy}}(v_b) &= -v_b \;\;(b \in M_x), \\
+        D_{e_{xb}}(v_y) &= -v_b \;\;(b \in M_x), & D_{e_{ya}}(v_x) &= -v_a \;\;(a \in M_y), \\
+        D_{e_{xt}}(v_y) &= -2v_t \;\;(t \in T), & D_{e_{yt}}(v_x) &= -2v_t \;\;(t \in T),
+      \end{aligned}
+    \end{equation}
+    with all remaining $D_e(v_z) = 0$. Direct verification shows $\psi^{\mathrm{hb}}_1 \in \ZCE^2(\nG, \nG)_{-2}$.
+  \end{enumerate}
+\end{itemize}
+
+\emph{Subcase A2: $c(u; x, y) = 0$ for every edge $\{x, y\}$ and every $u \notin \{x, y\}$.}
+By~\eqref{eq:I5}, $\sigma(x, y) = 0$ whenever $N_G[x] \neq N_G[y]$. If $\sigma(x, y) \neq 0$ for some edge $\{x, y\}$, then $N_G[x] = N_G[y]$, so $M_y = M_x = \emptyset$; for every $t \in T = N_G(x) \setminus \{y\}$, the $[v_x, v_t]$-coefficient of~\eqref{eq:coc-b} on $(\{x, t\}, \{x, y\})$ gives $\gamma(v_y, [v_x, v_t])_t = -\sigma(x, y) \neq 0$, so Lemma~\ref{lem:s1}(i) forces $N_G(t) \subseteq N_G[x] = \{x, y\} \cup T$. Connectivity of $G$ yields $O_{xy} = \emptyset$, hence $x, y \in U$.
+
+For $\rho$, if $\rho(x, y) \neq 0$ for an edge $\{x, y\}$, then~\eqref{eq:I6a} gives $N_G(y) \subseteq N_G[x]$, and~\eqref{eq:I6c} implies that every neighbor $z$ of $y$ in $G - x$ satisfies $\rho(x, z) = \rho(x, y) \neq 0$. By induction across the connected component $Q$ of $y$ in $G - x$, we get $Q \subseteq N_G(x)$ (so $(x, Q) \in \mathcal{H}(G)$) and $\rho(x, \cdot)$ is constant on $Q$.
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Regime (c) ($|U| \ge 2$, universal clique).} For every $z \notin U$, every vertex outside $U$ has a neighbor in $U$, so $G - z$ is connected and cannot lie in $N_G(z)$; hence no $z \notin U$ admits a local hub. For every $x \in U$, $G - x$ is connected (as any $y \in U \setminus \{x\}$ dominates $G - x$), so $\rho(x, y) = \rho_x$ is independent of $y \neq x$. Defining the symmetric bilinear form $B \in \Bilsym(U_k)$ by $B(x, x) := -\rho_x$ and $B(x, y) := \sigma(x, y)$ ($x \neq y \in U$), and extending $B$ by $0$ on $V \setminus U$, equation~\eqref{eq:gamma-decomp} becomes
+  \begin{equation}\label{eq:bilsym-cocycle}
+    D_{[v_x, v_y]}(v_z) \;=\; B(y, z)\,v_x - B(x, z)\,v_y \qquad (x, y, z \in V),
+  \end{equation}
+  with associated edge bracket
+  \[
+    \eta([v_x, v_y], [v_r, v_s]) \;=\; B(y, s)[v_x, v_r] - B(y, r)[v_x, v_s] - B(x, s)[v_y, v_r] + B(x, r)[v_y, v_s],
+  \]
+  which is well-defined because $B(p, q) \neq 0$ forces $p, q \in U$. Conversely, every $B \in \Bilsym(U_k)$ yields a cocycle via~\eqref{eq:bilsym-cocycle} (checked in \textsf{Regimes}: \texttt{bilsymCochain\_\allowbreak isCocycle}), so $\HCE^2(\nG, \nG)_{-2} \cong \Bilsym(U_k)$ has dimension $\binom{|U|+1}{2}$. If $G$ were bipartite with $|U| \ge 2$, then $G$ could only be $K_2$ ($\delta = 1$), so Regimes~(a) and~(c) are disjoint for $\delta(G) \ge 2$.
+
+  \item \textbf{Regime (d) ($|U| \le 1$, disjoint local hubs).} Here no edge has both endpoints in $U$, so $\sigma \equiv 0$, and~\eqref{eq:gamma-decomp} gives $\gamma(v_u, [v_x, v_y]) = 0$ for all $u \notin \{x, y\}$. The only surviving entries are $\gamma(v_x, [v_x, v_y]) = \rho_{(x, Q)}\,v_y$ for $(x, Q) \in \mathcal{H}(G)$ and $y \in Q$. Conversely, each $(x, Q) \in \mathcal{H}(G)$ yields a cocycle via $\gamma^{(x, Q)}(v_x, [v_x, v_y]) = v_y$ ($y \in Q$) and $\eta^{(x, Q)}([v_x, v_y], [v_x, v_z]) = -[v_y, v_z]$ ($y, z \in Q$). By Lemma~\ref{lem:disjoint-hubs}, distinct pairs in $\mathcal{H}(G)$ with different hubs have disjoint vertex supports, and distinct components at the same hub have no edges between them. Hence $\dim_k \HCE^2(\nG, \nG)_{-2} = |\mathcal{H}(G)|$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 4B: Classification for $\charac(k) = 2$.}
+When $\charac(k) = 2$, identity~\eqref{eq:I5} yields $\sigma(x, y) = 0$ whenever $N_G[x] \neq N_G[y]$ regardless of $c$. We first determine the support of the $c$-variables. Fix an edge $e = \{x, y\} \in E$. By~\eqref{eq:I0} and~\eqref{eq:I6b} (since $3 \equiv 1 \pmod 2$), $c(\cdot; x, y)$ vanishes on $O_{xy} \cup T$. On any connected component $Q$ of $G - \{x, y\}$,~\eqref{eq:I4} forces $c(\cdot; x, y)$ to take a single constant value $c(Q; e) \in k$ on $Q$ (as $-1 = 1$ in $\charac(k) = 2$), so nonzero support requires $Q \subseteq M_y \sqcup M_x = N_G[x] \triangle N_G[y]$.
+
+Set $Q_y := Q \cap N_G(y)$ and $Q_x := Q \cap N_G(x)$. For every $a \in Q_y$, identity~\eqref{eq:I3} gives $\gamma(v_x, [v_y, v_a])_a = c(a; x, y) - \sigma(x, y) = c(Q; e)$ (since $a \in M_y$ implies $N_G[x] \neq N_G[y]$, hence $\sigma(x, y) = 0$). Whenever $c(Q; e) \neq 0$, Lemma~\ref{lem:s1}(i) forces $N_G(a) \subseteq N_G[x]$, so $N_G(a) \cap Q_y = \emptyset$. Symmetrically, $N_G(b) \cap Q_x = \emptyset$ for $b \in Q_x$. Since $\delta(G) \ge 2$, both $Q_y$ and $Q_x$ are nonempty independent sets, so $(e, Q) \in \mathcal{B}_2(G)$.
+
+Conversely, each $(e, Q) \in \mathcal{B}_2(G)$ with $e = \{x, y\}$ yields an explicit basis cocycle $\psi^{(e, Q)}$ obtained by setting $c_{xy} = 1$ inside the bipartite block $S = Q \cup \{x, y\} = V_0(S) \sqcup V_1(S)$ (where $V_0(S) = \{x\} \cup Q_y$ and $V_1(S) = \{y\} \cup Q_x$) in the mod-$2$ reduction of~\eqref{eq:bipartite-cocycle}--\eqref{eq:bipartite-eta}, and $0$ outside $S$. Because $S$ meets $V \setminus S$ only at $\{x, y\}$ and $2 = 0$ in $\charac(k) = 2$, each $\psi^{(e, Q)}$ satisfies $D_{e_{xy}}(v_x) = D_{e_{xy}}(v_y) = 0$ and has $\sigma \equiv 0$, $\rho \equiv 0$, and $c(Q'; e') = \delta_{(e', Q'),\, (e, Q)}$ for all $(e', Q') \in \mathcal{B}_2(G)$.
+
+For an arbitrary cocycle $\psi \in \ZCE^2(\nG, \nG)_{-2}$, form the bipartite-block component
+\[
+  \psi^{\mathrm{bip}} \;:=\; \sum_{(e, Q) \in \mathcal{B}_2(G)} c(Q; e)\,\psi^{(e, Q)}.
+\]
+Then the difference $\psi^{\mathrm{hub}} := \psi - \psi^{\mathrm{bip}}$ is a cocycle with $c \equiv 0$, which falls directly into Subcase~A2 and spans $H^{\mathrm{hub}}(G)$ of dimension $\binom{|U|+1}{2}$ (if $|U| \ge 2$) or $|\mathcal{H}(G)|$ (if $|U| \le 1$). Grouping pairs in $\mathcal{B}_2(G)$ by $S = Q \cup e$ (Lemma~\ref{lem:f2-disjoint}(ii)) yields the direct-sum decomposition $\HCE^2(\nG, \nG)_{-2} = H^{\mathrm{hub}}(G) \oplus \bigoplus_S H^{\mathrm{bip}}(S)$.
+
+\medskip
+\noindent\textbf{Step 5: Verification of $\Sq(\psi) = 0$ Across All Regimes.}
+By Lemma~\ref{lem:step1}, it suffices to check $\Sq_{VEE}(\psi) = 0$, i.e.\ $[D_{e_2}, D_{e_1}] = D_{\eta(e_1, e_2)}$ on $V_k$ for all $e_1, e_2 \in E$.
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Bipartite universal-core~\eqref{eq:bipartite-cocycle} (any characteristic, including each block $H^{\mathrm{bip}}(S)$ in $\charac(k) = 2$):} On $V_0$, $D_{e_{uv}}|_{V_0} = c_{uv} I_{V_0} + v_u \otimes \lambda_v$ where $\lambda_v(v_a) = c_{av}$. For any two edges $e_1 = [v_{u_1}, v_{v_1}]$ and $e_2 = [v_{u_2}, v_{v_2}]$,
+  \[
+    (D_{e_2} D_{e_1} - D_{e_1} D_{e_2})(v_a)
+    \;=\; c_{a v_1} c_{u_1 v_2}\,v_{u_2} - c_{a v_2} c_{u_2 v_1}\,v_{u_1}.
+  \]
+  Meanwhile,~\eqref{eq:bipartite-eta} gives $\eta(e_1, e_2) = -c_{u_2 v_1}[v_{u_1}, v_{v_2}] + c_{u_1 v_2}[v_{u_2}, v_{v_1}]$; evaluating $D_{\eta(e_1, e_2)}$ on $v_a \in V_0$ cancels the scalar $I_{V_0}$ terms ($-c_{u_2 v_1} c_{u_1 v_2} + c_{u_1 v_2} c_{u_2 v_1} = 0$) and leaves $-c_{u_2 v_1} c_{a v_2} v_{u_1} + c_{u_1 v_2} c_{a v_1} v_{u_2}$, matching $D_{e_2} D_{e_1} - D_{e_1} D_{e_2}$ identically. The check on $V_1$ is identical with signs reversed (Lean: \texttt{bipartiteCoreCochain\_\allowbreak sqZero}, \texttt{bipartiteCoreCochain\_\allowbreak textbookLie}).
+
+  \item \emph{House-bridge~\eqref{eq:house-cocycle}:} $D_{e_{xy}}$ is diagonal with eigenvalues $(+2, -2, +1, -1, 0)$ on $(x, y, M_y, M_x, T)$. Every other nonzero $D_e$ maps $\{x, y\}$ into $M_y \cup M_x \cup T$ and vanishes on $M_y \cup M_x \cup T$, so $D_{e_1} D_{e_2} = 0$ for all $e_1, e_2 \neq e_{xy}$, while $\eta(e_1, e_2)$ lands on $M_y$-$M_x$ and $T$-$T$ edges where $D = 0$.
+
+  Against $D_{e_{xy}}$, each off-diagonal $D_e$ is a pure $\ad(D_{e_{xy}})$-eigenvector satisfying $\ad(D_{e_{xy}})(D_e) = -D_{\eta(e_{xy}, e)}$: $D_{e_{xb}}$ shifts $-2 \to -1$ ($\eta(e_{xy}, e_{xb}) = -e_{xb}$), $D_{e_{ya}}$ shifts $+2 \to +1$ ($\eta(e_{xy}, e_{ya}) = +e_{ya}$), $D_{e_{xt}}$ shifts $-2 \to 0$ ($\eta(e_{xy}, e_{xt}) = -2e_{xt}$), and $D_{e_{yt}}$ shifts $+2 \to 0$ ($\eta(e_{xy}, e_{yt}) = +2e_{yt}$). Hence $\Sq_{VEE}(\psi^{\mathrm{hb}}) = 0$ (verified in \textsf{Regimes} via \texttt{houseBridgeCochain\_\allowbreak sqZero}).
+
+  \item \emph{Universal-clique~\eqref{eq:bilsym-cocycle} and disjoint local-hubs:} For $B \in \Bilsym(U_k)$, $D_{[v_x, v_y]}$ is the standard infinitesimal orthogonal transformation $v_z \mapsto B(y, z) v_x - B(x, z) v_y$ on $U_k$ (zero on $V \setminus U$), whose commutator $[D_{[v_r, v_s]}, D_{[v_x, v_y]}]$ equals $D_{\eta([v_x, v_y], [v_r, v_s])}$ by direct expansion (Lean: \texttt{bilsymCochain\_\allowbreak sqZero}, \texttt{bilsymCochain\_\allowbreak textbookLie}). For $|U| \le 1$, each local hub $(x, Q)$ is the rank-$1$ specialization $B(x, x) = -\rho_{(x, Q)}$ restricted to $\{x\} \cup Q$, and distinct local hubs have disjoint operator supports by Lemma~\ref{lem:disjoint-hubs} (or act on disjoint components at the same hub $x$ with zero cross-brackets), so all cross-terms vanish.
+
+  \item \emph{Direct-sum polarization in $\charac(k) = 2$:} If $|U| \ge 2$, then $\mathcal{B}_2(G) = \emptyset$: for any $(e, Q) \in \mathcal{B}_2(G)$ with $e = \{x, y\}$, any $u \in U \setminus \{x, y\}$ lies in $N_G(x) \cap N_G(y)$ and is adjacent to $Q$, forcing $u \in Q \subseteq N_G[x] \triangle N_G[y]$, a contradiction; if instead $U = \{x, y\}$, then $N_G[x] \triangle N_G[y] = \emptyset$. Thus $\mathcal{B}_2(G) \neq \emptyset$ forces $|U| \le 1$, and Lemma~\ref{lem:f2-disjoint}(i) kills all cross-terms between $H^{\mathrm{hub}}(G)$ and every $H^{\mathrm{bip}}(S)$.
+
+  For two distinct blocks $S_1 = Q_1 \cup e_1$ and $S_2 = Q_2 \cup e_2$, Lemma~\ref{lem:f2-disjoint}(ii) gives $Q_1 \cap Q_2 = \emptyset$. Moreover, $Q_1 \cap S_2 = Q_2 \cap S_1 = \emptyset$: if an endpoint $x_2 \in e_2$ lay in $Q_1$ (say $x_2 \in Q_{1, y_1}$), then $N_G(x_2) \subseteq Q_1 \cup \{y_1\}$ together with $Q_1 \cap Q_2 = \emptyset$ and $Q_{2, x_2} \neq \emptyset$ would force $Q_{2, x_2} = \{y_1\}$ and $y_2 \in Q_{1, x_1}$; symmetrically $Q_{2, y_2} = \{x_1\}$, whence $Q_2 = e_1$ and connectivity of $Q_1$ forces $Q_1 = e_2$, contradicting $S_1 \neq S_2$.
+
+  Because $2 = 0$ in $\charac(k) = 2$, every basis cocycle $\psi^{(e_1, Q_1)}$ ($e_1 = \{x_1, y_1\}$) has $D^{(1)}_{e_1}(v_{x_1}) = D^{(1)}_{e_1}(v_{y_1}) = 0$, $D^{(1)}_{e_1}|_{(Q_1)_k} = \mathrm{id}_{(Q_1)_k}$, $D^{(1)}_{e_{x_1 b}}(v_{y_1}) = v_b$ ($b \in Q_{1, x_1}$), and $D^{(1)}_{e_{a y_1}}(v_{x_1}) = v_a$ ($a \in Q_{1, y_1}$), with image strictly inside $(Q_1)_k$ and zero action outside $S_1$. Thus $Q_1 \cap S_2 = Q_2 \cap S_1 = \emptyset$ forces $D^{(2)} D^{(1)} = D^{(1)} D^{(2)} = 0$ identically. Furthermore, even when $e_1 = e_2$, every surviving term of $\eta^{(1)}(e', e'')$ in~\eqref{eq:bipartite-eta} (with $c = \delta_{e_1}$) has an endpoint in $Q_1$ and therefore lies in $E(S_1) \setminus \{e_1\}$, where $D^{(2)} = 0$; hence $D^{(2)}_{\eta^{(1)}(e', e'')} = D^{(1)}_{\eta^{(2)}(e', e'')} = 0$, killing all cross-terms between $H^{\mathrm{bip}}(S_1)$ and $H^{\mathrm{bip}}(S_2)$.
+\end{itemize}
+Therefore $\Sq(\psi) = 0$ identically on $\HCE^2(\nG, \nG)_{-2}$ in all cases.
+\end{proof}
+
+\begin{remark}[Sharpness and Empirical Cross-Check]\label{rem:w2-sweep}
+Neither hypothesis of Theorem~\ref{thm:w2-main} can be dropped in general: the $3$-vertex path $P_3$ ($\delta = 1$) is weight-$-2$ obstructed over every field (including $\mathbb{F}_2$), the $4$-vertex path $P_4$ ($\delta = 1$) is obstructed over every field with $\charac(k) \neq 2$ (Theorem~\ref{thm:uct-exhibits}(i)), and the triangle $K_3$ ($\delta = 2$) is obstructed over $\mathbb{F}_3$ (Theorem~\ref{thm:uct-exhibits}(ii)). As an independent check, \texttt{verify\_deformations.py} (Suite~1) verifies Theorem~\ref{thm:w2-main} across all $587$ graphs ($583$ connected, $26$ connected triangle-free) with $\delta(G) \ge 2$ on $3 \le n \le 7$: $0$ obstructions over $\mathbb{Q}/\mathbb{F}_{10007}, \mathbb{F}_2, \mathbb{F}_5, \mathbb{F}_7$; $19$ obstructed graphs over $\mathbb{F}_3$ (every one containing a triangle); $583/583$ exact closed-form matches ($52$ universal-clique, $16$ bipartite, $14$ house-bridge, $501$ local-hub) in $\charac \neq 2, 3$ and $\charac = 2$; and $26/26$ exact matches for \textsf{S1}, \textsf{I1}--\textsf{I6}, dimension, and $\Sq = 0$ on triangle-free graphs over $\mathbb{F}_3$.
+\end{remark}
+
+%======================================================================
+\section{Integral Torsion and Modular Non-Liftable Deformations}\label{sec:modular}
+%======================================================================
+
+The modular jumps in $\HCE^2(\nG, \nG)_{-2}$ observed in~\cite{Menet2026c} admit a uniform homological explanation over $\mathbb{Z}$.
+
+\begin{proposition}[Universal Coefficient Origin of Modular Weight-$-2$ Jumps]\label{prop:uct}
+For every finite simple graph $G$ and every prime $p$, there is a canonical exact sequence
+\begin{align*}
+  0 &\longrightarrow \HCE^2(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2} \otimes_{\mathbb{Z}} \mathbb{F}_p
+     \longrightarrow \HCE^2(\nG(\mathbb{F}_p), \nG(\mathbb{F}_p))_{-2} \\
+    &\longrightarrow \Tor_1^{\mathbb{Z}}\bigl(\HCE^3(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2},\, \mathbb{F}_p\bigr)
+     \longrightarrow 0.
+\end{align*}
+In particular, $\dim_{\mathbb{F}_p} \HCE^2(\nG(\mathbb{F}_p), \nG(\mathbb{F}_p))_{-2} - \dim_{\mathbb{Q}} \HCE^2(\nG(\mathbb{Q}), \nG(\mathbb{Q}))_{-2}$ equals the number of invariant factors of the integral coboundary matrix $d^2_{-2} : \CCE^2(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2} \to \CCE^3(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2}$ divisible by $p$.
+\end{proposition}
+
+\begin{proof}
+Because $\CCE^1(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2} = 0$, the integral cochain complex in weight~$-2$ begins at degree~$2$ with free finitely generated $\mathbb{Z}$-modules $\CCE^2_{-2}(\mathbb{Z}) \xrightarrow{d^2_{-2}} \CCE^3_{-2}(\mathbb{Z}) \xrightarrow{d^3_{-2}} \CCE^4_{-2}(\mathbb{Z})$. The universal coefficient theorem for cohomology with coefficients in $\mathbb{F}_p$ yields the displayed short exact sequence immediately. Since $\HCE^2_{-2}(\mathbb{Z}) = \ker(d^2_{-2})$ is torsion-free of rank $\dim_{\mathbb{Q}} \HCE^2_{-2}(\mathbb{Q})$ and $\HCE^3_{-2}(\mathbb{Z})_{\mathrm{tors}}$ is isomorphic to the torsion subgroup of $\mathrm{coker}(d^2_{-2})$ (as $\im(d^3_{-2}) \subseteq \CCE^4_{-2}(\mathbb{Z})$ is torsion-free), the $\mathbb{F}_p$-dimension of $\Tor_1^{\mathbb{Z}}(\HCE^3_{-2}(\mathbb{Z}), \mathbb{F}_p)$ equals the number of invariant factors of $d^2_{-2}$ divisible by $p$.
+\end{proof}
+
+In a finite census covering all $33$ graphs with $2 \le n \le 5$ and $\delta(G) \ge 1$ together with the leaf-free $6$-vertex graph $G_6^{\mathrm{EhMg}}$, exact Smith normal forms computed in \texttt{verify\_deformations.py} (Suite~2) confirm Proposition~\ref{prop:uct} on $34/34$ graphs; within this finite census, $26$ graphs carry nontrivial torsion and every observed invariant factor lies in $\{2, 3, 6\}$ (no $p \ge 5$ or $p^2$ torsion occurs on $2 \le n \le 5$ or $G_6^{\mathrm{EhMg}}$). Table~\ref{tab:uct} records the representative torsion census.
+
+\begin{table}[!ht]
+\centering
+\caption{Selected exact integral torsion groups $\HCE^3(\nG(\mathbb{Z}), \nG(\mathbb{Z}))_{-2,\mathrm{tors}}$ (Smith normal form of $d^2_{-2}$ over $\mathbb{Z}$) and resulting modular jumps in $\dim_{\mathbb{F}_p} \HCE^2(\nG, \nG)_{-2}$ (verified in \texttt{verify\_deformations.py}, Suite~2).}
+\label{tab:uct}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{\color{navy}Graph $G$} & $n$ & $m$ & $\delta(G)$ & $\dim_{\mathbb{Q}} \HCE^2_{-2}$ & $\HCE^3_{-2}(\mathbb{Z})_{\mathrm{tors}}$ & $\dim_{\mathbb{F}_2} \HCE^2_{-2}$ & $\dim_{\mathbb{F}_3} \HCE^2_{-2}$ \\
+\midrule
+$K_3$ (\textsf{Bw}) & $3$ & $3$ & $2$ & $6$ & $(\mathbb{Z}/3)^3$ & $6$ & $\mathbf{9}$ \\
+$S_3 = K_{1,3}$ (\textsf{CF}) & $4$ & $3$ & $1$ & $12$ & $(\mathbb{Z}/2)^6$ & $\mathbf{18}$ & $12$ \\
+$P_4$ (\textsf{Ck}) & $4$ & $3$ & $1$ & $5$ & $\mathbb{Z}/2$ & $\mathbf{6}$ & $5$ \\
+Paw (\textsf{CN}) & $4$ & $4$ & $1$ & $7$ & $(\mathbb{Z}/3)^2$ & $7$ & $\mathbf{9}$ \\
+Diamond $K_4 - e$ (\textsf{C|}) & $4$ & $5$ & $2$ & $3$ & $(\mathbb{Z}/3)^8$ & $3$ & $\mathbf{11}$ \\
+$K_4$ (\textsf{C\string~}) & $4$ & $6$ & $3$ & $10$ & $(\mathbb{Z}/3)^{10}$ & $10$ & $\mathbf{20}$ \\
+$S_4 = K_{1,4}$ (\textsf{D?\{}) & $5$ & $4$ & $1$ & $20$ & $(\mathbb{Z}/2)^{20}$ & $\mathbf{40}$ & $20$ \\
+$P_5$ (\textsf{Dh\_}) & $5$ & $4$ & $1$ & $4$ & $(\mathbb{Z}/2)^2$ & $\mathbf{6}$ & $4$ \\
+Bull (\textsf{DJc}) & $5$ & $5$ & $1$ & $3$ & $\mathbb{Z}/3 \oplus \mathbb{Z}/6$ & $\mathbf{4}$ & $\mathbf{5}$ \\
+House (\textsf{Dlc}) & $5$ & $6$ & $2$ & $1$ & $\mathbb{Z}/3$ & $1$ & $\mathbf{2}$ \\
+$G_5^{\mathrm{D]w}}$ ($m = 7$) & $5$ & $7$ & $2$ & $0$ & $(\mathbb{Z}/3)^4$ & $0$ & $\mathbf{4}$ \\
+$K_5$ (\textsf{D\string~\{}) & $5$ & $10$ & $4$ & $15$ & $0$ & $15$ & $15$ \\
+$G_6^{\mathrm{EhMg}}$ & $6$ & $8$ & $2$ & $0$ & $(\mathbb{Z}/3)^2 \oplus \mathbb{Z}/6$ & $\mathbf{1}$ & $\mathbf{3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We now determine the integrability and Lie algebra structure of the five headline modular exhibits.
+
+\begin{theorem}[Modular Non-Liftable Filtered Deformations]\label{thm:uct-exhibits}
+The following modular weight-$-2$ deformations exist and cannot lift to weight-$-2$ deformations over $\mathbb{Q}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textup{($P_4/\mathbb{F}_2$: $\gcd = 4$ obstruction collapse.)} On $P_4$, $\dim_{\mathbb{Q}} \HCE^2_{-2} = 5$ and $\dim_{\mathbb{F}_2} \HCE^2_{-2} = 6$. Over any field $k$ with $\charac(k) \neq 2$, there is an explicit $9$-entry weight-$-2$ cocycle $\psi_{P_4}^{(0)}$ with $\Sq(\psi_{P_4}^{(0)})(v_1, e_{01}, e_{12}) = 4\,v_0 \neq 0$ (Lean: \texttt{p4Char0Obs\_obstructed\_not\_two}), and over $\mathbb{Z}$ the greatest common divisor of all entries of $\Sq$ on $\HCE^2_{-2}(\mathbb{Z})$ is~$4$. Over $\mathbb{F}_2$, $\Sq \equiv 0$ on all of $\mathbb{F}_2^6$ ($63/63$ nonzero classes integrate linearly); the $3$-entry pure-jump cocycle
+  \[
+    \gamma(v_0, e_{12}) = v_0, \qquad \gamma(v_2, e_{01}) = v_0, \qquad \eta(e_{01}, e_{12}) = e_{01}
+  \]
+  defines a $7$-dimensional $3$-step solvable, non-nilpotent Lie algebra over $\mathbb{F}_2$ with center dimension~$1$, derived series $(7, 4, 2, 0)$, and lower central series $(7, 4, 2, 2)$ (Lean: \texttt{p4JumpF2\_\allowbreak textbookLie}).
+
+  \item \textup{($K_3/\mathbb{F}_3$: hyperbolic quadric and $\sltwo(\mathbb{F}_3) \ltimes Z_0(1)$.)} On $K_3$, $\dim_{\mathbb{Q}} \HCE^2_{-2} = 6$ and $\dim_{\mathbb{F}_3} \HCE^2_{-2} = 9$. In an explicit basis $\{j_0, j_1, j_2\}$ of the $3$-dimensional pure-jump complement $J(K_3, \mathbb{F}_3)$, a combination $\psi = a_0 j_0 + a_1 j_1 + a_2 j_2$ satisfies
+  \[
+    \Sq(\psi) = 0 \;\iff\; a_1 a_2 = 0
+  \]
+  (Lean: \texttt{k3JumpCombo\_quadric\_iff}), cutting out two planes meeting in the line $a_1 = a_2 = 0$ ($14$ integrable and $12$ obstructed nonzero classes). The point $(a_0, a_1, a_2) = (1, 0, 0)$ yields a $6$-dimensional perfect Lie algebra $\mathfrak{g}_{K_3}$ over $\mathbb{F}_3$ with $\dim Z(\mathfrak{g}_{K_3}) = 1$ and Killing-form rank~$3$ (Lean: \texttt{k3Jump0\_textbookLie}, \texttt{k3Jump0\_perfect}), isomorphic to $\sltwo(\mathbb{F}_3) \ltimes Z_0(1)$, where $Z_0(1)$ is the $3$-dimensional indecomposable baby Verma module of $\sltwo(\mathbb{F}_3)$ carrying a $1$-dimensional trivial submodule.
+
+  \item \textup{($K_4/\mathbb{F}_3$: high-rank modular obstruction.)} On $K_4$, $\dim_{\mathbb{Q}} \HCE^2_{-2} = 10$ and $\dim_{\mathbb{F}_3} \HCE^2_{-2} = 20$. The quadratic map $\Sq$ restricted to the $10$-dimensional pure-jump complement $J(K_4, \mathbb{F}_3)$ spans a $14$-dimensional subspace of $\CCE^3_{-4}(\mathbb{F}_3)$, yielding a singular quadratic obstruction cone in characteristic~$3$.
+
+  \item \textup{($G_5^{\mathrm{D]w}}/\mathbb{F}_3$: characteristic-$0$-rigid graph deforming to a $\pslthree(\mathbb{F}_3)$-quotient.)} Let $G_5^{\mathrm{D]w}}$ be the $5$-vertex, $7$-edge graph ($\delta = 2$) with edge set
+  \[
+    E(G_5^{\mathrm{D]w}}) \;=\; \bigl\{\{0, 2\},\, \{0, 3\},\, \{0, 4\},\, \{1, 2\},\, \{1, 3\},\, \{1, 4\},\, \{2, 4\}\bigr\}.
+  \]
+  Then $\HCE^2(\mathfrak{n}_{G_5^{\mathrm{D]w}}}(\mathbb{Q}), \mathfrak{n}_{G_5^{\mathrm{D]w}}}(\mathbb{Q}))_{-2} = 0$, whereas $\HCE^2(\mathfrak{n}_{G_5^{\mathrm{D]w}}}(\mathbb{F}_3), \mathfrak{n}_{G_5^{\mathrm{D]w}}}(\mathbb{F}_3))_{-2} \cong \mathbb{F}_3^4$ has $\Sq \equiv 0$ identically ($80/80$ nonzero classes integrate linearly). The sum of the four basis cocycles produces a $12$-dimensional perfect Lie algebra $\mathfrak{g}_{12}$ over $\mathbb{F}_3$ with $\dim Z(\mathfrak{g}_{12}) = 1$ and Killing-form rank~$7$ (Lean: \texttt{g5JumpF3\_textbookLie}, \texttt{g5JumpF3\_perfect}). Its $7$-dimensional quotient $\mathfrak{g}_{12} / \ker(\kappa)$ is a simple Lie algebra over $\mathbb{F}_3$ with identically zero Killing form, isomorphic to $\pslthree(\mathbb{F}_3) \cong H(2; 1)^{(2)}$.
+
+  \item \textup{($G_6^{\mathrm{EhMg}}/\mathbb{F}_2$: leaf-free characteristic-$0$-rigid solvable deformation.)} Let $G_6^{\mathrm{EhMg}}$ be the $6$-vertex, $8$-edge graph ($\delta = 2$) with edge set
+  \[
+    E(G_6^{\mathrm{EhMg}}) \;=\; \bigl\{\{0, 1\},\, \{0, 5\},\, \{1, 2\},\, \{2, 3\},\, \{2, 4\},\, \{2, 5\},\, \{3, 4\},\, \{4, 5\}\bigr\}.
+  \]
+  Then $\HCE^2(\mathfrak{n}_{G_6^{\mathrm{EhMg}}}(\mathbb{Q}), \mathfrak{n}_{G_6^{\mathrm{EhMg}}}(\mathbb{Q}))_{-2} = 0$, whereas $\HCE^2(\mathfrak{n}_{G_6^{\mathrm{EhMg}}}(\mathbb{F}_2), \mathfrak{n}_{G_6^{\mathrm{EhMg}}}(\mathbb{F}_2))_{-2} \cong \mathbb{F}_2$ is spanned by a $7$-entry cocycle with $\Sq = 0$, defining a $14$-dimensional $4$-step solvable Lie algebra over $\mathbb{F}_2$ with $\dim Z = 5$, derived series $(14, 10, 5, 1, 0)$, and lower central series $(14, 10, 5, 5)$ (Lean: \texttt{ehMgJumpF2\_textbookLie}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Strategy.} The Lie bracket, obstruction, quadric, and perfectness identities are certified directly in the Lean~4 kernel (\texttt{GraphDeform/Witnesses.lean}) via \texttt{deformed\_isTextbookLie}, while derived series, Killing-form ranks, and simplicity checks are confirmed by exact modular linear algebra in \texttt{verify\_deformations.py} (Suite~3). Below we establish the explicit Levi splitting in~(ii), the explicit Chevalley isomorphism to $\pslthree(\mathbb{F}_3)$ in~(iv), and the non-liftability arguments across~(ii), (iv), and~(v).
+
+\textbf{Structure of $\mathfrak{g}_{K_3}$ in~(ii).} For the cocycle $j_0$, every basis vector is a single commutator: $v_0 = 2[v_0, e_{02}]$, $v_1 = 2[v_1, e_{02}]$, $v_2 = [v_2, e_{02}]$, and $e_{uv} = [v_u, v_v]$, so $[\mathfrak{g}_{K_3}, \mathfrak{g}_{K_3}] = \mathfrak{g}_{K_3}$. The Killing radical $\ker(\kappa) = \operatorname{span}\{v_1, e_{01}, e_{12}\}$ is a $3$-dimensional abelian ideal containing the $1$-dimensional center $Z(\mathfrak{g}_{K_3}) = \mathbb{F}_3 e_{01}$, and $h := e_{02}$, $e := v_2$, $f := 2v_0$ span an explicit Levi complement $\sltwo(\mathbb{F}_3) \subset \mathfrak{g}_{K_3}$ satisfying $[h, e] = 2e$, $[h, f] = f$, and $[e, f] = h$ (verified in both \texttt{verify\_deformations.py} Suite~3 and Lean \texttt{k3Jump0\_levi\_split}). Because the $3$-dimensional $\sltwo(\mathbb{F}_3)$-module $\ker(\kappa)$ contains the $1$-dimensional trivial submodule $Z(\mathfrak{g}_{K_3})$ without an $\sltwo(\mathbb{F}_3)$-invariant complement (as $\mathfrak{g}_{K_3}$ is perfect), $\ker(\kappa)$ is the unique non-split extension of the $2$-dimensional natural module by the trivial module, namely the baby Verma module $Z_0(1)$ of $\sltwo(\mathbb{F}_3)$~\cite{StradeFarnsteiner1988} (a direct witness to the failure of Weyl's complete reducibility theorem in characteristic~$3$).
+
+\textbf{Structure of $\mathfrak{g}_{12}$ in~(iv).} The $12$-dimensional algebra $\mathfrak{g}_{12}$ satisfies $[\mathfrak{g}_{12}, \mathfrak{g}_{12}] = \mathfrak{g}_{12}$ via the $12$ explicit commutator identities verified in \texttt{g5JumpF3\_perfect}, with $5$-dimensional Killing radical $I := \ker(\kappa_{\mathfrak{g}_{12}})$. Exhaustive ideal generation over all $3^7 - 1 = 2186$ nonzero vectors of $\mathfrak{q} := \mathfrak{g}_{12}/I \cong \mathbb{F}_3^7$ confirms that $\mathfrak{q}$ is simple and that its Killing form $\kappa_{\mathfrak{q}}$ vanishes identically. (Because $I$ is an ideal of $\mathfrak{g}_{12}$ with quotient $\mathfrak{q} = \mathfrak{g}_{12}/I$, the Killing form decomposes as $\kappa_{\mathfrak{g}_{12}}(x, y) = \kappa_{\mathfrak{q}}(\bar{x}, \bar{y}) + \mathrm{Tr}_I(\ad_I(x)\ad_I(y))$, so the entire rank-$7$ Killing form of $\mathfrak{g}_{12}$ arises from the trace form on $I$ while $\kappa_{\mathfrak{q}} = 0$.)
+
+To identify $\mathfrak{q}$ directly without appealing to classification theorems, Suite~3 of \texttt{verify\_\allowbreak deformations.py} constructs an explicit invertible $7 \times 7$ Chevalley basis in the quotient coordinates ($\det \equiv 2 \pmod 3$):
+\begin{align*}
+  h &= (0,0,0,0,0,0,1), & E_{01} &= (0,0,0,0,1,0,1), & E_{02} &= (0,0,2,0,0,0,0), \\
+  E_{10} &= (0,0,0,0,2,2,2), & E_{12} &= (0,0,1,1,0,0,0), & E_{20} &= (0,2,0,0,0,0,0), \\
+  E_{21} &= (1,1,0,0,0,0,0), & & & &
+\end{align*}
+and confirms all $49$ structure brackets identically against $\pslthree(\mathbb{F}_3) = \mathfrak{sl}_3(\mathbb{F}_3)/\mathbb{F}_3 I_3$, which coincides with $H(2; 1)^{(2)}$ in characteristic~$3$~\cite{StradeFarnsteiner1988}.
+
+\textbf{Obstruction to rational lifting.} In~(iv) and~(v), the vanishing $\HCE^2_{-2}(\mathbb{Q}) = 0$ precludes any lift to a weight-$-2$ deformation over $\mathbb{Q}$. In~(ii), every weight-$-2$ deformation of $\mathfrak{n}_{K_3}$ over $\mathbb{Q}$ belongs to $\Bilsym(\mathbb{Q}^3)$ and produces either centerless $\mathfrak{so}(3, B) \ltimes \mathbb{Q}^3$ (if $\det B \neq 0$) or a non-perfect solvable or nilpotent algebra (if $\det B = 0$).
+\end{proof}
+
+%======================================================================
+\section{Weight-\texorpdfstring{$-1$}{-1} Primary Dichotomy and Massey Obstruction on \texorpdfstring{$K_3$}{K3}}\label{sec:w1}
+%======================================================================
+
+In weight~$-2$, minimum degree $\delta(G) \ge 2$ forces $\Sq \equiv 0$ outside characteristic~$3$. In weight~$-1$, the opposite behavior prevails: primary obstructions $[\Sq(\varphi)] \in \HCE^3(\nG, \nG)_{-2}$ exist on almost every graph, with only two tiny exceptions.
+
+To see the mechanism before reading the general proof, consider two small anchors. On two disjoint edges $2K_2$ ($\{a, b\}$ and $\{c, d\}$), the $2$-entry pure-$\beta$ cocycle sending $(v_a, e_{ab}) \mapsto e_{ab}$ and $(v_b, e_{ab}) \mapsto e_{cd}$ squares to a single nonzero term on $(v_a, v_b, e_{ab})_{e_{cd}}$; because $\{a, b\}$ and $\{c, d\}$ share no vertices, no weight-$-2$ coboundary $d^2\psi$ can hit that single coordinate. On the $4$-vertex star $S_3$ (hub $h$, leaves $l_1, l_2, l_3$), the $2$-entry cocycle sending $(v_{l_1}, e_1) \mapsto e_1$ and $(v_{l_2}, e_2) \mapsto e_1$ cannot be isolated by a single coordinate, because $d^2\psi$ couples $(v_{l_1}, v_{l_2}, e_2)_{e_1}$ to $\gamma(v_{l_2}, e_2)_h$; however, evaluating $d^2\psi$ on $(v_{l_2}, v_{l_3}, e_2)_{e_3}$ extracts the exact same variable $\gamma(v_{l_2}, e_2)_h$ with zero square contribution, producing a $2$-term integral dual functional that kills $\im(d^2_{-2})$ and pairs to $\pm 1$ with $\Sq(\varphi)$.
+
+\begin{theorem}[All-$n$ Weight-$-1$ Primary Dichotomy; Lean: \texttt{thm3\_\allowbreak K2\_\allowbreak unobstructed}, \texttt{thm3\_\allowbreak P3\_\allowbreak obstructed}, \texttt{thm3\_\allowbreak all\_\allowbreak n\_\allowbreak ge\_\allowbreak four}]\label{thm:w1-dichotomy}
+Let $G = (V, E)$ be a finite simple graph with $n = |V| \ge 2$ and $\delta(G) \ge 1$, and let $k$ be any field. Then every weight-$-1$ cocycle $\varphi \in \ZCE^2(\nG, \nG)_{-1}$ satisfies $[\Sq(\varphi)] = 0$ in $\HCE^3(\nG, \nG)_{-2}$ if and only if
+\[
+  G \in \begin{cases}
+    \{K_2,\, K_3\} & \text{if } \charac(k) \neq 3, \\
+    \{K_2\} & \text{if } \charac(k) = 3.
+  \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Strategy.} We treat the three small graphs on $n \le 3$ with $\delta(G) \ge 1$ directly ($K_2$, $P_3$, and $K_3$), and then establish a pure combinatorial dichotomy for all $n \ge 4$: any graph with $\delta(G) \ge 1$ either contains two vertex-disjoint edges ($\nu(G) \ge 2$) or is a star $S_{n-1}$. In both infinite families we construct an explicit $2$-entry pure-$\beta$ cocycle and an explicit $1$- or $2$-term integral dual functional annihilating $\im(d^2_{-2})$ and pairing to $\pm 1$ with $\Sq(\varphi)$.
+
+\textbf{Small graphs ($n \le 3$, $\delta(G) \ge 1$).} There are exactly three such graphs: $K_2$, $P_3$, and $K_3$.
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{$G = K_2$ (all characteristics):} Here $\CCE^3(\mathfrak{n}_{K_2}, \mathfrak{n}_{K_2})_{-2}$ is $1$-dimensional, spanned by $(v_0, v_1, e_{01}) \mapsto e_{01}$. For any $\varphi \in \ZCE^2_{-1}$, setting $\gamma(v_1, e_{01}) := \Sq(\varphi)(v_0, v_1, e_{01})_{e_{01}}\,v_1$ and $\eta := 0$ satisfies $d^2_{-2}(\gamma, 0) = \Sq(\varphi)$ identically. Thus $\HCE^3(\mathfrak{n}_{K_2}, \mathfrak{n}_{K_2})_{-2} = 0$, so $[\Sq(\varphi)] = 0$ for every $\varphi$ over every field $k$ (note that $\Sq(\varphi)$ itself need not vanish as a cochain when $\alpha$ couples to $\beta$).
+
+  \item \emph{$G = P_3$ with edges $e_{01}, e_{12}$ (all characteristics):} Define the $2$-entry cocycle $\varphi = (\alpha, \beta)$ by $\alpha(v_0, v_2) = v_1$ and $\beta(v_1, e_{01}) = e_{01}$. Then $d^2\varphi = 0$ over $\mathbb{Z}$, and the $3$-term functional
+  \[
+    \lambda_{P_3}(\omega) \;:=\; \omega(v_0, v_2, e_{01})_{e_{01}} + \omega(v_0, v_2, e_{12})_{e_{12}} - \omega(v_0, v_1, v_2)_{v_1}
+  \]
+  satisfies $\lambda_{P_3}(d^2_{-2}\psi) = 0$ for every $\psi \in \CCE^2_{-2}$ while $\lambda_{P_3}(\Sq(\varphi)) = 1 \neq 0$ over every field $k$.
+
+  \item \emph{$G = K_3$:} Because $\mathfrak{n}_{K_3}$ has only three degree-$1$ basis vectors, every $4$-tuple of distinct basis elements contains at least one degree-$2$ edge, giving input degree $\ge 5$ and hence required output degree $\ge 3 > 2$; therefore $\CCE^4(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-2} = 0$ identically, $d^3_{-2} = 0$, and $\HCE^4(\mathfrak{n}_{K_3}(\mathbb{Z}), \mathfrak{n}_{K_3}(\mathbb{Z}))_{-2} = 0$. Consequently, the exact Smith normal form of $d^2_{-2}$ over $\mathbb{Z}$ (Table~\ref{tab:uct} and Theorem~\ref{thm:k3-massey} below) yields $\HCE^3(\mathfrak{n}_{K_3}(\mathbb{Z}), \mathfrak{n}_{K_3}(\mathbb{Z}))_{-2} = \mathrm{coker}(d^2_{-2}) \cong (\mathbb{Z}/3\mathbb{Z})^3$ with no $p \neq 3$ torsion from $\HCE^4$. By universal coefficients, $\HCE^3(\mathfrak{n}_{K_3}(k), \mathfrak{n}_{K_3}(k))_{-2} = 0$ whenever $\charac(k) \neq 3$ (so $[\Sq(\varphi)] = 0$ for all $\varphi$), whereas for $\charac(k) = 3$ the explicit $2$-entry cocycle $\varphi_1$ of Theorem~\ref{thm:k3-massey} has $[\Sq(\varphi_1)] \neq 0$.
+\end{itemize}
+
+\textbf{Combinatorial dichotomy ($n \ge 4$, $\delta(G) \ge 1$).} Suppose $G$ has no two vertex-disjoint edges (i.e.\ $\nu(G) = 1$). Pick any edge $\{u, v\} \in E$. Since $n \ge 4$, there exist distinct vertices $r_1, r_2 \in V \setminus \{u, v\}$. By $\delta(G) \ge 1$, each $r_i$ has a neighbor $z_i$, which must lie in $\{u, v\}$ since $\{r_i, z_i\}$ meets $\{u, v\}$.
+
+If $z_1 \neq z_2$, then $\{r_1, z_1\}$ and $\{r_2, z_2\}$ are disjoint edges, a contradiction; so $z_1 = z_2$, say $z_1 = z_2 = u$. Then $\{v, r_1\} \notin E$ (else $\{v, r_1\}$ and $\{u, r_2\}$ are disjoint) and $\{r_1, r_2\} \notin E$ (else $\{r_1, r_2\}$ and $\{u, v\}$ are disjoint). Repeating for all remaining vertices forces $G \cong S_{n-1}$. Thus every graph on $n \ge 4$ with $\delta(G) \ge 1$ falls into Case~A or Case~B below.
+
+\textbf{Case A: $\nu(G) \ge 2$ (two disjoint edges $e_1 = \{a, b\}$ and $e_2 = \{c, d\}$).}
+Define the pure-$\beta$ cochain $\varphi = (0, \beta)$ with only two nonzero entries:
+\[
+  \beta(v_a, e_1) \;=\; e_1, \qquad \beta(v_b, e_1) \;=\; e_2.
+\]
+For any vertex triple $(x, y, z)$, the coboundary evaluates to
+\[
+  d^2\varphi(v_x, v_y, v_z) \;=\; -\beta(v_z, [v_x, v_y]) - \beta(v_x, [v_y, v_z]) - \beta(v_y, [v_z, v_x]).
+\]
+The only edge on which $\beta$ is nonzero is $e_1 = [v_a, v_b]$, and $\beta$ is nonzero only on $v_a, v_b$; a term is therefore nonzero only when two of $\{x, y, z\}$ are $a, b$ and the third also lies in $\{a, b\}$, in which case the triple has a repeated vertex and cancels by skew-symmetry. Hence $\varphi \in \ZCE^2(\nG, \nG)_{-1}$.
+
+Evaluate $d^2_{-2}\psi$ for an arbitrary $\psi = (\gamma, \eta) \in \CCE^2_{-2}$ on the single coordinate $(v_a, v_b, e_1)_{e_2}$:
+\[
+  (d^2_{-2}\psi)(v_a, v_b, e_1)_{e_2}
+  \;=\; [v_a, \gamma(v_b, e_1)]_{e_2} - [v_b, \gamma(v_a, e_1)]_{e_2} - \eta(e_1, e_1)_{e_2} \;=\; 0,
+\]
+because $a, b \notin \{c, d\}$ kills both bracket terms on $e_2$ and $\eta(e_1, e_1) = 0$ by strict alternation. On the other hand,
+\[
+  \Sq(\varphi)(v_a, v_b, e_1)_{e_2}
+  \;=\; \beta(v_b, \beta(v_a, e_1))_{e_2} - \beta(v_a, \beta(v_b, e_1))_{e_2}
+  \;=\; \beta(v_b, e_1)_{e_2} - \beta(v_a, e_2)_{e_2} \;=\; 1 \neq 0.
+\]
+Therefore $\Sq(\varphi) \notin \im(d^2_{-2})$ over every field $k$.
+
+\textbf{Case B: $G \cong S_{n-1}$ ($n \ge 4$, hub $h$ and leaves $l_1, l_2, l_3, \dots$).}
+Write $e_i := \{h, l_i\}$ with orientation sign $s_i \in \{+1, -1\}$ satisfying $[v_h, v_{l_i}] = s_i e_i$ ($i = 1, 2, 3$). Define the $2$-entry pure-$\beta$ cochain $\varphi = (0, \beta)$ by
+\[
+  \beta(v_{l_1}, e_1) \;=\; e_1, \qquad \beta(v_{l_2}, e_2) \;=\; e_1.
+\]
+For any triple $(x, y, z)$, $\beta(v_z, [v_x, v_y])$ is nonzero only if $\{x, y\} = \{h, l_i\}$ ($i \in \{1, 2\}$) and $z = l_i$, which forces a repeated vertex $l_i$ and cancels identically; hence $\varphi \in \ZCE^2(\nG, \nG)_{-1}$. For any $\psi = (\gamma, \eta) \in \CCE^2_{-2}$, because $\{l_1, l_2\}, \{l_2, l_3\} \notin E$ and the only edge of $S_{n-1}$ with endpoint $l_i$ is $e_i = s_i[v_h, v_{l_i}]$, we compute
+\begin{align*}
+  (d^2_{-2}\psi)(v_{l_1}, v_{l_2}, e_2)_{e_1} &\;=\; [v_{l_1}, \gamma(v_{l_2}, e_2)]_{e_1} \;=\; -s_1\,\gamma(v_{l_2}, e_2)_h, \\
+  (d^2_{-2}\psi)(v_{l_2}, v_{l_3}, e_2)_{e_3} &\;=\; -[v_{l_3}, \gamma(v_{l_2}, e_2)]_{e_3} \;=\; s_3\,\gamma(v_{l_2}, e_2)_h.
+\end{align*}
+Meanwhile, evaluating $\Sq(\varphi)$ on the same two triples gives
+\[
+  \Sq(\varphi)(v_{l_1}, v_{l_2}, e_2)_{e_1} \;=\; -\beta(v_{l_1}, \beta(v_{l_2}, e_2))_{e_1} \;=\; -1,
+  \qquad
+  \Sq(\varphi)(v_{l_2}, v_{l_3}, e_2)_{e_3} \;=\; 0.
+\]
+Therefore the $2$-term integral dual functional
+\[
+  \lambda_B(\omega) \;:=\; s_3\,\omega(v_{l_1}, v_{l_2}, e_2)_{e_1} + s_1\,\omega(v_{l_2}, v_{l_3}, e_2)_{e_3}
+\]
+satisfies $\lambda_B(d^2_{-2}\psi) = 0$ for every $\psi \in \CCE^2_{-2}$ and $\lambda_B(\Sq(\varphi)) = -s_3 \in \{+1, -1\}$, which is nonzero over every field $k$.
+\end{proof}
+
+\subsection{Simultaneous \texorpdfstring{$3$}{3}-Torsion Primary and Universal Order-\texorpdfstring{$3$}{3} Massey Obstruction on \texorpdfstring{$K_3$}{K3}}
+
+Although $\HCE^3(\mathfrak{n}_{K_3}(k), \mathfrak{n}_{K_3}(k))_{-2} = 0$ for $\charac(k) \neq 3$ renders the primary obstruction vacuous outside characteristic~$3$, weight-$-1$ cocycles on $K_3$ are not generally integrable: secondary Massey obstructions appear at order~$3$. In fact, a single minimal $2$-entry cocycle simultaneously witnesses both phenomena across characteristics.
+
+\begin{theorem}[Simultaneous $3$-Torsion and Order-$3$ Massey Witness on $K_3$; Lean: \texttt{k3Phi1\_\allowbreak torsion\_\allowbreak lift}, \texttt{k3Phi1\_\allowbreak obstructed\_\allowbreak charThree}, \texttt{k3Phi1\_\allowbreak massey\_\allowbreak obstructed}]\label{thm:k3-massey}
+On the triangle $K_3$ (vertices $0, 1, 2$), define the $2$-entry weight-$-1$ cochain $\varphi_1 = (\alpha, \beta) \in \CCE^2(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-1}$ over $\mathbb{Z}$ by
+\[
+  \alpha(v_0, v_1) \;=\; v_2, \qquad \beta(v_2, e_{02}) \;=\; e_{01}.
+\]
+Then $\varphi_1 \in \ZCE^2(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-1}$ over every field $k$, and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textup{(Exact $3$-torsion lift.)} The $5$-entry integral cochain $\varphi_{2, \mathbb{Z}} = (\gamma, \eta) \in \CCE^2(\mathfrak{n}_{K_3}(\mathbb{Z}), \mathfrak{n}_{K_3}(\mathbb{Z}))_{-2}$ given by
+  \[
+    \gamma(v_0, e_{02}) = v_0, \quad \gamma(v_1, e_{02}) = v_1, \quad \gamma(v_2, e_{01}) = v_1, \quad \gamma(v_2, e_{02}) = -v_2, \quad \eta(e_{01}, e_{02}) = -e_{01}
+  \]
+  satisfies $d^2_{-2}(\varphi_{2, \mathbb{Z}}) = 3\,\Sq(\varphi_1)$ identically over every commutative ring. Hence $[\Sq(\varphi_1)] = 0$ in $\HCE^3(\mathfrak{n}_{K_3}(k), \mathfrak{n}_{K_3}(k))_{-2}$ whenever $\charac(k) \neq 3$ (via $\varphi_2 = \tfrac{1}{3}\varphi_{2, \mathbb{Z}}$).
+
+  \item \textup{(Mod-$3$ primary obstruction.)} Over every field $k$ of characteristic~$3$, $[\Sq(\varphi_1)] \neq 0$ in $\HCE^3(\mathfrak{n}_{K_3}(k), \mathfrak{n}_{K_3}(k))_{-2}$, so $\varphi_1$ is obstructed at order~$2$.
+
+  \item \textup{(Universal order-$3$ Massey obstruction for $\charac(k) \neq 3, 5$.)} Over every field $k$ of characteristic $\neq 3, 5$ (in particular $k = \mathbb{Q}$ and $k = \mathbb{F}_2$), for \emph{every} $\psi \in \CCE^2(\mathfrak{n}_{K_3}(k), \mathfrak{n}_{K_3}(k))_{-2}$ satisfying $d^2_{-2}(\psi) = \Sq(\varphi_1)$ and \emph{every} $\chi \in \CCE^2(\mathfrak{n}_{K_3}(k), \mathfrak{n}_{K_3}(k))_{-3}$, we have $d^2_{-3}(\chi) \neq \pm [\varphi_1, \psi]_{\NR}$. Thus $\varphi_1$ is obstructed at order~$3$ and does not integrate to any filtered Lie algebra deformation over $k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Strategy.} We evaluate six specific coordinates $d_0, \dots, d_5$ of $d^2_{-2}(\psi)$ for an arbitrary $\psi \in \CCE^2_{-2}$. Over $\charac(k) = 3$, a $6$-term alternating combination of $d_0, \dots, d_5$ reduces to $3\,\gamma(v_1, e_{02})_{v_1} = 0$ while pairing to~$1$ with $\Sq(\varphi_1)$. Over $\charac(k) \neq 3, 5$, the same six coordinates force $3\,\gamma(v_1, e_{02})_{v_1} = 1$, while a $3$-term dual functional $\lambda_{\mathrm{Massey}}$ kills $d^2_{-3}(\chi)$ identically and evaluates on $[\varphi_1, \psi]_{\NR}$ to $5\,\gamma(v_1, e_{02})_{v_1}$, giving $3\,\lambda_{\mathrm{Massey}}([\varphi_1, \psi]_{\NR}) = 5 \neq 0$.
+
+Part~(i) is a direct finite check over $\mathbb{Z}$: $\Sq(\varphi_1)$ has a single nonzero entry, namely $\Sq(\varphi_1)(v_0, v_1, e_{02})_{e_{01}} = 1$, and $d^2_{-2}(\varphi_{2, \mathbb{Z}})$ equals $3$ at that entry and $0$ at every other entry.
+
+For Parts~(ii) and~(iii), let $\psi = (\gamma, \eta) \in \CCE^2_{-2}$ be arbitrary and abbreviate the seven scalar entries
+\begin{align*}
+  g_1 &:= \gamma(v_2, e_{01})_{v_1}, & g_2 &:= \gamma(v_0, e_{12})_{v_1}, & g_3 &:= \gamma(v_1, e_{02})_{v_1}, \\
+  g_4 &:= \gamma(v_0, e_{02})_{v_0}, & g_5 &:= \gamma(v_2, e_{02})_{v_2}, & &
+\end{align*}
+together with $e_A := \eta(e_{01}, e_{02})_{e_{01}}$ and $e_B := \eta(e_{02}, e_{12})_{e_{12}}$. Direct evaluation of $d^2_{-2}(\psi)$ at the six coordinates $d_0 := (d^2\psi)(v_0, v_1, v_2)_{v_1}$, $d_1 := (d^2\psi)(v_0, v_1, e_{02})_{e_{01}}$, $d_2 := (d^2\psi)(v_0, v_2, e_{01})_{e_{01}}$, $d_3 := (d^2\psi)(v_0, v_2, e_{02})_{e_{02}}$, $d_4 := (d^2\psi)(v_0, v_2, e_{12})_{e_{12}}$, and $d_5 := (d^2\psi)(v_1, v_2, e_{02})_{e_{12}}$ gives
+\begin{align*}
+  d_0 &= g_1 + g_2 - g_3, & d_1 &= g_3 + g_4 - e_A, & d_2 &= g_1 + e_A, \\
+  d_3 &= g_5 + g_4, & d_4 &= g_2 - e_B, & d_5 &= g_5 + g_3 + e_B.
+\end{align*}
+Forming the alternating sum gives the exact identity over $\mathbb{Z}$:
+\begin{equation}\label{eq:k3-6term}
+  -d_0 + d_1 + d_2 - d_3 + d_4 + d_5 \;=\; 3\,g_3.
+\end{equation}
+If $d^2_{-2}(\psi) = \Sq(\varphi_1)$, then $d_1 = 1$ and $d_0 = d_2 = d_3 = d_4 = d_5 = 0$. Substituting into~\eqref{eq:k3-6term} yields $3\,g_3 = 1$, which is impossible in $\charac(k) = 3$, proving Part~(ii).
+
+For Part~(iii), suppose $\charac(k) \neq 3, 5$ and $d^2_{-2}(\psi) = \Sq(\varphi_1)$. From $d_2 = d_3 = d_4 = d_5 = 0$ we read off $e_A = -g_1$, $g_5 = -g_4$, $e_B = g_2$, and $g_2 = g_4 - g_3$; substituting $g_2 = g_4 - g_3$ into $d_0 = 0$ gives $g_1 + g_4 = 2\,g_3$, while~\eqref{eq:k3-6term} gives $3\,g_3 = 1$. Now consider the $3$-term Massey dual functional on $\CCE^3(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-3}$ defined by
+\[
+  \lambda_{\mathrm{Massey}}(\omega) \;:=\;
+  \omega(v_0, v_1, e_{01})_{v_1} - \omega(v_0, v_1, e_{02})_{v_2} - \omega(v_0, v_2, e_{01})_{v_2}.
+\]
+For every $\chi \in \CCE^2(\mathfrak{n}_{K_3}, \mathfrak{n}_{K_3})_{-3} = \Hom(\Lambda^2 E_k, V_k)$, since $(d^2_{-3}\chi)(v_a, v_b, e) = -\chi([v_a, v_b], e)$, we have
+\[
+  \lambda_{\mathrm{Massey}}(d^2_{-3}\chi) \;=\; -\chi(e_{01}, e_{01})_{v_1} + \chi(e_{01}, e_{02})_{v_2} + \chi(e_{02}, e_{01})_{v_2} \;=\; 0
+\]
+identically by strict alternation of $\chi$. Evaluating $[\varphi_1, \psi]_{\NR}$ on the three triples yields
+\begin{align*}
+  [\varphi_1, \psi]_{\NR}(v_0, v_1, e_{01})_{v_1} &\;=\; g_1, \\
+  [\varphi_1, \psi]_{\NR}(v_0, v_1, e_{02})_{v_2} &\;=\; -g_3 - g_4 + g_5, \\
+  [\varphi_1, \psi]_{\NR}(v_0, v_2, e_{01})_{v_2} &\;=\; -g_1.
+\end{align*}
+Using $g_5 = -g_4$ and $g_1 + g_4 = 2\,g_3$, we obtain
+\[
+  \lambda_{\mathrm{Massey}}([\varphi_1, \psi]_{\NR})
+  \;=\; 2g_1 + g_3 + g_4 - g_5
+  \;=\; 2(g_1 + g_4) + g_3
+  \;=\; 5\,g_3.
+\]
+Multiplying by~$3$ and using $3\,g_3 = 1$ gives $3\,\lambda_{\mathrm{Massey}}([\varphi_1, \psi]_{\NR}) = 5$, so $\lambda_{\mathrm{Massey}}([\varphi_1, \psi]_{\NR}) \neq 0$ whenever $\charac(k) \neq 5$. Since $\lambda_{\mathrm{Massey}}(d^2_{-3}\chi) = 0$, neither $d^2_{-3}\chi = [\varphi_1, \psi]_{\NR}$ nor $d^2_{-3}\chi = -[\varphi_1, \psi]_{\NR}$ can hold.
+\end{proof}
+
+\begin{remark}[Characteristic-$5$ Witt-Algebra Rescue and Orders~$4$--$5$ Probe]\label{rem:k3-char5}
+The factor~$5$ in the identity $3\,\lambda_{\mathrm{Massey}}([\varphi_1, \psi]_{\NR}) = 5$ is sharp: over $\mathbb{F}_5$, $\varphi_1$ not only passes order~$3$, it integrates completely at orders~$4$ and~$5$ with $\varphi_3 = 0$ and the explicit $5$-entry weight-$-2$ cochain $\varphi_2$ given by
+\[
+  \gamma(v_0, e_{02}) = 4v_0,\quad \gamma(v_0, e_{12}) = 2v_1,\quad \gamma(v_1, e_{02}) = 2v_1,\quad \gamma(v_2, e_{02}) = v_2,\quad \eta(e_{02}, e_{12}) = 2e_{12}.
+\]
+The resulting $6$-dimensional Lie algebra $\mu_0 + \varphi_1 + \varphi_2$ over $\mathbb{F}_5$ is isomorphic to $W(1; \underline{1}) \oplus \mathbb{F}_5$, the direct sum of the $5$-dimensional simple Cartan-type Witt algebra over $\mathbb{F}_5$ (spanned by $e_{-1} = v_0$, $e_0 = 4e_{02}$, $e_1 = 3(v_2 + e_{01})$, $e_2 = 4v_1$, and $e_3 = 3e_{12}$, satisfying $[e_i, e_j] = (j - i)e_{i+j}$ for $-1 \le i + j \le 3$ and $0$ otherwise) with the $1$-dimensional center $\mathbb{F}_5 e_{01}$ (certified in Lean~4 by \texttt{k3WittF5\_textbookLie} and \texttt{k3WittF5\_is\_witt\_direct\_sum}, and in \texttt{verify\_deformations.py} Suite~3). More generally, in a targeted exact-arithmetic probe of $12{,}284$ order-$3$-passing weight-$-1$ cohomology classes on $K_3, P_4, C_4, \mathrm{paw}, K_4$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_5$ (including classes requiring $\varphi_3 \neq 0$), all $12{,}284$ integrated at orders~$4$ and~$5$ with zero higher obstructions observed.
+\end{remark}
+
+%======================================================================
+\section{Formal Verification in Lean~4 and Computational Checks}\label{sec:lean}
+%======================================================================
+
+The formal verification of this paper is implemented in Lean~4.36.0 inside the self-contained, zero-dependency library \textsf{GraphDeform} located under \path{paper6/lean/} (zero Mathlib imports, zero external packages, zero compiler warnings). The library consists of six core modules (\textsf{Basic}, \textsf{TextbookBridge}, \textsf{WeightNegTwo}, \textsf{Regimes}, \textsf{WeightNegOne}, \textsf{Witnesses}) plus the axiom audit file \path{GraphDeform/Verify.lean}.
+
+\paragraph{Contravariant Textbook Bridge and Five-Kernel Audit.}
+To ensure that the coordinate weight-$-2$ cocycle and Gerstenhaber square predicates match standard Lie theory without hidden axioms or characteristic-$2$ slips, \path{TextbookBridge.lean} defines the textbook structure \texttt{TextbookLieAlgebra} (using strict alternation \textsf{bracket\_self : bracket x x = zero} and the Jacobi identity over any \texttt{CommField}), proves the bidirectional equivalence \texttt{deformedBracket\_\allowbreak jacobi\_\allowbreak iff} between the textbook Jacobi identity on $\mu_0 + \psi$ and \textsf{IsWeightNegTwoCocycle} $\wedge$ \textsf{SqNegTwoZero}, and instantiates a nontrivial non-vacuity witness \texttt{pawHub\_\allowbreak nonvacuous} on the asymmetric $4$-vertex paw graph over every field $k$.
+
+All $58$ top-level declarations in \path{GraphDeform/Verify.lean} (and all $227$ public theorems in the library) depend strictly on subsets of Lean's three standard axioms \textsf{[propext, Classical.choice, Quot.sound]}, with zero \textsf{sorryAx}, zero compiler-trusted evaluation, and zero custom axioms. In addition to \texttt{lake build}, the compiled environment passes independent multi-kernel replay across all five kernels: \textsf{leanchecker -{-}fresh}, \textsf{leanchecker-paranoid}, \textsf{nanoda\_bin}, \textsf{con-leche}, and \textsf{con-ron}.
+
+\paragraph{Exact Verification Scope Boundary.}
+Table~\ref{tab:lean} maps each paper result to its exact Lean~4 declarations. Three explicit boundaries separate machine-checked Lean~4 proofs from prose and exact Python verification:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
+  \item In Theorem~\ref{thm:w2-main}, Lean~4 formally verifies Step~1, Step~2, Step~3 (\textsf{I1}--\textsf{I6c}), Lemma~\ref{lem:disjoint-hubs}, Lemma~\ref{lem:f2-disjoint}, and the explicit cocycle, $\Sq = 0$, and \texttt{TextbookLieAlgebra} structures for all three weight-$-2$ regimes (\textsf{WeightNegTwo} and \textsf{Regimes}; declarations listed in Table~\ref{tab:lean}) for all $n$ and arbitrary fields; exhaustiveness of the deductive Step~4 classification and the $\charac(k) = 2$ direct-sum polarization are proved in prose in Section~\ref{sec:w2} and verified across all $587$ graphs ($583$ connected, $26$ connected triangle-free) on $3 \le n \le 7$ in \texttt{verify\_\allowbreak deformations.py} (Suite~1).
+  \item In Theorem~\ref{thm:uct-exhibits}, Lean~4 formally verifies every concrete finite Lie algebra structure (\texttt{p4JumpF2\_\allowbreak textbookLie}, \texttt{k3Jump0\_\allowbreak textbookLie}, \texttt{g5JumpF3\_\allowbreak textbookLie}, \texttt{ehMgJumpF2\_\allowbreak textbookLie}), the char-$\neq 2$ obstruction on $P_4$ (\texttt{p4Char0Obs\_\allowbreak obstructed\_\allowbreak not\_\allowbreak two}), the exact $K_3/\mathbb{F}_3$ quadric $a_1 a_2 = 0$ (\texttt{k3JumpCombo\_\allowbreak quadric\_\allowbreak iff}), the explicit $\sltwo(\mathbb{F}_3)$ Levi splitting and abelian radical (\texttt{k3Jump0\_\allowbreak levi\_\allowbreak split}), and the commutator perfectness identities (\texttt{k3Jump0\_\allowbreak perfect}, \texttt{g5JumpF3\_\allowbreak perfect}); the integral Smith normal forms (Table~\ref{tab:uct}), derived/lower-central series, Killing-form ranks, and explicit $7 \times 7$ Chevalley isomorphism $\mathfrak{g}_{12}/\ker(\kappa) \cong \pslthree(\mathbb{F}_3)$ are proved in prose and verified by exact integer/modular FLINT arithmetic in \texttt{verify\_\allowbreak deformations.py} (Suites~2 and~3).
+  \item Theorems~\ref{thm:w1-dichotomy} and~\ref{thm:k3-massey}, together with the $\mathbb{F}_5$ Witt-algebra rescue of Remark~\ref{rem:k3-char5} (\texttt{k3WittF5\_\allowbreak textbookLie}, \texttt{k3WittF5\_\allowbreak is\_\allowbreak witt\_\allowbreak direct\_\allowbreak sum}), are formalized in full generality for all $n \ge 2$ and arbitrary fields of the stated characteristic in \path{WeightNegOne.lean} and \path{Witnesses.lean} (with the $K_3$ primary vanishing for $\charac(k) \neq 3$ verified by exact integer Smith normal form of $d^2_{-2}$ in \texttt{verify\_\allowbreak deformations.py} and the $2$-entry witness lift \texttt{k3Phi1\_\allowbreak torsion\_\allowbreak lift} in Lean~4; additionally, Suite~4 of \texttt{verify\_\allowbreak deformations.py} independently checks the Theorem~\ref{thm:w1-dichotomy} dual functionals across all $152$ graphs on $4 \le n \le 6$ with $\delta(G) \ge 1$).
+\end{enumerate}
+
+\begin{table}[!ht]
+\centering
+\caption{Principal theorems and their audited Lean~4.36.0 declarations in \textsf{GraphDeform} ($58$ declarations in \texttt{GraphDeform/Verify.lean}; $227$ public theorems verified across five independent kernels).}
+\label{tab:lean}
+\renewcommand{\arraystretch}{1.16}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+\textbf{\color{navy}Paper Result} & \textbf{\color{navy}Lean~4 Module} & \textbf{\color{navy}Audited Declaration(s)} \\
+\midrule
+Def.~\ref{def:dm} \& Prop.~\ref{prop:truncation}(i) (Contravariant bridge) & \textsf{TextbookBridge} & \texttt{graphLie\_isTextbookLie}, \texttt{deformedBracket\_jacobi\_iff}, \texttt{deformed\_isTextbookLie}, \texttt{pawHub\_nonvacuous} \\
+Thm.~\ref{thm:w2-main} Step~1 \& Step~2 (\textsf{S1}) & \textsf{WeightNegTwo} & \texttt{step1\_vRep\_reduction}, \texttt{vicinal\_support}, \texttt{support\_localization\_triangleFree}, \texttt{support\_localization\_charNeThree} \\
+Thm.~\ref{thm:w2-main} Step~3 (\textsf{I1}--\textsf{I6c}) \& Lem.~\ref{lem:disjoint-hubs} & \textsf{WeightNegTwo} & \texttt{identity\_I1\_endpoint\_diag}, \texttt{sigma\_symm}, \texttt{identity\_I2\_nonadj\_off\_edge}, \texttt{identity\_I3\_adj\_off\_edge}, \texttt{identity\_I4\_disjoint\_edge}, \texttt{identity\_I5\_asym\_nbhd}, \texttt{identity\_I5\_charTwo\_closed\_twins}, \texttt{identity\_I6a\_rho\_vanish}, \texttt{identity\_I6b\_triangle\_diag}, \texttt{identity\_I6b\_triangle\_diag\_zero}, \texttt{identity\_I6c\_rho\_triangle\_eq}, \texttt{disjoint\_local\_hubs} \\
+Thm.~\ref{thm:w2-main} Lem.~\ref{lem:f2-disjoint} \& Explicit Regimes & \textsf{Regimes} & \texttt{local\_hub\_f2\_block\_disjoint}, \texttt{bipartite\_block\_disjointness}, \texttt{bilsymCochain\_\{isCocycle,sqZero,textbookLie\}}, \texttt{bipartiteCoreCochain\_\{isCocycle,sqZero,textbookLie\}}, \texttt{houseBridgeCochain\_\{isCocycle,sqZero,textbookLie\}} \\
+Thm.~\ref{thm:w1-dichotomy} (All-$n$ weight-$-1$ dichotomy) & \textsf{WeightNegOne} & \texttt{thm3\_K2\_unobstructed}, \texttt{thm3\_P3\_obstructed}, \texttt{thm3\_caseA\_disjoint\_edges}, \texttt{thm3\_caseB\_star}, \texttt{thm3\_all\_n\_ge\_four} \\
+Thm.~\ref{thm:uct-exhibits}(i) ($P_4/\mathbb{F}_2$ \& $\charac \neq 2$ obs.) & \textsf{Witnesses} & \texttt{p4JumpF2\_isCocycle}, \texttt{p4JumpF2\_sqZero}, \texttt{p4JumpF2\_textbookLie}, \texttt{p4Char0Obs\_obstructed\_not\_two} \\
+Thm.~\ref{thm:uct-exhibits}(ii) ($K_3/\mathbb{F}_3$ quadric \& $\sltwo \ltimes Z_0(1)$) & \textsf{Witnesses} & \texttt{k3JumpCombo\_isCocycle}, \texttt{k3JumpCombo\_quadric\_iff}, \texttt{k3Jump0\_textbookLie}, \texttt{k3Jump0\_perfect}, \texttt{k3Jump0\_levi\_split} \\
+Thm.~\ref{thm:k3-massey} \& Rem.~\ref{rem:k3-char5} ($K_3$ Massey \& $\mathbb{F}_5$ Witt) & \textsf{Witnesses} & \texttt{k3Phi1\_isCocycle}, \texttt{k3Phi1\_torsion\_lift}, \texttt{k3Phi1\_obstructed\_charThree}, \texttt{k3Phi1\_massey\_obstructed}, \texttt{k3WittF5\_textbookLie}, \texttt{k3WittF5\_is\_witt\_direct\_sum} \\
+Thm.~\ref{thm:uct-exhibits}(iv)--(v) ($G_5^{\mathrm{D]w}}/\mathbb{F}_3$ \& $G_6^{\mathrm{EhMg}}/\mathbb{F}_2$) & \textsf{Witnesses} & \texttt{g5JumpF3\_isCocycle}, \texttt{g5JumpF3\_sqZero}, \texttt{g5JumpF3\_textbookLie}, \texttt{g5JumpF3\_perfect}, \texttt{ehMgJumpF2\_isCocycle}, \texttt{ehMgJumpF2\_sqZero}, \texttt{ehMgJumpF2\_textbookLie} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bigskip
+\noindent\textbf{AI Assistance Disclosure.}
+AI-assisted tools were used during the preparation of this manuscript for literature search, exploratory algebra, Lean~4 proof engineering, and \LaTeX{} typesetting. All mathematical statements, proofs, citations, Lean~4 kernel verifications, and computational checks were independently audited and verified by the author, who takes full responsibility for the content of this paper.
+
+%======================================================================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{AldiEtAl2025}
+M.~Aldi, A.~Butler, J.~Gardiner, D.~Grandini, M.~Lichtenwalner, and K.~Pan,
+\emph{On the cohomology of Lie algebras associated with graphs},
+J.~Pure Appl.\ Algebra \textbf{229} (2025), no.~1, 107838, arXiv:2402.14188.
+
+\bibitem{AlfaroArancibiaAlvarezAnza2022}
+B.~Alfaro Arancibia, M.~A.~Alvarez, and Y.~Anza,
+\emph{Degenerations of graph Lie algebras},
+Linear and Multilinear Algebra \textbf{70} (2022), no.~1, 91--100,
+doi:10.1080/03081087.2020.1712317.
+
+\bibitem{BarrionuevoTirao2025}
+J.~Barrionuevo and P.~Tirao,
+\emph{On the rigidity of $k$-step nilpotent graph Lie algebras},
+J.\ Algebra Appl.\ (Online Ready, 2025),
+doi:10.1142/S0219498827500769, arXiv:2507.04063.
+
+\bibitem{BarrionuevoTiraoSulca2023}
+J.~Barrionuevo, P.~Tirao, and D.~Sulca,
+\emph{Deformations and rigidity in varieties of Lie algebras},
+J.~Pure Appl.\ Algebra \textbf{227} (2023), no.~3, 107217, arXiv:2101.09670.
+
+\bibitem{DaniMainkar2005}
+S.~G.~Dani and M.~G.~Mainkar,
+\emph{Anosov automorphisms on compact nilmanifolds associated with graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), no.~6, 2235--2251.
+
+\bibitem{EhretMakhlouf2025}
+Q.~Ehret and A.~Makhlouf,
+\emph{Cohomology and deformations of restricted Lie algebras and their morphisms in positive characteristic},
+Adv.\ Pure Appl.\ Math.\ (2025), arXiv:2305.16425.
+
+\bibitem{FoldesHammer1978}
+S.~F\"oldes and P.~L.~Hammer,
+\emph{The Dilworth number of a graph},
+Ann.\ Discrete Math.\ \textbf{2} (1978), 211--219,
+doi:10.1016/S0167-5060(08)70334-0.
+
+\bibitem{Gerstenhaber1964}
+M.~Gerstenhaber,
+\emph{On the deformation of rings and algebras},
+Ann.\ of Math.\ (2) \textbf{79} (1964), 59--103.
+
+\bibitem{GozeRemm2015}
+M.~Goze and E.~Remm,
+\emph{$k$-step nilpotent Lie algebras},
+Georgian Math.\ J.\ \textbf{22} (2015), no.~2, 219--234, arXiv:1502.05016.
+
+\bibitem{Mainkar2015}
+M.~G.~Mainkar,
+\emph{Graphs and two-step nilpotent Lie algebras},
+Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65.
+
+\bibitem{Menet2026a}
+J.~Menet,
+\emph{The vicinal preorder dictionary for Dani--Mainkar graph Lie algebras: derivations, biderivations, and the Leger--Luks tower},
+preprint, December 2026, \href{https://arxiv.org/abs/2612.26226}{arXiv:2612.26226} [math.CO, math.RA].
+
+\bibitem{Menet2026b}
+J.~Menet,
+\emph{Adjoint Leibniz cohomology, Pirashvili splitting, and graded deformations of Dani--Mainkar graph Lie algebras},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper2}.
+
+\bibitem{Menet2026c}
+J.~Menet,
+\emph{Complement duality, rigidity, exact integrability, and modular anomalies in deformations of graph Lie algebras},
+preprint, December 2026, \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper3}.
+
+\bibitem{NijenhuisRichardson1966}
+A.~Nijenhuis and R.~W.~Richardson, Jr.,
+\emph{Cohomology and deformations in graded Lie algebras},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{72} (1966), 1--29.
+
+\bibitem{StradeFarnsteiner1988}
+H.~Strade and R.~Farnsteiner,
+\emph{Modular Lie Algebras and Their Representations},
+Monographs and Textbooks in Pure and Applied Mathematics, vol.~116, Marcel Dekker, New York, 1988.
+
+\bibitem{Vergne1970}
+M.~Vergne,
+\emph{Cohomologie des alg\`ebres de Lie nilpotentes. Application \`a l'\'etude de la vari\'et\'e des alg\`ebres de Lie nilpotentes},
+Bull.\ Soc.\ Math.\ France \textbf{98} (1970), 81--116.
+
+\bibitem{Viviani2008}
+F.~Viviani,
+\emph{Infinitesimal deformations of restricted simple Lie algebras~I},
+J.~Algebra \textbf{320} (2008), no.~12, 4102--4131, arXiv:math/0612861.
+
+\end{thebibliography}
+
+%======================================================================
+\appendix
+\section{Key Lean~4 Definitions and Theorem Signatures}\label{app:lean}
+%======================================================================
+
+For direct referee audit of specification fidelity, we reproduce the key definitions and theorem signatures from \textsf{GraphDeform} (Unicode arrows, quantifiers, and Greek letters in the Lean source are rendered in ASCII below for pure-ASCII archival compatibility).
+
+\begin{footnotesize}
+\begin{verbatim}
+-- GraphDeform/TextbookBridge.lean
+structure TextbookLieAlgebra (K : Type u) [CommField K] (L : Type v) where
+  add : L -> L -> L
+  neg : L -> L
+  zero : L
+  smul : K -> L -> L
+  bracket : L -> L -> L
+  -- standard vector-space and bilinearity axioms, plus:
+  bracket_self : forall x, bracket x x = zero
+  jacobi : forall x y z,
+    add (add (bracket (bracket x y) z) (bracket (bracket y z) x))
+      (bracket (bracket z x) y) = zero
+
+theorem deformedBracket_jacobi_iff (psi : WeightNegTwoCochain K G) :
+    (forall x y z, defJacobi psi x y z = GraphLieElem.zero) <->
+    (IsWeightNegTwoCocycle G psi /\ SqNegTwoZero G psi)
+
+-- GraphDeform/WeightNegTwo.lean
+theorem step1_vRep_reduction (psi : WeightNegTwoCochain K G)
+    (hcoc : IsWeightNegTwoCocycle G psi)
+    (hvee : forall a w : Fin n, forall e1 e2 : G.Edge,
+      finSum (fun u => psi.gamma a e1 u * psi.gamma u e2 w) -
+      finSum (fun u => psi.gamma a e2 u * psi.gamma u e1 w) -
+      edgeSum G (fun em => psi.eta e1 e2 em * psi.gamma a em w) = 0) :
+    SqNegTwoZero G psi
+
+theorem support_localization_charNeThree {K : Type u} [FieldNotThree K]
+    {n : Nat} {G : SimpleGraph n} (hdeg : G.minDegGeTwo)
+    (psi : WeightNegTwoCochain K G) (hcoc : IsWeightNegTwoCocycle G psi)
+    {b x y w : Fin n} (hxy : G.adj x y = true)
+    (hwb : w != b) (hwx : w != x) (hwy : w != y) :
+    signedGamma psi b x y w = 0
+
+theorem disjoint_local_hubs (hconn : G.IsConnected)
+    (hU : forall u v : Fin n, G.IsUniversal u -> G.IsUniversal v -> u = v)
+    {x1 x2 : Fin n} {Q1 Q2 : Fin n -> Prop}
+    (hQ1 : G.IsLocalHub x1 Q1) (hQ2 : G.IsLocalHub x2 Q2) (hne : x1 != x2) :
+    Not (Q1 x2) /\ Not (Q2 x1) /\ forall u, Not (Q1 u /\ Q2 u)
+
+-- GraphDeform/Regimes.lean
+theorem local_hub_f2_block_disjoint (hdeg : G.minDegGeTwo)
+    {z x y : Fin n} {Q' Q : Fin n -> Prop}
+    (hH : G.IsLocalHub z Q') (hB : IsF2BipartiteBlock G x y Q) :
+    Not (Q z) /\ forall u, Q' u -> Not (Q u \/ u = x \/ u = y)
+
+theorem bipartite_block_disjointness (hdeg : G.minDegGeTwo)
+    {x1 y1 x2 y2 : Fin n} {Q1 Q2 : Fin n -> Prop}
+    (hB1 : IsF2BipartiteBlock G x1 y1 Q1) (hB2 : IsF2BipartiteBlock G x2 y2 Q2)
+    (hinter : exists u, Q1 u /\ Q2 u) :
+    forall v, (Q1 v \/ v = x1 \/ v = y1) <-> (Q2 v \/ v = x2 \/ v = y2)
+
+def bilsymCochain_textbookLie (B : Fin n -> Fin n -> K) (hBsym : forall u v, B v u = B u v)
+    (hBsupp : forall u v, B u v != 0 -> G.IsUniversal u /\ G.IsUniversal v) :
+    TextbookLieAlgebra K (GraphLieElem K G)
+
+def bipartiteCoreCochain_textbookLie (part : Fin n -> Bool)
+    (hbip : forall u v, G.adj u v = true -> part u != part v)
+    (c : Fin n -> Fin n -> K)
+    (hsupp : forall u v, c u v != 0 ->
+      part u = false /\ part v = true /\
+      (forall w, part w = true -> G.adj u w = true) /\
+      (forall w, part w = false -> G.adj v w = true)) :
+    TextbookLieAlgebra K (GraphLieElem K G)
+
+def houseBridgeCochain_textbookLie {x y : Fin n} (hHB : IsHouseBridge G x y) (lam : K) :
+    TextbookLieAlgebra K (GraphLieElem K G)
+
+-- GraphDeform/WeightNegOne.lean
+theorem thm3_all_n_ge_four {n : Nat} (hn : n >= 4) (G : SimpleGraph n)
+    (hdelta : G.minDegGeOne) {K : Type u} [CommField K] :
+    exists phi : WeightNegOneCochain K G,
+      IsWeightNegOneCocycle G phi /\ Not (IsCoboundaryNegTwo G (sqNegOne G phi))
+
+-- GraphDeform/Witnesses.lean
+theorem k3JumpCombo_quadric_iff (a0 a1 a2 : Z3) :
+    SqNegTwoZero K3Graph (k3JumpCombo a0 a1 a2) <-> a1 * a2 = Z3.z0
+
+theorem k3Phi1_massey_obstructed {K : Type u} [FieldNotFive K]
+    (psi : WeightNegTwoCochain K K3Graph)
+    (hstep2_vvv : forall a b c w, (d2NegTwo K3Graph psi).vvv a b c w =
+      (sqNegOne K3Graph (k3Phi1 (K := K))).vvv a b c w)
+    (hstep2_vve : forall a b e e', (d2NegTwo K3Graph psi).vve a b e e' =
+      (sqNegOne K3Graph (k3Phi1 (K := K))).vve a b e e')
+    (chi : WeightNegThreeCochain K K3Graph) :
+    (Not (forall a b e w, d2NegThreeVVE K3Graph chi a b e w =
+      nrNegOneNegTwoVVE K3Graph (k3Phi1 (K := K)) psi a b e w)) /\
+    (Not (forall a b e w, d2NegThreeVVE K3Graph chi a b e w =
+      -(nrNegOneNegTwoVVE K3Graph (k3Phi1 (K := K)) psi a b e w)))
+
+def k3WittF5_textbookLie : TextbookLieAlgebra Z5 (Fin 6 -> Z5)
+theorem k3WittF5_is_witt_direct_sum : ...  -- W(1; 1) + F_5 brackets & center
+\end{verbatim}
+\end{footnotesize}
+
+\end{document}
