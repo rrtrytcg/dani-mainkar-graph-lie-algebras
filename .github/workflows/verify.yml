@@ -56,6 +56,37 @@ jobs:
           lake env leanchecker --fresh GraphIntegralForms
           lake env lean GraphIntegralForms/Verify.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 40
 
+      - name: Build & audit Paper 5 (Paper5Tier3Cert — 17 theorems)
+        working-directory: paper5/lean
+        run: |
+          set -euo pipefail
+          lake clean
+          lake build
+          lake env leanchecker --fresh Paper5Tier3Cert
+          python3 -c '
+          import pathlib, re
+          src = pathlib.Path("Paper5Tier3Cert.lean").read_text(encoding="utf-8")
+          code_no_comments = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          code_no_comments = re.sub(r"--[^\n]*", "", code_no_comments)
+          assert "native_decide" not in code_no_comments, "native_decide found!"
+          assert not re.search(r"\bsorry\b", code_no_comments), "sorry found!"
+          thms = re.findall(r"^theorem\s+(\S+)", code_no_comments, flags=re.M)
+          assert len(thms) == 17, f"Expected 17 theorems, got {len(thms)}"
+          lines = ["import Paper5Tier3Cert"] + [f"#print axioms Paper5Tier3Cert.{t}" for t in thms]
+          pathlib.Path("_VerifyTmp.lean").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          '
+          trap 'rm -f _VerifyTmp.lean' EXIT
+          lake env lean _VerifyTmp.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 17
+
+      - name: Build & audit Paper 6 (GraphDeform — 58 declarations)
+        working-directory: paper6/lean
+        run: |
+          set -euo pipefail
+          lake clean
+          lake build
+          lake env leanchecker --fresh GraphDeform
+          lake env lean GraphDeform/Verify.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 58
+
   python-verification:
     name: Exact Sparse Linear Algebra Cross-Checks
     runs-on: ubuntu-latest
@@ -79,6 +110,16 @@ jobs:
 
       - name: Run Paper 4 integral forms & threshold dichotomy verification
         run: python3 paper4/scripts/verify_integral_forms.py
+
+      - name: Run Paper 6 exact deformation & torsion verification
+        run: |
+          pip install --quiet "python-flint>=0.8.0" "networkx>=3.0"
+          python3 paper6/scripts/verify_deformations.py
+
+      - name: Check TeX label/ref/cite & LF-digest inventory (tracked Papers 1-6)
+        run: |
+          python3 -E -B -X utf8 scripts/check_tex_inventory.py --self-test
+          python3 -E -B -X utf8 scripts/check_tex_inventory.py --ci
 
   reservoir-root-build:
     name: Lean Reservoir Root Workspace Build
