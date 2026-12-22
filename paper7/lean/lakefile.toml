@@ -1,0 +1,6 @@
+name = "PirashviliSplit"
+version = "0.1.0"
+defaultTargets = ["PirashviliSplit"]
+
+[[lean_lib]]
+name = "PirashviliSplit"

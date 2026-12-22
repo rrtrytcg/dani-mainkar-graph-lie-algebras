@@ -1,0 +1,74 @@
+{
+  "paper": "paper7",
+  "claims": [
+    {
+      "id": "CL-01",
+      "latex_label": "thm:deg1-split",
+      "prose_text": "For every commutative ring R in which 60 is invertible, every split 2-step nilpotent Lie algebra g = V + W over R, every g-module M, and every relative 1-cocycle psi in Z^1_rel(g, M), Pi_2(psi) is strictly alternating in C^3_CE(g, M) and satisfies d^3_CE(Pi_2(psi)) = d^3_Leib(psi).",
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "full",
+      "lean_decls": [
+        "PirashviliSplit.thm1_universal_degree_one_splitting",
+        "PirashviliSplit.nonvacuity_P3_adjoint_Z7"
+      ],
+      "axiom_policy": "standard"
+    },
+    {
+      "id": "CL-02",
+      "latex_label": "prop:petersen",
+      "prose_text": "There exists an explicit skew-symmetric edge flow f on the Petersen graph KG(5, 2) over F_5 with constant vertex divergence 3 (mod 5) at all 10 vertices, annihilating Omega_T on f_{5, 2} over F_5.",
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decl": "PirashviliSplit.PetersenFlow.petersen_flow_div_three",
+      "axiom_policy": "standard"
+    },
+    {
+      "id": "CL-03",
+      "latex_label": "thm:heisenberg-tail",
+      "prose_text": "For every commutative ring R, every Lie algebra g over R, every degree n >= 0, every lambda in Z^1_CE(g, R), and every psi in CL^n(g, R), d^{n+1}_Leib(lambda cup_L psi) = -(lambda cup_L d^n_Leib(psi)).",
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decl": "PirashviliSplit.thm2_cup_leibniz_anticomm",
+      "axiom_policy": "standard"
+    },
+    {
+      "id": "CL-04",
+      "latex_label": "thm:heisenberg-tail",
+      "prose_text": "For every integer m >= 1 and every commutative ring R with (m + 1 : R) = 0 and 0 != 1, on the (2m+1)-dimensional Heisenberg Lie algebra h_{2m+1}(R), d^{2m}_Leib(psi_m) evaluates to 1 != 0 on the standard basis while d^{2m}_CE(eta) vanishes on the standard basis for every strictly alternating 2m-cochain eta.",
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decls": [
+        "PirashviliSplit.Heisenberg.thm2_heisenberg_nonexact",
+        "PirashviliSplit.Heisenberg.heis_h3_Z2_nonexact",
+        "PirashviliSplit.Heisenberg.heis_h5_Z3_nonexact",
+        "PirashviliSplit.Heisenberg.heis_h9_Z5_nonexact"
+      ],
+      "axiom_policy": "standard"
+    },
+    {
+      "id": "CL-05",
+      "latex_label": "thm:comb-dict",
+      "prose_text": "For every linear 3-uniform hypergraph H with all vertex degrees divisible by 3 and block count not divisible by 3 (including the Steiner triple systems S(2,3,7) and S(2,3,13)), the dual functional Lambda_H vanishes on im(d^2_CE) and is nonzero on d^2_Leib(B) over F_3.",
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decls": [
+        "PirashviliSplit.LinearTripleSystem.thm3_linear_hypergraph_char3",
+        "PirashviliSplit.LinearTripleSystem.thm3_fano_char3",
+        "PirashviliSplit.LinearTripleSystem.thm3_sts13_char3"
+      ],
+      "axiom_policy": "standard"
+    },
+    {
+      "id": "CL-06",
+      "latex_label": "thm:comb-dict",
+      "prose_text": "For every finite simple graph G over F_2, the edge-diagonal cochains psi_e (weight -4) and induced-(K_2 + K_1) cochains psi_{e, x} (weight -5) have strictly alternating Leibniz coboundaries, evaluate as Kronecker deltas on the corresponding basis tuples, and are never hit by d_CE of any strictly alternating cochain.",
+      "backing": "BACKED_BY_LEAN",
+      "formalization_scope": "subclause",
+      "lean_decls": [
+        "PirashviliSplit.F2Graph.thm3_f2_delta0_triv_edges",
+        "PirashviliSplit.F2Graph.thm3_f2_delta1_triv_k2k1"
+      ],
+      "axiom_policy": "standard"
+    }
+  ]
+}

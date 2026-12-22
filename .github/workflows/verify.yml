@@ -87,6 +87,15 @@ jobs:
           lake env leanchecker --fresh GraphDeform
           lake env lean GraphDeform/Verify.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 58
 
+      - name: Build & audit Paper 7 (PirashviliSplit — 18 headline declarations)
+        working-directory: paper7/lean
+        run: |
+          set -euo pipefail
+          lake clean
+          lake build
+          lake env leanchecker --fresh PirashviliSplit
+          lake env lean PirashviliSplit/Verify.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 18
+
   python-verification:
     name: Exact Sparse Linear Algebra Cross-Checks
     runs-on: ubuntu-latest
@@ -115,6 +124,9 @@ jobs:
         run: |
           pip install --quiet "python-flint>=0.8.0" "networkx>=3.0"
           python3 paper6/scripts/verify_deformations.py
+
+      - name: Run Paper 7 exact Pirashvili splitting & obstruction verification
+        run: python3 paper7/scripts/verify_pirashvili.py
 
       - name: Check TeX label/ref/cite & LF-digest inventory (tracked Papers 1-6)
         run: |

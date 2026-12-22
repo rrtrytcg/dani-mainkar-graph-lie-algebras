@@ -1,0 +1,976 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\emergencystretch=3em
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{4A607A}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+  pdftitle={Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras},
+  pdfauthor={Julien Menet}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\HCE}{{H_{\mathrm{CE}}}}
+\newcommand{\ZCE}{{Z_{\mathrm{CE}}}}
+\newcommand{\BCE}{{B_{\mathrm{CE}}}}
+\newcommand{\CCE}{{C_{\mathrm{CE}}}}
+\newcommand{\Hrel}{{H_{\mathrm{rel}}}}
+\newcommand{\Zrel}{{Z_{\mathrm{rel}}}}
+\newcommand{\CR}{{CR}}
+\newcommand{\HL}{{HL}}
+\newcommand{\CL}{{CL}}
+\newcommand{\dL}{{d_{\mathrm{Leib}}}}
+\newcommand{\dCE}{{d_{\mathrm{CE}}}}
+\newcommand{\charac}{\mathrm{char}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\nG}{\mathfrak{n}_G}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+
+\title{\textbf{\color{navy}Universal Degree-$1$ Pirashvili Splitting for $2$-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras}}
+\author{Julien Menet\\
+\small Independent researcher, Singapore\\
+\small \texttt{julienmenet57@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the behavior of Pirashvili's connecting maps $\delta_q : \Hrel^q(\mathfrak{g}, M) \to \HCE^{q+3}(\mathfrak{g}, M)$ comparing Chevalley--Eilenberg and Loday--Leibniz cohomology on $2$-step nilpotent Lie algebras $\mathfrak{g} = V \oplus W$ (completely determining $\delta_1$ outside characteristic~$5$). First, when $60$ is invertible in the ground ring $R$ (every field of characteristic $\notin \{2, 3, 5\}$), an explicit degree-weighted antisymmetrizer $\Pi_2 : \CL^3(\mathfrak{g}, M) \to \CCE^3(\mathfrak{g}, M)$ satisfies $\dCE^3 \circ \Pi_2 = \dL^3$ on $\Zrel^1(\mathfrak{g}, M)$, forcing $\delta_1 \equiv 0$ for every $2$-step nilpotent Lie algebra and every module $M$; we also isolate a characteristic-$5$ symmetric-tensor obstruction family and annihilate it on free $2$-step algebras via a Petersen-graph flow. Second, a universal $\HCE^1$-cup product paired with a volume-form cocycle on the Heisenberg algebra $\mathfrak{h}_{2m+1}$ ($p \mid m+1$) proves $\delta_q^{\mathrm{triv}}(\mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^{q-(2p-4)}, \mathbb{F}_p) \neq 0$ for every prime $p$ and $q \ge 2p-4$. Third, we establish Steiner triple system obstructions in characteristic~$3$ and an $\mathbb{F}_2$ graph dictionary. Core theorems are verified in Lean~4 ($201$ theorems; Section~\ref{sec:lean}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Leibniz cohomology, Chevalley--Eilenberg cohomology, Pirashvili exact sequence, $2$-step nilpotent Lie algebras, Heisenberg Lie algebras, Dani--Mainkar graph Lie algebras, Steiner triple systems, Lean~4 formalization.\\
+\noindent\textbf{MSC 2020:} 17B56, 17A32, 17B30, 17B50, 05B07, 68V20.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Take the $3$-dimensional Heisenberg Lie algebra $\mathfrak{h}_3$ over a field $k$, spanned by $a, b$ and a central generator $z$ with $[a, b] = z$, and consider the symmetric bilinear functional $\psi_1 = z^* \otimes z^*$. Evaluating its Loday--Leibniz coboundary $\dL^2 \psi_1$ on two orderings of the basis gives
+\[
+  (\dL^2 \psi_1)(a, b, z) = -z^*([a, b])\,z^*(z) = -1,
+  \quad
+  (\dL^2 \psi_1)(z, a, b) = +z^*(z)\,z^*([a, b]) = +1.
+\]
+Over $\charac(k) \neq 2$, these two values disagree, so $\dL^2 \psi_1$ is not alternating. Over $\mathbb{F}_2$, however, $-1 = +1$, so $\dL^2 \psi_1$ collapses onto the unimodular volume form $\mathrm{vol}_{\mathfrak{h}_3} = a^* \wedge b^* \wedge z^*$, which is never a Chevalley--Eilenberg coboundary. Passing from $\mathfrak{h}_3$ to the $(2m+1)$-dimensional Heisenberg algebra $\mathfrak{h}_{2m+1}$ (with basis $a_1, b_1, \dots, a_m, b_m, z$ and $[a_r, b_r] = z$) replaces the pair $(-1, +1)$ by $(-m, +1)$, which agrees precisely when $\charac(k)$ divides $m + 1$.
+
+In general, every strictly alternating Chevalley--Eilenberg cochain of a Lie algebra $\mathfrak{g}$ with values in a $\mathfrak{g}$-module $M$ (regarded as a symmetric Leibniz bimodule) is a Loday--Leibniz cochain, yielding Pirashvili's long exact sequence
+\begin{equation}\label{eq:pirashvili-les}
+  \cdots \longrightarrow \HCE^{q+2}(\mathfrak{g}, M) \longrightarrow \HL^{q+2}(\mathfrak{g}, M)
+  \longrightarrow \Hrel^q(\mathfrak{g}, M) \xrightarrow{\;\delta_q\;} \HCE^{q+3}(\mathfrak{g}, M) \longrightarrow \cdots
+\end{equation}
+for every $q \ge 0$; we write $\delta_q^{\mathrm{triv}}$ for the trivial module $M = k$ (or $M = R$) and $\delta_q^{\mathrm{adj}}$ for the adjoint module $M = \mathfrak{g}$. For $q = 0$, Cornulier~\cite[Thm.~3.1]{Cornulier2016} proved that the reduced Koszul map vanishes for every $2$-step nilpotent Lie algebra whenever $3$ is invertible (hence $\delta_0^{\mathrm{triv}}(\mathfrak{g}, k) = 0$ in characteristic $\neq 2, 3$), with a $14$-dimensional split-octonion counterexample in characteristic~$3$; Lemma~\ref{lem:deg0-split} extends $\delta_0(\mathfrak{g}, M) = 0$ to arbitrary $\mathfrak{g}$-modules $M$ whenever $6 \in R^\times$. By contrast, the Heisenberg mechanism breaks $\delta_0^{\mathrm{triv}}$ on $\mathfrak{h}_3$ over $\mathbb{F}_2$, $\delta_2^{\mathrm{triv}}$ on $\mathfrak{h}_5$ over $\mathbb{F}_3$, and $\delta_{2p-4}^{\mathrm{triv}}$ on $\mathfrak{h}_{2p-1}$ over $\mathbb{F}_p$ for every prime $p$.
+
+The purpose of this paper is to determine how far this degree-$0$ splitting extends to degree~$1$ ($\delta_1 : \Hrel^1 \to \HCE^4$), to map the prime-dependent failure of $\delta_q$ across all degrees $q \ge 0$ on Heisenberg algebras, and to pin down the characteristic-$2$ and characteristic-$3$ combinatorial mechanisms on Dani--Mainkar graph Lie algebras and hypergraph algebras.
+
+\paragraph{Positioning in the Literature.}
+The comparison sequence~\eqref{eq:pirashvili-les} and the relative cohomology groups $\Hrel^q(\mathfrak{g}, M)$ (denoted $HR^q$ in Pirashvili's original homology paper) were introduced by Pirashvili~\cite{Pirashvili1994} following Loday and Pirashvili's formulation of Leibniz cohomology~\cite{LodayPirashvili1993}; see also Feldvoss and Wagemann~\cite{FeldvossWagemann2019} for a modern account of $\HL^*(\mathfrak{g}, M)$ and Pirashvili's spectral sequence. For $q = 0$ in characteristic $\neq 2$, the connecting map $\delta_0^{\mathrm{triv}} : (S^2 \mathfrak{g}^*)^{\mathfrak{g}} \to \HCE^3(\mathfrak{g}, k)$ coincides with the Koszul map $B \mapsto [B([\cdot, \cdot], \cdot)]$, studied by Magnin~\cite{Magnin2012} ($I$-exact invariant forms) and studied systematically by Cornulier~\cite{Cornulier2016}, who proved vanishing of the reduced Koszul map on $2$-step nilpotent Lie algebras whenever $3$ is invertible (yielding $\delta_0^{\mathrm{triv}} = 0$ in characteristic $\neq 2, 3$), sharpness in characteristic~$3$ via a $14$-dimensional algebra, and non-vanishing in every characteristic for a $9$-dimensional $3$-step solvable algebra and a $12$-dimensional $7$-step nilpotent algebra. In characteristic~$2$, Lopatkin and Zusmanovich~\cite{LopatkinZusmanovich2019} and Wagemann~\cite{Wagemann2019} highlighted the strict-alternation versus skew-symmetry subtlety in comparing Lie and Leibniz cochains; the Lie cohomology of $\mathfrak{h}_{2m+1}$ over finite fields was computed by Sk\"oldberg~\cite{Skoldberg2005} (characteristic~$2$) and Cairns--Jambor~\cite{CairnsJambor2008} (general finite characteristic; see also Sam~\cite{Sam2014} over $\mathbb{C}$). On Dani--Mainkar graph Lie algebras $\nG$~\cite{DaniMainkar2005,Mainkar2015}, companion paper~\cite{Menet2026b} showed that $\delta_0(\nG, M) = 0$ holds even in characteristic~$3$ via an asymmetric triangle lift, raising the open question of where Pirashvili splitting fails for higher degrees $q \ge 1$ and in characteristic~$2$.
+
+To our knowledge, neither a general degree-$1$ vanishing theorem for $\delta_1$ on $2$-step nilpotent Lie algebras nor a prime-dependent failure theorem for $\delta_q$ on Heisenberg algebras appears in the literature.
+
+\paragraph{Main Results.}
+Throughout, a $2$-step nilpotent Lie algebra over a commutative ring $R$ equipped with a direct-sum splitting $\mathfrak{g} = V \oplus W$ with $[\mathfrak{g}, \mathfrak{g}] \subseteq W \subseteq Z(\mathfrak{g})$ is called a \emph{split $2$-step nilpotent Lie algebra} (every $2$-step nilpotent Lie algebra over a field admits such a splitting).
+
+\begin{theorem}[Universal Degree-$1$ Pirashvili Splitting; Section~\ref{sec:thm1}]\label{thm:deg1-split}
+Let $R$ be a commutative ring in which $60$ is invertible (in particular, any field $k$ with $\charac(k) \notin \{2, 3, 5\}$), let $\mathfrak{g} = V \oplus W$ be a split $2$-step nilpotent Lie algebra over $R$, and let $M$ be any $\mathfrak{g}$-module. Define the degree-weighted antisymmetrizer $\Pi_2 : \CL^3(\mathfrak{g}, M) \to \CCE^3(\mathfrak{g}, M)$ on homogeneous triples in $V \cup W$ by
+\begin{equation}\label{eq:pi2-intro}
+  (\Pi_2 \psi)(x_1, x_2, x_3) \;=\;
+  \frac{1}{60}\sum_{\sigma \in S_3} \sgn(\sigma)\, w_2\bigl(\deg x_{\sigma(1)}, \deg x_{\sigma(2)}, \deg x_{\sigma(3)}\bigr)\,
+  \psi\bigl(x_{\sigma(1)}, x_{\sigma(2)}, x_{\sigma(3)}\bigr),
+\end{equation}
+where $\deg(V) = 1$, $\deg(W) = 2$, and the integer weights $w_2(d_1, d_2, d_3)$ are given by
+\begin{align*}
+  w_2(1,1,1) = w_2(2,2,2) &= 10, \\
+  \bigl(w_2(2,1,1),\, w_2(1,2,1),\, w_2(1,1,2)\bigr) &= (5, 10, 15), \\
+  \bigl(w_2(2,2,1),\, w_2(2,1,2),\, w_2(1,2,2)\bigr) &= (6, 8, 16).
+\end{align*}
+Then $\Pi_2$ is a projection onto $\CCE^3(\mathfrak{g}, M)$, and for every relative $1$-cocycle $\psi \in \Zrel^1(\mathfrak{g}, M)$ (that is, $\dL^3 \psi \in \CCE^4(\mathfrak{g}, M)$),
+\[
+  \dCE^3(\Pi_2 \psi) \;=\; \dL^3(\psi).
+\]
+Consequently, $\delta_1(\mathfrak{g}, M) = 0$ identically, so the Pirashvili exact sequence splits at degree~$3$ and $\HCE^4(\mathfrak{g}, M) \hookrightarrow \HL^4(\mathfrak{g}, M)$ injects for every split $2$-step nilpotent Lie algebra $\mathfrak{g}$ and every $\mathfrak{g}$-module $M$ when $60 \in R^\times$ (in particular, for every $2$-step nilpotent Lie algebra over a field of characteristic $\notin \{2, 3, 5\}$).
+\end{theorem}
+
+Unlike the degree-$0$ lift $\eta(w, v) = -\frac{1}{3} S(w, v)$ of Lemma~\ref{lem:deg0-split}, which relies on the symmetric part $S$ of $\psi \in \Zrel^0(\mathfrak{g}, M)$ automatically taking values in $M^{\mathfrak{g}}$ and inverts only $6$, the degree-$1$ operator $\Pi_2$ works for arbitrary modules with nontrivial $W$-action and requires inverting $60 = 2^2 \cdot 3 \cdot 5$. In Section~\ref{sec:char5}, we analyze the denominator factor~$5$: any symmetric tensor $T : W \times W \times V \to \mathbb{F}_5$ whose pullback $(v_1, \dots, v_5) \mapsto T([v_1, v_2], [v_3, v_4], v_5)$ is totally alternating produces a relative $1$-cocycle $\psi_T$ with coboundary $\Omega_T$; on free $2$-step nilpotent algebras $\mathfrak{f}_{n, 2}$ over $\mathbb{F}_5$, a constant-divergence Kirchhoff flow on the Petersen graph $KG(5, 2)$ kills $\Omega_T$ (Proposition~\ref{prop:petersen}), leaving general characteristic-$5$ sharpness for compressed $2$-step algebras as Open Problem~\ref{prob:char5}.
+
+\begin{theorem}[Universal $\HCE^1$-Cup Product and Modular Heisenberg Tail; Section~\ref{sec:thm2}]\label{thm:heisenberg-tail}
+Let $R$ be a commutative ring and $\mathfrak{g}$ any Lie algebra over $R$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textbf{Universal cup product.} For every $n \ge 0$, every $\lambda \in \ZCE^1(\mathfrak{g}, R)$ ($\lambda([\mathfrak{g}, \mathfrak{g}]) = 0$), and every $\psi \in \CL^n(\mathfrak{g}, R)$, the map
+  \[
+    (\lambda \cup_L \psi)(x_1, \dots, x_{n+1}) \;:=\;
+    \sum_{r=1}^{n+1} (-1)^{r-1}\,\lambda(x_r)\,\psi(x_1, \dots, \widehat{x_r}, \dots, x_{n+1})
+  \]
+  satisfies $\dL^{n+1}(\lambda \cup_L \psi) = -\lambda \cup_L \dL^n(\psi)$ (which equals $-\lambda \wedge \dL^n(\psi)$ whenever $\psi \in \Zrel^{n-2}(\mathfrak{g}, R)$). It therefore induces a bilinear pairing $\HCE^1(\mathfrak{g}, R) \times \Hrel^q(\mathfrak{g}, R) \to \Hrel^{q+1}(\mathfrak{g}, R)$ (making $\Hrel^*(\mathfrak{g}, R)$ a $\Lambda^* \HCE^1(\mathfrak{g}, R)$-module) satisfying $\delta_{q+1}(\lambda \cup_L [\psi]) = -\lambda \wedge \delta_q([\psi])$ for all $q \ge 0$.
+
+  \item \textbf{Heisenberg volume-form obstruction.} For every integer $m \ge 1$ and every prime $p \mid (m+1)$, there is an explicit $2m$-cochain $\psi_m = \alpha_m \otimes z^* \in \Zrel^{2m-2}(\mathfrak{h}_{2m+1}, \mathbb{F}_p)$ whose Leibniz coboundary equals the unimodular volume form $\mathrm{vol}_{\mathfrak{h}_{2m+1}} \in \CCE^{2m+1}(\mathfrak{h}_{2m+1}, \mathbb{F}_p) \setminus \BCE^{2m+1}(\mathfrak{h}_{2m+1}, \mathbb{F}_p)$. Hence $\delta_{2m-2}^{\mathrm{triv}}(\mathfrak{h}_{2m+1}, \mathbb{F}_p) \neq 0$.
+
+  \item \textbf{Infinite prime tail and sharpness.} Combining \textup{(i)}, \textup{(ii)}, and K\"unneth on $\mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^r$ yields
+  \[
+    \delta_q^{\mathrm{triv}}\bigl(\mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^{\,q - (2p-4)},\; \mathbb{F}_p\bigr) \;\neq\; 0
+    \qquad\text{for every prime $p$ and every $q \ge 2p - 4$.}
+  \]
+  In particular, $\delta_1$ fails on $2$-step nilpotent Lie algebras in characteristic~$2$ (on $\mathfrak{n}_{K_2 \sqcup K_1}$, $\dim 4$) and characteristic~$3$ (on $\mathfrak{g}_{\mathrm{Fano}} \oplus \mathbb{F}_3 z$, $\dim 15$), and fails in every characteristic on $3$-step solvable algebras (on Cornulier's $\mathfrak{g}_9 \oplus kz$, $\dim 10$); over $\mathbb{F}_p$ ($p \in \{3, 5, 7\}$), the $5$-dimensional non-solvable Levi extension $\sltwo \ltimes V_2$ separates $\delta_0^{\mathrm{adj}} = 0$ from $\delta_1^{\mathrm{adj}} \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Steiner Systems and $\mathbb{F}_2$ Graph Dictionary; Section~\ref{sec:thm3}]\label{thm:comb-dict}
+The following combinatorial obstructions govern Pirashvili splitting in characteristics~$3$ and~$2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item \textbf{Linear $3$-uniform hypergraphs in characteristic~$3$.} Let $\mathcal{H} = (\mathcal{U}, \mathcal{F})$ be a linear $3$-uniform hypergraph on $n = |\mathcal{U}|$ vertices such that $\deg_{\mathcal{H}}(u) \equiv 0 \pmod{3}$ for every $u \in \mathcal{U}$ and $|\mathcal{F}| \not\equiv 0 \pmod{3}$, and let $\mathfrak{g}_{\mathcal{H}} = V_{\mathcal{H}} \oplus W_{\mathcal{H}}$ be the associated $2n$-dimensional $2$-step nilpotent Lie algebra over $\mathbb{F}_3$. Then $\delta_0^{\mathrm{triv}}(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3) \neq 0$ and $\delta_0(\mathfrak{g}_{\mathcal{H}} \oplus \mathbb{F}_3 z_0, \mathfrak{g}_{\mathcal{H}} \oplus \mathbb{F}_3 z_0) \neq 0$. This gives an infinite family from Steiner triple systems $S(2, 3, 6t+1)$ ($3 \nmid t$), whose unique minimal linear-hypergraph member ($n \ge 7$) is the Fano plane $S(2, 3, 7)$ ($\dim 14$, an octonionic model isomorphic over $\mathbb{F}_3$ to Cornulier's split-octonion algebra~\cite[Prop.~3.8]{Cornulier2016}).
+
+  \item \textbf{$\mathbb{F}_2$ graph dictionary for Dani--Mainkar graph Lie algebras.} Let $G = (V_G, E_G)$ be any finite simple graph and $\nG(\mathbb{F}_2) = V_{\mathbb{F}_2} \oplus E_{\mathbb{F}_2}$ its Dani--Mainkar Lie algebra over $\mathbb{F}_2$. Then:
+  \begin{align*}
+    \mathrm{rank}\,\delta_0^{\mathrm{triv}}(\nG, \mathbb{F}_2) &\;=\; |E_G| \qquad\text{(concentrated in weight $-4$)}, \\
+    \mathrm{rank}\,\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-5} &\;=\; \#\bigl\{\text{induced } K_2 \sqcup K_1 \text{ subgraphs of } G\bigr\}, \\
+    \delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-6} &\;=\; 0.
+  \end{align*}
+  Furthermore, across all $47$ non-isomorphic graphs on $2 \le |V_G| \le 5$ vertices with $|E_G| \ge 1$, weight~$-4$ also satisfies $\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-4} = 0$, and across all $14$ such graphs on $|V_G| \le 4$ vertices, $\im\,\delta_0^{\mathrm{adj}}(\nG(\mathbb{F}_2))_{-2}$ is generated by the diagonal classes $e^* \wedge v_u^* \wedge v_v^* \otimes e'$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Verification Scope.}
+A standalone zero-dependency Lean~4.36.0 library (\textsf{PirashviliSplit}, $201$ theorems, zero Mathlib imports, zero \textsf{sorry}, zero \textsf{native\_decide}, strict three-axiom allowlist, replayed through five kernel replays across four distinct implementations) certifies Theorem~\ref{thm:deg1-split}, Theorem~\ref{thm:heisenberg-tail}(i), standard-basis non-exactness and unimodularity in Theorem~\ref{thm:heisenberg-tail}(ii) for all $m \ge 1$, the Petersen-graph flow of Proposition~\ref{prop:petersen}, the mod-$3$ dual-functional separation of Theorem~\ref{thm:comb-dict}(i), and the all-graph lower bounds of Theorem~\ref{thm:comb-dict}(ii). Remaining structural steps (full alternation on arbitrary tuples in Theorem~\ref{thm:heisenberg-tail}(ii), K\"unneth in Theorem~\ref{thm:heisenberg-tail}(iii), hypergraph invariance and minimality in Theorem~\ref{thm:comb-dict}(i), and upper bounds and diagonal vanishing in Theorem~\ref{thm:comb-dict}(ii)) are proved deductively in Sections~\ref{sec:thm2}--\ref{sec:thm3} and cross-checked in exact arithmetic by \texttt{verify\_pirashvili.py}. Table~\ref{tab:verification} and Section~\ref{sec:lean} record the exact declaration-by-declaration boundary.
+
+%======================================================================
+\section{Preliminaries, Complexes, and Conventions}\label{sec:prelim}
+%======================================================================
+
+Let $R$ be a commutative ring with $1$ and $\mathfrak{g}$ a Lie algebra over $R$, meaning an $R$-module equipped with an $R$-bilinear bracket $[\cdot, \cdot] : \mathfrak{g} \times \mathfrak{g} \to \mathfrak{g}$ satisfying strict alternation $[x, x] = 0$ (which implies $[y, x] = -[x, y]$) and the Jacobi identity $[x, [y, z]] + [y, [z, x]] + [z, [x, y]] = 0$. A (left) \emph{$\mathfrak{g}$-module} $M$ is an $R$-module with an $R$-bilinear action $(x, m) \mapsto x \cdot m$ satisfying $[x, y] \cdot m = x \cdot (y \cdot m) - y \cdot (x \cdot m)$. Following Loday--Pirashvili~\cite{LodayPirashvili1993} and Pirashvili~\cite{Pirashvili1994}, every $\mathfrak{g}$-module is viewed as a \emph{symmetric Leibniz bimodule} by setting $m \cdot x := -x \cdot m$.
+
+\subsection{Loday--Leibniz, Chevalley--Eilenberg, and Relative Complexes}
+
+For $n \ge 0$, let $\CL^n(\mathfrak{g}, M) := \mathrm{Hom}_R(\mathfrak{g}^{\otimes n}, M)$ denote the $R$-module of $n$-multilinear maps $\mathfrak{g}^{\times n} \to M$, and let $\CCE^n(\mathfrak{g}, M) \subseteq \CL^n(\mathfrak{g}, M)$ be the submodule of \emph{strictly alternating} $n$-cochains: multilinear maps $\eta : \mathfrak{g}^{\times n} \to M$ vanishing whenever two arguments coincide ($\eta(\dots, x, \dots, x, \dots) = 0$). As emphasized by Lopatkin--Zusmanovich~\cite{LopatkinZusmanovich2019}, working with strictly alternating cochains (rather than merely skew-symmetric ones) is essential in characteristic~$2$ so that $\CCE^*(\mathfrak{g}, M)$ forms a genuine subcomplex of $\CL^*(\mathfrak{g}, M)$.
+
+\begin{definition}[Coboundary Operators and Pirashvili Sequence]\label{def:complexes}
+For $\psi \in \CL^n(\mathfrak{g}, M)$ and $x_1, \dots, x_{n+1} \in \mathfrak{g}$, the \emph{Loday--Leibniz coboundary} $\dL^n \psi \in \CL^{n+1}(\mathfrak{g}, M)$ is
+\begin{align}
+  (\dL^n \psi)(x_1, \dots, x_{n+1}) \;&=\;
+  \sum_{i=1}^{n+1} (-1)^{i-1}\, x_i \cdot \psi(x_1, \dots, \widehat{x_i}, \dots, x_{n+1}) \nonumber\\
+  &\quad + \sum_{1 \le i < j \le n+1} (-1)^i\, \psi\bigl(x_1, \dots, \widehat{x_i}, \dots, x_{j-1}, [x_i, x_j], x_{j+1}, \dots, x_{n+1}\bigr). \label{eq:dleib}
+\end{align}
+For $\eta \in \CCE^n(\mathfrak{g}, M)$, the \emph{Chevalley--Eilenberg coboundary} $\dCE^n \eta \in \CCE^{n+1}(\mathfrak{g}, M)$ is
+\begin{align}
+  (\dCE^n \eta)(x_1, \dots, x_{n+1}) \;&=\;
+  \sum_{i=1}^{n+1} (-1)^{i-1}\, x_i \cdot \eta(x_1, \dots, \widehat{x_i}, \dots, x_{n+1}) \nonumber\\
+  &\quad + \sum_{1 \le i < j \le n+1} (-1)^{i+j}\, \eta\bigl([x_i, x_j], x_1, \dots, \widehat{x_i}, \dots, \widehat{x_j}, \dots, x_{n+1}\bigr). \label{eq:dce}
+\end{align}
+\end{definition}
+
+Moving $[x_i, x_j]$ from slot $j - 1$ (after deleting $x_i$) to slot~$1$ passes $j - 2$ entries, introducing $(-1)^{j-2} = (-1)^j$ on strictly alternating cochains; hence $\dL^n|_{\CCE^n} = \dCE^n$ identically over every commutative ring $R$ (verified in Lean~4 for $n = 3$ as \texttt{dLeib3\_eq\_dCE3\_of\_isAlt3}). Since $\CCE^n = \CL^n$ for $n = 0, 1$, the quotient \emph{relative complex} is shifted by $2$:
+\[
+  \CR^q(\mathfrak{g}, M) \;:=\; \CL^{q+2}(\mathfrak{g}, M) \big/ \CCE^{q+2}(\mathfrak{g}, M) \qquad (q \ge 0),
+\]
+with cohomology $\Hrel^q(\mathfrak{g}, M) := H^q(\CR^*(\mathfrak{g}, M))$. The short exact sequence of cochain complexes $0 \to \CCE^* \to \CL^* \to \CR^{*-2} \to 0$ induces Pirashvili's long exact sequence~\eqref{eq:pirashvili-les}. Concretely, a \emph{relative $q$-cocycle} is a $(q+2)$-cochain $\psi \in \CL^{q+2}(\mathfrak{g}, M)$ such that $\dL^{q+2} \psi \in \CCE^{q+3}(\mathfrak{g}, M)$; we denote the $R$-module of such cochains by $\Zrel^q(\mathfrak{g}, M)$. Its image under the connecting map is
+\[
+  \delta_q([\psi]) \;=\; [\dL^{q+2} \psi] \;\in\; \HCE^{q+3}(\mathfrak{g}, M).
+\]
+Thus $\delta_q(\mathfrak{g}, M) = 0$ if and only if for every $\psi \in \Zrel^q(\mathfrak{g}, M)$ there exists $\eta \in \CCE^{q+2}(\mathfrak{g}, M)$ with $\dCE^{q+2}(\eta) = \dL^{q+2}(\psi)$.
+
+\subsection{Split \texorpdfstring{$2$}{2}-Step Nilpotent Algebras, Weight Grading, and Conventions}
+
+A \emph{split $2$-step nilpotent Lie algebra} over $R$ is a Lie algebra $\mathfrak{g}$ together with an $R$-module direct-sum decomposition $\mathfrak{g} = V \oplus W$ such that $[\mathfrak{g}, \mathfrak{g}] \subseteq W \subseteq Z(\mathfrak{g})$ (so $[W, \mathfrak{g}] = 0$ and $[V, V] \subseteq W$). Assigning $\deg(V) = 1$ and $\deg(W) = 2$ makes $\mathfrak{g}$ positively graded. When $M = R$ is the trivial module (placed in degree~$0$) or $M = \mathfrak{g}$ is the adjoint module, both $\CL^*(\mathfrak{g}, M)$ and $\CCE^*(\mathfrak{g}, M)$ split by weight: a homogeneous $n$-cochain $\psi$ has \emph{weight} $w \in \mathbb{Z}$ if $\deg(\psi(x_1, \dots, x_n)) = \sum_{i=1}^n \deg(x_i) + w$. For trivial coefficients $M = R$, $\CCE^n(\mathfrak{g}, R)$ is supported in weights $w \in [-2n, -n]$; for instance, $\CCE^4(\mathfrak{g}, R)$ has weights $-4$ ($\Lambda^4 V^*$), $-5$ ($W^* \otimes \Lambda^3 V^*$), $-6$ ($\Lambda^2 W^* \otimes \Lambda^2 V^*$), $-7$ ($\Lambda^3 W^* \otimes V^*$), and $-8$ ($\Lambda^4 W^*$).
+
+Tables~\ref{tab:notation} and~\ref{tab:conventions} record our principal notation and edge-case conventions across the four algebraic families treated in this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of principal notation.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$R$, $k$, $p$ & Commutative ring with $1$, field, and prime characteristic \\
+$\mathfrak{g} = V \oplus W$, $M$ & Split $2$-step nilpotent Lie algebra ($[\mathfrak{g}, \mathfrak{g}] \subseteq W \subseteq Z(\mathfrak{g})$) and $\mathfrak{g}$-module \\
+$q \ge 0$, $\delta_q$ & Relative cohomology degree and Pirashvili connecting map $\Hrel^q \to \HCE^{q+3}$ \\
+$\CL^n, \CCE^n, \CR^q$ & Loday--Leibniz, strictly alternating CE, and relative cochain spaces \\
+$\Pi_2$, $w_2(d_1, d_2, d_3)$ & Degree-weighted antisymmetrizer $\CL^3 \to \CCE^3$ and its integer weights in $60\,\Pi_2$ \\
+$\mathfrak{h}_{2m+1}$ & $(2m+1)$-dimensional Heisenberg algebra with basis $a_1, b_1, \dots, a_m, b_m, z$ \\
+$\psi_m = \alpha_m \otimes z^*$ & Modular Heisenberg volume-form relative $(2m-2)$-cocycle ($m \ge 1$) \\
+$\mathcal{H} = (\mathcal{U}, \mathcal{F})$, $\mathfrak{g}_{\mathcal{H}}$ & Linear $3$-uniform hypergraph ($n = |\mathcal{U}|$) and $2n$-dim Lie algebra \\
+$G = (V_G, E_G)$, $\nG$ & Finite simple graph and Dani--Mainkar graph Lie algebra $V_k \oplus E_k$ \\
+$KG(5, 2)$ & Petersen graph on the $10$ unordered pairs of $\{0, 1, 2, 3, 4\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Conventions and edge cases.}
+\label{tab:conventions}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.68\textwidth} @{}}
+\toprule
+Convention & Specification \\
+\midrule
+Alternation in $\charac = 2$ & Both the Lie bracket and $\CCE^n(\mathfrak{g}, M)$ require strict vanishing on repeated arguments ($[x,x]=0$, $\eta(\dots, x, \dots, x, \dots) = 0$), not mere skew-symmetry. \\
+Symmetric bimodules & Every $\mathfrak{g}$-module $M$ acts on the right by $m \cdot x := -x \cdot m$; hence $\dL^n$ reduces on $\CCE^n$ to $\dCE^n$ over every commutative ring $R$. \\
+Split $2$-step hypothesis & Over a field, every $2$-step nilpotent Lie algebra admits a complement $V$ to $W = Z(\mathfrak{g})$ (or to $[\mathfrak{g}, \mathfrak{g}]$). Over a general ring $R$, Theorem~\ref{thm:deg1-split} assumes a direct-sum splitting $\mathfrak{g} = V \oplus W$ with $[\mathfrak{g}, \mathfrak{g}] \subseteq W \subseteq Z(\mathfrak{g})$. \\
+Ring inversion & Theorem~\ref{thm:deg1-split} requires $60 \in R^\times$ (equivalently $2, 3, 5 \in R^\times$). Theorem~\ref{thm:heisenberg-tail}(i) requires no invertibility hypotheses on $R$. \\
+Formalization boundary & Section~\ref{sec:lean} records declaration-by-declaration which statements are kernel-checked in Lean~4 vs.\ proved in prose and checked in \texttt{verify\_pirashvili.py}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Universal Degree-\texorpdfstring{$1$}{1} Splitting for \texorpdfstring{$2$}{2}-Step Nilpotent Lie Algebras}\label{sec:thm1}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:deg1-split} and analyze the role of characteristic~$5$ through the symmetric-tensor obstruction family $\psi_T$ and the Petersen-graph flow.
+
+\subsection{Degree-\texorpdfstring{$0$}{0} Splitting for Arbitrary Modules and Contrast with Degree~\texorpdfstring{$1$}{1}}
+
+Before writing down $\Pi_2$, we record the self-contained extension of Cornulier's trivial-coefficient degree-$0$ vanishing~\cite[Thm.~3.1]{Cornulier2016} to arbitrary $\mathfrak{g}$-modules (which requires only $6 \in R^\times$) and contrast it with degree~$1$.
+
+\begin{lemma}[Degree-$0$ splitting for arbitrary modules]\label{lem:deg0-split}
+Let $R$ be a commutative ring with $2, 3 \in R^\times$, let $\mathfrak{g} = V \oplus W$ be a split $2$-step nilpotent Lie algebra over $R$, and let $M$ be any $\mathfrak{g}$-module. Then $\delta_0(\mathfrak{g}, M) = 0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Strategy.} Splitting $\psi = S + A$ isolates a symmetric cochain $S$ whose Leibniz coboundary $\dL^2 S$ is strictly alternating. Evaluating $\dL^2 S$ on repeated arguments forces $S$ to be $M^{\mathfrak{g}}$-valued and cyclically invariant, allowing a direct $\frac{1}{3}$-weighted lift $\eta$ on $W \times V$ with $\dCE^2 \eta = \dL^2 S$.
+
+Let $\psi \in \Zrel^0(\mathfrak{g}, M)$ and split $\psi = S + A$ using $2 \in R^\times$, where $S(x, y) := \frac{1}{2}(\psi(x, y) + \psi(y, x))$ is symmetric and $A(x, y) := \frac{1}{2}(\psi(x, y) - \psi(y, x))$ is strictly alternating. Since $\dL^2 A = \dCE^2 A \in \CCE^3(\mathfrak{g}, M)$, the coboundary $\dL^2 S = \dL^2 \psi - \dCE^2 A$ is also strictly alternating. Evaluating~\eqref{eq:dleib} on $(x, x, z)$ yields
+\[
+  0 \;=\; (\dL^2 S)(x, x, z) \;=\; z \cdot S(x, x)
+\]
+for all $x, z \in \mathfrak{g}$; polarizing $x \mapsto x + y$ and inverting $2$ gives $z \cdot S(x, y) = 0$, so $S$ takes values in $M^{\mathfrak{g}}$. Next, evaluating~\eqref{eq:dleib} on $(x, y, x)$ (with all action terms zero) yields
+\[
+  0 \;=\; (\dL^2 S)(x, y, x) \;=\; -\bigl(S([x, y], x) + S(x, [x, y])\bigr) \;=\; -2\,S([x, y], x),
+\]
+so $S([x, y], x) = 0$ for all $x, y \in \mathfrak{g}$. Polarizing $x \mapsto x + z$ gives $S([x, y], z) = -S([z, y], x) = S([y, z], x)$, which makes $S([x, y], z)$ cyclically invariant and implies $S([x, y], z) + S(y, [x, z]) = 0$ ($\mathfrak{g}$-invariance) as well as $S([x, y], w) = S([y, w], x) = 0$ for all $w \in W \subseteq Z(\mathfrak{g})$. Consequently,
+\[
+  (\dL^2 S)(x, y, z) \;=\; -S([x, y], z) - S(y, [x, z]) + S(x, [y, z]) \;=\; S([x, y], z),
+\]
+which vanishes whenever any argument lies in $W$.
+
+Using $\mathfrak{g} = V \oplus W$ and $3 \in R^\times$, define $\eta \in \CCE^2(\mathfrak{g}, M)$ bilinearly by $\eta(w, v) := -\frac{1}{3} S(w, v)$ and $\eta(v, w) := \frac{1}{3} S(w, v)$ for $w \in W, v \in V$, and $\eta(V, V) = \eta(W, W) = 0$. Then $\eta$ is strictly alternating and $M^{\mathfrak{g}}$-valued, so all action terms in $\dCE^2 \eta$ vanish. Because $[x, y] \in W$ and $\eta(W, W) = 0$, the coboundary $(\dCE^2 \eta)(x, y, z)$ vanishes whenever any argument lies in $W$; on $V^3$, cyclic invariance gives
+\[
+  (\dCE^2 \eta)(x, y, z) \;=\; \tfrac{1}{3}\bigl(S([x, y], z) - S([x, z], y) + S([y, z], x)\bigr) \;=\; S([x, y], z) \;=\; (\dL^2 S)(x, y, z).
+\]
+Hence $\dCE^2(A + \eta) = \dL^2 \psi$, so $\delta_0(\mathfrak{g}, M) = 0$.
+\end{proof}
+
+In degree~$1$, by contrast, a relative $1$-cocycle $\psi \in \Zrel^1(\mathfrak{g}, M)$ need \emph{not} land in $M^W$, nor need its values commute with the $V$-action. Even for the adjoint module $M = \mathfrak{n}_{K_3}$ in weight $-3$, the naive $V$-weighted antisymmetrization of the $(W, V, V)$ components of $\psi$ conflicts with the $V$-action average on $W \times V^3 \to W$ unless the $W^2 \times V$ component of $\eta$ is simultaneously weighted asymmetrically. A single universal set of rational weights in $\mathbb{Z}[\frac{1}{60}]$ reconciles both the action terms and the bracket terms across all five homogeneous degree patterns simultaneously, for every module $M$ (including faithful modules and irreducible Weyl representations where $W$ acts invertibly).
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:deg1-split}}{1.1}}
+
+\begin{table}[ht]
+\centering
+\caption{Exact integer weights $\omega_{120}(d_{\tau(1)}, d_{\tau(2)}, d_{\tau(3)}, d_{\tau(4)})$ in the $\mathbb{Z}[S_4]$ identity~\eqref{eq:z-s4-id}.}
+\label{tab:pi2-weights}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}l@{}}
+\toprule
+$S_4$-orbit & Permuted degree pattern & $\omega_{120}$ & Sum over $S_4$ \\
+\midrule
+$0$ ($V^4$) & $(1,1,1,1)$ & $5$ & $24 \cdot 5 = 120$ \\
+$1$ ($W V^3$) & $(2,1,1,1),\; (1,2,1,1),\; (1,1,2,1),\; (1,1,1,2)$ & $2,\; 4,\; 6,\; 8$ & $6(20) = 120$ \\
+$2$ ($W^2 V^2$) & $(2,2,1,1),\; (2,1,2,1),\; (1,2,1,2),$ $(2,1,1,2),\; (1,2,2,1),\; (1,1,2,2)$ & $2,\; 0,\; 4,$ $6,\; 8,\; 10$ & $4(30) = 120$ \\
+$3$ ($W^3 V$) & $(2,2,2,1),\; (2,1,2,2),\; (2,2,1,2),\; (1,2,2,2)$ & $0,\; -4,\; 12,\; 12$ & $6(20) = 120$ \\
+$4$ ($W^4$) & $(2,2,2,2)$ & $5$ & $24 \cdot 5 = 120$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deg1-split}]
+\emph{Strategy.} We extend $\Pi_2 \psi$ multilinearly from homogeneous triples via the projections $\pi_V, \pi_W$ of $\mathfrak{g} = V \oplus W$, check immediately that $\Pi_2 \psi$ is strictly alternating and fixes $\CCE^3(\mathfrak{g}, M)$, and then verify the exact identity $2\,\dCE^3(60\,\Pi_2 \psi) = 120\,\dL^3(\psi)$ on every homogeneous $4$-tuple $(x_1, x_2, x_3, x_4) \in (V \cup W)^4$ by expressing $2\,\dCE^3(60\,\Pi_2 \psi)$ as an explicit $\mathbb{Z}[S_4]$-weighted alternating average of $\dL^3(\psi)$ whose weights sum to $120$ on every degree pattern. Because $\dL^3 \psi$ is strictly alternating, every permutation $\tau \in S_4$ contributes $\sgn(\tau)\,\dL^3(\psi)(\tau \cdot x) = \dL^3(\psi)(x)$, collapsing the average to $120\,\dL^3(\psi)(x)$.
+
+\medskip
+\noindent\textbf{Step 1: Definition, strict alternation, and projection property.}
+Let $\pi_V : \mathfrak{g} \to V$ and $\pi_W : \mathfrak{g} \to W$ be the canonical $R$-linear projections, so $x = \pi_V(x) + \pi_W(x)$ for all $x \in \mathfrak{g}$. For any triadditive map $\psi : \mathfrak{g}^3 \to M$ (in particular any $\psi \in \CL^3(\mathfrak{g}, M)$), define $60\,\Pi_2(\psi) : \mathfrak{g}^3 \to M$ by expanding each argument into its $V$- and $W$-parts and applying~\eqref{eq:pi2-intro} to each of the $8$ homogeneous components:
+\begin{equation}\label{eq:pi2-60}
+\begin{aligned}
+  (60\,\Pi_2 \psi)(y_1, y_2, y_3) \;=\;
+  \sum_{(d_1, d_2, d_3) \in \{1, 2\}^3} \sum_{\sigma \in S_3}
+  &\sgn(\sigma)\, w_2(d_{\sigma(1)}, d_{\sigma(2)}, d_{\sigma(3)}) \\
+  &\times \psi\bigl(\pi_{d_{\sigma(1)}}(y_{\sigma(1)}), \pi_{d_{\sigma(2)}}(y_{\sigma(2)}), \pi_{d_{\sigma(3)}}(y_{\sigma(3)})\bigr),
+\end{aligned}
+\end{equation}
+where $\pi_1 := \pi_V$ and $\pi_2 := \pi_W$, and then set $\Pi_2(\psi) := 60^{-1} \cdot (60\,\Pi_2 \psi)$.
+
+On each homogeneous triple $(y_1, y_2, y_3)$ of degrees $(d_1, d_2, d_3)$, swapping two arguments $(y_a, y_b)$ multiplies the sum over $\sigma \in S_3$ by $-1$ because $\sigma \mapsto \sigma \circ (a\;b)$ reverses $\sgn(\sigma)$ while leaving the multiset of pairs $(d_{\sigma(r)}, y_{\sigma(r)})$ unchanged. If $y_1 = y_2$, then for every pair $(d_1, d_2) \in \{1, 2\}^2$: when $d_1 = d_2$, transpositions $(1\;2)$ cancel pairwise in~\eqref{eq:pi2-60}; when $d_1 \neq d_2$, the $(1, 2, d_3)$ and $(2, 1, d_3)$ summands cancel each other. The same holds for $y_2 = y_3$ and $y_1 = y_3$. Hence $\Pi_2 \psi \in \CCE^3(\mathfrak{g}, M)$ is strictly alternating. Moreover, if $\psi \in \CCE^3(\mathfrak{g}, M)$ is already alternating, then $\sgn(\sigma)\,\psi(y_{\sigma(1)}, y_{\sigma(2)}, y_{\sigma(3)}) = \psi(y_1, y_2, y_3)$, and the weight sums over $S_3$ are
+\begin{align*}
+  (1,1,1)\text{ or }(2,2,2):&\quad 6 \cdot 10 = 60, \\
+  (2,1,1):&\quad 2 \cdot (5 + 10 + 15) = 60, \\
+  (2,2,1):&\quad 2 \cdot (6 + 8 + 16) = 60,
+\end{align*}
+so $\Pi_2(\psi) = \psi$ identically on $\CCE^3(\mathfrak{g}, M)$.
+
+\medskip
+\noindent\textbf{Step 2: Exact $\mathbb{Z}[S_4]$ averaging identity.}
+By multilinearity, it suffices to prove
+\begin{equation}\label{eq:120-id}
+  2\,\dCE^3(60\,\Pi_2 \psi)(x_1, x_2, x_3, x_4) \;=\; 120\,\dL^3(\psi)(x_1, x_2, x_3, x_4)
+\end{equation}
+for every homogeneous $4$-tuple $(x_1, x_2, x_3, x_4)$ with $x_r \in V$ ($d_r = 1$) or $x_r \in W$ ($d_r = 2$). Because $W$ is central and $[V, V] \subseteq W$, a bracket $[x_i, x_j]$ is nonzero only when $(d_i, d_j) = (1, 1)$, in which case $[x_i, x_j] \in W$ has degree~$2$.
+
+For each of the $16$ degree vectors $\mathbf{d} = (d_1, d_2, d_3, d_4) \in \{1, 2\}^4$, define the integer averaging weight $\omega_{120}(\mathbf{d})$ (depending only on the permuted degree pattern) by Table~\ref{tab:pi2-weights}.
+
+We claim that as formal integer linear combinations of the $60$ canonical atoms
+\begin{align*}
+  x_r \cdot \psi(x_a, x_b, x_c) &\qquad (24\text{ permutations}), \\
+  \psi(\dots, [x_i, x_j], \dots) &\qquad (36\text{ placements with } i < j),
+\end{align*}
+using only skew-symmetry $[x_j, x_i] = -[x_i, x_j]$ and $[W, \mathfrak{g}] = 0$ (no further Lie-algebra or module identities), the exact universal identity
+\begin{equation}\label{eq:z-s4-id}
+\begin{aligned}
+  2\,\dCE^3(60\,\Pi_2 \psi)(x_1, x_2, x_3, x_4)
+  \;=\; \sum_{\tau \in S_4} &\sgn(\tau)\, \omega_{120}\bigl(d_{\tau(1)}, d_{\tau(2)}, d_{\tau(3)}, d_{\tau(4)}\bigr) \\
+  &\times (\dL^3 \psi)\bigl(x_{\tau(1)}, x_{\tau(2)}, x_{\tau(3)}, x_{\tau(4)}\bigr)
+\end{aligned}
+\end{equation}
+holds identically for all $16$ degree vectors $\mathbf{d} \in \{1, 2\}^4$.
+
+We verify the five $S_4$-orbits of $\mathbf{d}$ directly (all $16$ vectors are also verified symbolically in Lean~4 by \texttt{symbolic\_Z\_S4\_identity\_all16} and in $\mathbb{Q}[S_4]$ by Suite~1 of \texttt{verify\_pirashvili.py}).
+
+\medskip
+\noindent\textbf{Orbit $0$ ($V^4$) and Orbit $4$ ($W^4$).}
+Here $\omega_{120} \equiv 5$. For each action atom $x_r \cdot \psi(x_a, x_b, x_c)$, the left-hand side has coefficient $2 \cdot (-1)^{r-1} \sgn(a,b,c) \cdot 10 = 20\,\sgn(r,a,b,c)$, while four permutations $\tau \in S_4$ place $x_r$ in slots $1, 2, 3, 4$ with signs $(-1)^{k-1}\sgn(\tau) = \sgn(r,a,b,c)$, summing to $4 \cdot 5\,\sgn(r,a,b,c)$.
+
+On Orbit~$4$ all brackets vanish. On Orbit~$0$, placing $[x_i, x_j]$ ($i < j$) in slot $s \in \{1, 2, 3\}$ among $(u, v)$ uses $2\,w_2 = 10s$ on the left; on the right, $\{x_i, x_j\}$ must occupy slots $(p, s+1)$ with $1 \le p \le s$, giving $s$ ordered and $s$ reversed pairs of weight $5$ totaling $10s$.
+
+\medskip
+\noindent\textbf{Orbit $1$ ($W V^3$).}
+For action atoms with $x_r \in W$, $(a, b, c) \in V^3$ receives $2 \cdot 10 = 20$ on the left and $2 + 4 + 6 + 8 = 20$ on the right. For action atoms with $x_r \in V$ and $W$ in slot $s \in \{1, 2, 3\}$ of $\psi$, inserting $x_r$ into the four gaps around $(a, b, c)$ sums $\omega_{120}$ to
+\[
+  4 + 2 + 2 + 2 = 10 \; (s=1), \qquad
+  6 + 6 + 4 + 4 = 20 \; (s=2), \qquad
+  8 + 8 + 8 + 6 = 30 \; (s=3),
+\]
+matching $2 \cdot w_2 = 10s$.
+
+For bracket atoms on $(W, W, V)$ with $[x_i, x_j]$ in slot $s$ and the existing $W$ in slot $t \neq s$, summing $2 \cdot \omega_{120}$ over the $s$ placements $p \in \{1, \dots, s\}$ of the first bracket factor yields:
+\begin{align*}
+  (s, t) = (1, 2)\text{ or }(2, 1)\; (W W V):&\quad 2(6) = 2(2 + 4) = 12 = 2 \cdot 6, \\
+  (s, t) = (1, 3)\text{ or }(3, 1)\; (W V W):&\quad 2(8) = 2(4 + 2 + 2) = 16 = 2 \cdot 8, \\
+  (s, t) = (2, 3)\text{ or }(3, 2)\; (V W W):&\quad 2(8 + 8) = 2(6 + 6 + 4) = 32 = 2 \cdot 16.
+\end{align*}
+
+\medskip
+\noindent\textbf{Orbit $2$ ($W^2 V^2$).}
+For action atoms with $x_r \in W$ and the remaining $W$ in slot $s \in \{1, 2, 3\}$, inserting $x_r$ into the four gaps gives $2+2+0+6 = 10$ ($s=1$), $0+8+8+4 = 20$ ($s=2$), and $6+4+10+10 = 30$ ($s=3$). For $x_r \in V$ and the remaining $V$ in slot $u \in \{1, 2, 3\}$, the four gaps sum to
+\[
+  8 + 0 + 2 + 2 = 12 \; (u=3), \qquad
+  4 + 6 + 6 + 0 = 16 \; (u=2), \qquad
+  10 + 10 + 4 + 8 = 32 \; (u=1),
+\]
+matching $2 \cdot w_2$. For the unique bracket $[x_i, x_j]$ ($i, j \in V$) in slot $s \in \{1, 2, 3\}$ among $(w_1, w_2) \in W^2$, the $s$ placements sum to $2(10) = 2(4 + 6) = 2(8 + 0 + 2) = 20 = 2 \cdot w_2(2, 2, 2)$.
+
+\medskip
+\noindent\textbf{Orbit $3$ ($W^3 V$).}
+All brackets vanish. For $x_r \in V$ ($(a, b, c) \in W^3$), the four gaps sum $\omega_{120}$ to $12 + (-4) + 12 + 0 = 20 = 2 \cdot 10$. For $x_r \in W$ with $V$ in slot $u$ of $(a, b, c)$, the four gaps sum to
+\[
+  0 + 0 + 0 + 12 = 12 \; (u=3), \qquad
+  12 + 12 - 4 - 4 = 16 \; (u=2), \qquad
+  -4 + 12 + 12 + 12 = 32 \; (u=1),
+\]
+matching $2 \cdot w_2$ in every case.
+
+\medskip
+\noindent\textbf{Step 3: Collapse via strict alternation and inversion of $60$.}
+Because $\psi \in \Zrel^1(\mathfrak{g}, M)$, the $4$-cochain $\dL^3 \psi$ is strictly alternating, so
+\[
+  \sgn(\tau)\, (\dL^3 \psi)\bigl(x_{\tau(1)}, x_{\tau(2)}, x_{\tau(3)}, x_{\tau(4)}\bigr)
+  \;=\; (\dL^3 \psi)(x_1, x_2, x_3, x_4)
+\]
+for every $\tau \in S_4$. By Table~\ref{tab:pi2-weights},
+\[
+  \sum_{\tau \in S_4} \omega_{120}\bigl(d_{\tau(1)}, d_{\tau(2)}, d_{\tau(3)}, d_{\tau(4)}\bigr) \;=\; 120
+\]
+on every degree pattern, so substituting into~\eqref{eq:z-s4-id} gives~\eqref{eq:120-id}. Since $60 \in R^\times$ implies $2 \in R^\times$ (with $2^{-1} = 30 \cdot 60^{-1}$) and hence $120 \in R^\times$, multiplying~\eqref{eq:120-id} by $2^{-1} \cdot 60^{-1}$ yields
+\[
+  \dCE^3(\Pi_2 \psi)(x_1, x_2, x_3, x_4) \;=\; \dL^3(\psi)(x_1, x_2, x_3, x_4)
+\]
+for all homogeneous $x_1, x_2, x_3, x_4 \in V \cup W$, and therefore for all $x_1, x_2, x_3, x_4 \in \mathfrak{g}$ by multilinearity.
+\end{proof}
+
+\begin{remark}[Independence of the $V$-Complement and Module Generality]\label{rem:pi2-modules}
+The splitting $\delta_1(\mathfrak{g}, M) = 0$ does not depend on the choice of complement $V$ to $W$, even though the chain-level lift $\Pi_2 \psi$ depends on $\mathfrak{g} = V \oplus W$. Moreover, Theorem~\ref{thm:deg1-split} imposes no nilpotency or centrality condition on the action of $W$ on $M$: in Suite~1 of \texttt{verify\_pirashvili.py}, we confirm zero mismatches for $\Pi_2$ on the $7$-dimensional irreducible Weyl representation of $\mathfrak{h}_3$ over $\mathbb{F}_7$ (where the central generator $z$ acts as $-I_7$, invertibly), on faithful $W$-nontrivial modules of $\mathfrak{h}_3$, $\mathfrak{h}_5$, and $\mathfrak{n}_{P_3}$, and on non-nilpotent $1$-dimensional characters.
+\end{remark}
+
+\subsection{Characteristic \texorpdfstring{$5$}{5}: The \texorpdfstring{$\psi_T$}{psiT} Obstruction Family and the Petersen-Graph Flow}\label{sec:char5}
+
+A natural question raised by Theorem~\ref{thm:deg1-split} is whether the factor $5$ in $60 = 2^2 \cdot 3 \cdot 5$ is an artifact of the universal formula $\Pi_2$ or reflects a genuine characteristic-$5$ obstruction to $\delta_1$ on $2$-step nilpotent Lie algebras (parallel to Cornulier's $14$-dimensional characteristic-$3$ counterexample for $\delta_0$).
+
+The weight $-5$ ($W \times V^3$) component of $\Pi_2$ is where $5$ enters: the weights $(6, 8, 16)/60 = (3, 4, 8)/30$ invert $5$ to solve the system of linear equations on $W^2 \times V$. Passing to $\charac(k) = 5$ invalidates these weights; the obstruction family below isolates a characteristic-$5$ phenomenon in weight $-5$.
+
+\begin{proposition}[Characteristic-$5$ Symmetric-Tensor Family and Petersen-Graph Annihilation]\label{prop:petersen}
+Let $\mathfrak{g} = V \oplus W$ be a split $2$-step nilpotent Lie algebra over a field $k$ of characteristic~$5$ with $W = [\mathfrak{g}, \mathfrak{g}]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+  \item Suppose $T : W \times W \times V \to k$ is symmetric in its first two slots ($T(w_1, w_2, v) = T(w_2, w_1, v)$) and satisfies the condition that the $5$-tensor
+  \[
+    \widetilde{T}(v_1, v_2, v_3, v_4, v_5) \;:=\; T\bigl([v_1, v_2],\, [v_3, v_4],\, v_5\bigr)
+  \]
+  is totally alternating on $V^5$ (equivalently, $\widetilde{T} \in \Lambda^5 V^*$). Define $\psi_T \in \CL^3(\mathfrak{g}, k)_{-5}$ by
+  \[
+    \psi_T(w_1, w_2, v) = 0, \quad
+    \psi_T(w_1, v, w_2) = T(w_1, w_2, v), \quad
+    \psi_T(v, w_1, w_2) = -T(w_1, w_2, v),
+  \]
+  and zero on all other degree patterns. Then $\psi_T \in \Zrel^1(\mathfrak{g}, k)_{-5}$ over $k$, and its Leibniz coboundary is the alternating $4$-cocycle $\Omega_T \in \CCE^4(\mathfrak{g}, k)_{-5}$ given on $W \times V^3$ by
+  \begin{align*}
+    \Omega_T(w, v_1, v_2, v_3)
+    &\;=\; T(w, [v_1, v_2], v_3) - T(w, [v_1, v_3], v_2) + T(w, [v_2, v_3], v_1) \\
+    &\;=\; 3\,T(w, [v_1, v_2], v_3).
+  \end{align*}
+
+  \item On every free $2$-step nilpotent Lie algebra $\mathfrak{f}_{n, 2}$ over $\mathbb{F}_5$ ($n \ge 5$), every $\Omega_T$ is Chevalley--Eilenberg exact ($\Omega_T \in \BCE^4(\mathfrak{f}_{n, 2}, \mathbb{F}_5)_{-5}$). Explicitly, for $n = 5$ and the volume form $\widetilde{T} = \det \in \Lambda^5 (\mathbb{F}_5^5)^*$, exactness is equivalent to finding a skew-symmetric flow $f : E(KG(5, 2)) \to \mathbb{F}_5$ on the Petersen graph $KG(5, 2)$ with constant vertex divergence $\sum_{j \in N(i)} f(i, j) \equiv 3 \pmod{5}$ at all $10$ vertices. Because $10 \cdot 3 = 30 \equiv 0 \pmod{5}$, such a flow exists over $\mathbb{F}_5$ (whereas no such flow exists over $\mathbb{F}_p$ for $p \ge 7$, where $\Omega_T \notin \BCE^4$ and in fact $\dCE^4(\Omega_T) = -30\,\det \neq 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Strategy.} Direct substitution into~\eqref{eq:dleib} evaluates $\dL^3(\psi_T)$ on the four placements of $w \in W$ among $(v_1, v_2, v_3) \in V^3$ and matches them modulo~$5$. For $\mathfrak{f}_{5, 2}$, an alternating $3$-cochain $\eta \in \Lambda^2 W^* \otimes V^*$ supported on disjoint pairs of edges of $K_5$ is canonically a skew-symmetric edge function on the Kneser graph $KG(5, 2)$, and $\dCE^3(\eta) = \Omega_T$ becomes the Kirchhoff divergence equation on $KG(5, 2)$.
+
+For~(i), since $W = [\mathfrak{g}, \mathfrak{g}]$ and $\widetilde{T}$ is totally alternating on $V^5$, the expression $t := T(w, [v_1, v_2], v_3)$ is alternating in $(v_1, v_2, v_3)$ for every $w \in W$; hence $T(w, [v_1, v_3], v_2) = -t$ and $T(w, [v_2, v_3], v_1) = +t$, so
+\[
+  T(w, [v_1, v_2], v_3) - T(w, [v_1, v_3], v_2) + T(w, [v_2, v_3], v_1) \;=\; 3t.
+\]
+Computing $\dL^3(\psi_T)$ via~\eqref{eq:dleib} (trivial module, $W$ central) on the four placements of $w$ yields
+{\small
+\begin{align*}
+  (\dL^3 \psi_T)(w, v_1, v_2, v_3) &= \psi_T(w, [v_1, v_2], v_3) + \psi_T(w, v_2, [v_1, v_3]) - \psi_T(w, v_1, [v_2, v_3]) = -2t \equiv 3t, \\
+  (\dL^3 \psi_T)(v_1, w, v_2, v_3) &= -\psi_T(w, [v_1, v_2], v_3) - \psi_T(w, v_2, [v_1, v_3]) - \psi_T(v_1, w, [v_2, v_3]) = 2t \equiv -3t, \\
+  (\dL^3 \psi_T)(v_1, v_2, w, v_3) &= -\psi_T([v_1, v_2], w, v_3) - \psi_T(v_2, w, [v_1, v_3]) + \psi_T(v_1, w, [v_2, v_3]) = -2t \equiv 3t, \\
+  (\dL^3 \psi_T)(v_1, v_2, v_3, w) &= -\psi_T([v_1, v_2], v_3, w) - \psi_T(v_2, [v_1, v_3], w) + \psi_T(v_1, [v_2, v_3], w) = -3t,
+\end{align*}}
+where all congruences are modulo~$5$ (using $T(w, [v_1, v_3], v_2) = -t$ and $\psi_T(v, w_1, w_2) = -T(w_1, w_2, v)$). Every other degree pattern gives $0$. Because $-2 \equiv 3 \pmod{5}$, the signs alternate as $(+3t, -3t, +3t, -3t)$, so $\dL^3(\psi_T) = \Omega_T \in \CCE^4(\mathfrak{g}, k)_{-5}$ and $\psi_T \in \Zrel^1(\mathfrak{g}, k)_{-5}$. Note that the congruence $-2 \equiv 3$ fails in every characteristic $\neq 5$.
+
+For~(ii), let $\mathfrak{g} = \mathfrak{f}_{5, 2} = V \oplus \Lambda^2 V$ with $V = \mathbb{F}_5^5$ and basis $e_{ab} = [v_a, v_b]$ ($0 \le a < b \le 4$) for $W = \Lambda^2 V$, and set $T(e_{ab}, e_{cd}, v_x) := \sgn(a, b, c, d, x)$ (zero if any index repeats). In $(\dCE^3 \eta)(e_{ab}, v_x, v_y, v_z)$ for $\{x, y, z\} = \{0, 1, 2, 3, 4\} \setminus \{a, b\}$, every bracket among $\{v_x, v_y, v_z\}$ is disjoint from $\{a, b\}$, so non-disjoint edge pairs of any $\eta \in \Lambda^2 W^* \otimes V^*$ never appear. Thus any $\eta \in \CCE^3(\mathfrak{f}_{5, 2}, \mathbb{F}_5)_{-5}$ acts on $\Omega_T$ solely through the skew-symmetric edge function $f(e_{ab}, e_{cd}) := \sgn(a, b, c, d, x)\,\eta(e_{ab}, e_{cd}, v_x)$ on the Petersen graph $KG(5, 2)$ (where $x$ is the unique vertex outside $\{a, b, c, d\}$). Evaluating $(\dCE^3 \eta)(e_{ab}, v_x, v_y, v_z)$ gives the sum of $f(e_{ab}, e')$ over the three neighbors $e' \in N_{KG(5,2)}(e_{ab})$ multiplied by $\sgn(a, b, x, y, z)$. Hence $\dCE^3 \eta = \Omega_T$ if and only if $\sum_{e' \in N(e)} f(e, e') \equiv 3 \pmod{5}$ at all $10$ vertices $e$ of $KG(5, 2)$. An explicit flow $f$ is verified in Lean~4 (\texttt{petersen\_flow\_div\_three}) and Python (Suite~2):
+\begin{align*}
+  f(0,7) = 2,\; f(0,8) = 2,\; f(0,9) = 4,\; f(1,5) = 2,\; f(1,6) = 3, \\
+  f(1,9) = 3,\; f(2,4) = 4,\; f(2,6) = 4,\; f(3,4) = 3,
+\end{align*}
+with $f(v, u) \equiv -f(u, v) \pmod{5}$ and all remaining values $0$ (under lexicographic indexing $0 = \{0,1\}, \dots, 9 = \{3,4\}$). For general $n \ge 5$, any $\widetilde{T} \in \Lambda^5 V^*$ is a linear combination of $5$-element basis volume forms, each lifted independently on its $5$-vertex copy of $\mathfrak{f}_{5, 2}$ via the same flow. Conversely, summing $\sum_{e' \in N(e)} f(e, e') = 3$ over all $10$ vertices of $KG(5, 2)$ gives $0 = 30$ by skew-symmetry of $f$, which is impossible over $\mathbb{F}_p$ for $p \ge 7$ (indeed $(\dCE^4 \Omega_T)(v_0, v_1, v_2, v_3, v_4) = -30\,\sgn(0,1,2,3,4) \neq 0$ over $\mathbb{F}_p$ for $p \ge 7$, so $\Omega_T$ is neither closed nor exact there; confirmed on $\mathfrak{f}_{5, 2}/\mathbb{F}_7$ in Suite~2).
+\end{proof}
+
+\begin{problem}[Characteristic-$5$ Sharpness on Compressed $2$-Step Nilpotent Algebras]\label{prob:char5}
+Does there exist a (necessarily non-free, compressed) $2$-step nilpotent Lie algebra $\mathfrak{g} = V \oplus W$ over $\mathbb{F}_5$ with $\delta_1^{\mathrm{triv}}(\mathfrak{g}, \mathbb{F}_5) \neq 0$ (or $\delta_1(\mathfrak{g}, M) \neq 0$ for some $\mathfrak{g}$-module $M$), or does $\delta_1$ vanish universally for all $2$-step nilpotent Lie algebras in characteristic~$5$ as well?
+\end{problem}
+
+%======================================================================
+\section{Universal \texorpdfstring{$\HCE^1$}{HCE1}-Cup Product and Modular Heisenberg Obstructions}\label{sec:thm2}
+%======================================================================
+
+We now prove Theorem~\ref{thm:heisenberg-tail}: a universal $\HCE^1$-cup product on the Leibniz complex, the prime-dependent Heisenberg volume-form obstruction $\psi_m$ on $\mathfrak{h}_{2m+1}$, and the resulting infinite prime tail and sharpness exhibits.
+
+\subsection{Universal \texorpdfstring{$\HCE^1$}{HCE1}-Cup Product (Proof of Theorem~\texorpdfstring{\ref{thm:heisenberg-tail}}{1.2}(i))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heisenberg-tail}(i)]
+\emph{Strategy.} We expand the Leibniz coboundary of the cup product and drop every summand where the $1$-cocycle evaluates on a Lie bracket. Grouping the remaining summands by which input is passed to the $1$-cocycle reveals a uniform sign flip from the index shift.
+
+Let $\lambda \in \ZCE^1(\mathfrak{g}, R)$, so $\lambda([x, y]) = 0$ for all $x, y \in \mathfrak{g}$, and let $\psi \in \CL^n(\mathfrak{g}, R)$. By~\eqref{eq:dleib}, for any $x_1, \dots, x_{n+2} \in \mathfrak{g}$,
+\begin{align*}
+  \dL^{n+1}(\lambda \cup_L \psi)(x_1, \dots, x_{n+2})
+  \;=\; \sum_{1 \le i < j \le n+2} (-1)^i\,
+  (\lambda \cup_L \psi)\bigl(&x_1, \dots, \widehat{x_i}, \dots, x_{j-1}, \\
+  &[x_i, x_j], x_{j+1}, \dots, x_{n+2}\bigr).
+\end{align*}
+Expanding $\lambda \cup_L \psi$ on the $(n+1)$-tuple $y^{(i, j)} := (x_1, \dots, \widehat{x_i}, \dots, [x_i, x_j], \dots, x_{n+2})$ sums over the position $s \in \{1, \dots, n+1\}$ fed to $\lambda$. The term $s = j - 1$ evaluates $\lambda([x_i, x_j]) = 0$ and vanishes identically. Each remaining term selects an entry $x_r$ with $r \in \{1, \dots, n+2\} \setminus \{i, j\}$, falling into three mutually exclusive regimes:
+\begin{enumerate}[leftmargin=1.8em]
+  \item $r < i < j$: $x_r$ sits at slot $s = r$ in $y^{(i, j)}$, contributing $(-1)^i (-1)^{r-1} \lambda(x_r)\,\psi(\dots)$, while in $x^{(r)} := (x_1, \dots, \widehat{x_r}, \dots, x_{n+2})$ the pair $(x_i, x_j)$ sits at $(i-1, j-1)$ with Leibniz sign $(-1)^{i-1}$. Since $(-1)^i (-1)^{r-1} = -(-1)^{r-1}(-1)^{i-1}$, this equals $-\bigl((-1)^{r-1}\lambda(x_r)\bigr)$ times the $(i-1, j-1)$ term of $\dL^n \psi(x^{(r)})$.
+  \item $i < r < j$: $x_r$ sits at slot $s = r - 1$ in $y^{(i, j)}$, contributing $(-1)^i (-1)^{r-2} = -(-1)^{r-1}(-1)^i$, while in $x^{(r)}$ the pair $(x_i, x_j)$ sits at $(i, j-1)$ with Leibniz sign $(-1)^i$. Again the factor is $-(-1)^{r-1}\lambda(x_r)$.
+  \item $i < j < r$: $x_r$ sits at slot $s = r - 1$ in $y^{(i, j)}$, contributing $(-1)^i (-1)^{r-2} = -(-1)^{r-1}(-1)^i$, while in $x^{(r)}$ the pair $(x_i, x_j)$ sits at $(i, j)$ with Leibniz sign $(-1)^i$.
+\end{enumerate}
+Summing over all $r \in \{1, \dots, n+2\}$ and all $1 \le i < j \le n+2$ with $i, j \neq r$ therefore gives
+\begin{align*}
+  \dL^{n+1}(\lambda \cup_L \psi)(x_1, \dots, x_{n+2})
+  &\;=\; -\sum_{r=1}^{n+2} (-1)^{r-1} \lambda(x_r)\,(\dL^n \psi)(x^{(r)}) \\
+  &\;=\; -(\lambda \cup_L \dL^n \psi)(x_1, \dots, x_{n+2}).
+\end{align*}
+When $\psi \in \CCE^n(\mathfrak{g}, R)$ is strictly alternating, $\lambda \cup_L \psi = \lambda \wedge \psi \in \CCE^{n+1}(\mathfrak{g}, R)$; when $\psi \in \Zrel^{n-2}(\mathfrak{g}, R)$, $\dL^n \psi \in \CCE^{n+1}(\mathfrak{g}, R)$ so $\lambda \cup_L \dL^n \psi = \lambda \wedge \dL^n \psi$. Thus $\lambda \cup_L (-)$ descends to the relative complex $\CR^*(\mathfrak{g}, R)$ and satisfies $\delta_{q+1}(\lambda \cup_L [\psi]) = -\lambda \wedge \delta_q([\psi])$.
+\end{proof}
+
+\subsection{Heisenberg Volume-Form Obstruction (Proof of Theorem~\texorpdfstring{\ref{thm:heisenberg-tail}}{1.2}(ii))}
+
+Let $m \ge 1$ and let $\mathfrak{h}_{2m+1}$ over a commutative ring $R$ be the free $R$-module of rank $2m + 1$ with ordered basis
+\[
+  (e_1, e_2, \dots, e_{2m}, e_{2m+1}) \;=\; (a_1, b_1, \dots, a_m, b_m, z)
+\]
+and Lie bracket $[a_r, b_r] = z$ ($1 \le r \le m$), all other basis brackets zero. Let $(a_1^*, b_1^*, \dots, a_m^*, b_m^*, z^*)$ be the dual basis. Define the $(2m-1)$-form $\alpha_m \in \CCE^{2m-1}(\mathfrak{h}_{2m+1}, R)$ and the $2m$-cochain $\psi_m \in \CL^{2m}(\mathfrak{h}_{2m+1}, R)$ by
+\begin{equation}\label{eq:heis-psi}
+\begin{aligned}
+  \alpha_m &\;:=\; \sum_{r=1}^m a_1^* \wedge b_1^* \wedge \cdots \wedge \widehat{a_r^* \wedge b_r^*} \wedge \cdots \wedge a_m^* \wedge b_m^* \wedge z^*, \\
+  \psi_m(x_1, \dots, x_{2m}) &\;:=\; \alpha_m(x_1, \dots, x_{2m-1})\, z^*(x_{2m}).
+\end{aligned}
+\end{equation}
+For $m = 1$, $\alpha_1 = z^*$ and $\psi_1 = z^* \otimes z^*$; for $m = 2$, $\alpha_2 = (a_2^* \wedge b_2^* + a_1^* \wedge b_1^*) \wedge z^*$ and $\psi_2 = \alpha_2 \otimes z^*$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:heisenberg-tail}(ii)]
+\emph{Strategy.} We evaluate $\dL^{2m}(\psi_m)$ over $\mathbb{Z}$ on every $(2m+1)$-tuple of basis elements of $\mathfrak{h}_{2m+1}$: repeated-element tuples vanish identically over $\mathbb{Z}$ by an index-shift sign cancellation, permutations ending in $z$ give $-m\,\sgn(\sigma)$, and permutations ending in a non-central basis vector give $+1\cdot\sgn(\sigma)$. Reducing modulo $p$ makes $-m \equiv +1 \pmod{p}$ precisely when $p \mid (m+1)$, turning $\dL^{2m}(\psi_m)$ into the volume form $\mathrm{vol}_{\mathfrak{h}_{2m+1}}$, which is never CE-exact because $\mathfrak{h}_{2m+1}$ is unimodular.
+
+\medskip
+\noindent\textbf{Step 1: Unimodularity ($\mathrm{vol}_{\mathfrak{h}_{2m+1}} \notin \BCE^{2m+1}$).}
+Let $\eta \in \CCE^{2m}(\mathfrak{h}_{2m+1}, R)$ be any strictly alternating $2m$-cochain. Evaluating $(\dCE^{2m} \eta)(a_1, b_1, \dots, a_m, b_m, z)$ via~\eqref{eq:dce}, every nonzero bracket $[a_r, b_r] = z$ already duplicates the final entry $z$ among the remaining $2m - 1$ basis vectors. Since $\eta$ is strictly alternating, every term vanishes and $(\dCE^{2m} \eta)(a_1, b_1, \dots, a_m, b_m, z) = 0$ identically (verified for all $m \ge 1$ and all rings $R$ in Lean~4 as \texttt{heis\_dCE\_vol\_zero}).
+
+\medskip
+\noindent\textbf{Step 2: Exact evaluation of $\dL^{2m}(\psi_m)$ over $\mathbb{Z}$.}
+Let $\mathbf{x} = (x_1, \dots, x_{2m+1})$ be a tuple of basis elements of $\mathfrak{h}_{2m+1}$. In the Leibniz coboundary
+\[
+  (\dL^{2m} \psi_m)(\mathbf{x}) \;=\; \sum_{1 \le i < j \le 2m+1} (-1)^i\, \psi_m\bigl(x_1, \dots, \widehat{x_i}, \dots, [x_i, x_j], \dots, x_{2m+1}\bigr),
+\]
+a pair $(i, j)$ can contribute a nonzero term only if $\{x_i, x_j\} = \{a_r, b_r\}$ for some $r \in \{1, \dots, m\}$, which removes $\{a_r, b_r\}$ and inserts one copy of $z$, producing a $2m$-tuple whose multiset must equal $\{a_1, b_1, \dots, \widehat{a_{r'}}, \widehat{b_{r'}}, \dots, a_m, b_m, z, z\}$ for some $r' \in \{1, \dots, m\}$ (one $z$ in slot $2m$, and the other $z$ together with the $m - 1$ pairs other than $r'$ in slots $1, \dots, 2m - 1$). Undoing the replacement $\{a_r, b_r\} \mapsto z$ yields two possibilities for the multiset of $\mathbf{x}$: either $r' = r$ (so $\mathbf{x}$ is a permutation of all $2m+1$ distinct basis elements), or $r' \neq r$ (possible when $m \ge 2$, so the pair $\{a_r, b_r\}$ appears twice, $\{a_{r'}, b_{r'}\}$ is absent, and every other basis element appears once).
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Case 1 ($\mathbf{x}$ has a repeated basis element):} Every summand vanishes unless $\mathbf{x}$ has the doubled-pair multiset ($r' \neq r$) with $a_r$ at positions $s_1 < s_2$ and $b_r$ at positions $t_1 < t_2$. In that case, any contributing pair must satisfy $\{x_i, x_j\} = \{a_r, b_r\}$ (removing any single-copy pair leaves repeated entries inside $\alpha_m$). In particular, if $x_{2m+1} \notin \{a_r, b_r, z\}$, no pair can place $z$ in slot $2m$ without leaving repeated entries in $\alpha_m$, so the sum is $0$.
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{Subcase 1a ($x_{2m+1} = b_r$, so $t_2 = 2m + 1$; the case $x_{2m+1} = a_r$ is identical with reversed signs):} Only $(s_1, 2m+1)$ and $(s_2, 2m+1)$ place $z$ in slot $2m$. Moving the surviving copy of $a_r$ from slot $s_2 - 1$ (when $s_1$ is deleted) to slot $s_1$ (when $s_2$ is deleted) crosses $s_2 - s_1 - 1$ entries, giving $\alpha_m(\widehat{s_2}) = (-1)^{s_2 - s_1 - 1}\alpha_m(\widehat{s_1})$; hence
+    \[
+      (-1)^{s_1}\alpha_m(\widehat{s_1}) + (-1)^{s_2}\alpha_m(\widehat{s_2}) \;=\; 0
+    \]
+    over $\mathbb{Z}$.
+
+    \item \emph{Subcase 1b ($x_{2m+1} = z$):} Fix either copy $t \in \{t_1, t_2\}$ of $b_r$ and pair the two summands coupling $t$ with $s_1$ and $s_2$. When $s_1 < s_2 < t$, both brackets have sign $+1$, $z$ sits at slot $t - 1$, and moving $a_r$ across $s_2 - s_1 - 1$ entries cancels $(-1)^{s_2 - s_1}$. When $t < s_1 < s_2$, both brackets carry $(-1)^t(-1)$ and the two reduced tuples differ by transposing $z$ and $a_r$ between slots $s_1 - 1$ and $s_2 - 1$, giving ratio $-1$.
+
+    When $s_1 < t < s_2$, the coefficient ratio is $(-1)^t(-1)/(-1)^{s_1} = (-1)^{t - s_1 + 1}$, while transforming $(a_r\text{ at }s_1,\, z\text{ at }s_2 - 1)$ into $(z\text{ at }t - 1,\, a_r\text{ at }s_2 - 1)$ swaps $a_r$ with $z$ and shifts $z$ across $t - s_1 - 1$ entries, multiplying by $-(-1)^{t - s_1 - 1}$ for a combined ratio of $-1$.
+  \end{itemize}
+  Thus $(\dL^{2m}\psi_m)(\mathbf{x}) = 0$ identically over $\mathbb{Z}$ for every tuple with a repeated basis element.
+
+  \item \emph{Case 2 ($\mathbf{x}$ is a permutation of $(a_1, b_1, \dots, a_m, b_m, z)$ with sign $\sgn(\mathbf{x})$):}
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{Subcase 2a ($x_{2m+1} = z$):} Every symplectic pair $(i, j)$ with $\{x_i, x_j\} = \{a_r, b_r\}$ has $j \le 2m$, leaving $z$ in slot $2m$ ($z^*(z) = 1$). Deleting $x_i$ and replacing $x_j$ by $[x_i, x_j] = \varepsilon_{ij} z$ ($\varepsilon_{ij} = +1$ if $(x_i, x_j) = (a_r, b_r)$ and $-1$ if $(x_i, x_j) = (b_r, a_r)$) leaves the remaining $m - 1$ pairs and $z$ at slot $j - 1$. Comparing permutation parity with $\sgn(\mathbf{x})$ (anchored at the standard basis, where $(i, j) = (2r-1, 2r)$ has $(-1)^i = -1$, $\varepsilon_{ij} = +1$, and $z$ sits an even distance $2(m - r)$ from slot $2m - 1$) gives
+    \[
+      (-1)^i\, \varepsilon_{ij}\, \alpha_m\bigl(x_1, \dots, \widehat{x_i}, \dots, \underset{\text{slot } j-1}{z}, \dots, x_{2m}\bigr)
+      \;=\; -\sgn(\mathbf{x})
+    \]
+    for each $r = 1, \dots, m$. Summing over $r$ yields $(\dL^{2m}\psi_m)(\mathbf{x}) = -m\,\sgn(\mathbf{x})$.
+
+    \item \emph{Subcase 2b ($x_{2m+1} \in \{a_r, b_r\}$ for a unique $r$):} Since $z$ already lies in slots $1, \dots, 2m$, the final slot of the reduced tuple becomes $z$ if and only if $j = 2m + 1$ and $x_i$ is the symplectic partner of $x_{2m+1}$. Writing $s := i \in \{1, \dots, 2m\}$, moving $x_s$ to slot $2m$ crosses $2m - s$ entries (sign $(-1)^{2m-s} = (-1)^s$), so
+    \[
+      \sgn(\mathbf{x}) \;=\; (-1)^s\,\varepsilon_{s, 2m+1}\,\alpha_m(x_1, \dots, \widehat{x_s}, \dots, x_{2m}),
+    \]
+    yielding $(\dL^{2m}\psi_m)(\mathbf{x}) = +1 \cdot \sgn(\mathbf{x})$.
+  \end{itemize}
+\end{itemize}
+
+Therefore, over any commutative ring $R$ in which $(m + 1 : R) = 0$ (in particular $R = \mathbb{F}_p$ with $p \mid (m + 1)$), we have $-m = 1$ in $R$, so $(\dL^{2m}\psi_m)(\mathbf{x}) = \sgn(\mathbf{x})$ on every basis permutation and $0$ on every tuple with a repeated basis element. By multilinearity, $\dL^{2m}(\psi_m) = \mathrm{vol}_{\mathfrak{h}_{2m+1}} \in \CCE^{2m+1}(\mathfrak{h}_{2m+1}, R)$ on all $(2m+1)$-tuples (for any linear combination with two equal arguments, diagonal terms vanish by Case~1 and off-diagonal pairs cancel by Case~2). Combined with Step~1 ($\mathrm{vol}_{\mathfrak{h}_{2m+1}} \notin \BCE^{2m+1}$ when $0 \neq 1$ in $R$), we conclude $\psi_m \in \Zrel^{2m-2}(\mathfrak{h}_{2m+1}, \mathbb{F}_p)$ and $\delta_{2m-2}^{\mathrm{triv}}(\mathfrak{h}_{2m+1}, \mathbb{F}_p) \neq 0$.
+\end{proof}
+
+\begin{remark}[Sharpness of $p \mid (m+1)$]\label{rem:heis-sharp}
+When $p \nmid (m + 1)$, the two subcases of Case~2 disagree ($-m \not\equiv 1 \pmod{p}$), so $\dL^{2m}(\psi_m)$ is not alternating and $\psi_m \notin \Zrel^{2m-2}$. In Suite~3 of \texttt{verify\_pirashvili.py}, we confirm that $\mathrm{rank}\,\delta_0^{\mathrm{triv}}(\mathfrak{h}_3, \mathbb{F}_2) = 1$ versus $0$ over $\mathbb{F}_3$, and $\mathrm{rank}\,\delta_2^{\mathrm{triv}}(\mathfrak{h}_5, \mathbb{F}_3) = 1$ versus $0$ over $\mathbb{F}_5, \mathbb{F}_7$.
+\end{remark}
+
+\subsection{Infinite Prime Tail and Sharpness Exhibits (Proof of Theorem~\texorpdfstring{\ref{thm:heisenberg-tail}}{1.2}(iii))}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heisenberg-tail}(iii)]
+\emph{Strategy.} We anchor the tail at the Heisenberg volume-form obstruction in degree $2p - 4$ and adjoin central abelian generators so that iterated cup products with their dual $1$-cocycles raise the degree arbitrarily while preserving non-exactness. The same single-step cup product lifts Cornulier's degree-$0$ sharpness examples to degree~$1$.
+
+Let $p$ be any prime and $q \ge 2p - 4$, and set $r := q - (2p - 4) \ge 0$ and $\mathfrak{g} := \mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^r$ with abelian basis $c_1, \dots, c_r$ for $\mathbb{F}_p^r$. Let $\psi_{p-1} \in \Zrel^{2p-4}(\mathfrak{h}_{2p-1}, \mathbb{F}_p)$ be the volume-form witness pulled back along the projection $\mathfrak{g} \to \mathfrak{h}_{2p-1}$, and set
+\[
+  \widetilde{\psi} \;:=\; c_r^* \cup_L \bigl(\cdots \cup_L (c_1^* \cup_L \psi_{p-1})\cdots\bigr) \;\in\; \CL^{q+2}(\mathfrak{g}, \mathbb{F}_p).
+\]
+By $r$ applications of Theorem~\ref{thm:heisenberg-tail}(i),
+\[
+  \dL^{q+2}(\widetilde{\psi}) \;=\; (-1)^r\, c_r^* \wedge \cdots \wedge c_1^* \wedge \mathrm{vol}_{\mathfrak{h}_{2p-1}}
+  \;=\; \pm\,\mathrm{vol}_{\mathfrak{g}} \;\in\; \CCE^{q+3}(\mathfrak{g}, \mathbb{F}_p).
+\]
+Because $\mathfrak{g} = \mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^r$ is unimodular (its top-degree CE coboundary vanishes on the standard basis just as in Step~1 above; equivalently, by K\"unneth $\HCE^*(\mathfrak{g}, \mathbb{F}_p) \cong \HCE^*(\mathfrak{h}_{2p-1}, \mathbb{F}_p) \otimes \Lambda^*(\mathbb{F}_p^r)^*$), $\mathrm{vol}_{\mathfrak{g}}$ is non-exact in $\HCE^{q+3}(\mathfrak{g}, \mathbb{F}_p)$. Thus $\delta_q^{\mathrm{triv}}(\mathfrak{g}, \mathbb{F}_p)([\widetilde{\psi}]) \neq 0$.
+
+For the degree-$1$ sharpness exhibits, applying the same $\cup_L$ construction with $r = 1$ to Cornulier's $14$-dimensional characteristic-$3$ witness $\mathfrak{g}_{\mathrm{Fano}}$~\cite[Prop.~3.8]{Cornulier2016} (Section~\ref{sec:thm3}) and to Cornulier's $9$-dimensional $3$-step solvable witness $\mathfrak{g}_9$~\cite[\S 7.1]{Cornulier2016} gives $\delta_1^{\mathrm{triv}}(\mathfrak{g}_{\mathrm{Fano}} \oplus \mathbb{F}_3 z, \mathbb{F}_3) \neq 0$ ($\dim 15$, $2$-step nilpotent) and $\delta_1^{\mathrm{triv}}(\mathfrak{g}_9 \oplus kz, k) \neq 0$ ($\dim 10$, $3$-step solvable, every field $k$).
+
+Characteristic-$2$ sharpness for $\delta_1^{\mathrm{triv}}$ is achieved at minimal dimension $4$ among $2$-step nilpotent Lie algebras on $\mathfrak{n}_{K_2 \sqcup K_1} \cong \mathfrak{h}_3 \oplus \mathbb{F}_2$ (Theorem~\ref{thm:comb-dict}(ii)), since every $2$-step nilpotent Lie algebra of dimension $\le 3$ is either abelian (so $\dL \equiv 0$) or $\mathfrak{h}_3$ (where $\CCE^4 = 0$). Finally, for the $5$-dimensional non-solvable Levi extension $\sltwo \ltimes V_2$ (with $V_2$ the standard $2$-dimensional $\sltwo$-module), exact linear-algebra verification in Suite~3 of \texttt{verify\_pirashvili.py} shows that over $\mathbb{F}_p$ ($p \in \{3, 5, 7\}$), $\mathrm{rank}\,\delta_0^{\mathrm{adj}}(\sltwo \ltimes V_2) = 0$ yet $\mathrm{rank}\,\delta_1^{\mathrm{adj}}(\sltwo \ltimes V_2) = 1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of Pirashvili connecting maps $\delta_q$ across $2$-step nilpotent and comparison Lie algebras.}
+\label{tab:sharpness}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.29\textwidth} l >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} @{}}
+\toprule
+Algebra $\mathfrak{g}$ & Class & Characteristic & Pirashvili behavior \\
+\midrule
+Any split $2$-step nilpotent, any $M$ & $2$-step nilpotent & $\charac \notin \{2, 3, 5\}$ & $\delta_0 = 0$ (Lem.~\ref{lem:deg0-split}; \cite{Cornulier2016} for $M=k$), $\delta_1 = 0$ (Thm.~\ref{thm:deg1-split}) \\
+$\mathfrak{n}_{K_2 \sqcup K_1} \cong \mathfrak{h}_3 \oplus \mathbb{F}_2$ ($\dim 4$) & $2$-step nilpotent & $\charac = 2$ & $\delta_0^{\mathrm{triv}} \neq 0$, $\delta_1^{\mathrm{triv}} \neq 0$ (Thm.~\ref{thm:comb-dict}(ii)) \\
+$\mathfrak{g}_{\mathrm{Fano}}$ ($\dim 14$) and $\mathfrak{g}_{\mathrm{Fano}} \oplus \mathbb{F}_3 z$ ($\dim 15$) & $2$-step nilpotent & $\charac = 3$ & $\delta_0^{\mathrm{triv}} \neq 0$ (\cite{Cornulier2016}), $\delta_1^{\mathrm{triv}} \neq 0$ (Thm.~\ref{thm:heisenberg-tail}(iii)) \\
+$\mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^{q-(2p-4)}$ & $2$-step nilpotent & any prime $p$ & $\delta_q^{\mathrm{triv}} \neq 0$ for all $q \ge 2p - 4$ (Thm.~\ref{thm:heisenberg-tail}(iii)) \\
+Cornulier $\mathfrak{g}_9 \oplus kz$ ($\dim 10$) & $3$-step solvable & every field $k$ & $\delta_1^{\mathrm{triv}} \neq 0$ (Thm.~\ref{thm:heisenberg-tail}(iii)) \\
+$\sltwo \ltimes V_2$ ($\dim 5$) & non-solvable Levi & $p \in \{3, 5, 7\}$ & $\delta_0^{\mathrm{adj}} = 0$, $\delta_1^{\mathrm{adj}} \neq 0$ (Suite~3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Steiner Triple Systems in Characteristic~\texorpdfstring{$3$}{3} and \texorpdfstring{$\mathbb{F}_2$}{F2} Graph Dictionary}\label{sec:thm3}
+%======================================================================
+
+In this section we prove Theorem~\ref{thm:comb-dict}, linking the characteristic-$3$ failure of $\delta_0$ on general $2$-step nilpotent algebras to linear $3$-uniform hypergraphs and Steiner triple systems, and establishing the characteristic-$2$ combinatorial formulas for Dani--Mainkar graph Lie algebras.
+
+\subsection{Linear \texorpdfstring{$3$}{3}-Uniform Hypergraphs and Steiner Triple Systems (Proof of Theorem~\texorpdfstring{\ref{thm:comb-dict}}{1.3}(i))}
+
+Let $\mathcal{H} = (\mathcal{U}, \mathcal{F})$ be a finite \emph{linear $3$-uniform hypergraph} on $n = |\mathcal{U}|$ vertices: each block $F \in \mathcal{F}$ has size~$3$, and any two distinct blocks share at most one vertex. Fix a cyclic orientation $(a, b, c)$ on each block $F = \{a, b, c\} \in \mathcal{F}$. Over any commutative ring $R$, attach to $\mathcal{H}$ the $2n$-dimensional $2$-step nilpotent Lie algebra $\mathfrak{g}_{\mathcal{H}}(R) := V_{\mathcal{H}} \oplus W_{\mathcal{H}}$ with basis $\{v_u : u \in \mathcal{U}\}$ (degree~$1$) and $\{w_u : u \in \mathcal{U}\}$ (degree~$2$), where $W_{\mathcal{H}}$ is central and
+\[
+  [v_a, v_b] = w_c, \qquad [v_b, v_c] = w_a, \qquad [v_c, v_a] = w_b
+\]
+for every oriented triple $(a, b, c) \in \mathcal{F}$, and $[v_x, v_y] = 0$ whenever $\{x, y\}$ lies in no block of $\mathcal{F}$. Because $\mathcal{H}$ is linear, every unordered pair $\{x, y\}$ lies in at most one block, so the bracket is well-defined and strictly alternating, and $\mathfrak{g}_{\mathcal{H}}$ is $2$-step nilpotent.
+
+\begin{proof}[Proof of Theorem~\ref{thm:comb-dict}(i)]
+\emph{Strategy.} The canonical pairing $B(v_u, w_{u'}) = \delta_{u, u'}$ is $\mathfrak{g}_{\mathcal{H}}$-invariant because $B([v_a, v_b], v_c)$ is totally alternating on each oriented block. Summing any $\dCE^2(\eta)$ over all blocks $(a, b, c) \in \mathcal{F}$ weighs each diagonal entry $\eta(w_u, v_u)$ by $-\deg_{\mathcal{H}}(u) \equiv 0 \pmod{3}$, while $\dL^2(B)$ sums to $+|\mathcal{F}| \not\equiv 0 \pmod{3}$.
+
+Define the symmetric bilinear form $B \in S^2(\mathfrak{g}_{\mathcal{H}}^*) = \CL^2(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3)$ by $B(v_u, w_{u'}) = B(w_{u'}, v_u) = \delta_{u, u'}$ and $B(V_{\mathcal{H}}, V_{\mathcal{H}}) = B(W_{\mathcal{H}}, W_{\mathcal{H}}) = 0$. For any $x, y, z \in \mathcal{U}$,
+\[
+  B([v_x, v_y], v_z) \;=\; \begin{cases}
+    +1 & \text{if $(x, y, z)$ is a cyclic permutation of some triple in $\mathcal{F}$}, \\
+    -1 & \text{if $(y, x, z)$ is a cyclic permutation of some triple in $\mathcal{F}$}, \\
+    0 & \text{otherwise},
+  \end{cases}
+\]
+which is totally alternating in $(x, y, z)$ and vanishes whenever any input lies in $W_{\mathcal{H}}$. Hence $B \in (S^2 \mathfrak{g}_{\mathcal{H}}^*)^{\mathfrak{g}_{\mathcal{H}}} \subseteq \Zrel^0(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3)$, and by~\eqref{eq:dleib} on every oriented triple $(a, b, c) \in \mathcal{F}$,
+\begin{align*}
+  (\dL^2 B)(v_a, v_b, v_c)
+  &\;=\; -B([v_a, v_b], v_c) - B(v_b, [v_a, v_c]) + B(v_a, [v_b, v_c]) \\
+  &\;=\; -1 + 1 + 1 \;=\; +1.
+\end{align*}
+
+Now define the linear functional $\Lambda_{\mathcal{H}} : \CCE^3(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3) \to \mathbb{F}_3$ by
+\[
+  \Lambda_{\mathcal{H}}(\omega) \;:=\; \sum_{(a, b, c) \in \mathcal{F}} \omega(v_a, v_b, v_c).
+\]
+For any strictly alternating $2$-cochain $\eta \in \CCE^2(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3)$ and any oriented triple $(a, b, c) \in \mathcal{F}$,
+\begin{align*}
+  (\dCE^2 \eta)(v_a, v_b, v_c)
+  &\;=\; -\eta([v_a, v_b], v_c) + \eta([v_a, v_c], v_b) - \eta([v_b, v_c], v_a) \\
+  &\;=\; -\eta(w_c, v_c) - \eta(w_b, v_b) - \eta(w_a, v_a).
+\end{align*}
+Off-diagonal entries $\eta(w_x, v_y)$ ($x \neq y$) never appear. Summing over all triples $(a, b, c) \in \mathcal{F}$ yields
+\[
+  \Lambda_{\mathcal{H}}(\dCE^2 \eta) \;=\; -\sum_{u \in \mathcal{U}} \deg_{\mathcal{H}}(u)\,\eta(w_u, v_u) \;\equiv\; 0 \pmod{3},
+\]
+because $\deg_{\mathcal{H}}(u) \equiv 0 \pmod{3}$ for all $u \in \mathcal{U}$. By contrast,
+\[
+  \Lambda_{\mathcal{H}}(\dL^2 B) \;=\; \sum_{(a, b, c) \in \mathcal{F}} 1 \;=\; |\mathcal{F}| \;\not\equiv\; 0 \pmod{3}.
+\]
+Therefore $\dL^2(B) \notin \BCE^3(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3)$, proving $\delta_0^{\mathrm{triv}}(\mathfrak{g}_{\mathcal{H}}, \mathbb{F}_3) \neq 0$. Adjoining a central generator $z_0$ and setting $\psi_{\mathrm{adj}} := B \cdot z_0 \in \Zrel^0(\mathfrak{g}_{\mathcal{H}} \oplus \mathbb{F}_3 z_0, \mathfrak{g}_{\mathcal{H}} \oplus \mathbb{F}_3 z_0)$ breaks $\delta_0^{\mathrm{adj}}$ by the same functional composed with $z_0^*$.
+
+For a Steiner triple system $S(2, 3, n)$, every vertex has degree $(n - 1)/2$ and $|\mathcal{F}| = n(n - 1)/6$. Requiring $\deg_{\mathcal{H}}(u) \equiv 0 \pmod{3}$ forces $n = 6t + 1$ ($t \ge 1$), for which $|\mathcal{F}| = t(6t + 1) \equiv t \pmod{3}$; thus every Steiner triple system $S(2, 3, 6t+1)$ with $3 \nmid t$ satisfies both hypotheses. Finally, in any nonempty linear $3$-uniform hypergraph with all degrees divisible by $3$, a vertex $u$ in a triple has degree at least $3$, and its three incident triples meet only at $u$, forcing $|\mathcal{U}| \ge 1 + 3 \cdot 2 = 7$, with equality attained uniquely by the Fano plane $S(2, 3, 7)$ ($\dim \mathfrak{g}_{\mathrm{Fano}} = 14$, an octonionic cross-product model isomorphic over $\mathbb{F}_3$ to Cornulier's split-octonion algebra~\cite[Prop.~3.8]{Cornulier2016}, since every octonion algebra over a finite field is split). The next member is the cyclic STS $S(2, 3, 13)$ ($t = 2$, $26$ triples, $\dim 26$), generated mod~$13$ by base blocks $\{0, 1, 4\}$ and $\{0, 2, 7\}$; both $S(2,3,7)$ and $S(2,3,13)$ are kernel-verified in Lean~4 (\texttt{thm3\_fano\_char3}, \texttt{thm3\_sts13\_char3}).
+\end{proof}
+
+\begin{remark}[Why Dani--Mainkar Graph Algebras Escape Characteristic~$3$]\label{rem:dm-char3}
+In companion paper~\cite{Menet2026b}, we proved that $\delta_0(\nG, M) = 0$ holds for every Dani--Mainkar graph Lie algebra even over $\mathbb{F}_3$. Theorem~\ref{thm:comb-dict}(i) explains the structural gap: in $\nG$, every edge generator $e_{xy} = [v_x, v_y]$ comes from a \emph{unique} pair $\{x, y\}$, so $\dim W = |E_G|$ has no bracket collisions and an order-dependent lift on triangles can break the $3$-fold symmetry. In $\mathfrak{g}_{\mathrm{Fano}}$, by contrast, $\binom{7}{2} = 21$ pairs are compressed into $7$ central generators ($3$ pairs per generator), locking $\dCE^2$ into the mod-$3$ linear dependence $\Lambda_{\mathcal{H}}(\dCE^2 \eta) \equiv 0 \pmod{3}$.
+\end{remark}
+
+\subsection{\texorpdfstring{$\mathbb{F}_2$}{F2} Graph Dictionary for Dani--Mainkar Graph Algebras (Proof of Theorem~\texorpdfstring{\ref{thm:comb-dict}}{1.3}(ii))}
+
+Let $G = (V_G, E_G)$ be a finite simple graph with a fixed vertex ordering, and let $\nG(\mathbb{F}_2) = V_{\mathbb{F}_2} \oplus E_{\mathbb{F}_2}$ be its Dani--Mainkar Lie algebra over $\mathbb{F}_2$ with basis $\{v_x : x \in V_G\}$ (degree~$1$) and $\{e_{uv} = [v_u, v_v] : \{u, v\} \in E_G\}$ (degree~$2$). Over $\mathbb{F}_2$, signs are $+1$, while strict alternation ($\eta(\dots, x, \dots, x, \dots) = 0$) does \emph{not} follow from symmetry.
+
+\begin{proof}[Proof of Theorem~\ref{thm:comb-dict}(ii)]
+\emph{Strategy.} For $\delta_0^{\mathrm{triv}}$, weight $-2$ has zero coboundary (and $\CCE^3$ carries no nonzero coboundary from $\CL^2$ in weights $-5$ and $-6$), weight $-3$ splits unconditionally over $\mathbb{F}_2$ via the ordered triangle lift (no division by $2$ or $3$), and in weight $-4$ the diagonal cochains $\psi_e = e^* \otimes e^*$ span the exact quotient modulo $\BCE^3$ with $|E_G|$ linearly independent classes. For $\delta_1^{\mathrm{triv}}$, weight $-6$ vanishes because $W = [\nG, \nG]$ forces strict alternation on $W^3$, while in weight $-5$ the relative cocycle identities eliminate all off-diagonal parts modulo $\BCE^4$, reducing the image to the diagonal classes $\psi_{e, x}$ which survive in $\HCE^4$ if and only if $x$ is adjacent to neither endpoint of $e$ (an induced $K_2 \sqcup K_1$).
+
+\medskip
+\noindent\textbf{Part A: $\mathrm{rank}\,\delta_0^{\mathrm{triv}}(\nG, \mathbb{F}_2) = |E_G|$ across all weights.}
+Split $\psi \in \Zrel^0(\nG, \mathbb{F}_2)$ by weight $w \in \{-2, -3, -4\}$ (since $\CL^2(\nG, \mathbb{F}_2)$ is supported in weights $-2, -3, -4$, mapping under $\dL^2$ to the corresponding weights of $\CCE^3(\nG, \mathbb{F}_2)$):
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Weight $-2$ (and weights $-5, -6$ of $\CCE^3$):} A weight $-2$ cochain $\psi \in \CL^2(\nG, \mathbb{F}_2)_{-2}$ is supported on $V^2$; for any $x, y, z \in V_G$, the brackets $[v_x, v_y]$ lie in $W$ where $\psi$ vanishes, so $\dL^2(\psi) = 0$ identically. Weights $-5$ and $-6$ of $\CCE^3(\nG, \mathbb{F}_2)$ lie outside the image of $\CL^2$ (and every $3$-tuple in $W^2 \times V$ or $W^3$ has all brackets zero).
+  \item \emph{Weight $-3$ ($V^3$):} Let $\omega := \dL^2(\psi) \in \Lambda^3 V^*$. Whenever a triple of distinct vertices $x < y < z$ is an independent set (contains no edges of $G$), all brackets among $v_x, v_y, v_z$ vanish, so $\omega(v_x, v_y, v_z) = 0$. For every triple $x < y < z$ containing at least one edge, let $e(x, y, z) \in \{\{x, y\}, \{x, z\}, \{y, z\}\} \cap E_G$ be its lexicographically first edge. Define $\eta \in W^* \otimes V^* = \CCE^2(\nG, \mathbb{F}_2)_{-3}$ on basis pairs $(e, v_u) \in E_G \times V_G$ by setting $\eta(e, v_u) := \omega(v_x, v_y, v_z)$ if $u \notin e$ and $e = e(x, y, z)$ where $\{x, y, z\} = e \cup \{u\}$ ($x < y < z$), and $\eta(e, v_u) := 0$ otherwise. Then for every $x < y < z$, in the Chevalley--Eilenberg coboundary
+  \[
+    (\dCE^2 \eta)(v_x, v_y, v_z) \;=\; \eta([v_x, v_y], v_z) + \eta([v_x, v_z], v_y) + \eta([v_y, v_z], v_x),
+  \]
+  the unique edge $e = e(x, y, z)$ contributes $\omega(v_x, v_y, v_z)$ while all other terms vanish, giving $\dCE^2(\eta) = \omega$. Hence $\delta_0^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-3} = 0$.
+
+  \item \emph{Weight $-4$ ($W \times V^2$):} Here $\psi \in \CL^2(\nG, \mathbb{F}_2)_{-4}$ acts on $W \times W = E_{\mathbb{F}_2} \times E_{\mathbb{F}_2}$. For any $e \in E_G$ and $x, y \in V_G$,
+  \[
+    (\dL^2 \psi)(v_x, v_y, e) = \psi([v_x, v_y], e), \qquad
+    (\dL^2 \psi)(e, v_x, v_y) = \psi(e, [v_x, v_y]).
+  \]
+  Strict alternation of $\dL^2 \psi$ equates these two expressions, forcing $\psi(e', e) = \psi(e, e')$ for all $e, e' \in E_G$. Splitting $\psi(e', e) = \eta(e', e) + \delta_{e', e}\, c_e$ with $\eta(e', e) := \psi(e', e)$ ($e' \neq e$) and $\eta(e, e) := 0$ defines a strictly alternating cochain $\eta \in \Lambda^2 E_{\mathbb{F}_2}^* = \CCE^2(\nG, \mathbb{F}_2)_{-4}$, and $\psi - \eta = \sum_{e \in E_G} c_e\,\psi_e$ where $\psi_e(x, y) := e^*(x)\,e^*(y)$.
+
+  Conversely, for each $e = \{u, v\} \in E_G$, direct expansion gives
+  \[
+    (\dL^2 \psi_e)(x, y, z) \;=\; [x, y]_e z_e + y_e [x, z]_e + x_e [y, z]_e,
+  \]
+  which is strictly alternating over $\mathbb{F}_2$ (so $\psi_e \in \Zrel^0(\nG, \mathbb{F}_2)_{-4}$). Evaluating on $(v_u, v_v, e)$ gives $(\dL^2 \psi_{e'})(v_u, v_v, e) = \delta_{e', e}$, while for every strictly alternating $\eta \in \CCE^2(\nG, \mathbb{F}_2)$,
+  \[
+    (\dCE^2 \eta)(v_u, v_v, e) = \eta([v_u, v_v], e) + \eta([v_u, e], v_v) + \eta([v_v, e], v_u) = \eta(e, e) + 0 + 0 = 0.
+  \]
+  All three assertions are kernel-verified for every finite simple graph $G$ in Lean~4 as \texttt{thm3\_f2\_\allowbreak delta0\_triv\_edges}. Thus the $|E_G|$ classes $[\dL^2 \psi_e]$ form a basis of $\im\,\delta_0^{\mathrm{triv}}(\nG, \mathbb{F}_2)$, proving $\mathrm{rank}\,\delta_0^{\mathrm{triv}}(\nG, \mathbb{F}_2) = |E_G|$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part B: $\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-6} = 0$ and $\mathrm{rank}\,\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-5} = \#\{\text{induced } K_2 \sqcup K_1\}$.}
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Weight $-6$ ($W^2 \times V^2$):} Let $\psi \in \Zrel^1(\nG, \mathbb{F}_2)_{-6}$, acting on $W^3$. For every $e, e' \in E_G$, pick $v_a, v_b \in V_G$ with $[v_a, v_b] = e'$. Strict alternation of $\dL^3 \psi$ on the repeated-argument tuples $(e, e, v_a, v_b)$, $(e, v_a, v_b, e)$, and $(v_a, v_b, e, e)$ forces
+  \[
+    \psi(e, e, e') = 0, \qquad \psi(e, e', e) = 0, \qquad \psi(e', e, e) = 0,
+  \]
+  while permuting $(e_1, e_2, v_a, v_b)$ makes $\psi$ symmetric in all three $W$-slots. Hence $\eta := \psi|_{W^3} \in \Lambda^3 E_{\mathbb{F}_2}^* = \CCE^3(\nG, \mathbb{F}_2)_{-6}$ is strictly alternating and satisfies $\dCE^3(\eta) = \dL^3(\psi)$ on $W^2 \times V^2$. (Indeed, this proof works for every $2$-step nilpotent Lie algebra with $W = [\mathfrak{g}, \mathfrak{g}]$ over every field, including $\mathbb{F}_2$.)
+
+  \item \emph{Weight $-5$ ($W \times V^3$):} Let $\psi \in \Zrel^1(\nG, \mathbb{F}_2)_{-5}$, acting on $W^2 \times V$ in the three orderings. Comparing $(\dL^3 \psi)(e, v_x, v_y, v_z)$ with $(\dL^3 \psi)(v_x, e, v_y, v_z)$ cancels the $[v_x, v_y]$ and $[v_x, v_z]$ terms and yields $\psi(e, v_x, [v_y, v_z]) = \psi(v_x, e, [v_y, v_z])$, hence $\psi(e, v, e') = \psi(v, e, e')$ for all $e, e' \in E_G$ and $v \in V_G$. Comparing $(\dL^3 \psi)(v_x, e, v_y, v_z)$ with $(\dL^3 \psi)(v_x, v_y, e, v_z)$ and applying this identity then forces $\psi(e, e', v) = \psi(e', e, v)$ for all $e, e' \in E_G$ and $v \in V_G$.
+
+  Next, set $\Delta(e, e', v) := \psi(e, e', v) + \psi(e, v, e')$. Comparing $(\dL^3 \psi)(e, v_x, v_y, v_z)$ with $(\dL^3 \psi)(e, v_x, v_z, v_y)$ and $(\dL^3 \psi)(e, v_z, v_y, v_x)$ yields
+  \[
+    \Delta(e, [v_x, v_y], v_z) \;=\; \Delta(e, [v_x, v_z], v_y) \;=\; \Delta(e, [v_y, v_z], v_x).
+  \]
+  Over $\mathbb{F}_2$, the two $\Delta$-terms therefore cancel in
+  \begin{align*}
+    (\dL^3 \psi)(e, v_x, v_y, v_z)
+    &= \psi(e, [v_x, v_y], v_z) + \psi(e, v_y, [v_x, v_z]) + \psi(e, v_x, [v_y, v_z]) \\
+    &= \psi(e, [v_x, v_y], v_z) + \psi(e, [v_x, v_z], v_y) + \psi(e, [v_y, v_z], v_x).
+  \end{align*}
+  Splitting the $(W, W, V)$ component of $\psi$ as $\psi(e, e', v_x) = \eta(e, e', v_x) + \delta_{e, e'}\, c(e, x)$ with $\eta(e, e', v_x) := \psi(e, e', v_x)$ ($e \neq e'$) and $\eta(e, e, v_x) := 0$ defines a strictly alternating $3$-cochain $\eta \in \Lambda^2 E_{\mathbb{F}_2}^* \otimes V_{\mathbb{F}_2}^* = \CCE^3(\nG, \mathbb{F}_2)_{-5}$; because the $\Delta$-cancellation makes $(\dL^3 \psi)(e, v_x, v_y, v_z)$ depend only on this $(W, W, V)$ component (and strict alternation determines $\dL^3 \psi - \dCE^3 \eta$ on all other permutations of $W \times V^3$), we have
+  \[
+    \dL^3(\psi) - \dCE^3(\eta) \;=\; \sum_{e \in E_G,\, x \in V_G} c(e, x)\,\dL^3(\psi_{e, x}),
+  \]
+  where
+  \[
+    \psi_{e, x}(a, b, c) \;:=\; a_e b_e c_x + a_e b_x c_e + a_x b_e c_e \;\in\; \CL^3(\nG, \mathbb{F}_2)_{-5}.
+  \]
+  Because $\psi_{e, x}$ is symmetric in all three slots, $(\dL^3 \psi_{e, x})(a, b, c, d)$ is the sum of $\psi_{e, x}([p, q], r, s)$ over all $6$ unordered pairs $\{p, q\} \subset \{a, b, c, d\}$; if two arguments coincide (say $a = b$), then $[a, a] = 0$ and the remaining four pairs cancel in two equal pairs $\{[a, c], [b, c]\}$ and $\{[a, d], [b, d]\}$ modulo~$2$, so $\dL^3(\psi_{e, x}) = e^* \wedge v_u^* \wedge v_w^* \wedge v_x^* \in \CCE^4(\nG, \mathbb{F}_2)_{-5}$ is strictly alternating for $e = \{u, w\}$.
+
+  Now test which generators $\dL^3(\psi_{e, x})$ are CE-exact:
+  \begin{enumerate}[leftmargin=1.8em]
+    \item If $x \in e = \{u, w\}$, then $e^* \wedge v_u^* \wedge v_w^* \wedge v_x^* = 0$ identically.
+    \item If $x \notin e$ is adjacent to an endpoint of $e$ (say $e' := \{u, x\} \in E_G$), then $\eta'_{e, e', w} := e^* \wedge (e')^* \wedge v_w^* \in \CCE^3(\nG, \mathbb{F}_2)_{-5}$ satisfies $\dCE^3(\eta'_{e, e', w}) = e^* \wedge v_u^* \wedge v_w^* \wedge v_x^* = \dL^3(\psi_{e, x})$ on the nose (the term pairing $e'$ with $e = \{u, w\}$ and $v_w$ vanishes because $v_w$ duplicates).
+    \item If $x \notin N_G[u] \cup N_G[w]$ (so $\{u, w, x\}$ induces $K_2 \sqcup K_1$), then $[v_u, v_x] = [v_w, v_x] = 0$, so for every strictly alternating $\eta \in \CCE^3(\nG, \mathbb{F}_2)$,
+    \[
+      (\dCE^3 \eta)(v_u, v_w, e, v_x) \;=\; \eta([v_u, v_w], e, v_x) \;=\; \eta(e, e, v_x) \;=\; 0,
+    \]
+    whereas $(\dL^3 \psi_{e', x'})(v_u, v_w, e, v_x) = \delta_{(e', x'), (e, x)}$.
+  \end{enumerate}
+  (Symmetry of $\dL^3(\psi_{e, x})$ under adjacent swaps, the Kronecker-delta pairing, and vanishing of $\dCE^3 \eta$ on $(v_u, v_w, e, v_x)$ are kernel-verified for all finite simple graphs $G$ in Lean~4 as \texttt{thm3\_f2\_delta1\_triv\_k2k1}, while diagonal vanishing of $\dL^3(\psi_{e, x})$ is proved in the two-line pairing above.) Therefore the classes $[\dL^3 \psi_{e, x}]$ indexed by induced $K_2 \sqcup K_1$ subgraphs form a basis of $\im\,\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-5}$.
+\end{itemize}
+
+Finally, the remaining two assertions (weight $-4$ vanishing $\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)_{-4} = 0$ across all $47$ non-isomorphic graphs on $2 \le |V_G| \le 5$ vertices with $|E_G| \ge 1$, and diagonal generation of $\im\,\delta_0^{\mathrm{adj}}(\nG(\mathbb{F}_2))_{-2}$ across all $14$ such graphs on $|V_G| \le 4$) are verified exhaustively in exact $\mathbb{F}_2$ linear algebra by Suite~4 of \texttt{verify\_pirashvili.py}.
+\end{proof}
+
+%======================================================================
+\section{Machine Verification, Five-Kernel Vault, and Formalization Scope}\label{sec:lean}
+%======================================================================
+
+The formal component of this paper is implemented in the standalone Lean~4.36.0 library \textsf{PirashviliSplit} (five modules, $201$ theorems, zero Mathlib imports, zero \textsf{sorry}, zero \textsf{native\_decide}). Eighteen headline declarations are printed by \texttt{PirashviliSplit/Verify.lean} via \textsf{\#print axioms}, and all $201$ theorems ($319$ total declarations) are audited by the automated axiom-allowlist check in the verification vault, confirming dependence strictly on a subset of the standard three axioms \textsf{[propext, Classical.choice, Quot.sound]} with zero compiler warnings. In addition, the compiled \textsf{.olean} closure underwent five kernel replays across four distinct implementations (\textsf{leanchecker -{-}fresh}, \textsf{leanchecker-paranoid -{-}fresh}, \textsf{nanoda\_bin}, \textsf{con-leche}, and \textsf{con-ron}); all five replays accepted the entire \textsf{PirashviliSplit} environment.
+
+\begin{table}[ht]
+\centering
+\caption{Exact verification map between mathematical results, Lean~4 declarations, and \texttt{verify\_pirashvili.py}.}
+\label{tab:verification}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} @{}}
+\toprule
+Result & Lean~4 (\textsf{PirashviliSplit}) & Prose / \texttt{verify\_pirashvili.py} \\
+\midrule
+Theorem~\ref{thm:deg1-split} ($\Pi_2$, all $2$-step, all $M$, $60 \in R^\times$) & \texttt{thm1\_universal\_degree\_one\_\allowbreak splitting}, \texttt{nonvacuity\_P3\_adjoint\_Z7} (full generality) & Suite~1 ($\mathbb{Q}[S_4]$, $K_4/\mathbb{F}_7$, $5$ modules incl.\ $7$-dim Weyl, $3$ stress algebras) \\
+Proposition~\ref{prop:petersen} (char-$5$ $\psi_T$ \& Petersen flow) & \texttt{petersen\_flow\_div\_three} (exact mod-$5$ flow on $KG(5, 2)$) & Section~\ref{sec:char5} + Suite~2 (mod-$5$ exact vs.\ mod-$7$ non-exact on $\mathfrak{f}_{5, 2}$) \\
+Theorem~\ref{thm:heisenberg-tail}(i) ($\HCE^1$-cup $\cup_L$) & \texttt{thm2\_cup\_leibniz\_anticomm} (all $n$, all Lie algebras, all rings $R$) & Section~\ref{sec:thm2} (descent to $\Hrel^*$) \\
+Theorem~\ref{thm:heisenberg-tail}(ii) ($\mathfrak{h}_{2m+1}$ volume form, $p \mid (m+1)$) & \texttt{thm2\_heisenberg\_nonexact} (all $m \ge 1$, std.\ basis $\neq 0$ \& unimodularity), \texttt{heis\_h3\_Z2\_nonexact}, \texttt{heis\_h5\_Z3\_nonexact}, \texttt{heis\_h9\_Z5\_nonexact} & Section~\ref{sec:thm2} (full alternation on all tuples) + Suite~3 (all perms for $m \le 3$, $m = 4$ checks, exact $\delta_q$ ranks) \\
+Theorem~\ref{thm:heisenberg-tail}(iii) (infinite tail \& sharpness) & Base cases above & Section~\ref{sec:thm2} (K\"unneth) + Suite~3 ($\mathfrak{g}_{\mathrm{Fano}} \oplus \mathbb{F}_3 z$, $\mathfrak{g}_9 \oplus kz$, $\sltwo \ltimes V_2$) \\
+Theorem~\ref{thm:comb-dict}(i) (STS in char~$3$) & \texttt{thm3\_linear\_hypergraph\_char3}, \texttt{thm3\_fano\_char3}, \texttt{thm3\_sts13\_char3} (dual-functional separation on $\mathfrak{g}_{\mathcal{H}}$) & Section~\ref{sec:thm3} (invariance, $\delta_0^{\mathrm{adj}}$, STS minimality) + Suite~4 ($S(2, 3, 7)$ \& $S(2, 3, 13)$) \\
+Theorem~\ref{thm:comb-dict}(ii) ($\mathbb{F}_2$ graph dictionary) & \texttt{thm3\_f2\_delta0\_triv\_edges}, \texttt{thm3\_f2\_delta1\_triv\_k2k1} (all graphs $G$: independence, non-exactness, \texttt{IsAlt3}/\texttt{IsAlt4}) & Section~\ref{sec:thm3} (diagonal vanishing of $\dL^3\psi_{e,x}$, upper bounds, weights $-3, -6$) + Suite~4 (47/47 graphs $|V| \le 5$, 14/14 adjoint $|V| \le 4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit Formalization Boundaries.}
+To ensure transparent auditing, three boundaries between Lean~4 and prose/Python are stated explicitly:
+\begin{enumerate}[leftmargin=1.8em]
+  \item In \texttt{CupAndHeisenberg.lean}, \texttt{thm2\_heisenberg\_nonexact} certifies for all $m \ge 1$ and all commutative rings $R$ with $(m+1 : R) = 0$ and $0 \neq 1$ that $(\dL^{2m}\psi_m)(e_1, \dots, e_{2m+1}) = 1 \neq 0$ and $(\dCE^{2m}\eta)(e_1, \dots, e_{2m+1}) = 0$ for every strictly alternating $\eta$; strict alternation of $\dL^{2m}\psi_m$ on arbitrary $(2m+1)$-tuples is proved deductively in Step~2 of Section~\ref{sec:thm2} and checked in \texttt{verify\_pirashvili.py} across all $(2m+1)!$ basis permutations for $m \in \{1, 2, 3\}$, all repeated-index tuples for $m \le 2$ ($3^3 = 27$ and $5^5 = 3125$), all $7!/4 = 1260$ doubled-pair permutations of $\{0, 0, 1, 1, 2, 3, 6\}$ for $m = 3$, and $300$ sampled permutations for $m = 4$.
+  \item In \texttt{Witnesses.lean}, \texttt{thm3\_f2\_\allowbreak delta0\_triv\_edges} and \texttt{thm3\_f2\_\allowbreak delta1\_triv\_k2k1} certify the universal lower bounds (Kronecker-delta linear independence and non-exactness against every strictly alternating $\eta$) for all finite simple graphs $G$. Note that \texttt{IsAlt3} includes diagonal vanishing whereas \texttt{IsAlt4} asserts adjacent-swap skew-symmetry (which is symmetry over $\mathbb{F}_2$), so diagonal vanishing of $\dL^3(\psi_{e, x})$ in $\mathbb{F}_2$ is proved separately in Section~\ref{sec:thm3} alongside the matching upper bounds and weight $-3, -6$ vanishings. Likewise, \texttt{thm3\_linear\_\allowbreak hypergraph\_char3} certifies the mod-$3$ dual-functional separation on $\mathfrak{g}_{\mathcal{H}}$ while $B$-invariance, the $\delta_0^{\mathrm{adj}}$ extension, and STS minimality are proved in Section~\ref{sec:thm3}. Weight $-4$ vanishing of $\delta_1^{\mathrm{triv}}(\nG, \mathbb{F}_2)$ is established as a finite census across all $47$ graphs with $2 \le |V_G| \le 5, |E_G| \ge 1$.
+  \item The standalone Python script \texttt{verify\_pirashvili.py} uses strictly exact rational arithmetic (\textsf{fractions.\allowbreak Fraction}) and modular integer arithmetic (using \textsf{python-flint} when installed, with a pure-stdlib exact Gaussian elimination fallback and zero floating-point operations).
+\end{enumerate}
+
+\paragraph{AI Assistance Disclosure.}
+Large language model tools assisted in drafting Lean~4 proof scripts, structuring the standalone Python verification suite, and editing exposition. All mathematical statements, proofs, and software artifacts were audited by the author and independently verified by Lean~4.36.0, five kernel replays across four distinct proof-checking implementations, and exact-arithmetic computation.
+
+%======================================================================
+\appendix
+\section{Key Lean~4 Definitions and Theorem Signatures}\label{app:lean}
+%======================================================================
+
+For direct referee inspection, we list the exact ASCII-transliterated Lean~4 signatures (matching the source files in \textsf{PirashviliSplit}, with Unicode symbols rendered in ASCII: \textsf{->}, \textsf{forall}, \textsf{/\char`\\}, \textsf{!=}, \textsf{<=}, \textsf{<...>}).
+
+\begin{footnotesize}
+\begin{verbatim}
+-- PirashviliSplit/TextbookBridge.lean
+structure TextbookLieAlgebra (R : Type u) [CommRing R] (L : Type v) where
+  add : L -> L -> L; neg : L -> L; zero : L; smul : R -> L -> L
+  bracket : L -> L -> L
+  -- standard R-module axioms + bilinear bracket + bracket_self + jacobi
+
+structure TwoStepSplit {R : Type u} [CommRing R] {L : Type v}
+    (A : TextbookLieAlgebra R L) where
+  projV : L -> L
+  projW : L -> L
+  decomp : forall x, A.add (projV x) (projW x) = x
+  projV_add : forall x y, projV (A.add x y) = A.add (projV x) (projV y)
+  projW_add : forall x y, projW (A.add x y) = A.add (projW x) (projW y)
+  projV_idemp : forall x, projV (projV x) = projV x
+  projW_idemp : forall x, projW (projW x) = projW x
+  projV_projW : forall x, projV (projW x) = A.zero
+  projW_projV : forall x, projW (projV x) = A.zero
+  bracket_in_W : forall x y, projW (A.bracket x y) = A.bracket x y
+  bracket_projW_left : forall x y, A.bracket (projW x) y = A.zero
+
+-- PirashviliSplit/DegreeOneLift.lean
+theorem PirashviliSplit.thm1_universal_degree_one_splitting
+    {R : Type u} [RingInv60 R] {L : Type v} {M : Type w}
+    (A : TextbookLieAlgebra R L) (S : TwoStepSplit A)
+    (Mod : TextbookLieModule R A M) (psi : L -> L -> L -> M)
+    (hpsi : IsTriadditive A Mod psi) (hrel : IsAlt4 Mod (dLeib3 A Mod psi)) :
+    IsAlt3 Mod (Pi2 A S Mod psi) /\
+    (forall x0 x1 x2 x3,
+      dCE3 A Mod (Pi2 A S Mod psi) x0 x1 x2 x3 = dLeib3 A Mod psi x0 x1 x2 x3)
+
+-- PirashviliSplit/CupAndHeisenberg.lean
+theorem PirashviliSplit.thm2_cup_leibniz_anticomm
+    {R : Type u} [CommRing R] {L : Type v} (A : TextbookLieAlgebra R L)
+    (n : Nat) (lam : L -> R) (hlam : forall x y, lam (A.bracket x y) = 0)
+    (psi : (Fin n -> L) -> R) (xs : Fin (n + 2) -> L) :
+    dLeibTriv A (n + 1) (cupL n lam psi) xs =
+      -(cupL (n + 1) lam (dLeibTriv A n psi) xs)
+
+theorem PirashviliSplit.Heisenberg.thm2_heisenberg_nonexact
+    {R : Type u} [CommRing R] (m : Nat) (hm : 1 <= m)
+    (hchar : (CommRing.ofNat (m + 1) : R) = 0) (hne : (0 : R) != 1) :
+    dLeibTriv (isTextbookLie R m) (2 * m) (psiHeis m hm) (basis m) != 0 /\
+    (forall eta : (Fin (2 * m) -> HeisVec R m) -> R,
+      IsAltN (isTextbookLie R m) (2 * m) eta ->
+      dCETriv (isTextbookLie R m) (2 * m - 1)
+        (fun xs => eta (fun i => xs <i.val, by omega>))
+        (fun i => basis m <i.val, by omega>) = 0)
+
+-- PirashviliSplit/Witnesses.lean
+theorem PirashviliSplit.LinearTripleSystem.thm3_linear_hypergraph_char3
+    {n : Nat} (H : LinearTripleSystem n)
+    (hdeg : forall a : Fin n, H.deg a % 3 = 0)
+    (hcnt : H.triples.length % 3 != 0) :
+    dualFunc H (dLeib2Hyper H (canonPairing n)) != 0 /\
+    (forall eta : HyperLieElem Z3 n -> HyperLieElem Z3 n -> Z3,
+      (forall x y, eta (hNeg x) y = -(eta x y)) ->
+      dualFunc H (dCE2Hyper H eta) = 0)
+
+theorem PirashviliSplit.F2Graph.thm3_f2_delta0_triv_edges
+    {n : Nat} (G : SimpleGraph n) (e e' : GraphEdge G) :
+    IsAlt3 (TextbookLieModule.trivialMod (GraphLieElem.isTextbookLie Z2 G))
+      (dLeib2G G (psiEdge G e)) /\
+    dLeib2G G (psiEdge G e') (vVec G e.val.1) (vVec G e.val.2) (eVec G e) =
+      (if e' = e then 1 else 0) /\
+    (forall eta : GraphLieElem Z2 G -> GraphLieElem Z2 G -> Z2,
+      (forall x, eta x x = 0) -> (forall y, eta GraphLieElem.zero y = 0) ->
+      dCE2G G eta (vVec G e.val.1) (vVec G e.val.2) (eVec G e) = 0)
+
+theorem PirashviliSplit.F2Graph.thm3_f2_delta1_triv_k2k1
+    {n : Nat} (G : SimpleGraph n) (e e' : GraphEdge G) (x x' : Fin n)
+    (hxu : x != e.val.1) (hxv : x != e.val.2)
+    (hux : G.adj e.val.1 x = false) (hvx : G.adj e.val.2 x = false) :
+    IsAlt4 (TextbookLieModule.trivialMod (GraphLieElem.isTextbookLie Z2 G))
+      (dLeib3 (GraphLieElem.isTextbookLie Z2 G)
+        (TextbookLieModule.trivialMod (GraphLieElem.isTextbookLie Z2 G))
+        (psiK2K1 G e x)) /\
+    dLeib3 (GraphLieElem.isTextbookLie Z2 G)
+      (TextbookLieModule.trivialMod (GraphLieElem.isTextbookLie Z2 G))
+      (psiK2K1 G e' x') (vVec G e.val.1) (vVec G e.val.2) (eVec G e) (vVec G x) =
+      (if e' = e /\ x' = x then 1 else 0) /\
+    (forall eta : GraphLieElem Z2 G -> GraphLieElem Z2 G -> GraphLieElem Z2 G -> Z2,
+      IsAlt3 (TextbookLieModule.trivialMod (GraphLieElem.isTextbookLie Z2 G)) eta ->
+      (forall b c, eta GraphLieElem.zero b c = 0) ->
+      dCE3 (GraphLieElem.isTextbookLie Z2 G)
+        (TextbookLieModule.trivialMod (GraphLieElem.isTextbookLie Z2 G))
+        eta (vVec G e.val.1) (vVec G e.val.2) (eVec G e) (vVec G x) = 0)
+
+theorem PirashviliSplit.PetersenFlow.petersen_flow_div_three :
+    (forall u v : Fin 10, petersenAdj u v = false -> flowVal u v = 0) /\
+    (forall u v : Fin 10, (flowVal u v + flowVal v u) % 5 = 0) /\
+    (forall u : Fin 10, ((List.finRange 10).map (fun v => flowVal u v)).sum % 5 = 3)
+\end{verbatim}
+\end{footnotesize}
+
+%======================================================================
+{\raggedright
+\begin{thebibliography}{99}
+%======================================================================
+
+\bibitem{CairnsJambor2008}
+G.~Cairns and S.~Jambor,
+\emph{The cohomology of the Heisenberg Lie algebras over fields of finite characteristic},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{136} (2008), no.~11, 3803--3807.
+
+\bibitem{Cornulier2016}
+Y.~de~Cornulier,
+\emph{On the Koszul map of Lie algebras},
+Forum Math.\ \textbf{28} (2016), no.~1, 101--128, arXiv:1403.3895.
+
+\bibitem{DaniMainkar2005}
+S.~G.~Dani and M.~G.~Mainkar,
+\emph{Anosov automorphisms on compact nilmanifolds associated with graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{357} (2005), no.~6, 2235--2251.
+
+\bibitem{FeldvossWagemann2019}
+J.~Feldvoss and F.~Wagemann,
+\emph{On Leibniz cohomology},
+J.\ Algebra \textbf{569} (2021), 276--317, arXiv:1902.06128.
+
+\bibitem{LodayPirashvili1993}
+J.-L.~Loday and T.~Pirashvili,
+\emph{Universal enveloping algebras of Leibniz algebras and (co)homology},
+Math.\ Ann.\ \textbf{296} (1993), no.~1, 139--158.
+
+\bibitem{LopatkinZusmanovich2019}
+V.~Lopatkin and P.~Zusmanovich,
+\emph{Commutative Lie algebras and commutative cohomology in characteristic~$2$},
+Commun.\ Contemp.\ Math.\ \textbf{23} (2021), no.~5, 2050046, arXiv:1907.03690.
+
+\bibitem{Magnin2012}
+L.~Magnin,
+\emph{On $I$-null Lie algebras},
+Rev.\ Un.\ Mat.\ Argentina \textbf{53} (2012), no.~2, 37--58, arXiv:1010.4660.
+
+\bibitem{Mainkar2015}
+M.~G.~Mainkar,
+\emph{Graphs and two-step nilpotent Lie algebras},
+Groups Geom.\ Dyn.\ \textbf{9} (2015), no.~1, 55--65.
+
+\bibitem{Menet2026b}
+J.~Menet,
+\emph{Adjoint Leibniz cohomology, Pirashvili splitting, and graded deformations of Dani--Mainkar graph Lie algebras},
+preprint (2026), \url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras}.
+
+\bibitem{Pirashvili1994}
+T.~Pirashvili,
+\emph{On Leibniz homology},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{44} (1994), no.~2, 401--411.
+
+\bibitem{Sam2014}
+S.~V.~Sam,
+\emph{Homology of analogues of Heisenberg Lie algebras},
+Math.\ Res.\ Lett.\ \textbf{22} (2015), no.~4, 1223--1241, arXiv:1307.1901.
+
+\bibitem{Skoldberg2005}
+E.~Sk\"oldberg,
+\emph{The homology of Heisenberg Lie algebras over fields of characteristic two},
+Math.\ Proc.\ R.\ Ir.\ Acad.\ \textbf{105A} (2005), no.~2, 47--49, arXiv:math/0312124.
+
+\bibitem{Wagemann2019}
+F.~Wagemann,
+\emph{Spectral sequences for commutative Lie algebras},
+preprint (2019), arXiv:1908.06764.
+
+\end{thebibliography}
+}
+
+\end{document}

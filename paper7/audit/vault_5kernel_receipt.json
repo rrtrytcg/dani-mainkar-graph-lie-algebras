@@ -1,0 +1,119 @@
+{
+  "protocol": "MULTI-KERNEL-VAULT-1.0",
+  "verdict": "PASS",
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "environment": {
+    "python": "3.13.12",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "target": {
+    "lean_file": null,
+    "lake_dir": "C:/Games/LIE math/paper7/lean",
+    "module": "PirashviliSplit",
+    "file_count": 5,
+    "constructive_mode": false
+  },
+  "timings_ms": {
+    "build_ms": 186,
+    "kernel_replay_ms": 357762,
+    "axiom_audit_ms": 2925,
+    "spec_check_ms": 0,
+    "external_replay_ms": 360319,
+    "fact_or_fiction_ms": 0,
+    "total_ms": 360623
+  },
+  "gates": [
+    {
+      "gate": "source_hygiene",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 70,
+      "summary": "Scanned 5 Lean file(s): 0 sorry/admit/native_decide/custom-axiom violations.",
+      "errors": [],
+      "details": {
+        "files": [
+          "C:/Games/LIE math/paper7/lean/PirashviliSplit/Basic.lean",
+          "C:/Games/LIE math/paper7/lean/PirashviliSplit/TextbookBridge.lean",
+          "C:/Games/LIE math/paper7/lean/PirashviliSplit/CupAndHeisenberg.lean",
+          "C:/Games/LIE math/paper7/lean/PirashviliSplit/DegreeOneLift.lean",
+          "C:/Games/LIE math/paper7/lean/PirashviliSplit/Witnesses.lean"
+        ]
+      }
+    },
+    {
+      "gate": "dependency_build",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 186,
+      "summary": "`lake build PirashviliSplit` succeeded in 186 ms.",
+      "errors": [],
+      "details": {
+        "lake_dir": "C:/Games/LIE math/paper7/lean",
+        "target": "PirashviliSplit"
+      }
+    },
+    {
+      "gate": "leanchecker_fresh_replay",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 357762,
+      "summary": "`lake env leanchecker --fresh PirashviliSplit` passed in 357762 ms.",
+      "errors": [],
+      "details": {
+        "module": "PirashviliSplit"
+      }
+    },
+    {
+      "gate": "kernel_axiom_allowlist",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 2925,
+      "summary": "Audited 201 theorem(s): axioms ['Classical.choice', 'Quot.sound', 'propext'] strictly within ['Classical.choice', 'Quot.sound', 'propext'].",
+      "errors": [],
+      "details": {
+        "allowlist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "observed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "audited_theorems": 201,
+        "total_declarations": 319
+      }
+    },
+    {
+      "gate": "external_multi_kernel_replay",
+      "passed": true,
+      "skipped": false,
+      "elapsed_ms": 360319,
+      "summary": "All 4 independent external kernel(s) accepted 'PirashviliSplit': nanoda_bin, con-leche, con-ron, leanchecker-paranoid.",
+      "errors": [],
+      "details": {
+        "toolchain_bin": "c:/Users/julie/.elan/toolchains/leanprover--lean4---v4.36.0/bin",
+        "accepted_kernels": [
+          "nanoda_bin",
+          "con-leche",
+          "con-ron",
+          "leanchecker-paranoid"
+        ],
+        "kernel_summaries": {
+          "nanoda_bin": "Checked 61230 declarations with no typechecker errors, 1 pretty printer errors: [",
+          "con-leche": "con-leche: accepted 59761 declarations (--verified)",
+          "con-ron": "con-ron: accepted 59761 declarations (--verified)",
+          "leanchecker-paranoid": "accepted PirashviliSplit (--fresh)"
+        },
+        "timings_ms": {
+          "leanexport_ms": 19891,
+          "nanoda_bin_ms": 296301,
+          "con_leche_ms": 300756,
+          "con_ron_ms": 339473,
+          "leanchecker_paranoid_ms": 357730
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "bibkey": "Cornulier2016",
+    "doi_or_arxiv": "arXiv:1403.3895",
+    "exact_item": "Theorem 4.1, Proposition 3.8, Section 7.1",
+    "short_verbatim_excerpt": "On the Koszul map of Lie algebras, Forum Math. 28 (2016), no. 1, 101-128",
+    "hypothesis_alignment_note": "Proves Koszul map (= delta_0) vanishes for 2-step nilpotent Lie algebras in char != 2, 3, constructs 14-dim char-3 split-octonion witness, and 9-dim 3-solvable witness over every field."
+  },
+  {
+    "bibkey": "Pirashvili1994",
+    "doi_or_arxiv": "10.5802/aif.1403",
+    "exact_item": "Section 2 long exact sequence",
+    "short_verbatim_excerpt": "On Leibniz homology, Ann. Inst. Fourier (Grenoble) 44 (1994), no. 2, 401-411",
+    "hypothesis_alignment_note": "Introduces the relative complex and long exact sequence comparing Chevalley-Eilenberg and Loday-Leibniz (co)homology."
+  },
+  {
+    "bibkey": "LodayPirashvili1993",
+    "doi_or_arxiv": "10.1007/BF01445099",
+    "exact_item": "Section 1-2",
+    "short_verbatim_excerpt": "Universal enveloping algebras of Leibniz algebras and (co)homology, Math. Ann. 296 (1993), no. 1, 139-158",
+    "hypothesis_alignment_note": "Defines Loday-Leibniz cohomology with symmetric bimodule coefficients."
+  },
+  {
+    "bibkey": "FeldvossWagemann2019",
+    "doi_or_arxiv": "arXiv:1902.06128",
+    "exact_item": "Section 2-3",
+    "short_verbatim_excerpt": "On Leibniz cohomology, J. Algebra 569 (2021), 276-317",
+    "hypothesis_alignment_note": "Modern account of Leibniz cohomology and Pirashvili spectral sequence; does not cover higher delta_q on h_{2m+1} (m >= 2)."
+  },
+  {
+    "bibkey": "LopatkinZusmanovich2019",
+    "doi_or_arxiv": "arXiv:1907.03690",
+    "exact_item": "Introduction and Heisenberg cohomology section",
+    "short_verbatim_excerpt": "Commutative Lie algebras and commutative cohomology in characteristic 2, Commun. Contemp. Math. 23 (2021), no. 5, 2050046",
+    "hypothesis_alignment_note": "Highlights strict alternation vs skew-symmetry in char 2 Lie-vs-Leibniz comparison."
+  },
+  {
+    "bibkey": "CairnsJambor2008",
+    "doi_or_arxiv": "10.1090/S0002-9939-08-09422-7",
+    "exact_item": "Main theorem",
+    "short_verbatim_excerpt": "The cohomology of the Heisenberg Lie algebras over fields of finite characteristic, Proc. Amer. Math. Soc. 136 (2008), no. 11, 3803-3807",
+    "hypothesis_alignment_note": "Computes CE cohomology of Heisenberg algebras over finite fields."
+  },
+  {
+    "bibkey": "Skoldberg2005",
+    "doi_or_arxiv": "arXiv:math/0312124",
+    "exact_item": "Main theorem",
+    "short_verbatim_excerpt": "The homology of Heisenberg Lie algebras over fields of characteristic two, Math. Proc. R. Ir. Acad. 105A (2005), no. 2, 47-48",
+    "hypothesis_alignment_note": "Computes CE homology of Heisenberg algebras over F_2."
+  }
+]

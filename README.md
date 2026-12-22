@@ -2,7 +2,7 @@
 
 [![Verify Lean 4 Proofs & Python Cross-Checks](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/actions/workflows/verify.yml/badge.svg)](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/actions/workflows/verify.yml)
 ![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0_(zero--dependency)-1B365D)
-![Audited Declarations](https://img.shields.io/badge/Audited_Declarations-220_(0_sorry)-1E6B7B)
+![Audited Declarations](https://img.shields.io/badge/Audited_Declarations-238_(0_sorry)-1E6B7B)
 ![License](https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-4A607A)
 [![Interactive Article](https://img.shields.io/badge/Read_Online-Interactive_Article_%2B_Calculator-1E6B7B)](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
 
@@ -10,7 +10,7 @@
 
 Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra / integer Smith Normal Form verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $`\mathfrak{n}_G = V_k \oplus E_k`$ and their integral lattices $`\mathfrak{n}_G(\mathbb{Z})`$ associated with finite simple graphs $G = (V, E)$.
 
-All 220 top-level audited declarations across all six zero-`sorry` Lean 4 libraries (`GraphLie` [35] + `GraphLeibniz` [31] + `GraphDeformations` [39] + `GraphIntegralForms` [40] + `Paper5Tier3Cert` [17] + `GraphDeform` [58]) compile cleanly with zero external dependencies, zero `sorryAx`, zero `Lean.ofReduceBool`, and strict standard-axiom compliance (`propext`, `Classical.choice`, `Quot.sound`). Papers 1–4 are automatically built, clean-room kernel-replayed via `leanchecker --fresh`, and axiom-audited on every commit via GitHub Actions; Papers 5 and 6 are independently replayed across five kernels (`leanchecker --fresh`, `leanchecker-paranoid --fresh`, `nanoda_bin`, `con-leche`, `con-ron`). See [**`definition_audit.md`**](definition_audit.md) for the side-by-side Lean-to-LaTeX audit of Papers 1–3, Table 1 of [Paper 4](paper4/paper/graph_lie_integral_forms.pdf) for `GraphIntegralForms`, Section 7 of [Paper 5](paper5/paper/hypergraph_3lie_zforms.pdf) for `Paper5Tier3Cert`, and Section 6 of [Paper 6](paper6/paper/graph_lie_filtered_deformations.pdf) for `GraphDeform`.
+All 238 top-level audited declarations across all seven zero-`sorry` Lean 4 libraries (`GraphLie` [35] + `GraphLeibniz` [31] + `GraphDeformations` [39] + `GraphIntegralForms` [40] + `Paper5Tier3Cert` [17] + `GraphDeform` [58] + `PirashviliSplit` [18 headline `Verify.lean` prints; 201 theorems vault-audited]) compile cleanly with zero external dependencies, zero `sorryAx`, zero `Lean.ofReduceBool`, and strict standard-axiom compliance (`propext`, `Classical.choice`, `Quot.sound`). Papers 1–4 and 6–7 are automatically built, clean-room kernel-replayed via `leanchecker --fresh`, and axiom-audited on every commit via GitHub Actions; Papers 5, 6, and 7 are also replayed across five kernel replays (`leanchecker --fresh`, `leanchecker-paranoid --fresh`, `nanoda_bin`, `con-leche`, `con-ron`). See [**`definition_audit.md`**](definition_audit.md) for the side-by-side Lean-to-LaTeX audit of Papers 1–3, Table 1 of [Paper 4](paper4/paper/graph_lie_integral_forms.pdf) for `GraphIntegralForms`, Section 7 of [Paper 5](paper5/paper/hypergraph_3lie_zforms.pdf) for `Paper5Tier3Cert`, Section 6 of [Paper 6](paper6/paper/graph_lie_filtered_deformations.pdf) for `GraphDeform`, and Section 6 of [Paper 7](paper7/paper/pirashvili_higher_splitting.pdf) for `PirashviliSplit`.
 
 ---
 
@@ -24,6 +24,7 @@ All 220 top-level audited declarations across all six zero-`sorry` Lean 4 librar
 | **4** | **Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani–Mainkar Graph Lie Lattices** (DOI: [`10.5281/zenodo.25474364`](https://doi.org/10.5281/zenodo.25474364)) | [PDF](paper4/paper/graph_lie_integral_forms.pdf) | [.tex](paper4/paper/graph_lie_integral_forms.tex) | [`paper4/lean`](paper4/lean) (`GraphIntegralForms`, 40 audited declarations) | [`verify_integral_forms.py`](paper4/scripts/verify_integral_forms.py) |
 | **5** | **Balanced $2\mid 2$ Cut Obstructions, Shifted Borel–Iwasawa Rigidity, and All-Power Border-Restriction Dichotomies for $3$-Uniform Hypergraph $3$-Lie Lattices** (DOI: [`10.5281/zenodo.25484413`](https://doi.org/10.5281/zenodo.25484413)) | [PDF](paper5/paper/hypergraph_3lie_zforms.pdf) | [.tex](paper5/paper/hypergraph_3lie_zforms.tex) | [`paper5/lean`](paper5/lean) (`Paper5Tier3Cert`, 17 theorems) | [`nilplie`](https://github.com/rrtrytcg/nilplie) (`v0.5.0`) |
 | **6** | **Filtered Lie Algebras, Higher Obstructions, and Modular Non-Liftable Deformations of Dani–Mainkar Graph Lie Algebras** (DOI: [`10.5281/zenodo.25484661`](https://doi.org/10.5281/zenodo.25484661)) | [PDF](paper6/paper/graph_lie_filtered_deformations.pdf) | [.tex](paper6/paper/graph_lie_filtered_deformations.tex) | [`paper6/lean`](paper6/lean) (`GraphDeform`, 58 audited declarations) | [`verify_deformations.py`](paper6/scripts/verify_deformations.py) |
+| **7** | **Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras** | [PDF](paper7/paper/pirashvili_higher_splitting.pdf) | [.tex](paper7/paper/pirashvili_higher_splitting.tex) | [`paper7/lean`](paper7/lean) (`PirashviliSplit`, 201 theorems; 18 headline `Verify.lean`) | [`verify_pirashvili.py`](paper7/scripts/verify_pirashvili.py) |
 
 > **Pre-built arXiv submission tarballs & PDFs** are also attached to the [GitHub Releases](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases).
 
@@ -46,12 +47,13 @@ Three fundamental graph invariants of $G = (V, E)$ ($n = |V|$, $m = |E|$) govern
 | **Integral lattices, complement duality & threshold rigidity** | Over $\mathbb{Z}$ (mod-$p$ radical $\mathcal{N}$) | Universal trivial flattening SNFs $(1^{n_{\ge 1}}, 1^{n_{\ge 1}}, 1^m)$; annihilator duality $`U \mapsto U^\perp`$ gives $\mathrm{GL}_n(\mathbb{Z})$-orbit bijection between saturated $\mathbb{Z}$-forms of $`\mathfrak{n}_G(\mathbb{Q})`$ and $`\mathfrak{n}_{\overline{G}}(\mathbb{Q})`$; **every threshold graph $G$ is flattening-SNF rigid**; unified family $`L_G(d)`$ gives infinite flattening-SNF-trivial antichains under $\le_{\mathbb{Z}}$ for all $`G \in \{2K_2, P_4, C_4\}`$ across every equal tensor power $N \ge 1$ (and lifts to $`H \sqcup 2K_2`$) | [Paper 4](paper4/README.md) |
 | **Shifted $k$-uniform hypergraphs & balanced $2\mid 2$ cuts** | Over $\mathbb{Z}$ and $\mathbb{F}_p$ | Every shifted $k$-uniform hypergraph ($k \ge 2$) is graded commutator-saturated $\mathbb{Z}$-form rigid via Borel–Iwasawa factorization; mod-$p$ $1$- and $2$-shadow criteria determine all seven $3$-Lie flattening SNFs; balanced $2\mid 2$ channel compression vs. full matrix-algebra dichotomy proves $`T_1^{\otimes N} \not\trianglelefteq_K T_2^{\otimes N}`$ and $`T_1^{\otimes N} \not\le_{\mathbb{Z}} T_2^{\otimes N}`$ for every equal power $N \ge 1$ | [Paper 5](paper5/README.md) |
 | **Minimum degree $\delta(G) \ge 2$, UCT torsion & matching number $\nu(G)$** | $\mathrm{char}(k) \neq 3$ (or triangle-free) / all $k$ | Every weight-$-2$ cocycle on a connected $\delta(G) \ge 2$ graph integrates linearly ($\mathrm{Sq} \equiv 0$) via an explicit trichotomy ($\mathrm{char}\neq 2,3$) and $\mathbb{F}_2$ direct sum; modular weight-$-2$ jumps arise as UCT $\mathrm{Tor}$ classes from $`H^3_{-2}(\mathbb{Z})`$ ($`P_4/\mathbb{F}_2`$, $`K_3/\mathbb{F}_3`$, `G5_m7` over $\mathbb{F}_3$, `G6_EhMg` over $\mathbb{F}_2$); in weight $-1$, $\mathrm{Sq} \equiv 0$ iff $`G \in \{K_2, K_3\}`$ ($\mathrm{char}\neq 3$ for $`K_3`$), with an explicit 2-entry $`K_3`$ witness carrying both mod-$3$ primary torsion and a rational order-$3$ Massey obstruction | [Paper 6](paper6/README.md) |
+| **Higher Pirashvili splitting $`\delta_1`$, Heisenberg tail & STS / $`\mathbb{F}_2`$ obstructions** | $60 \in R^\times$ / $\mathbb{F}_p$ / $\mathbb{F}_3$ / $\mathbb{F}_2$ | Explicit degree-weighted antisymmetrizer $`\Pi_2`$ kills $`\delta_1(\mathfrak{g}, M) = 0`$ for every split $2$-step nilpotent $`\mathfrak{g}`$ and every module $M$ when $60 \in R^\times$; Petersen-graph flow kills $`\psi_T`$ on $`\mathfrak{f}_{n,2}/\mathbb{F}_5`$; $`H^1_{\mathrm{CE}}`$-cup + volume-form cocycle gives $`\delta_q^{\mathrm{triv}}(\mathfrak{h}_{2p-1} \oplus \mathbb{F}_p^{q-(2p-4)}, \mathbb{F}_p) \neq 0`$ for all $p$ and $q \ge 2p - 4$; STS $`S(2, 3, 6t+1)`$ ($3 \nmid t$) breaks $`\delta_0^{\mathrm{triv}}`$ over $`\mathbb{F}_3`$; over $`\mathbb{F}_2`$, $`\mathrm{rank}\,\delta_0^{\mathrm{triv}} = \lvert E_G\rvert`$ and $`\mathrm{rank}\,\delta_1^{\mathrm{triv}}(\mathfrak{n}_G)_{-5} = \#\{\text{induced } K_2 \sqcup K_1\}`$ | [Paper 7](paper7/README.md) |
 
 ---
 
 ## Quick Local Reproduction
 
-All six Lean 4 libraries have **zero external dependencies** (no Mathlib download) and compile from scratch with Lean `v4.36.0`. All Python verification scripts use only the Python 3 standard library (plus optional `python-flint` for integral Smith Normal Form in Paper 6).
+All seven Lean 4 libraries have **zero external dependencies** (no Mathlib download) and compile from scratch with Lean `v4.36.0`. All Python verification scripts use only the Python 3 standard library (plus optional `python-flint` for integral Smith Normal Form / fast modular ranks in Papers 6–7).
 
 ### 1. Lean 4 Formal Verification & Axiom Audit
 
@@ -83,9 +85,13 @@ lake clean && lake build && lake env leanchecker --fresh Paper5Tier3Cert
 # Paper 6 (GraphDeform — 58 audited declarations)
 cd ../../paper6/lean
 lake clean && lake build && lake env leanchecker --fresh GraphDeform && lake env lean GraphDeform/Verify.lean
+
+# Paper 7 (PirashviliSplit — 201 theorems; 18 headline Verify.lean prints)
+cd ../../paper7/lean
+lake clean && lake build && lake env leanchecker --fresh PirashviliSplit && lake env lean PirashviliSplit/Verify.lean
 ```
 
-Every declaration across all six libraries depends solely on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
+Every declaration across all seven libraries depends solely on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
 
 ### 2. Exact Sparse Linear Algebra & SNF Cross-Checks (Python 3)
 
@@ -108,6 +114,10 @@ python3 paper4/scripts/verify_integral_forms.py
 # Paper 6: All 583 connected delta >= 2 graphs (3 <= |V| <= 7), 26 triangle-free graphs over F_3,
 # UCT torsion census, modular non-liftable exhibits, and Theorem 3 dual functionals
 python3 paper6/scripts/verify_deformations.py
+
+# Paper 7: Pi_2 identity, Petersen flow, Heisenberg volume-form tail, STS S(2,3,7)/S(2,3,13),
+# and 47/47 F_2 graphs (2 <= |V| <= 5) + 14/14 adjoint graphs (|V| <= 4)
+python3 paper7/scripts/verify_pirashvili.py
 ```
 
 ---
@@ -170,6 +180,14 @@ If you use these results or Lean 4 formalizations, you can use GitHub's **"Cite 
   month        = dec,
   doi          = {10.5281/zenodo.25484661},
   url          = {https://doi.org/10.5281/zenodo.25484661}
+}
+
+@misc{Menet2026_PirashviliHigherSplitting,
+  author       = {Menet, Julien},
+  title        = {Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper7}}
 }
 ```
 
