@@ -24,7 +24,7 @@ All 238 top-level audited declarations across all seven zero-`sorry` Lean 4 libr
 | **4** | **Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani–Mainkar Graph Lie Lattices** (DOI: [`10.5281/zenodo.25474364`](https://doi.org/10.5281/zenodo.25474364)) | [PDF](paper4/paper/graph_lie_integral_forms.pdf) | [.tex](paper4/paper/graph_lie_integral_forms.tex) | [`paper4/lean`](paper4/lean) (`GraphIntegralForms`, 40 audited declarations) | [`verify_integral_forms.py`](paper4/scripts/verify_integral_forms.py) |
 | **5** | **Balanced $2\mid 2$ Cut Obstructions, Shifted Borel–Iwasawa Rigidity, and All-Power Border-Restriction Dichotomies for $3$-Uniform Hypergraph $3$-Lie Lattices** (DOI: [`10.5281/zenodo.25484413`](https://doi.org/10.5281/zenodo.25484413)) | [PDF](paper5/paper/hypergraph_3lie_zforms.pdf) | [.tex](paper5/paper/hypergraph_3lie_zforms.tex) | [`paper5/lean`](paper5/lean) (`Paper5Tier3Cert`, 17 theorems) | [`nilplie`](https://github.com/rrtrytcg/nilplie) (`v0.5.0`) |
 | **6** | **Filtered Lie Algebras, Higher Obstructions, and Modular Non-Liftable Deformations of Dani–Mainkar Graph Lie Algebras** (DOI: [`10.5281/zenodo.25484661`](https://doi.org/10.5281/zenodo.25484661)) | [PDF](paper6/paper/graph_lie_filtered_deformations.pdf) | [.tex](paper6/paper/graph_lie_filtered_deformations.tex) | [`paper6/lean`](paper6/lean) (`GraphDeform`, 58 audited declarations) | [`verify_deformations.py`](paper6/scripts/verify_deformations.py) |
-| **7** | **Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras** | [PDF](paper7/paper/pirashvili_higher_splitting.pdf) | [.tex](paper7/paper/pirashvili_higher_splitting.tex) | [`paper7/lean`](paper7/lean) (`PirashviliSplit`, 201 theorems; 18 headline `Verify.lean`) | [`verify_pirashvili.py`](paper7/scripts/verify_pirashvili.py) |
+| **7** | **Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras** (DOI: [`10.5281/zenodo.25509815`](https://doi.org/10.5281/zenodo.25509815)) | [PDF](paper7/paper/pirashvili_higher_splitting.pdf) | [.tex](paper7/paper/pirashvili_higher_splitting.tex) | [`paper7/lean`](paper7/lean) (`PirashviliSplit`, 201 theorems; 18 headline `Verify.lean`) | [`verify_pirashvili.py`](paper7/scripts/verify_pirashvili.py) |
 
 > **Pre-built arXiv submission tarballs & PDFs** are also attached to the [GitHub Releases](https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/releases).
 
@@ -187,7 +187,8 @@ If you use these results or Lean 4 formalizations, you can use GitHub's **"Cite 
   title        = {Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras},
   year         = {2026},
   month        = dec,
-  howpublished = {\url{https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper7}}
+  doi          = {10.5281/zenodo.25509815},
+  url          = {https://doi.org/10.5281/zenodo.25509815}
 }
 ```
 
