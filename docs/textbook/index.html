@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vicinal Preorder Dictionary — Dani–Mainkar Graph Lie Algebras (Ch. 1)</title>
+  <style>
+    :root {
+      --tb-bg: #f4f6f9;
+      --tb-surface: #ffffff;
+      --tb-surface-soft: #f8fafc;
+      --tb-header: #ffffff;
+      --tb-border: #d7dee8;
+      --tb-border-strong: #b9c5d6;
+      --tb-text: #16202f;
+      --tb-muted: #52627a;
+      --tb-navy: #1b365d;
+      --tb-navy-soft: #eaf0f8;
+      --tb-navy-text: #ffffff;
+      --tb-teal: #1e6b7b;
+      --tb-teal-soft: #e6f2f5;
+      --tb-teal-text: #ffffff;
+      --tb-amber: #9a4a12;
+      --tb-amber-soft: #fef4eb;
+      --tb-amber-border: #e6b892;
+      --tb-green: #166534;
+      --tb-green-soft: #eaf7ef;
+      --tb-green-border: #9ad1b0;
+      --tb-edge: #64748b;
+      --tb-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --tb-header-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Colorblind-Safe Palettes (Light Mode) */
+    :root[data-palette="okabe-ito"] {
+      --tb-navy: #00588c;
+      --tb-navy-soft: #e6f1f8;
+      --tb-navy-text: #ffffff;
+      --tb-teal: #007254;
+      --tb-teal-soft: #e5f4ef;
+      --tb-teal-text: #ffffff;
+      --tb-amber: #a84700;
+      --tb-amber-soft: #fdf0e6;
+      --tb-amber-border: #e5a373;
+      --tb-green: #006e50;
+      --tb-green-soft: #e5f4ef;
+      --tb-green-border: #72bda7;
+    }
+    :root[data-palette="deuteranopia"] {
+      --tb-navy: #1d4ed8;
+      --tb-navy-soft: #e8efff;
+      --tb-navy-text: #ffffff;
+      --tb-teal: #5b21b6;
+      --tb-teal-soft: #f1ebff;
+      --tb-teal-text: #ffffff;
+      --tb-amber: #b45309;
+      --tb-amber-soft: #fff4e5;
+      --tb-amber-border: #e5b378;
+      --tb-green: #0369a1;
+      --tb-green-soft: #e6f4fb;
+      --tb-green-border: #7ec2e4;
+    }
+    :root[data-palette="tritanopia"] {
+      --tb-navy: #0f766e;
+      --tb-navy-soft: #e6f4f2;
+      --tb-navy-text: #ffffff;
+      --tb-teal: #86198f;
+      --tb-teal-soft: #f7eaf8;
+      --tb-teal-text: #ffffff;
+      --tb-amber: #9f1239;
+      --tb-amber-soft: #fcebef;
+      --tb-amber-border: #df96ab;
+      --tb-green: #115e59;
+      --tb-green-soft: #e6f3f2;
+      --tb-green-border: #7cbdb8;
+    }
+    :root[data-palette="mono"] {
+      --tb-bg: #f5f5f5;
+      --tb-surface: #ffffff;
+      --tb-surface-soft: #efefef;
+      --tb-header: #ffffff;
+      --tb-border: #262626;
+      --tb-border-strong: #000000;
+      --tb-text: #000000;
+      --tb-muted: #404040;
+      --tb-navy: #111111;
+      --tb-navy-soft: #e8e8e8;
+      --tb-navy-text: #ffffff;
+      --tb-teal: #333333;
+      --tb-teal-soft: #eaeaea;
+      --tb-teal-text: #ffffff;
+      --tb-amber: #111111;
+      --tb-amber-soft: #efefef;
+      --tb-amber-border: #111111;
+      --tb-green: #000000;
+      --tb-green-soft: #e8e8e8;
+      --tb-green-border: #000000;
+      --tb-edge: #222222;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --tb-bg: #0f1621;
+        --tb-surface: #172130;
+        --tb-surface-soft: #1d293b;
+        --tb-header: #131c29;
+        --tb-border: #2c3b52;
+        --tb-border-strong: #3e526e;
+        --tb-text: #e8eef7;
+        --tb-muted: #9fb0c8;
+        --tb-navy: #6da4f0;
+        --tb-navy-soft: #1e314d;
+        --tb-navy-text: #0f1621;
+        --tb-teal: #58b8cc;
+        --tb-teal-soft: #16333c;
+        --tb-teal-text: #0b1822;
+        --tb-amber: #f3a668;
+        --tb-amber-soft: #312116;
+        --tb-amber-border: #6c4324;
+        --tb-green: #5ed08c;
+        --tb-green-soft: #132c1f;
+        --tb-green-border: #2b6645;
+        --tb-edge: #8ba0ba;
+        --tb-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        --tb-header-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      }
+      :root[data-palette="okabe-ito"] {
+        --tb-navy: #56b4e9;
+        --tb-navy-soft: #122d3e;
+        --tb-navy-text: #0b1822;
+        --tb-teal: #00c49a;
+        --tb-teal-soft: #0e2e29;
+        --tb-teal-text: #0b1822;
+        --tb-amber: #f08a42;
+        --tb-amber-soft: #332013;
+        --tb-amber-border: #8a4c21;
+        --tb-green: #00c49a;
+        --tb-green-soft: #0e2e29;
+        --tb-green-border: #2d7d6b;
+      }
+      :root[data-palette="deuteranopia"] {
+        --tb-navy: #7aa7ff;
+        --tb-navy-soft: #192b4f;
+        --tb-navy-text: #0c162b;
+        --tb-teal: #c4b5fd;
+        --tb-teal-soft: #261e47;
+        --tb-teal-text: #15102b;
+        --tb-amber: #fbbf24;
+        --tb-amber-soft: #32260e;
+        --tb-amber-border: #8c6614;
+        --tb-green: #67c3f3;
+        --tb-green-soft: #122c3c;
+        --tb-green-border: #2d749b;
+      }
+      :root[data-palette="tritanopia"] {
+        --tb-navy: #4fd1c5;
+        --tb-navy-soft: #102e2c;
+        --tb-navy-text: #081c1a;
+        --tb-teal: #f0abfc;
+        --tb-teal-soft: #331c39;
+        --tb-teal-text: #1f0f24;
+        --tb-amber: #fb7185;
+        --tb-amber-soft: #381820;
+        --tb-amber-border: #91384c;
+        --tb-green: #4fd1c5;
+        --tb-green-soft: #102e2c;
+        --tb-green-border: #2c7a74;
+      }
+      :root[data-palette="mono"] {
+        --tb-bg: #0a0a0a;
+        --tb-surface: #141414;
+        --tb-surface-soft: #1f1f1f;
+        --tb-header: #121212;
+        --tb-border: #d4d4d4;
+        --tb-border-strong: #ffffff;
+        --tb-text: #ffffff;
+        --tb-muted: #c7c7c7;
+        --tb-navy: #f5f5f5;
+        --tb-navy-soft: #242424;
+        --tb-navy-text: #000000;
+        --tb-teal: #d4d4d4;
+        --tb-teal-soft: #262626;
+        --tb-teal-text: #000000;
+        --tb-amber: #ffffff;
+        --tb-amber-soft: #222222;
+        --tb-amber-border: #ffffff;
+        --tb-green: #ffffff;
+        --tb-green-soft: #242424;
+        --tb-green-border: #ffffff;
+        --tb-edge: #e5e5e5;
+      }
+    }
+
+    /* Extra pattern cues for high-contrast mono */
+    :root[data-palette="mono"] .callout-wreck {
+      border-left-style: dashed;
+      border-left-width: 5px;
+    }
+    :root[data-palette="mono"] .pass-pill {
+      border-style: solid;
+      border-width: 2px;
+    }
+    :root[data-palette="mono"] .mat-off {
+      border-style: dashed;
+    }
+
+    /* Dyslexia-Friendly Typography Mode (British Dyslexia Association spacing) */
+    :root[data-dyslexia="true"] body {
+      font-family: "OpenDyslexic", "Atkinson Hyperlegible", "Lexend", "Comic Sans MS", "Verdana", "Trebuchet MS", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.82;
+      letter-spacing: 0.045em;
+      word-spacing: 0.12em;
+    }
+    :root[data-dyslexia="true"] .math {
+      font-family: "OpenDyslexic", "Atkinson Hyperlegible", "Lexend", "Verdana", Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+    :root[data-dyslexia="true"] p,
+    :root[data-dyslexia="true"] li,
+    :root[data-dyslexia="true"] td {
+      text-align: left;
+      line-height: 1.82;
+    }
+    :root[data-dyslexia="true"] h1,
+    :root[data-dyslexia="true"] h2,
+    :root[data-dyslexia="true"] h3 {
+      letter-spacing: 0.02em;
+    }
+    :root[data-dyslexia="true"] .topbar-inner {
+      gap: 10px;
+    }
+    .btn.active-toggle {
+      background: var(--tb-navy);
+      color: var(--tb-navy-text);
+      border-color: var(--tb-navy);
+    }
+
+    .palette-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--tb-border-strong);
+      background: var(--tb-surface);
+      color: var(--tb-text);
+      cursor: pointer;
+    }
+    .palette-select:focus {
+      outline: 2px solid var(--tb-navy);
+      outline-offset: 2px;
+    }
+    .palette-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--tb-muted);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--tb-bg);
+      color: var(--tb-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      font-variant-numeric: lining-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .math {
+      font-family: Georgia, "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-variant-numeric: lining-nums;
+      letter-spacing: 0.01em;
+    }
+    .kicker .math {
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+    .math-display {
+      font-family: Georgia, "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-variant-numeric: lining-nums;
+      font-size: 1.08rem;
+      text-align: center;
+      padding: 12px 16px;
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    code.inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--tb-navy-soft);
+      color: var(--tb-navy);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Sticky Opaque Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--tb-header);
+      border-bottom: 1px solid var(--tb-border);
+      box-shadow: var(--tb-header-shadow);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ch-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--tb-navy);
+      color: var(--tb-navy-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .brand-meta { min-width: 0; }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--tb-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--tb-text);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--tb-muted);
+    }
+    .progress-track {
+      width: 84px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--tb-bg);
+      border: 1px solid var(--tb-border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tb-teal);
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--tb-text);
+      font-weight: 600;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--tb-border-strong);
+      background: var(--tb-surface);
+      color: var(--tb-text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--tb-navy);
+      background: var(--tb-navy-soft);
+    }
+
+    /* Layout Grid */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    section[id], article[id] {
+      scroll-margin-top: 76px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .side-card {
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--tb-shadow);
+    }
+    .side-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tb-muted);
+      margin-bottom: 10px;
+    }
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: var(--tb-muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .toc a:hover {
+      background: var(--tb-navy-soft);
+      color: var(--tb-navy);
+    }
+    .toc a.strong {
+      color: var(--tb-text);
+      font-weight: 600;
+    }
+    .toc-sep {
+      border-top: 1px solid var(--tb-border);
+      margin: 6px 0;
+    }
+    .toc-pass {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--tb-green);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 3px 0;
+      color: var(--tb-muted);
+    }
+    .meta-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--tb-text);
+      font-weight: 500;
+    }
+    .meta-pass { color: var(--tb-green); font-weight: 700; }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      min-width: 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tb-navy-soft);
+      color: var(--tb-navy);
+      border: 1px solid var(--tb-border);
+    }
+    h1 {
+      margin: 12px 0 6px;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--tb-navy);
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: var(--tb-muted);
+    }
+    .thesis {
+      margin: 18px 0 0;
+      border-left: 4px solid var(--tb-navy);
+      background: var(--tb-surface);
+      border-top: 1px solid var(--tb-border);
+      border-right: 1px solid var(--tb-border);
+      border-bottom: 1px solid var(--tb-border);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      box-shadow: var(--tb-shadow);
+    }
+    .thesis-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tb-navy);
+      margin-bottom: 6px;
+    }
+    .thesis p { margin: 0; font-size: 14px; line-height: 1.65; }
+
+    /* Anchor Diagram Card */
+    .card {
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--tb-shadow);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tb-teal);
+    }
+    .card-title {
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--tb-text);
+    }
+    .tab-group {
+      display: inline-flex;
+      padding: 3px;
+      gap: 3px;
+      border-radius: 9px;
+      background: var(--tb-bg);
+      border: 1px solid var(--tb-border);
+    }
+    .toy-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--tb-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .toy-btn:hover { color: var(--tb-text); }
+    .toy-btn.active {
+      background: var(--tb-navy);
+      color: var(--tb-navy-text);
+    }
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel {
+      background: var(--tb-surface-soft);
+      border: 1px solid var(--tb-border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .panel-title { font-weight: 700; color: var(--tb-text); }
+    .panel-stat {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--tb-teal);
+      font-weight: 600;
+    }
+    .panel-cap {
+      font-size: 12px;
+      text-align: center;
+      color: var(--tb-muted);
+      line-height: 1.4;
+    }
+    .matrix-grid {
+      display: grid;
+      gap: 4px;
+      align-items: center;
+      justify-items: center;
+    }
+    .mat-lbl {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--tb-muted);
+    }
+    .mat-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mat-on {
+      background: var(--tb-navy);
+      color: var(--tb-navy-text);
+    }
+    .mat-off {
+      background: var(--tb-surface);
+      color: var(--tb-muted);
+      border: 1px solid var(--tb-border);
+    }
+    .diagram-foot {
+      margin: 16px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--tb-border);
+      font-size: 12.5px;
+      color: var(--tb-muted);
+      line-height: 1.6;
+    }
+
+    /* Toy Examples Grid */
+    .sec-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tb-navy);
+    }
+    .toy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .toy-card {
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--tb-shadow);
+    }
+    .toy-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .toy-card h3 { margin: 0; font-size: 14px; font-weight: 700; color: var(--tb-text); }
+    .chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tb-teal-soft);
+      color: var(--tb-teal);
+      white-space: nowrap;
+    }
+    .toy-card p { margin: 0; font-size: 12.5px; color: var(--tb-muted); line-height: 1.55; }
+
+    /* Collapsibles */
+    details {
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--tb-surface-soft);
+      transition: background 0.15s ease;
+    }
+    details > summary:hover { background: var(--tb-navy-soft); }
+    details > summary::-webkit-details-marker { display: none; }
+    .sum-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--tb-text); }
+    .sum-right { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--tb-muted); }
+    .chev { display: inline-block; font-size: 11px; color: var(--tb-navy); transition: transform 0.18s ease; }
+    details[open] .chev { transform: rotate(90deg); }
+    .details-body {
+      padding: 16px;
+      border-top: 1px solid var(--tb-border);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    /* Click-to-Load YouTube Facade Card (Zero iframe bloat) */
+    details.video-card {
+      border: 1px solid var(--tb-border-strong);
+      border-radius: 12px;
+      background: var(--tb-surface);
+    }
+    details.video-card > summary {
+      background: var(--tb-navy-soft);
+      padding: 10px 16px;
+    }
+    details.video-card > summary:hover {
+      background: var(--tb-teal-soft);
+    }
+    details.video-pending > summary {
+      background: var(--tb-surface-soft);
+    }
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--tb-navy);
+      color: var(--tb-navy-text);
+    }
+    .video-pending .video-badge {
+      background: var(--tb-surface);
+      color: var(--tb-muted);
+      border: 1px dashed var(--tb-border-strong);
+    }
+    .yt-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0e243e;
+      border: 1px solid var(--tb-border-strong);
+      cursor: pointer;
+    }
+    .yt-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .yt-facade:hover img {
+      transform: scale(1.015);
+      filter: brightness(0.92);
+    }
+    .yt-facade iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .yt-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 52px;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      background: rgba(14, 36, 62, 0.88);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .yt-facade:hover .yt-play,
+    .yt-play:focus-visible {
+      background: var(--tb-navy);
+      transform: translate(-50%, -50%) scale(1.06);
+      outline: 3px solid #ffffff;
+      outline-offset: 2px;
+    }
+    .yt-play-tri {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 11px 0 11px 20px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 4px;
+    }
+    .yt-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .yt-chap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--tb-border-strong);
+      background: var(--tb-surface-soft);
+      color: var(--tb-text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .yt-chap-pill:hover {
+      background: var(--tb-navy-soft);
+      border-color: var(--tb-navy);
+      color: var(--tb-navy);
+    }
+    .yt-chap-pill.active {
+      background: var(--tb-navy);
+      border-color: var(--tb-navy);
+      color: var(--tb-navy-text);
+    }
+    .yt-ts {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tb-teal);
+    }
+    .yt-chap-pill.active .yt-ts {
+      color: var(--tb-navy-text);
+    }
+    .yt-notice {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: var(--tb-amber-soft);
+      border: 1px solid var(--tb-amber-border);
+      color: var(--tb-text);
+      display: none;
+    }
+    .yt-notice.show { display: block; }
+    .yt-coming-soon {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--tb-border-strong);
+      background: var(--tb-surface-soft);
+      font-size: 13px;
+      color: var(--tb-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Glossary table */
+    table.glossary { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.glossary th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--tb-surface-soft);
+      color: var(--tb-muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--tb-border);
+    }
+    table.glossary td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--tb-border);
+      vertical-align: top;
+    }
+    table.glossary tr:last-child td { border-bottom: none; }
+
+    /* Beat Cards */
+    .beat {
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--tb-shadow);
+    }
+    .beat-header {
+      padding: 20px 24px;
+      background: var(--tb-surface-soft);
+      border-bottom: 1px solid var(--tb-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .beat-meta {
+      font-size: 12px;
+      color: var(--tb-muted);
+      margin-bottom: 4px;
+    }
+    .beat-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--tb-navy);
+    }
+    .beat-header h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--tb-text);
+      letter-spacing: -0.015em;
+    }
+    .pass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tb-green-soft);
+      color: var(--tb-green);
+      border: 1px solid var(--tb-green-border);
+    }
+    .beat-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .sub-label {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tb-muted);
+    }
+
+    /* Callouts */
+    .callout-hook {
+      border-left: 4px solid var(--tb-navy);
+      background: var(--tb-navy-soft);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+    }
+    .callout-hook .clabel {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tb-navy);
+      margin-bottom: 6px;
+    }
+    .callout-hook p { margin: 0; font-size: 14px; line-height: 1.65; }
+    .skeptic-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--tb-border-strong);
+    }
+    .skeptic-title { font-size: 12px; font-weight: 700; color: var(--tb-navy); margin-bottom: 6px; }
+    .skeptic-box ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--tb-muted);
+      line-height: 1.55;
+    }
+    .skeptic-box li { margin-bottom: 4px; }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .lens {
+      background: var(--tb-surface-soft);
+      border: 1px solid var(--tb-border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .lens-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .lens-title.teal { color: var(--tb-teal); }
+    .lens-title.navy { color: var(--tb-navy); }
+    .lens p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+
+    .callout-wreck {
+      border-left: 4px solid var(--tb-amber);
+      background: var(--tb-amber-soft);
+      border-top: 1px solid var(--tb-amber-border);
+      border-right: 1px solid var(--tb-amber-border);
+      border-bottom: 1px solid var(--tb-amber-border);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 18px;
+    }
+    .callout-wreck .clabel {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tb-amber);
+      margin-bottom: 6px;
+    }
+    .callout-wreck p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+
+    .map-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--tb-teal-soft);
+      border: 1px solid var(--tb-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .map-badge {
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--tb-teal);
+      color: var(--tb-teal-text);
+      margin-top: 2px;
+    }
+    .map-strip p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+    .pause-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px dashed var(--tb-navy);
+      background: var(--tb-navy-soft);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .pause-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border: none;
+      border-radius: 6px;
+      background: var(--tb-navy);
+      color: var(--tb-navy-text);
+      flex-shrink: 0;
+    }
+    .pause-strip span { font-size: 13.5px; color: var(--tb-text); }
+
+    .raw-box {
+      margin: 10px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--tb-surface-soft);
+      border: 1px solid var(--tb-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .hidden { display: none !important; }
+
+    /* Active Checks */
+    .checks-section {
+      padding-top: 16px;
+      border-top: 1px solid var(--tb-border);
+    }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .check-card {
+      background: var(--tb-surface-soft);
+      border: 1px solid var(--tb-border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .check-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .check-kind { font-size: 12px; font-weight: 700; color: var(--tb-navy); }
+    .check-kind.amber { color: var(--tb-amber); }
+    .solved-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--tb-muted);
+      cursor: pointer;
+    }
+    .solved-lbl input { accent-color: var(--tb-teal); }
+    .check-card p { margin: 0; font-size: 13px; line-height: 1.55; }
+    .btn-row { display: flex; gap: 8px; }
+    .reveal-hint {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--tb-surface);
+      border: 1px solid var(--tb-border);
+      font-size: 12.5px;
+      color: var(--tb-muted);
+      line-height: 1.5;
+    }
+    .reveal-ans {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--tb-green-soft);
+      border: 1px solid var(--tb-green-border);
+      font-size: 12.5px;
+      color: var(--tb-text);
+      line-height: 1.5;
+    }
+
+    /* Checklist footer */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .review-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--tb-muted);
+      cursor: pointer;
+    }
+    .review-item input { margin-top: 3px; accent-color: var(--tb-navy); }
+    .review-item strong { color: var(--tb-text); }
+
+    @media (max-width: 1060px) {
+      .progress-wrap { display: none; }
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .diagram-grid, .toy-grid, .lens-grid, .checks-grid, .review-grid {
+        grid-template-columns: 1fr;
+      }
+      .palette-lbl-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="ch-badge">Ch 1</span>
+        <div class="brand-meta">
+          <div class="brand-sub">Graph Lie Algebras · Research Companion</div>
+          <div class="brand-title">The Vicinal Preorder Dictionary</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="progress-wrap">
+          <span>Checks</span>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+          <span id="progressLabel" class="progress-label">0/4</span>
+        </div>
+        <label class="palette-lbl" title="Colorblind-safe palette">
+          <span class="palette-lbl-text">Palette</span>
+          <select id="paletteSelect" class="palette-select" aria-label="Color palette">
+            <option value="default">Default</option>
+            <option value="okabe-ito">Okabe–Ito (All-CB)</option>
+            <option value="deuteranopia">Red–Green Safe</option>
+            <option value="tritanopia">Blue–Yellow Safe</option>
+            <option value="mono">High-Contrast Mono</option>
+          </select>
+        </label>
+        <button id="dyslexiaBtn" type="button" class="btn" aria-pressed="false" title="Toggle dyslexia-friendly font and spacing (uses OpenDyslexic if installed, else Verdana/Comic Sans fallback)">Aa Dyslexia</button>
+        <button id="toggleAllBtn" type="button" class="btn">Expand Notes</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="side-card">
+        <div class="side-heading">Chapter Contents</div>
+        <ul class="toc">
+          <li><a href="#overview">Overview &amp; Thesis</a></li>
+          <li><a href="#anchor-map">Course Anchor Diagram</a></li>
+          <li><a href="#toys">Pinned Toy Examples</a></li>
+          <li><a href="#glossary">Symbol Glossary</a></li>
+          <li class="toc-sep"></li>
+          <li><a href="#beat-09" class="strong"><span>1.1 Vicinal Preorder</span></a></li>
+          <li><a href="#beat-10" class="strong"><span>1.2 Preorder Property</span></a></li>
+          <li class="toc-sep"></li>
+          <li><a href="#review">60-Second Review</a></li>
+        </ul>
+      </nav>
+
+      <div class="side-card">
+        <div class="side-heading">Chapter Info</div>
+        <div class="meta-row"><span>Level</span><span class="meta-val">Graduate / Research</span></div>
+        <div class="meta-row"><span>Read time</span><span class="meta-val">~8–10 min</span></div>
+        <div class="meta-row"><span>Video 1.1</span><span class="meta-val">8:34</span></div>
+        <div class="meta-row"><span>Video 1.2</span><span class="meta-val">Coming soon</span></div>
+        <div class="meta-row"><span>Companion</span><span class="meta-val"><a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras" style="color: var(--tb-navy); text-decoration: none; font-weight: 700;">Repo &amp; Lean 4 ↗</a></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Overview -->
+      <section id="overview">
+        <span class="eyebrow">Research Companion · Example → Dual Lens → Boundary Test → Formal Statement</span>
+        <h1>The Vicinal Preorder Dictionary for Dani–Mainkar Graph Lie Algebras</h1>
+        <p class="subtitle">Derivations, Biderivations, and the Leger–Luks Tower — <em>Chapter 1: Foundations &amp; Vicinal Preorder</em></p>
+        <blockquote class="thesis">
+          <div class="thesis-label">Core Thesis</div>
+          <p>
+            Every operator space on a Dani–Mainkar 2-step nilpotent graph Lie algebra
+            <span class="math"><b>n</b><sub><i>G</i></sub> = <i>V<sub>k</sub></i> ⊕ <i>E<sub>k</sub></i></span>
+            — derivations, biderivations, quasiderivations, generalized derivations, centroid, quasicentroid, and linear commuting maps — is completely determined by the 2×2 block decomposition over
+            <span class="math"><i>V<sub>k</sub></i> ⊕ <i>E<sub>k</sub></i></span> together with the vicinal preorder
+            <span class="math"><i>w</i> ⪯<sub><i>G</i></sub> <i>u</i></span>
+            (<span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>)
+            and the connected components of <span class="math"><i>G</i></span>. This yields exact basis-free Lie-theoretic characterizations of threshold graphs (parabolic <span class="math">Der<sub>0</sub></span>), antichain / girth ≥ 5 graphs with <span class="math"><i>δ</i>(<i>G</i>) ≥ 2</span> (diagonal <span class="math">Der<sub>0</sub></span> and central <span class="math">Bider<sup>−</sup></span>), and graph connectivity.
+          </p>
+        </blockquote>
+      </section>
+
+      <!-- Interactive Course Anchor Diagram -->
+      <section id="anchor-map" class="card">
+        <div class="card-head">
+          <div>
+            <div class="kicker">Course Anchor Diagram (Recurring Map)</div>
+            <h2 class="card-title">The 2×2 Block-Matrix &amp; Leger–Luks Vicinal Bridge</h2>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="Pinned toy graph selector">
+            <button type="button" data-toy="S3" class="toy-btn active">Star S₃</button>
+            <button type="button" data-toy="P4" class="toy-btn">Path P₄</button>
+            <button type="button" data-toy="C5" class="toy-btn">5-Cycle C₅</button>
+          </div>
+        </div>
+
+        <div class="diagram-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">1. Graph <span class="math"><i>G</i></span></span>
+              <span id="toyTag" class="panel-stat">threshold · total</span>
+            </div>
+            <svg id="graphSvg" viewBox="0 0 180 150" width="180" height="150" aria-label="Graph diagram"></svg>
+            <div id="graphCaption" class="panel-cap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">2. Preorder <span class="math">(<i>V</i>, ⪯<sub><i>G</i></sub>)</span></span>
+              <span id="relCount" class="panel-stat">|⪯| = 13</span>
+            </div>
+            <svg id="hasseSvg" viewBox="0 0 180 150" width="180" height="150" aria-label="Hasse preorder diagram"></svg>
+            <div id="hasseCaption" class="panel-cap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">3. <span class="math"><i>A</i></span>-Block Support</span>
+              <span id="derDim" class="panel-stat">dim Der₀ = 13</span>
+            </div>
+            <div id="matrixHost" style="height: 150px; display: flex; align-items: center; justify-content: center;"></div>
+            <div id="matrixCaption" class="panel-cap"></div>
+          </div>
+        </div>
+
+        <p class="diagram-foot">
+          Every linear operator <span class="math"><i>D</i></span> on <span class="math"><b>n</b><sub><i>G</i></sub> = <i>V<sub>k</sub></i> ⊕ <i>E<sub>k</sub></i></span> has block form
+          <span class="math">[[<i>A</i>, <i>C</i>], [<i>B</i>, <i>F</i>]]</span>.
+          Across the core spaces (<span class="math">Der, QDer, Cent, QCent</span> over any field <span class="math"><i>k</i></span>, plus <span class="math">GDer = QDer</span> and <span class="math">Comm = QCent</span> when <span class="math">char(<i>k</i>) ≠ 2</span>), block <span class="math"><i>B</i></span> is free central noise, block <span class="math"><i>C</i></span> vanishes (for <span class="math">Der, Cent</span>) or lands in <span class="math"><i>V<sub>k</sub></i><sup>iso</sup></span>, and block <span class="math"><i>F</i></span> tracks <span class="math"><i>Â</i></span>, acts by scalars on edges, or floats free. All combinatorial drama lives inside block <span class="math"><i>A</i></span>.
+        </p>
+      </section>
+
+      <!-- Pinned Toys -->
+      <section id="toys">
+        <h2 class="sec-title">Pinned Toy Examples</h2>
+        <div class="toy-grid">
+          <div class="toy-card">
+            <div class="toy-card-head">
+              <h3>Star <span class="math"><i>S</i><sub>3</sub> = <i>K</i><sub>1,3</sub></span></h3>
+              <span class="chip">Total preorder</span>
+            </div>
+            <p><span class="math">|<i>V</i>| = 4, |<i>E</i>| = 3, dim <b>n</b> = 7</span>. Two twin classes: false twins <span class="math">{1,2,3} ≺ {<i>c</i>}</span>. Anchors threshold graphs and parabolic <span class="math">Der<sub>0</sub></span> (<span class="math">dim = 13</span>, Levi factor <span class="math"><b>sl</b><sub>3</sub></span>).</p>
+          </div>
+          <div class="toy-card">
+            <div class="toy-card-head">
+              <h3>Path <span class="math"><i>P</i><sub>4</sub></span></h3>
+              <span class="chip">Twin-free</span>
+            </div>
+            <p><span class="math">|<i>V</i>| = 4, |<i>E</i>| = 3, dim <b>n</b> = 7</span>. Strict arrows <span class="math">1,4 ≺ 2,3</span>; <span class="math">|⪯| = 8</span>. Same size as <span class="math"><i>S</i><sub>3</sub></span>, yet non-threshold (<span class="math">dim Der<sub>0</sub> = 8 &lt; 10</span>) and solvable <span class="math">Der</span>.</p>
+          </div>
+          <div class="toy-card">
+            <div class="toy-card-head">
+              <h3>5-Cycle <span class="math"><i>C</i><sub>5</sub></span></h3>
+              <span class="chip">Antichain</span>
+            </div>
+            <p><span class="math">|<i>V</i>| = 5, |<i>E</i>| = 5, dim <b>n</b> = 10</span>, girth 5, <span class="math"><i>δ</i> = 2</span>. <span class="math">|⪯| = 5</span>: <span class="math">Der<sub>0</sub> ≅ <i>k</i><sup>5</sup></span> (diagonal) and central <span class="math">Bider<sup>−</sup></span> for <span class="math">char(<i>k</i>) ≠ 2</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Glossary -->
+      <section id="glossary">
+        <details>
+          <summary>
+            <span class="sum-left"><span class="chev">▶</span> Symbol &amp; Intuition Glossary</span>
+            <span class="sum-right">6 core symbols</span>
+          </summary>
+          <div style="border-top: 1px solid var(--tb-border); overflow-x: auto;">
+            <table class="glossary">
+              <thead>
+                <tr><th>Symbol</th><th>Intuitive Name</th><th>Role / Key Caveat</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="math"><b>n</b><sub><i>G</i></sub> = <i>V<sub>k</sub></i> ⊕ <i>E<sub>k</sub></i></td><td><strong>Dani–Mainkar Lie algebra</strong></td><td>2-step nilpotent; strictly alternating bracket (<span class="math">[<i>x</i>,<i>x</i>]=0</span>) in every characteristic.</td></tr>
+                <tr><td class="math"><i>N<sub>G</sub></i>(<i>w</i>), <i>N<sub>G</sub></i>[<i>u</i>]</td><td><strong>Open / closed neighborhoods</strong></td><td><span class="math"><i>N<sub>G</sub></i>[<i>u</i>] = <i>N<sub>G</sub></i>(<i>u</i>) ∪ {<i>u</i>}</span>; <span class="math"><i>w</i> ∉ <i>N<sub>G</sub></i>(<i>w</i>)</span> since <span class="math"><i>G</i></span> is simple.</td></tr>
+                <tr><td class="math"><i>w</i> ⪯<sub><i>G</i></sub> <i>u</i></td><td><strong>Vicinal preorder</strong></td><td><span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>. Always reflexive and transitive.</td></tr>
+                <tr><td class="math"><i>w</i> ∼<sub><i>G</i></sub> <i>u</i></td><td><strong>Twin equivalence</strong></td><td>Mutual comparability: true twins (<span class="math">{<i>w</i>,<i>u</i>} ∈ <i>E</i></span>) or false twins (<span class="math">{<i>w</i>,<i>u</i>} ∉ <i>E</i></span>).</td></tr>
+                <tr><td class="math">Inc<sub><i>k</i></sub>(<i>V</i>, ⪯<sub><i>G</i></sub>)</td><td><strong>Vicinal incidence algebra</strong></td><td>Matrices <span class="math"><i>A</i></span> with <span class="math"><i>A</i><sub><i>w</i>,<i>u</i></sub> = 0</span> whenever <span class="math"><i>w</i> ⋠<sub><i>G</i></sub> <i>u</i></span>.</td></tr>
+                <tr><td class="math">Der<sub>0</sub>(<b>n</b><sub><i>G</i></sub>)</td><td><strong>Graded derivations</strong></td><td>Derivations preserving <span class="math"><i>V<sub>k</sub></i></span> and <span class="math"><i>E<sub>k</sub></i></span>; <span class="math"><i>F</i> = <i>Â</i></span> is pinned by <span class="math"><i>A</i></span>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- BEAT 09 -->
+      <article id="beat-09" class="beat">
+        <div class="beat-header">
+          <div>
+            <div class="beat-meta"><span class="beat-id">Section 1.1</span> · Definition · 8:34 lecture</div>
+            <h2>Vicinal Preorder and Twins</h2>
+          </div>
+          <span class="chip" style="font-size: 11.5px; padding: 5px 11px;">Definition</span>
+        </div>
+
+        <div class="beat-body">
+          <details class="video-card" data-youtube-id="yYHRIy9xVjU" data-poster="poster_sec_1_1.png" data-title="Episode 1: Vicinal Preorder and Twins">
+            <summary>
+              <span class="sum-left"><span class="chev">▶</span> Watch the 8-min Lecture <span class="video-badge">8:34</span></span>
+              <span class="sum-right">Privacy-enhanced · click to load</span>
+            </summary>
+            <div class="details-body">
+              <div class="yt-facade" role="button" tabindex="0" aria-label="Load and play the 8-minute lecture video">
+                <img src="poster_sec_1_1.png" alt="Preview frame: Path P4 three-panel synchronized master diagram" loading="lazy" />
+                <button type="button" class="yt-play" aria-label="Play lecture video" tabindex="-1">
+                  <span class="yt-play-tri" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="yt-chapters" role="group" aria-label="Jump to lecture chapter">
+                <button type="button" class="yt-chap-pill" data-start="0"><span class="yt-ts">0:00</span> Intro &amp; Block Matrix</button>
+                <button type="button" class="yt-chap-pill" data-start="126"><span class="yt-ts">2:06</span> <span class="math"><i>S</i><sub>3</sub></span> Anchor</button>
+                <button type="button" class="yt-chap-pill" data-start="327"><span class="yt-ts">5:27</span> Core Mechanism</button>
+                <button type="button" class="yt-chap-pill" data-start="429"><span class="yt-ts">7:09</span> Hand Checks</button>
+              </div>
+              <div class="yt-notice" role="status" aria-live="polite"></div>
+            </div>
+          </details>
+
+          <div class="callout-hook">
+            <div class="clabel">Opening Puzzle &amp; Skeptic Questions</div>
+            <p>
+              Suppose you want to predict which off-diagonal entries <span class="math"><i>A</i><sub><i>w</i>,<i>u</i></sub></span> survive inside a derivation of <span class="math"><b>n</b><sub><i>G</i></sub></span>. Your first guess is a symmetric neighborhood test: <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>(<i>u</i>)</span> or <span class="math"><i>N<sub>G</sub></i>[<i>w</i>] ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>. Both guesses break on tiny graphs. On a single edge <span class="math"><i>K</i><sub>2</sub></span>, the open test kills <span class="math"><i>A</i>(2) = 1</span>, even though it preserves the bracket. On the star <span class="math"><i>S</i><sub>3</sub></span>, the closed test kills <span class="math"><i>A</i>(2) = 1</span> between two leaves. Why does the exact condition mix an open left side with a closed right side?
+            </p>
+            <div class="skeptic-box">
+              <div class="skeptic-title">Questions on the table:</div>
+              <ol>
+                <li>Why is the left side open (<span class="math"><i>N<sub>G</sub></i>(<i>w</i>)</span>) and the right side closed (<span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span>)? What breaks under symmetric tests?</li>
+                <li>On <span class="math"><i>S</i><sub>3</sub> = <i>K</i><sub>1,3</sub></span>, why is every leaf strictly below the center (<span class="math">1 ≺ <i>c</i></span>), and why are non-adjacent leaves called twins?</li>
+                <li>How does <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span> translate into the derivation block <span class="math"><i>A</i></span>?</li>
+                <li>On <span class="math"><i>P</i><sub>4</sub></span>, <span class="math">1 ≺ 2</span> and <span class="math">1 ≺ 3</span> hold while <span class="math">2, 3</span> are incomparable — could transitivity fail on some graph?</li>
+              </ol>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-label">Worked Toy Example · Dual-Lens Trace on <span class="math"><i>S</i><sub>3</sub></span></h3>
+            <div class="lens-grid">
+              <div class="lens">
+                <div class="lens-title teal">Lens 1 · Combinatorial Neighborhoods</div>
+                <p>
+                  On <span class="math"><i>S</i><sub>3</sub> = <i>K</i><sub>1,3</sub></span> with center <span class="math"><i>c</i></span> and leaves <span class="math">1, 2, 3</span>:
+                  <span class="math"><i>N</i>(1) = {<i>c</i>}</span>, <span class="math"><i>N</i>[1] = {1, <i>c</i>}</span>,
+                  <span class="math"><i>N</i>(<i>c</i>) = {1, 2, 3}</span>, <span class="math"><i>N</i>[<i>c</i>] = {<i>c</i>, 1, 2, 3}</span>.
+                  Thus <span class="math"><i>N</i>(1) ⊆ <i>N</i>[<i>c</i>]</span> holds (since <span class="math"><i>c</i> ∈ <i>N</i>[<i>c</i>]</span>) while <span class="math"><i>N</i>(<i>c</i>) ⊄ <i>N</i>[1]</span>, giving <span class="math">1 ≺<sub><i>S</i><sub>3</sub></sub> <i>c</i></span>. Leaves <span class="math">1</span> and <span class="math">2</span> satisfy both inclusions, so <span class="math">1 ∼<sub><i>S</i><sub>3</sub></sub> 2</span>.
+                </p>
+              </div>
+              <div class="lens">
+                <div class="lens-title navy">Lens 2 · Bracket of <span class="math"><b>n</b><sub><i>S</i><sub>3</sub></sub></span></div>
+                <p>
+                  Send <span class="math"><i>c</i> ↦ 1</span> (<span class="math"><i>A</i>(<i>c</i>) = 1</span>, zero elsewhere): <span class="math">[<i>c</i>, <i>c</i>] = 0</span> maps to <span class="math">[1, <i>c</i>] + [<i>c</i>, 1] = 0</span> by alternatingness, and every edge <span class="math"><i>e<sub>ci</sub></i></span> maps to <span class="math">[1, <i>i</i>] = 0</span>. So <span class="math"><i>A</i><sub>1,<i>c</i></sub></span> survives. Sending <span class="math">2 ↦ 1</span> survives too (<span class="math">[1,2] ↦ [1,1]=0</span>). Reversing to <span class="math"><i>A</i>(1)=<i>c</i></span> sends the non-edge <span class="math">[1,2]=0</span> to <span class="math">[<i>c</i>,2]=<i>e</i><sub><i>c</i>2</sub> ≠ 0</span>, shattering the bracket.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-wreck">
+            <div class="clabel">Deliberate Wreckage · What Breaks Under Symmetric Tests?</div>
+            <p>
+              Replace <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span> with <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>(<i>u</i>)</span> and <span class="math"><i>S</i><sub>3</sub></span> breaks immediately: <span class="math">{<i>c</i>} ⊄ {1,2,3}</span> falsely rejects the legal derivation <span class="math"><i>A</i>(<i>c</i>) = 1</span>. Switch to <span class="math"><i>N<sub>G</sub></i>[<i>w</i>] ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span> and <span class="math">{1,<i>c</i>}</span> misses <span class="math">{2,<i>c</i>}</span>, falsely rejecting the elementary rank-1 map <span class="math"><i>A</i>(2) = 1</span>. And on <span class="math"><i>P</i><sub>4</sub></span>, vertices <span class="math">2</span> and <span class="math">3</span> both have degree 2 yet are incomparable — twin equivalence never collapses vertices by degree alone.
+            </p>
+          </div>
+
+          <div class="map-strip">
+            <span class="map-badge">MAP</span>
+            <p><strong>On The 2×2 Block-Matrix &amp; Leger–Luks Vicinal Bridge:</strong> the vicinal preorder <span class="math">⪯<sub><i>G</i></sub></span> governs the upper-left vertex block <span class="math"><i>A</i> ∈ End<sub><i>k</i></sub>(<i>V<sub>k</sub></i>)</span>. Every forbidden relation <span class="math"><i>w</i> ⋠<sub><i>G</i></sub> <i>u</i></span> kills the matrix entry <span class="math"><i>A</i><sub><i>w</i>,<i>u</i></sub></span>, carving out <span class="math">Der<sub>0</sub>(<b>n</b><sub><i>G</i></sub>)</span> and feeding directly into biderivations and quasiderivations further along the bridge.</p>
+          </div>
+
+          <div>
+            <h3 class="sub-label">Conceptual Core</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65;">
+              Suppose <span class="math"><i>A</i><sub><i>w</i>,<i>u</i></sub> ≠ 0</span> and pick any neighbor <span class="math"><i>x</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>)</span> avoiding <span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span>. Applying the derivation rule to <span class="math">[<i>u</i>, <i>x</i>] = 0</span> gives <span class="math">[<i>A</i>(<i>u</i>), <i>x</i>] + [<i>u</i>, <i>A</i>(<i>x</i>)] = 0</span>. The term <span class="math">[<i>A</i>(<i>u</i>), <i>x</i>]</span> produces a nonzero <span class="math"><i>e<sub>wx</sub></i></span> entry, and <span class="math">[<i>u</i>, <i>A</i>(<i>x</i>)]</span> cannot cancel it because every edge in <span class="math">[<i>u</i>, <i>A</i>(<i>x</i>)]</span> is incident to <span class="math"><i>u</i></span>, whereas <span class="math"><i>e<sub>wx</sub></i></span> is not. So every neighbor <span class="math"><i>x</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>)</span> is forced into <span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span>.
+            </p>
+            <div class="pause-strip">
+              <button type="button" class="pause-btn">PAUSE · 5s</button>
+              <span>Why is the single extra vertex <span class="math"><i>u</i></span> allowed on the right-hand side? Think about the bracket <span class="math">[<i>u</i>, <i>u</i>] = 0</span>.</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65;">
+              When a derivation hits <span class="math">[<i>u</i>, <i>u</i>]</span>, the alternating identity <span class="math">[<i>w</i>, <i>u</i>] + [<i>u</i>, <i>w</i>] = 0</span> cancels the <span class="math"><i>e<sub>wu</sub></i></span> term automatically, so <span class="math"><i>u</i></span> never creates an obstruction. That single cancellation produces the exact asymmetry <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span> and explains why leaves of <span class="math"><i>S</i><sub>3</sub></span> are twins with no edge required between them. One worry remains from <span class="math"><i>P</i><sub>4</sub></span>: could transitivity fail? That is Section 1.2.
+            </p>
+          </div>
+
+          <details open>
+            <summary>
+              <span class="sum-left"><span class="chev">▶</span> Formal Statement · Definition (Vicinal Preorder and Twins)</span>
+              <span class="sum-right">verbatim anchor</span>
+            </summary>
+            <div class="details-body">
+              <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                <button type="button" class="btn raw-toggle">Show raw LaTeX</button>
+              </div>
+              <div class="rendered-view">
+                <p style="margin: 0;">For a finite simple graph <span class="math"><i>G</i> = (<i>V</i>, <i>E</i>)</span>, define a binary relation <span class="math">⪯<sub><i>G</i></sub></span> on <span class="math"><i>V</i></span> by</p>
+                <div class="math-display"><i>w</i> ⪯<sub><i>G</i></sub> <i>u</i> &nbsp;⟺&nbsp; <i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>].</div>
+                <p style="margin: 0;">Two vertices <span class="math"><i>w</i>, <i>u</i> ∈ <i>V</i></span> are called <em>twins</em> (written <span class="math"><i>w</i> ∼<sub><i>G</i></sub> <i>u</i></span>) if <span class="math"><i>w</i> ⪯<sub><i>G</i></sub> <i>u</i></span> and <span class="math"><i>u</i> ⪯<sub><i>G</i></sub> <i>w</i></span>. A graph <span class="math"><i>G</i></span> is <em>twin-free</em> if <span class="math"><i>w</i> ∼<sub><i>G</i></sub> <i>u</i> ⇒ <i>w</i> = <i>u</i></span>.</p>
+              </div>
+              <pre class="raw-view raw-box hidden"><code>\begin{definition}[Vicinal Preorder and Twins]
+For a finite simple graph $G = (V, E)$, define a binary relation $\vle$ on $V$ by
+\[
+  w \vle u \iff N_G(w) \subseteq N_G[u].
+\]
+Two vertices $w, u \in V$ are called \emph{twins} (written $w \vsim u$) if $w \vle u$ and $u \vle w$. A graph $G$ is \emph{twin-free} if $w \vsim u \implies w = u$.
+\end{definition}</code></pre>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="sum-left"><span class="chev">▶</span> Technical Caveats &amp; Notes</span>
+              <span class="sum-right">details &amp; edge cases</span>
+            </summary>
+            <div class="details-body" style="font-size: 12.5px; color: var(--tb-muted);">
+              <p style="margin: 0 0 8px;">Source macros <code class="inline">\vle</code> and <code class="inline">\vsim</code> correspond to <span class="math">⪯<sub><i>G</i></sub></span> and <span class="math">∼<sub><i>G</i></sub></span>. Because <span class="math"><i>G</i></span> is finite, simple, and loopless, <span class="math"><i>x</i> ∉ <i>N<sub>G</sub></i>(<i>x</i>)</span> for every <span class="math"><i>x</i> ∈ <i>V</i></span>, and the relation holds over every field <span class="math"><i>k</i></span> (including <span class="math">char(<i>k</i>) = 2</span>) because the bracket is strictly alternating.</p>
+              <p style="margin: 0;">Membership <span class="math"><i>x</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>) \ <i>N<sub>G</sub></i>[<i>u</i>]</span> automatically forces <span class="math"><i>w</i> ≠ <i>u</i></span> and <span class="math"><i>x</i> ≠ <i>u</i></span> (so <span class="math"><i>e<sub>wx</sub></i></span> is not incident to <span class="math"><i>u</i></span>); no other <span class="math"><i>w</i>′ ≠ <i>w</i></span> forms <span class="math">{<i>w</i>,<i>x</i>}</span>; and <span class="math"><i>D</i>([<i>u</i>,<i>x</i>]) = [<i>A</i>(<i>u</i>),<i>x</i>] + [<i>u</i>,<i>A</i>(<i>x</i>)]</span> holds even for non-graded derivations because <span class="math"><i>B</i>(<i>V<sub>k</sub></i>) ⊆ <i>E<sub>k</sub></i> ⊆ <b>z</b>(<b>n</b><sub><i>G</i></sub>)</span>.</p>
+            </div>
+          </details>
+
+          <div class="checks-section">
+            <h3 class="sub-label">Active-Transfer Check</h3>
+            <div class="checks-grid">
+              <div class="check-card">
+                <div>
+                  <div class="check-head">
+                    <span class="check-kind">1. Near-Transfer Computation</span>
+                    <label class="solved-lbl"><input type="checkbox" class="check-box" /> Solved</label>
+                  </div>
+                  <p>Add the single chord <span class="math">{1,3}</span> to <span class="math"><i>P</i><sub>4</sub></span> (forming the paw graph). Compute <span class="math">⪯<sub><i>G</i></sub></span> on all four vertices, list every twin pair, and decide whether it is twin-free.</p>
+                </div>
+                <div>
+                  <div class="btn-row">
+                    <button type="button" class="btn reveal-btn" data-target="b09-q1-h">Hint</button>
+                    <button type="button" class="btn reveal-btn" data-target="b09-q1-a">Worked Answer</button>
+                  </div>
+                  <div id="b09-q1-h" class="reveal-hint hidden">Write out <span class="math"><i>N<sub>G</sub></i>(<i>v</i>)</span> and <span class="math"><i>N<sub>G</sub></i>[<i>v</i>]</span> for <span class="math"><i>v</i> ∈ {1,2,3,4}</span> first, then test <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>.</div>
+                  <div id="b09-q1-a" class="reveal-ans hidden"><span class="math"><i>N</i>(1)={2,3}, <i>N</i>(2)={1,3}, <i>N</i>(3)={1,2,4}, <i>N</i>(4)={3}</span>. Total preorder: <span class="math">{4} ≺ {1,2} ≺ {3}</span>, with true twins <span class="math">1 ∼<sub><i>G</i></sub> 2</span>. Not twin-free.</div>
+                </div>
+              </div>
+
+              <div class="check-card">
+                <div>
+                  <div class="check-head">
+                    <span class="check-kind amber">2. Hypothesis-Drop Diagnostic</span>
+                    <label class="solved-lbl"><input type="checkbox" class="check-box" /> Solved</label>
+                  </div>
+                  <p>Over <span class="math">char(<i>k</i>) ≠ 2</span>, replace the Lie bracket with a symmetric bracket <span class="math">[<i>x</i>,<i>y</i>]=[<i>y</i>,<i>x</i>]</span> (keeping <span class="math">[<i>u</i>,<i>u</i>]=0</span> on basis vertices <span class="math"><i>u</i> ∈ <i>V</i></span>). Which exact step breaks, and what replaces <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>?</p>
+                </div>
+                <div>
+                  <div class="btn-row">
+                    <button type="button" class="btn reveal-btn" data-target="b09-q2-h">Hint</button>
+                    <button type="button" class="btn reveal-btn" data-target="b09-q2-a">Worked Answer</button>
+                  </div>
+                  <div id="b09-q2-h" class="reveal-hint hidden">Evaluate <span class="math"><i>D</i>([<i>u</i>,<i>u</i>]) = [<i>A</i>(<i>u</i>),<i>u</i>] + [<i>u</i>,<i>A</i>(<i>u</i>)]</span> when <span class="math"><i>A</i><sub><i>w</i>,<i>u</i></sub> ≠ 0</span> and <span class="math">{<i>w</i>,<i>u</i>} ∈ <i>E</i></span>.</div>
+                  <div id="b09-q2-a" class="reveal-ans hidden">The cancellation at <span class="math"><i>x</i> = <i>u</i></span> fails: <span class="math"><i>D</i>([<i>u</i>,<i>u</i>]) = 2[<i>A</i>(<i>u</i>),<i>u</i>] = 0</span> forces <span class="math">2<i>A</i><sub><i>w</i>,<i>u</i></sub> = 0</span> for every neighbor <span class="math"><i>w</i> ∈ <i>N<sub>G</sub></i>(<i>u</i>)</span>, stripping <span class="math"><i>u</i></span> from the right side to leave the stricter open test <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>(<i>u</i>)</span>.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BEAT 10 -->
+      <article id="beat-10" class="beat">
+        <div class="beat-header">
+          <div>
+            <div class="beat-meta"><span class="beat-id">Section 1.2</span> · Lemma · Video coming soon</div>
+            <h2>Preorder Property</h2>
+          </div>
+          <span class="chip" style="font-size: 11.5px; padding: 5px 11px;">Lemma</span>
+        </div>
+
+        <div class="beat-body">
+          <details class="video-card video-pending" data-youtube-id="">
+            <summary>
+              <span class="sum-left"><span class="chev">▶</span> Watch the Lecture <span class="video-badge">Coming soon</span></span>
+              <span class="sum-right">In production</span>
+            </summary>
+            <div class="details-body">
+              <div class="yt-coming-soon">
+                <span>Video coming soon for Section 1.2. All proofs, interactive notes, and hand checks below are complete.</span>
+              </div>
+            </div>
+          </details>
+
+          <div class="callout-hook">
+            <div class="clabel">Opening Puzzle &amp; Skeptic Questions</div>
+            <p>
+              Look at the vicinal preorder <span class="math"><i>w</i> ⪯<sub><i>G</i></sub> <i>u</i></span>, meaning <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>. That asymmetric mixture — an open neighborhood on the left, a closed one on the right — looks suspiciously sloppy. Why not demand the cleaner <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>(<i>u</i>)</span>, or drop the undirected hypothesis? On the star <span class="math"><i>S</i><sub>3</sub></span>, leaf <span class="math">1</span> sits below center <span class="math"><i>c</i></span>, yet <span class="math"><i>N<sub>G</sub></i>(1) = {<i>c</i>}</span> is not inside <span class="math"><i>N<sub>G</sub></i>(<i>c</i>) = {1,2,3}</span>. Watch what happens in <span class="math">Der<sub>0</sub>(<b>n</b><sub><i>S</i><sub>3</sub></sub>)</span>.
+            </p>
+            <div class="skeptic-box">
+              <div class="skeptic-title">Questions on the table:</div>
+              <ol>
+                <li>Why can't we drop “undirected”? Show the exact step in transitivity that breaks on a directed path <span class="math"><i>w</i> → <i>v</i> → <i>u</i></span>.</li>
+                <li>What algebraic failure occurs if we replace <span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span> with <span class="math"><i>N<sub>G</sub></i>(<i>u</i>)</span>?</li>
+                <li>On <span class="math"><i>S</i><sub>3</sub></span>, why does mutual comparability force <span class="math"><i>N<sub>G</sub></i>[<i>w</i>] = <i>N<sub>G</sub></i>[<i>u</i>]</span> for true twins with no stray edge mismatch?</li>
+                <li>Where does “loopless” actually get used — transitivity or the twin dichotomy?</li>
+              </ol>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-label">Worked Toy Example · Dual-Lens Trace on <span class="math"><i>S</i><sub>3</sub></span></h3>
+            <div class="lens-grid">
+              <div class="lens">
+                <div class="lens-title teal">Lens 1 · Combinatorial</div>
+                <p>
+                  Every vertex beats itself since <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>w</i>]</span>. Leaves <span class="math">1, 2</span> have <span class="math">{1,2} ∉ <i>E</i></span> and <span class="math"><i>N</i>(1)=<i>N</i>(2)={<i>c</i>}</span> (false twins). Each leaf satisfies <span class="math">1 ⪯<sub><i>S</i><sub>3</sub></sub> <i>c</i></span> because <span class="math"><i>N</i>(1) = {<i>c</i>} ⊆ {<i>c</i>,1,2,3} = <i>N</i>[<i>c</i>]</span>.
+                </p>
+              </div>
+              <div class="lens">
+                <div class="lens-title navy">Lens 2 · Leibniz Check on <span class="math">(<i>E</i><sub>1,<i>c</i></sub>, <i>F</i> = 0)</span></div>
+                <p>
+                  Send <span class="math"><i>c</i> ↦ 1</span>, kill all leaves, and set <span class="math"><i>F</i> = 0</span>. On the edges <span class="math">[<i>c</i>,1], [<i>c</i>,2], [<i>c</i>,3]</span>, the derivation returns <span class="math">[1,1]=0</span>, <span class="math">[1,2]=0</span>, and <span class="math">[1,3]=0</span>, matching <span class="math"><i>F</i> = 0</span>. On the non-edges <span class="math">{1,2}, {1,3}, {2,3}</span>, every term vanishes identically. So <span class="math">(<i>E</i><sub>1,<i>c</i></sub>, 0) ∈ Der<sub>0</sub>(<b>n</b><sub><i>S</i><sub>3</sub></sub>)</span>!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-wreck">
+            <div class="clabel">Deliberate Wreckage · Dropping Undirectedness</div>
+            <p>
+              Take the directed path <span class="math"><i>w</i> → <i>v</i> → <i>u</i></span> with out-neighborhoods <span class="math"><i>N</i><sup>+</sup>(<i>w</i>)={<i>v</i>}</span>, <span class="math"><i>N</i><sup>+</sup>(<i>v</i>)={<i>u</i>}</span>, <span class="math"><i>N</i><sup>+</sup>(<i>u</i>)=∅</span>. Both <span class="math"><i>w</i> ⪯ <i>v</i></span> (<span class="math">{<i>v</i>} ⊆ {<i>v</i>,<i>u</i>}</span>) and <span class="math"><i>v</i> ⪯ <i>u</i></span> (<span class="math">{<i>u</i>} ⊆ {<i>u</i>}</span>) hold — yet <span class="math">{<i>v</i>} ⊄ {<i>u</i>}</span>, so transitivity snaps: <span class="math"><i>w</i> ⋠ <i>u</i></span>. Without symmetry, <span class="math"><i>v</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>)</span> refuses to flip into <span class="math"><i>w</i> ∈ <i>N</i><sup>+</sup>(<i>v</i>)</span>.
+            </p>
+          </div>
+
+          <div class="map-strip">
+            <span class="map-badge">MAP</span>
+            <p><strong>On The 2×2 Block-Matrix &amp; Leger–Luks Vicinal Bridge:</strong> reflexivity puts the entire diagonal inside <span class="math">Der<sub>0</sub>(<b>n</b><sub><i>G</i></sub>)</span>, transitivity guarantees <span class="math">Inc<sub><i>k</i></sub>(<i>V</i>, ⪯<sub><i>G</i></sub>)</span> closes under matrix multiplication, and twin classes carve out its symmetric blocks.</p>
+          </div>
+
+          <div>
+            <h3 class="sub-label">Conceptual Core</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65;">
+              Reflexivity <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>w</i>]</span> keeps the identity inside the <span class="math"><i>A</i></span>-block. Transitivity splits on <span class="math"><i>x</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>v</i>]</span>: if <span class="math"><i>x</i> ∈ <i>N<sub>G</sub></i>(<i>v</i>)</span>, we land directly in <span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span>; if <span class="math"><i>x</i> = <i>v</i></span>, the generic case takes three symmetry flips with equality checks at <span class="math"><i>w</i> = <i>u</i></span> and <span class="math"><i>u</i> = <i>v</i></span> (full case check in Technical Notes below).
+            </p>
+            <div class="pause-strip">
+              <button type="button" class="pause-btn">PAUSE · 5s</button>
+              <span>When <span class="math"><i>w</i> ∼<sub><i>G</i></sub> <i>u</i></span> holds both ways, what stops one vertex from keeping a stray edge the other lacks?</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.65;">
+              Check both cases. If <span class="math">{<i>w</i>,<i>u</i>} ∉ <i>E</i></span>, then <span class="math"><i>u</i> ∉ <i>N<sub>G</sub></i>(<i>w</i>)</span> strips <span class="math"><i>u</i></span> from <span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span>, forcing <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) = <i>N<sub>G</sub></i>(<i>u</i>)</span> (false twins). If <span class="math">{<i>w</i>,<i>u</i>} ∈ <i>E</i></span>, then <span class="math"><i>w</i> ∈ <i>N<sub>G</sub></i>(<i>u</i>)</span> closes the left side into <span class="math"><i>N<sub>G</sub></i>[<i>w</i>] ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>, forcing <span class="math"><i>N<sub>G</sub></i>[<i>w</i>] = <i>N<sub>G</sub></i>[<i>u</i>]</span> (true twins). Allowing a self-loop <span class="math">{<i>w</i>,<i>w</i>}</span> does not break transitivity; it only flips a looped vertex’s self-pair from false twin to true twin.
+            </p>
+          </div>
+
+          <details open>
+            <summary>
+              <span class="sum-left"><span class="chev">▶</span> Formal Statement · Lemma (Preorder Property)</span>
+              <span class="sum-right">lem:vicinal-preorder</span>
+            </summary>
+            <div class="details-body">
+              <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                <button type="button" class="btn raw-toggle">Show raw LaTeX</button>
+              </div>
+              <div class="rendered-view">
+                For every finite simple graph <span class="math"><i>G</i> = (<i>V</i>, <i>E</i>)</span>, the relation <span class="math">⪯<sub><i>G</i></sub></span> is a preorder (reflexive and transitive) on <span class="math"><i>V</i></span>. Moreover, <span class="math"><i>w</i> ∼<sub><i>G</i></sub> <i>u</i></span> holds if and only if <span class="math"><i>w</i></span> and <span class="math"><i>u</i></span> are either <em>true twins</em> (<span class="math">{<i>w</i>, <i>u</i>} ∈ <i>E</i></span> and <span class="math"><i>N<sub>G</sub></i>[<i>w</i>] = <i>N<sub>G</sub></i>[<i>u</i>]</span>) or <em>false twins</em> (<span class="math">{<i>w</i>, <i>u</i>} ∉ <i>E</i></span> and <span class="math"><i>N<sub>G</sub></i>(<i>w</i>) = <i>N<sub>G</sub></i>(<i>u</i>)</span>).
+              </div>
+              <pre class="raw-view raw-box hidden"><code>\begin{lemma}[Preorder Property]\label{lem:vicinal-preorder}
+For every finite simple graph $G = (V, E)$, the relation $\vle$ is a preorder (reflexive and transitive) on $V$. Moreover, $w \vsim u$ holds if and only if $w$ and $u$ are either \emph{true twins} ($\{w, u\} \in E$ and $N_G[w] = N_G[u]$) or \emph{false twins} ($\{w, u\} \notin E$ and $N_G(w) = N_G(u)$).
+\end{lemma}</code></pre>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span class="sum-left"><span class="chev">▶</span> Technical Caveats &amp; Full Case 2 Proof</span>
+              <span class="sum-right">details &amp; edge cases</span>
+            </summary>
+            <div class="details-body" style="font-size: 12.5px; color: var(--tb-muted);">
+              <p style="margin: 0 0 8px;"><strong>Case 2 (<span class="math"><i>x</i> = <i>v</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>)</span>):</strong> symmetry gives <span class="math"><i>w</i> ∈ <i>N<sub>G</sub></i>(<i>v</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>. If <span class="math"><i>w</i> = <i>u</i></span>, then <span class="math"><i>v</i> ∈ <i>N<sub>G</sub></i>(<i>u</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>. If <span class="math"><i>w</i> ∈ <i>N<sub>G</sub></i>(<i>u</i>)</span>, symmetry gives <span class="math"><i>u</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>) ⊆ <i>N<sub>G</sub></i>[<i>v</i>]</span>; either <span class="math"><i>u</i> = <i>v</i></span> or <span class="math"><i>u</i> ∈ <i>N<sub>G</sub></i>(<i>v</i>)</span>, flipping once more to <span class="math"><i>v</i> ∈ <i>N<sub>G</sub></i>(<i>u</i>) ⊆ <i>N<sub>G</sub></i>[<i>u</i>]</span>.</p>
+              <p style="margin: 0;"><strong>Orientation convention (<span class="math"><i>P</i><sub>4</sub></span> check):</strong> fix <span class="math">1 &lt; 2 &lt; 3 &lt; 4</span> with <span class="math"><i>e<sub>ij</sub></i> = [<i>i</i>,<i>j</i>]</span> for <span class="math"><i>i</i> &lt; <i>j</i></span>, pinning <span class="math"><i>F</i>(<i>e</i><sub>23</sub>) = −<i>e</i><sub>12</sub></span>. Both <span class="math">(<i>E</i><sub>1,<i>c</i></sub>, 0)</span> on <span class="math"><i>S</i><sub>3</sub></span> and <span class="math">(<i>E</i><sub>1,3</sub>, <i>F</i>)</span> on <span class="math"><i>P</i><sub>4</sub></span> hold over every field <span class="math"><i>k</i></span> (including <span class="math">char(<i>k</i>) = 2</span>).</p>
+            </div>
+          </details>
+
+          <div class="checks-section">
+            <h3 class="sub-label">Active-Transfer Check</h3>
+            <div class="checks-grid">
+              <div class="check-card">
+                <div>
+                  <div class="check-head">
+                    <span class="check-kind">1. Near-Transfer Computation</span>
+                    <label class="solved-lbl"><input type="checkbox" class="check-box" /> Solved</label>
+                  </div>
+                  <p>On <span class="math"><i>P</i><sub>4</sub></span> (<span class="math">1–2–3–4</span>), check whether <span class="math">1 ⪯<sub><i>P</i><sub>4</sub></sub> 3</span> holds under both <span class="math"><i>N<sub>G</sub></i>[<i>u</i>]</span> and <span class="math"><i>N<sub>G</sub></i>(<i>u</i>)</span>, and find <span class="math"><i>F</i></span> so <span class="math">(<i>E</i><sub>1,3</sub>, <i>F</i>) ∈ Der<sub>0</sub>(<b>n</b><sub><i>P</i><sub>4</sub></sub>)</span>.</p>
+                </div>
+                <div>
+                  <div class="btn-row">
+                    <button type="button" class="btn reveal-btn" data-target="b10-q1-h">Hint</button>
+                    <button type="button" class="btn reveal-btn" data-target="b10-q1-a">Worked Answer</button>
+                  </div>
+                  <div id="b10-q1-h" class="reveal-hint hidden">List <span class="math"><i>N</i>(1), <i>N</i>(3), <i>N</i>[3]</span>; then compute <span class="math">[<i>E</i><sub>1,3</sub>(3), <i>x</i>] + [3, <i>E</i><sub>1,3</sub>(<i>x</i>)]</span> for <span class="math"><i>x</i> = 1,2,3,4</span>.</div>
+                  <div id="b10-q1-a" class="reveal-ans hidden"><span class="math"><i>N</i>(1)={2} ⊆ {2,4} = <i>N</i>(3) ⊆ <i>N</i>[3]</span>, so both hold. Setting <span class="math"><i>F</i>(<i>e</i><sub>23</sub>) = −<i>e</i><sub>12</sub></span>, <span class="math"><i>F</i>(<i>e</i><sub>12</sub>) = <i>F</i>(<i>e</i><sub>34</sub>) = 0</span> yields a valid derivation over any field <span class="math"><i>k</i></span>.</div>
+                </div>
+              </div>
+
+              <div class="check-card">
+                <div>
+                  <div class="check-head">
+                    <span class="check-kind amber">2. Hypothesis-Drop Diagnostic</span>
+                    <label class="solved-lbl"><input type="checkbox" class="check-box" /> Solved</label>
+                  </div>
+                  <p>If we drop “undirected” from the hypothesis that <span class="math"><i>G</i></span> is a finite simple graph, what exact step in the proof of transitivity fails?</p>
+                </div>
+                <div>
+                  <div class="btn-row">
+                    <button type="button" class="btn reveal-btn" data-target="b10-q2-h">Hint</button>
+                    <button type="button" class="btn reveal-btn" data-target="b10-q2-a">Worked Answer</button>
+                  </div>
+                  <div id="b10-q2-h" class="reveal-hint hidden">Trace Case 2 where <span class="math"><i>x</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>)</span> equals <span class="math"><i>v</i></span>.</div>
+                  <div id="b10-q2-a" class="reveal-ans hidden">Symmetry of adjacency flips <span class="math"><i>v</i> ∈ <i>N<sub>G</sub></i>(<i>w</i>)</span> into <span class="math"><i>w</i> ∈ <i>N<sub>G</sub></i>(<i>v</i>)</span> (and twice more in the generic case). On <span class="math"><i>w</i> → <i>v</i> → <i>u</i></span>, arrows refuse to reverse, so <span class="math"><i>w</i> ∉ <i>N</i><sup>+</sup>(<i>v</i>)</span> and transitivity snaps.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 60-Second Review -->
+      <section id="review" class="card">
+        <div class="card-head" style="margin-bottom: 6px;">
+          <h2 class="sub-label" style="margin: 0;">Teacher's 60-Second Review Checklist</h2>
+          <span class="chip">Ready for review</span>
+        </div>
+        <div class="review-grid">
+          <label class="review-item"><input type="checkbox" /><span><strong>No skipped rungs:</strong> sharp student can solve the paw / <span class="math"><i>P</i><sub>4</sub></span> checks without a hidden trick.</span></label>
+          <label class="review-item"><input type="checkbox" /><span><strong>Real tension:</strong> opening puzzle makes you want the asymmetric test before it arrives.</span></label>
+          <label class="review-item"><input type="checkbox" /><span><strong>Earned abstraction:</strong> collapsible formal statement feels like relief, not a symbol wall.</span></label>
+          <label class="review-item"><input type="checkbox" /><span><strong>Spoken cadence:</strong> read the <span class="math">[PAUSE]</span> lines aloud — clear and direct, not a dense paper.</span></label>
+        </div>
+      </section>
+
+      <footer style="border-top: 1px solid var(--tb-border); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; color: var(--tb-muted);">
+        <span>Dani–Mainkar Graph Lie Algebras · Research Companion (Ch. 1)</span>
+        <span style="display: inline-flex; gap: 16px;">
+          <a href="../" style="color: var(--tb-navy); font-weight: 600; text-decoration: none;">← Research Portal</a>
+          <a href="https://arxiv.org/abs/2612.26226" style="color: var(--tb-navy); font-weight: 600; text-decoration: none;">arXiv:2612.26226 ↗</a>
+          <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras" style="color: var(--tb-navy); font-weight: 600; text-decoration: none;">GitHub &amp; Lean 4 ↗</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const TOYS = {
+      S3: {
+        tag: "threshold · total",
+        rel: "|⪯| = 13",
+        dim: "dim Der₀ = 13",
+        graphCaption: "Center c joined to false-twin leaves {1, 2, 3}.",
+        hasseCaption: "Total preorder: {1, 2, 3} ≺ {c}.",
+        matrixCaption: `Parabolic in <span class="math"><b>gl</b><sub>4</sub></span>: contains upper-triangular <span class="math"><b>b</b><sub>std</sub></span>.`,
+        labels: ["1", "2", "3", "c"],
+        mat: [
+          [1,1,1,1],
+          [1,1,1,1],
+          [1,1,1,1],
+          [0,0,0,1],
+        ],
+        graphSvg: () => `
+          <line x1="90" y1="78" x2="90" y2="26" stroke="var(--tb-edge)" stroke-width="2.5"/>
+          <line x1="90" y1="78" x2="40" y2="118" stroke="var(--tb-edge)" stroke-width="2.5"/>
+          <line x1="90" y1="78" x2="140" y2="118" stroke="var(--tb-edge)" stroke-width="2.5"/>
+          <circle cx="90" cy="78" r="15" fill="var(--tb-navy)"/>
+          <text x="90" y="82.5" text-anchor="middle" fill="var(--tb-navy-text)" font-size="13" font-weight="700">c</text>
+          <circle cx="90" cy="26" r="13" fill="var(--tb-surface)" stroke="var(--tb-teal)" stroke-width="2.5"/>
+          <text x="90" y="30.5" text-anchor="middle" fill="var(--tb-text)" font-size="12.5" font-weight="600">1</text>
+          <circle cx="40" cy="118" r="13" fill="var(--tb-surface)" stroke="var(--tb-teal)" stroke-width="2.5"/>
+          <text x="40" y="122.5" text-anchor="middle" fill="var(--tb-text)" font-size="12.5" font-weight="600">2</text>
+          <circle cx="140" cy="118" r="13" fill="var(--tb-surface)" stroke="var(--tb-teal)" stroke-width="2.5"/>
+          <text x="140" y="122.5" text-anchor="middle" fill="var(--tb-text)" font-size="12.5" font-weight="600">3</text>
+        `,
+        hasseSvg: () => `
+          <line x1="90" y1="95" x2="90" y2="52" stroke="var(--tb-navy)" stroke-width="2.5"/>
+          <polygon points="84,56 90,46 96,56" fill="var(--tb-navy)"/>
+          <rect x="38" y="95" width="104" height="32" rx="16" fill="var(--tb-surface)" stroke="var(--tb-teal)" stroke-width="2.5"/>
+          <text x="90" y="115.5" text-anchor="middle" fill="var(--tb-text)" font-size="13" font-weight="600">{1, 2, 3}</text>
+          <rect x="64" y="16" width="52" height="28" rx="14" fill="var(--tb-navy)"/>
+          <text x="90" y="34.5" text-anchor="middle" fill="var(--tb-navy-text)" font-size="13" font-weight="700">{c}</text>
+        `,
+      },
+      P4: {
+        tag: "twin-free · partial",
+        rel: "|⪯| = 8",
+        dim: "dim Der₀ = 8",
+        graphCaption: "Path 1—2—3—4 (same |V|, |E| as S₃).",
+        hasseCaption: "1, 4 ≺ 2, 3; {2, 3} & {1, 4} incomparable.",
+        matrixCaption: "8 < 10: cannot contain a Borel conjugate.",
+        labels: ["1", "4", "2", "3"],
+        mat: [
+          [1,0,1,1],
+          [0,1,1,1],
+          [0,0,1,0],
+          [0,0,0,1],
+        ],
+        graphSvg: () => `
+          <line x1="25" y1="75" x2="68" y2="75" stroke="var(--tb-edge)" stroke-width="2.5"/>
+          <line x1="68" y1="75" x2="112" y2="75" stroke="var(--tb-edge)" stroke-width="2.5"/>
+          <line x1="112" y1="75" x2="155" y2="75" stroke="var(--tb-edge)" stroke-width="2.5"/>
+          ${[["25","1",false],["68","2",true],["112","3",true],["155","4",false]].map(([x,l,p]) => `
+            <circle cx="${x}" cy="75" r="14" fill="${p ? "var(--tb-navy)" : "var(--tb-surface)"}" stroke="${p ? "var(--tb-navy)" : "var(--tb-teal)"}" stroke-width="2.5"/>
+            <text x="${x}" y="79.5" text-anchor="middle" fill="${p ? "var(--tb-navy-text)" : "var(--tb-text)"}" font-size="13" font-weight="700">${l}</text>
+          `).join("")}
+        `,
+        hasseSvg: () => `
+          <line x1="56" y1="98" x2="56" y2="48" stroke="var(--tb-navy)" stroke-width="2"/>
+          <line x1="56" y1="98" x2="124" y2="48" stroke="var(--tb-navy)" stroke-width="2"/>
+          <line x1="124" y1="98" x2="56" y2="48" stroke="var(--tb-navy)" stroke-width="2"/>
+          <line x1="124" y1="98" x2="124" y2="48" stroke="var(--tb-navy)" stroke-width="2"/>
+          ${[["56","34","2",true],["124","34","3",true],["56","112","1",false],["124","112","4",false]].map(([x,y,l,p]) => `
+            <circle cx="${x}" cy="${y}" r="14" fill="${p ? "var(--tb-navy)" : "var(--tb-surface)"}" stroke="${p ? "var(--tb-navy)" : "var(--tb-teal)"}" stroke-width="2.5"/>
+            <text x="${x}" y="${Number(y)+4.5}" text-anchor="middle" fill="${p ? "var(--tb-navy-text)" : "var(--tb-text)"}" font-size="13" font-weight="700">${l}</text>
+          `).join("")}
+        `,
+      },
+      C5: {
+        tag: "girth 5 · δ = 2",
+        rel: "|⪯| = 5",
+        dim: "dim Der₀ = 5",
+        graphCaption: "Triangle-free & C₄-free with minimum degree 2.",
+        hasseCaption: "Pure antichain: no distinct pair compares.",
+        matrixCaption: `Strictly diagonal; <span class="math">Bider<sup>−</sup> ⊆ <i>E<sub>k</sub></i></span> when <span class="math">char(<i>k</i>) ≠ 2</span>.`,
+        labels: ["0", "1", "2", "3", "4"],
+        mat: [
+          [1,0,0,0,0],
+          [0,1,0,0,0],
+          [0,0,1,0,0],
+          [0,0,0,1,0],
+          [0,0,0,0,1],
+        ],
+        graphSvg: () => {
+          const pts = [0,1,2,3,4].map(i => {
+            const a = -Math.PI/2 + i * (2*Math.PI/5);
+            return [90 + 48*Math.cos(a), 78 + 48*Math.sin(a), String(i)];
+          });
+          const edges = pts.map((p,i) => {
+            const q = pts[(i+1)%5];
+            return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="var(--tb-edge)" stroke-width="2.5"/>`;
+          }).join("");
+          const nodes = pts.map(([x,y,l]) => `
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12.5" fill="var(--tb-surface)" stroke="var(--tb-navy)" stroke-width="2.5"/>
+            <text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" fill="var(--tb-text)" font-size="12.5" font-weight="700">${l}</text>
+          `).join("");
+          return edges + nodes;
+        },
+        hasseSvg: () => [0,1,2,3,4].map((i) => {
+          const x = 24 + i * 33;
+          return `
+            <circle cx="${x}" cy="76" r="12.5" fill="var(--tb-surface)" stroke="var(--tb-teal)" stroke-width="2.5"/>
+            <text x="${x}" y="80.5" text-anchor="middle" fill="var(--tb-text)" font-size="12.5" font-weight="700">${i}</text>
+          `;
+        }).join(""),
+      },
+    };
+
+    function renderToy(key) {
+      const t = TOYS[key];
+      document.getElementById("toyTag").textContent = t.tag;
+      document.getElementById("relCount").textContent = t.rel;
+      document.getElementById("derDim").textContent = t.dim;
+      document.getElementById("graphCaption").textContent = t.graphCaption;
+      document.getElementById("hasseCaption").textContent = t.hasseCaption;
+      document.getElementById("matrixCaption").innerHTML = t.matrixCaption;
+      document.getElementById("graphSvg").innerHTML = t.graphSvg();
+      document.getElementById("hasseSvg").innerHTML = t.hasseSvg();
+
+      const n = t.mat.length;
+      const cell = n === 5 ? 22 : 26;
+      let html = `<div class="matrix-grid" style="grid-template-columns: 18px repeat(${n}, ${cell}px);">`;
+      html += `<span></span>` + t.labels.map(l => `<span class="mat-lbl">${l}</span>`).join("");
+      t.mat.forEach((row, r) => {
+        html += `<span class="mat-lbl">${t.labels[r]}</span>`;
+        row.forEach(val => {
+          html += `<span class="mat-cell ${val ? "mat-on" : "mat-off"}" style="width:${cell}px;height:${cell}px;">${val ? "★" : "0"}</span>`;
+        });
+      });
+      html += `</div>`;
+      document.getElementById("matrixHost").innerHTML = html;
+
+      document.querySelectorAll(".toy-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.toy === key);
+      });
+    }
+
+    document.querySelectorAll(".toy-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderToy(btn.dataset.toy));
+    });
+    renderToy("S3");
+
+    document.querySelectorAll(".reveal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.classList.toggle("hidden");
+      });
+    });
+
+    document.querySelectorAll(".raw-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const body = btn.closest(".details-body");
+        const rendered = body.querySelector(".rendered-view");
+        const raw = body.querySelector(".raw-view");
+        const showingRaw = !raw.classList.contains("hidden");
+        raw.classList.toggle("hidden", showingRaw);
+        rendered.classList.toggle("hidden", !showingRaw);
+        btn.textContent = showingRaw ? "Show raw LaTeX" : "Show rendered";
+      });
+    });
+
+    document.querySelectorAll(".pause-btn").forEach(btn => {
+      let timer = null;
+      btn.addEventListener("click", () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          btn.textContent = "PAUSE · 5s";
+          return;
+        }
+        let left = 5;
+        btn.textContent = `Hold · ${left}s`;
+        timer = setInterval(() => {
+          left -= 1;
+          if (left <= 0) {
+            clearInterval(timer);
+            timer = null;
+            btn.textContent = "Ready ✓";
+            setTimeout(() => { if (!timer) btn.textContent = "PAUSE · 5s"; }, 1800);
+          } else {
+            btn.textContent = `Hold · ${left}s`;
+          }
+        }, 1000);
+      });
+    });
+
+    let allOpen = false;
+    document.getElementById("toggleAllBtn").addEventListener("click", (e) => {
+      allOpen = !allOpen;
+      document.querySelectorAll("details").forEach(d => { d.open = allOpen; });
+      e.target.textContent = allOpen ? "Collapse Notes" : "Expand Notes";
+    });
+
+    const boxes = Array.from(document.querySelectorAll(".check-box"));
+    function updateProgress() {
+      const done = boxes.filter(b => b.checked).length;
+      document.getElementById("progressBar").style.width = `${(done / boxes.length) * 100}%`;
+      document.getElementById("progressLabel").textContent = `${done}/${boxes.length}`;
+    }
+    boxes.forEach(b => b.addEventListener("change", updateProgress));
+
+    // Colorblind-safe palette selector (persisted in localStorage)
+    const paletteSelect = document.getElementById("paletteSelect");
+    function applyPalette(name) {
+      if (name === "default") {
+        document.documentElement.removeAttribute("data-palette");
+      } else {
+        document.documentElement.setAttribute("data-palette", name);
+      }
+      paletteSelect.value = name;
+      try { localStorage.setItem("tb-palette", name); } catch (_) {}
+    }
+    let savedPalette = "default";
+    try { savedPalette = localStorage.getItem("tb-palette") || "default"; } catch (_) {}
+    applyPalette(savedPalette);
+    paletteSelect.addEventListener("change", (e) => applyPalette(e.target.value));
+
+    // Dyslexia-friendly font & spacing toggle (persisted in localStorage)
+    const dyslexiaBtn = document.getElementById("dyslexiaBtn");
+    function applyDyslexia(enabled) {
+      if (enabled) {
+        document.documentElement.setAttribute("data-dyslexia", "true");
+      } else {
+        document.documentElement.removeAttribute("data-dyslexia");
+      }
+      dyslexiaBtn.classList.toggle("active-toggle", enabled);
+      dyslexiaBtn.setAttribute("aria-pressed", String(enabled));
+      try { localStorage.setItem("tb-dyslexia", enabled ? "1" : "0"); } catch (_) {}
+    }
+    let savedDyslexia = false;
+    try { savedDyslexia = localStorage.getItem("tb-dyslexia") === "1"; } catch (_) {}
+    applyDyslexia(savedDyslexia);
+    dyslexiaBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-dyslexia") !== "true";
+      applyDyslexia(next);
+    });
+
+    // Click-to-load privacy-enhanced YouTube facade (zero iframe until click)
+    document.querySelectorAll("details.video-card").forEach(card => {
+      const ytId = (card.dataset.youtubeId || "").trim();
+      const facade = card.querySelector(".yt-facade");
+      const notice = card.querySelector(".yt-notice");
+      const pills = Array.from(card.querySelectorAll(".yt-chap-pill"));
+      if (!facade) return;
+
+      function loadPlayer(startSec) {
+        pills.forEach(p => p.classList.toggle("active", Number(p.dataset.start) === startSec));
+        if (!ytId) {
+          if (notice) {
+            const mins = Math.floor(startSec / 60);
+            const secs = String(startSec % 60).padStart(2, "0");
+            notice.textContent = `Lecture video upload is in progress (selected chapter cue: ${mins}:${secs}). Check back shortly to watch inline.`;
+            notice.classList.add("show");
+          }
+          return;
+        }
+        if (notice) notice.classList.remove("show");
+        const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&start=${startSec}`;
+        const iframe = document.createElement("iframe");
+        iframe.src = src;
+        iframe.title = card.dataset.title || "Lecture video";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        facade.innerHTML = "";
+        facade.appendChild(iframe);
+      }
+
+      facade.addEventListener("click", () => {
+        if (!facade.querySelector("iframe")) loadPlayer(0);
+      });
+      facade.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && !facade.querySelector("iframe")) {
+          e.preventDefault();
+          loadPlayer(0);
+        }
+      });
+      pills.forEach(pill => {
+        pill.addEventListener("click", () => loadPlayer(Number(pill.dataset.start || 0)));
+      });
+    });
+  </script>
+</body>
+</html>
