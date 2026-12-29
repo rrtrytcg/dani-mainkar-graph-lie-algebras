@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Problems &amp; Research Ideas — Dani–Mainkar Graph Lie Algebras &amp; Tools</title>
+  <meta name="description" content="Curated open problems, proof blueprints, Lean 4 formalization targets, and nilplie computational projects for graduate students and young researchers building on Papers 1–7." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --soft: #f2f5f9;
+      --soft-alt: #f8f9fb;
+      --navy: #1b365d;
+      --navy-deep: #132846;
+      --slate: #4a607a;
+      --teal: #1e6b7b;
+      --teal-soft: #e6f4f5;
+      --teal-border: #b4d8de;
+      --amber: #9a4a12;
+      --amber-soft: #fdf4ea;
+      --amber-border: #e5be96;
+      --crimson: #9e2a2b;
+      --crimson-soft: #fdf2f2;
+      --crimson-border: #ecc1c1;
+      --green: #166534;
+      --green-soft: #eaf7ef;
+      --green-border: #a3d4b5;
+      --border: #d4dce6;
+      --border-soft: #e6ebf2;
+      --text: #1f2937;
+      --muted: #5b6778;
+      --code-bg: #142238;
+      --code-text: #e6edf6;
+      --shadow-sm: 0 1px 3px rgba(27, 54, 93, 0.05);
+      --shadow-md: 0 4px 16px rgba(27, 54, 93, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Georgia", "Cambria", "Times New Roman", serif;
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.72rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .crumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .crumb a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .crumb a:hover { color: var(--teal); text-decoration: underline; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+    .nav-links a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.22rem 0.1rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-links a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.4rem 5rem;
+    }
+
+    /* Hero */
+    header.hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.2rem;
+    }
+    .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(1.9rem, 3.8vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.85rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--slate);
+      margin: 0 0 1.3rem;
+      max-width: 780px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin: 1.25rem 0 1.5rem;
+      padding: 0.9rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: system-ui, -apple-system, sans-serif;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      min-width: 115px;
+    }
+    .stat-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      background: var(--surface);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .btn.primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn:hover {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Headings & Prose */
+    h2 {
+      color: var(--navy);
+      font-size: 1.52rem;
+      letter-spacing: -0.01em;
+      margin: 2.8rem 0 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    h3 {
+      color: var(--navy);
+      font-size: 1.14rem;
+      margin: 1.4rem 0 0.45rem;
+    }
+    p { margin: 0 0 1.05rem; }
+    a { color: var(--navy); text-underline-offset: 2px; }
+    a:hover { color: var(--teal); }
+
+    code {
+      font-family: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+      font-size: 0.83em;
+      background: #edf2f7;
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      color: #1a2d4a;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.95rem 1.15rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin: 0.7rem 0 1rem;
+      position: relative;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .callout {
+      background: var(--soft);
+      border-left: 4px solid var(--navy);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.4rem 0;
+    }
+    .callout.teal {
+      background: var(--teal-soft);
+      border-left-color: var(--teal);
+    }
+    .callout strong { color: var(--navy); }
+
+    /* Recommended Starting Tracks */
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.95rem;
+      margin: 1.3rem 0 2rem;
+    }
+    .pick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .pick-kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+    }
+    .pick-card h3 {
+      margin: 0.25rem 0 0.4rem;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+    .pick-card p {
+      font-size: 0.91rem;
+      color: var(--slate);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .pick-link {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .pick-link:hover { color: var(--teal); text-decoration: underline; }
+
+    /* Filter Bar */
+    .filter-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1.4rem 0 1.6rem;
+      box-shadow: var(--shadow-sm);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .filter-row:last-child { margin-bottom: 0; }
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 0.35rem;
+      min-width: 56px;
+    }
+    .chip {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft-alt);
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .filter-meta {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Problem Cards */
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .problem-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #b7c6d8;
+    }
+    .problem-card.hidden { display: none; }
+
+    .problem-head {
+      padding: 1.15rem 1.35rem 1rem;
+      background: var(--soft-alt);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .problem-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .p-num {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: #e3ebf5;
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+    .tier-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .tier-entry {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+    .tier-paper {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+    .tier-flagship {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+    .meta-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.14rem 0.52rem;
+      border-radius: 5px;
+    }
+    .problem-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.22rem;
+      line-height: 1.3;
+      color: var(--navy);
+    }
+    .problem-hook {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--slate);
+    }
+
+    .problem-body {
+      padding: 1.2rem 1.35rem 1.3rem;
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 740px) {
+      .problem-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+    }
+    .subhead {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin: 0 0 0.38rem;
+    }
+    .problem-body p, .problem-body li {
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+    .problem-body ul {
+      margin: 0.25rem 0 0.6rem;
+      padding-left: 1.2rem;
+    }
+    .problem-body li { margin-bottom: 0.32rem; }
+
+    .note-strip {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 7px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.65rem 0 0.9rem;
+      font-size: 0.89rem;
+      color: #5b3110;
+    }
+    .note-strip strong { color: var(--amber); }
+
+    .cmd-box {
+      position: relative;
+      margin-top: 0.5rem;
+    }
+    .cmd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .copy-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.2rem 0.58rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .copy-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .copy-btn.copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Live Interactive Mini-Lab */
+    .lab-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin: 1.8rem 0 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .lab-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .lab-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.05rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.79rem;
+      padding: 0.32rem 0.66rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.14s;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .lab-body {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 740px) {
+      .lab-body { grid-template-columns: 1fr; }
+    }
+    .graph-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+    .graph-hint {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+    .probe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .probe-tile {
+      background: var(--soft-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.72rem 0.85rem;
+    }
+    .probe-kicker {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+    }
+    .probe-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0.2rem 0;
+    }
+    .probe-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .probe-status {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: #135361;
+      border: 1px solid var(--teal-border);
+    }
+    .status-pill.warn {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+    .status-pill.good {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    /* Tools & Formalization Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.15rem 0 1.6rem;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.62rem 0.78rem;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--soft);
+      color: var(--navy);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0 1.8rem;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .tool-card h3 {
+      margin: 0.25rem 0 0.45rem;
+      font-size: 1.04rem;
+    }
+    .tool-card p {
+      font-size: 0.9rem;
+      color: var(--slate);
+      margin: 0 0 0.65rem;
+      line-height: 1.56;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Site navigation">
+    <div class="topbar-inner">
+      <div class="crumb">
+        <a href="../">Dani–Mainkar Graph Lie Algebras</a>
+        <span aria-hidden="true">/</span>
+        <span>Open Problems &amp; Ideas</span>
+      </div>
+      <div class="nav-links">
+        <a href="#start-here">Start Here</a>
+        <a href="#problems">10 Problems</a>
+        <a href="#mini-lab">Live Probe</a>
+        <a href="#toolchain">Build on the Tools</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="../textbook/">Textbook (Ch. 1)</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Graduate &amp; Early-Career Research Agenda &middot; Papers 1–7, Lean 4 &amp; nilplie</div>
+      <h1>Ideas to Build on This Research &amp; Tools</h1>
+      <p class="subtitle">
+        A verified map of self-contained problems, thesis-scale branches, flagship conjectures, and Lean&nbsp;4 / computational-algebra projects sitting directly at the edge of Papers&nbsp;1–7 and the <code>nilplie</code> falsification engine.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-val">7 Papers</span>
+          <span class="stat-lbl">Operators, cohomology, deformations, $\mathbb{Z}$-forms &amp; $3$-Lie</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">238+ Theorems</span>
+          <span class="stat-lbl">Zero-dependency Lean 4.36.0 (0 Mathlib, 0 sorry)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">13,598 Graphs</span>
+          <span class="stat-lbl">Frozen censuses ($|V| \le 8$) + 2,177 $3$-hypergraphs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val">10 + 5 Ideas</span>
+          <span class="stat-lbl">10 math problems + 5 toolchain &amp; Lean 4 projects</span>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <a class="btn primary" href="#problems">Browse All 10 Open Problems</a>
+        <a class="btn" href="#mini-lab">Test Frontiers Live</a>
+        <a class="btn" href="#toolchain">Toolchain &amp; Lean 4 Projects</a>
+        <a class="btn" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras">Main Repository</a>
+        <a class="btn" href="https://github.com/rrtrytcg/nilplie">nilplie Toolkit (v0.8.0)</a>
+      </div>
+    </header>
+
+    <p>
+      Most problems in nilpotent Lie theory demand heavy machinery before you can even compute a first nontrivial example. The Dani–Mainkar framework reverses that cost curve: because the $2 \times 2$ block-matrix templates, vicinal preorders, exact sparse/FLINT scripts, <code>nilplie</code> auto-refutation CLI, and zero-dependency Lean&nbsp;4.36.0 libraries are already built and open-source, a graduate student or young researcher can test conjectures across thousands of graphs in an afternoon and adapt proven templates directly to new regimes.
+    </p>
+
+    <div class="callout teal">
+      <strong>Verified Scope Discipline:</strong> Every problem below has been checked directly against Papers&nbsp;1–7, the published literature (Dani–Mainkar, Mainkar, Deré–Mainkar, Deré–Witdouck, Godoy Molina–Lagos, Gallo–Videla, Cornulier), and exact finite-field computations—so you will not waste weeks re-proving an existing theorem or chasing a nonexistent characteristic-$2$ gap.
+    </div>
+
+    <!-- Recommended Starting Picks -->
+    <section id="start-here">
+      <h2>Recommended Starting Picks</h2>
+      <p>
+        Not sure where to jump in? Choose by timeline and style:
+      </p>
+      <div class="pick-grid">
+        <div class="pick-card">
+          <div>
+            <div class="pick-kicker">Fastest Publishable Note &middot; 1–3 Weeks</div>
+            <h3>#1 Characteristic-2 Leger–Luks Cleanup &amp; Leaf Split</h3>
+            <p>
+              Uses Paper&nbsp;1's exact $2 \times 2$ coordinates. You upgrade <code>GDer = QDer</code>, <code>Cent</code>, and <code>Comm</code> to arbitrary fields, classify the exact $\dim_{\mathbb{F}_2}\operatorname{QCent} - \dim_{\mathbb{F}_2}\operatorname{Comm} = \#\{\text{leaves}\}$ split, and drop <code>FieldNotTwo</code> in Lean&nbsp;4.
+            </p>
+          </div>
+          <a class="pick-link" href="#prob-1">Jump to Problem #1 &rarr;</a>
+        </div>
+
+        <div class="pick-card">
+          <div>
+            <div class="pick-kicker">Brand-New Branch &middot; Master's / Paper</div>
+            <h3>#5 Triangle-Free 3-Step Gallo–Videla Algebras</h3>
+            <p>
+              Papers&nbsp;1–7 stay at nilpotence step $2$ (or $3$-ary $3$-Lie). Restricting Gallo–Videla's $3$-step graph Lie algebras to trees and bipartite graphs eliminates $3$-way triangle Jacobi cycles and opens the $3 \times 3$ block-matrix dictionary.
+            </p>
+          </div>
+          <a class="pick-link" href="#prob-5">Jump to Problem #5 &rarr;</a>
+        </div>
+
+        <div class="pick-card">
+          <div>
+            <div class="pick-kicker">Code-First &amp; Automated Discovery</div>
+            <h3>#6 Char-5 Sharpness for $\delta_1$ (Paper 7) or Toolchain</h3>
+            <p>
+              Run <code>nilplie</code> across compressed $2$-step nilpotent algebras over $\mathbb{F}_5$ (or GAP's <code>LieAlgDB</code>) to hunt for a $\delta_1 \neq 0$ witness—or close an explicit Lean-to-LaTeX prose gap with a standalone zero-dependency proof.
+            </p>
+          </div>
+          <a class="pick-link" href="#prob-6">Jump to Problem #6 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 10 Open Problems -->
+    <section id="problems">
+      <h2>Ten Open Mathematical Problems (Ranked by Barrier to Entry)</h2>
+      <p>
+        Filter by scope or mathematical area below. Problems&nbsp;#1–#4 are designed as low-overhead entry points; #5–#7 are full paper or thesis-chapter projects; #8–#10 are the flagship open conjectures of Papers&nbsp;4–7.
+      </p>
+
+      <div class="filter-shell" role="region" aria-label="Problem filters">
+        <div class="filter-row">
+          <span class="filter-label">Tier</span>
+          <button type="button" class="chip active" data-filter-tier="all">All (10)</button>
+          <button type="button" class="chip" data-filter-tier="entry">Entry &middot; 1–4 Weeks (4)</button>
+          <button type="button" class="chip" data-filter-tier="paper">Paper-Scale &middot; 1–3 Months (3)</button>
+          <button type="button" class="chip" data-filter-tier="flagship">Flagship Conjectures (3)</button>
+          <span class="filter-meta" id="visible-count">Showing 10 of 10</span>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Area</span>
+          <button type="button" class="chip active" data-filter-area="all">All Areas</button>
+          <button type="button" class="chip" data-filter-area="operators">Operators &amp; Aut</button>
+          <button type="button" class="chip" data-filter-area="cohomology">Cohomology &amp; Pirashvili</button>
+          <button type="button" class="chip" data-filter-area="deformations">Deformations &amp; Modular</button>
+          <button type="button" class="chip" data-filter-area="lattices">$\mathbb{Z}$-Lattices &amp; Tensors</button>
+          <button type="button" class="chip" data-filter-area="extensions">3-Step &amp; Multigraphs</button>
+        </div>
+      </div>
+
+      <div class="problem-list" id="problem-list">
+
+        <!-- Problem 1 -->
+        <article class="problem-card" id="prob-1" data-tier="entry" data-area="operators">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#01</span>
+              <span class="tier-badge tier-entry">Entry &middot; 1–3 Weeks</span>
+              <span class="meta-tag">Builds on Paper 1 + GraphLie</span>
+              <span class="meta-tag">Characteristic 2</span>
+            </div>
+            <h3 class="problem-title">Characteristic-2 Classification of the Leger–Luks Tower, Leaf Split &amp; Alternating Biderivations</h3>
+            <p class="problem-hook">
+              Remove unnecessary $\operatorname{char}(k) \neq 2$ hypotheses from Paper&nbsp;1, prove the exact $\mathbb{F}_2$ quasicentroid–commuting leaf split, and upgrade <code>GraphLie</code> from <code>FieldNotTwo</code> to <code>CommField</code>.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="note-strip">
+              <strong>Verified $\mathbb{F}_2$ Plot Twist:</strong> Do <em>not</em> look for a dimension gap in $\operatorname{GDer} - \operatorname{QDer}$ or $\operatorname{Cent}$! Direct non-edge entry chasing shows that $\operatorname{GDer}(\mathfrak{n}_G) = \operatorname{QDer}(\mathfrak{n}_G)$, $\operatorname{Cent}(\mathfrak{n}_G)$, and $\operatorname{Comm}(\mathfrak{n}_G)$ actually <em>survive</em> into characteristic&nbsp;$2$ (verified on all $52$ graphs with $|V| \le 5$). The genuine $\mathbb{F}_2$ break occurs in $\operatorname{QCent}(\mathfrak{n}_G) \neq \operatorname{Comm}(\mathfrak{n}_G)$ and in skew vs. strictly alternating biderivations.
+            </div>
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Sharp</div>
+                <p>
+                  Paper&nbsp;1's proofs of $\operatorname{GDer} = \operatorname{QDer}$ (via Leger–Luks's $\frac{1}{2}(D \pm D')$ splitting) and $\operatorname{QCent} = \operatorname{Comm}$ (via $2[\psi(x),x]=0$) divide by $2$, so Theorems&nbsp;5.1(2)–5.3 and the Lean&nbsp;4 modules require <code>FieldNotTwo K</code>. Over $\mathbb{F}_2$, however:
+                </p>
+                <ul>
+                  <li>For $w \npreceq_G u$, pick $v \in N_G(w) \setminus N_G[u]$: the $e_{\{w,v\}}$-entry of $D''([u,v]) = [Du,v] + [u,D'v] = 0$ kills $A_{w,u}$ directly <em>without dividing by $2$</em>, suggesting $\operatorname{GDer} = \operatorname{QDer}$ over <strong>every</strong> field!</li>
+                  <li>In $\operatorname{QCent}(\mathfrak{n}_G)$ over $\mathbb{F}_2$, $[\psi(v), v] = [v, \psi(v)]$ is automatic, so every <strong>leaf</strong> $w$ ($\deg(w) = 1$, unique neighbor $v$) frees $A_{w,v}$, creating an exact gap $\dim_{\mathbb{F}_2}\operatorname{QCent} - \dim_{\mathbb{F}_2}\operatorname{Comm} = \#\{\text{leaves of } G\}$.</li>
+                  <li>For biderivations over $\mathbb{F}_2$, raw skew-symmetry ($\delta(x,y) = -\delta(y,x)$) collapses onto $\operatorname{Bider}^+$, breaking antichain rigidity, while <em>strictly alternating</em> biderivations ($\delta(x,x) = 0$) appear to preserve antichain rigidity.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="subhead">Concrete Proof &amp; Lean Blueprint</div>
+                <ul>
+                  <li><strong>Step 1 (Direct char-free proofs):</strong> Prove $\operatorname{GDer}(\mathfrak{n}_G) = \operatorname{QDer}(\mathfrak{n}_G)$, $\operatorname{Cent}(\mathfrak{n}_G)$, $\operatorname{Comm}(\mathfrak{n}_G)$, and the Connectivity–Small Centroid equivalence over arbitrary <code>CommField K</code> by direct coordinate chasing (using $\phi([u,u])=0$ in $\operatorname{Cent}$).</li>
+                  <li><strong>Step 2 (Exact $\mathbb{F}_2$ $\operatorname{QCent}$ theorem):</strong> Classify $\operatorname{QCent}(\mathfrak{n}_G)$ over $\operatorname{char}(k) = 2$ and prove $\operatorname{QCent}(\mathfrak{n}_G) = \operatorname{Comm}(\mathfrak{n}_G) \oplus k^{\operatorname{Leaves}(G)}$ (giving $\operatorname{QCent} = \operatorname{Comm}$ iff $G$ is leaf-free, i.e., has no degree-$1$ vertices).</li>
+                  <li><strong>Step 3 (Strictly alternating biderivations):</strong> Formalize $\operatorname{Bider}^{\mathrm{alt}}(\mathfrak{n}_G)$ over arbitrary fields and prove the char-free antichain rigidity theorem.</li>
+                  <li><strong>Step 4 (Lean 4 PR):</strong> Refactor <code>paper1/lean/GraphLie/CentroidAndGeneralized.lean</code> (and <code>Biderivations.lean</code>) to move the upgraded theorems from <code>FieldNotTwo</code> to <code>CommField</code>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>First 60-Second Experiment (Python / nilplie)</span>
+                <button type="button" class="copy-btn" data-copy="nilplie snipe --domain graphs --expr &quot;dim_QCent == dim_Comm&quot; --primes 2,3 --out RefuteQCent.lean --verify-lean">Copy</button>
+              </div>
+<pre><code># Auto-discover the char-2 QCent vs. Comm leaf split and emit a Lean 4 counterexample:
+nilplie snipe --domain graphs --expr "dim_QCent == dim_Comm" --primes 2,3 --out RefuteQCent.lean --verify-lean
+# Or extend paper1/scripts/verify_dimensions.py by enabling Cent/QCent/Comm/GDer at p = 2.</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 2 -->
+        <article class="problem-card" id="prob-2" data-tier="entry" data-area="operators">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#02</span>
+              <span class="tier-badge tier-entry">Entry &middot; 2–4 Weeks</span>
+              <span class="meta-tag">Builds on Papers 1 &amp; 4</span>
+              <span class="meta-tag">Finite Fields &amp; $\mathbb{Z}$</span>
+            </div>
+            <h3 class="problem-title">Characteristic-Free, Finite-Field, and Integral Automorphism Groups $\operatorname{Aut}(\mathfrak{n}_G)$</h3>
+            <p class="problem-hook">
+              Lift Paper&nbsp;1's characteristic-free derivation dictionary to the group level over arbitrary fields (especially $\mathbb{F}_q$ and $\mathbb{F}_2$) and over $\mathbb{Z}$, bridging the char-$0$ literature to Paper&nbsp;4's $\mathrm{GL}_n(\mathbb{Z})$-stabilizers.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="note-strip">
+              <strong>Literature Check (Don't Re-Prove Char 0!):</strong> Over characteristic $0$, the neighborhood-preorder description of $\operatorname{Aut}(\mathfrak{n}_G)$ (twin-class $\mathrm{GL}_{n_i}$ blocks, unipotent radical, and $\operatorname{Aut}(G)$) was established by Dani–Mainkar (2005), Chakrabarti–Mainkar–Swiatlowski (2020), Deré–Mainkar (2023), and Deré–Witdouck (2023)—see Paper&nbsp;1, Remark&nbsp;3.4. Focus your theorem on <strong>arbitrary characteristic ($\mathbb{F}_2$, $\mathbb{F}_q$)</strong>, <strong>integral lattices $\operatorname{Aut}(\mathfrak{n}_G(\mathbb{Z}))$</strong>, and <strong>Lean&nbsp;4 formalization</strong>.
+            </div>
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Valuable</div>
+                <p>
+                  Mainkar's (2015) graph-isomorphism theorem ($\mathfrak{n}_{G_1} \cong \mathfrak{n}_{G_2} \iff G_1 \cong G_2$) assumes $\operatorname{char}(k) \neq 2$, and algebraic-group proofs of $\operatorname{Aut}(\mathfrak{n}_G)$ rely on characteristic $0$ (e.g., $\exp/\log$ or smooth stabilizer identity components). Three concrete questions remain open:
+                </p>
+                <ul>
+                  <li><strong>Arbitrary fields &amp; $\mathbb{F}_2$:</strong> Write down the exact short exact sequence / semidirect product for $\operatorname{Aut}(\mathfrak{n}_G(k))$ over <em>every</em> field $k$, checking whether extra non-standard automorphisms appear over $\mathbb{F}_2$ and whether Mainkar's isomorphism rigidity holds in $\operatorname{char}(k) = 2$.</li>
+                  <li><strong>Exact finite-field orders:</strong> Derive a closed combinatorial formula for $|\operatorname{Aut}(\mathfrak{n}_G(\mathbb{F}_q))|$ in terms of twin-class sizes $n_i$, $|\preceq_G|$, and the reduced graph automorphism group $\operatorname{Aut}(G/\!\sim)$.</li>
+                  <li><strong>Integral automorphisms $\operatorname{Aut}(\mathfrak{n}_G(\mathbb{Z}))$:</strong> Characterize the graded integral group $\operatorname{Aut}_0(\mathfrak{n}_G(\mathbb{Z})) = \operatorname{Stab}_{\mathrm{GL}_n(\mathbb{Z})}(W_G)$, linking Paper&nbsp;1's parabolicity directly to Paper&nbsp;4's integral lattice rigidity.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="subhead">Concrete Proof Blueprint</div>
+                <ul>
+                  <li><strong>Block-matrix homomorphism equation:</strong> Set $\Phi = \bigl(\begin{smallmatrix} A &amp; C \\ B &amp; F \end{smallmatrix}\bigr)$ with $\det \Phi \neq 0$ and replace the Leibniz rule by $\Phi([x,y]) = [\Phi(x), \Phi(y)]$.</li>
+                  <li><strong>Peel off the central transvections:</strong> Show $C(E_k) \subseteq V_k^{\mathrm{iso}}$ (so $C = 0$ when $\delta(G) \ge 1$), $F = \Lambda^2 A|_{E_k}$ is uniquely forced by $A$, and the $B$-block splits off a normal abelian subgroup $\operatorname{Hom}_k(V_k, E_k)$ of order $q^{nm}$.</li>
+                  <li><strong>Factor the graded part $\operatorname{Aut}_0(\mathfrak{n}_G)$:</strong> Separate the identity-component-like invertible incidence group $\operatorname{Inc}_k(V, \preceq_G)^\times$ from the discrete quotient $\operatorname{Aut}(G/\!\sim)$ (identifying when the extension splits cleanly over $\mathbb{F}_q$ and $\mathbb{Z}$).</li>
+                  <li><strong>Prototype &amp; formalize:</strong> Verify $|\operatorname{Aut}(\mathfrak{n}_G(\mathbb{F}_2))|$ and $|\operatorname{Aut}(\mathfrak{n}_G(\mathbb{F}_3))|$ on small graphs in Python, then add <code>Automorphisms.lean</code> to <code>GraphLie</code>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Starting Template (Lean 4 + Paper 1 Coordinates)</span>
+                <button type="button" class="copy-btn" data-copy="cd paper1/lean && lake build && lake env lean GraphLie/Verify.lean">Copy</button>
+              </div>
+<pre><code># Build the existing zero-dependency GraphLie library (~seconds) and inspect Derivations.lean:
+cd paper1/lean && lake build && lake env lean GraphLie/Verify.lean
+# Adapt GraphLie/Derivations.lean's 2x2 block predicate to multiplicative LieHom + Invertible.</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 3 -->
+        <article class="problem-card" id="prob-3" data-tier="entry" data-area="extensions">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#03</span>
+              <span class="tier-badge tier-entry">Entry &middot; 2–4 Weeks</span>
+              <span class="meta-tag">Builds on Papers 1 &amp; 2</span>
+              <span class="meta-tag">Godoy Molina–Lagos (2024)</span>
+            </div>
+            <h3 class="problem-title">Multigraph, Weighted, and Edge-Colored (Labeled) Graph Lie Algebras</h3>
+            <p class="problem-hook">
+              Generalize the vicinal preorder dictionary and universal Pirashvili splitting from simple graphs to multigraphs with multi-dimensional edge spaces $E_{uv}$ and edge-colored graphs where shared labels compress the center.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Natural</div>
+                <p>
+                  In simple Dani–Mainkar algebras, directing an edge only flips basis signs ($\pm e_{uv}$), so digraph orientation alone does not change the Lie algebra. Two genuine combinatorial generalizations sit directly next door:
+                </p>
+                <ul>
+                  <li><strong>Edge-colored / labeled graphs:</strong> Following Godoy Molina–Lagos (2024) (who computed $\operatorname{Der}_0$ for labeled complete bipartite graphs $K_{m,n}$), assign each edge $\{u,v\}$ a color $c(u,v) \in C$ and identify $[v_u, v_v] = \pm e_{c(u,v)}$ (or weighted sums over colors). Shared colors create <em>central compression</em>, interpolating smoothly between Dani–Mainkar algebras (injective coloring) and Heisenberg algebras (monochromatic $1$-color matching)!</li>
+                  <li><strong>Signed / weighted multigraphs:</strong> Given edge weights $w(u,v) \in k$ or edge-multiplicity subspaces, ask when the $2 \times 2$ block equations still close under a <em>colored/weighted vicinal preorder</em> and where Pirashvili's connecting map $\delta_0$ first becomes nonzero (remember: Paper&nbsp;7 proved $\delta_0^{\mathrm{triv}}$ breaks over $\mathbb{F}_3$ on Steiner triple systems!).</li>
+                </ul>
+              </div>
+              <div>
+                <div class="subhead">Concrete Proof Blueprint</div>
+                <ul>
+                  <li><strong>Step 1 (Color-preserving vicinal preorder):</strong> For an edge-colored graph $(G, c)$, derive the exact entry condition on $A \in \operatorname{End}(V_k)$ from $[Au, v] + [u, Av] \in \operatorname{span}\{e_\gamma\}$ on non-edges, identifying the color-refined preorder $w \preceq_{G,c} u$ and when color-collision cancellations produce extra non-incidence derivations.</li>
+                  <li><strong>Step 2 (Operator dictionary transfer):</strong> Determine which classes of colored graphs (e.g., proper edge-colorings, triangle-free colorings, complete bipartite labeled graphs) preserve $\operatorname{Der}_0$, $\operatorname{Bider}$, $\operatorname{GDer} = \operatorname{QDer}$, and small centroids.</li>
+                  <li><strong>Step 3 (Pirashvili threshold):</strong> Compute $(S^2 \mathfrak{n}_{G,c}^*)^{\mathfrak{n}_{G,c}}$ and pinpoint the exact colored-graph obstruction where universal Pirashvili splitting $\delta_0 = 0$ breaks in $\operatorname{char}(k) = 3$ (bridging Paper&nbsp;2 and Paper&nbsp;7's Steiner-system theorem!).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Immediate Prototype (nilplie Custom Structure Tensor)</span>
+                <button type="button" class="copy-btn" data-copy="python3 -c 'from nilplie.tensor import IntegralStructureTensor; print(IntegralStructureTensor.__doc__)'">Copy</button>
+              </div>
+<pre><code># Build any edge-colored / weighted 2-step algebra directly as an IntegralStructureTensor in nilplie
+# and query Der, QDer, Cent, QCent, Comm, and H^2_CE in exact FLINT arithmetic:
+python3 -c 'from nilplie.tensor import IntegralStructureTensor; print(IntegralStructureTensor.__doc__)'</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 4 -->
+        <article class="problem-card" id="prob-4" data-tier="entry" data-area="cohomology">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#04</span>
+              <span class="tier-badge tier-entry">Entry &middot; 2–4 Weeks</span>
+              <span class="meta-tag">Builds on Paper 7 + PirashviliSplit</span>
+              <span class="meta-tag">Characteristic 2</span>
+            </div>
+            <h3 class="problem-title">Completing the All-$n$ $\mathbb{F}_2$ Pirashvili Graph Dictionary</h3>
+            <p class="problem-hook">
+              Promote Paper&nbsp;7's two finite-$|V|$ $\mathbb{F}_2$ computational laws—weight-$-4$ vanishing of $\delta_1^{\mathrm{triv}}$ and diagonal generation of $\operatorname{im}\,\delta_0^{\mathrm{adj}}$—into general all-$n$ theorems.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Concrete</div>
+                <p>
+                  Paper&nbsp;7 (Theorem&nbsp;1.3(ii)) proved exact all-graph formulas over $\mathbb{F}_2$:
+                </p>
+                <p style="margin-bottom: 0.6rem;">
+                  $$\operatorname{rank}\,\delta_0^{\mathrm{triv}}(\mathfrak{n}_G, \mathbb{F}_2) = |E_G|, \qquad \operatorname{rank}\,\delta_1^{\mathrm{triv}}(\mathfrak{n}_G, \mathbb{F}_2)_{-5} = \#\{\text{induced } K_2 \sqcup K_1\},$$
+                  with $\delta_1^{\mathrm{triv}}(\mathfrak{n}_G, \mathbb{F}_2)_{-6} = 0$. Two adjacent pieces were verified exhaustively on small graphs but remain unproved for arbitrary $n$:
+                </p>
+                <ul>
+                  <li><strong>Trivial weight $-4$:</strong> $\delta_1^{\mathrm{triv}}(\mathfrak{n}_G, \mathbb{F}_2)_{-4} = 0$ holds on all $47/47$ graphs with $2 \le |V| \le 5$ and $|E| \ge 1$.</li>
+                  <li><strong>Adjoint $\delta_0^{\mathrm{adj}}$:</strong> On all $14/14$ graphs with $|V| \le 4$, $\operatorname{im}\,\delta_0^{\mathrm{adj}}(\mathfrak{n}_G(\mathbb{F}_2))_{-2}$ is generated by the diagonal classes $e^* \wedge v_u^* \wedge v_v^* \otimes e'$.</li>
+                </ul>
+              </div>
+              <div>
+                <div class="subhead">Concrete Proof Blueprint</div>
+                <ul>
+                  <li><strong>Step 1 (Weight-$-4$ cochain anatomy):</strong> Write out the homogeneous $(V, V, V, V)$ and $(E, V, V)$ components of $d_{\mathrm{Leib}}^3(\psi) \in C^4_{\mathrm{CE}}(\mathfrak{n}_G, \mathbb{F}_2)_{-4}$ using Paper&nbsp;7's weight grading ($\deg V = 1$, $\deg E = 2$).</li>
+                  <li><strong>Step 2 (Explicit alternating primitive):</strong> Construct an explicit map $\eta(\psi) \in C^3_{\mathrm{CE}}(\mathfrak{n}_G, \mathbb{F}_2)_{-4}$ killing $d^3_{\mathrm{Leib}}(\psi)$ (mirroring Paper&nbsp;2's asymmetric <code>triangleLift</code> and Paper&nbsp;7's Section&nbsp;5.2 proof), or hunt for a $|V| = 6$ counterexample first with <code>verify_pirashvili.py</code>!</li>
+                  <li><strong>Step 3 (Adjoint diagonal generation):</strong> Determine the exact rank of $\delta_0^{\mathrm{adj}}(\mathfrak{n}_G, \mathbb{F}_2)$ across all weights (not just $-2$) and formalize the winning lift inside <code>paper7/lean/PirashviliSplit</code>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>First Check (Paper 7 Verification Suite)</span>
+                <button type="button" class="copy-btn" data-copy="python3 paper7/scripts/verify_pirashvili.py">Copy</button>
+              </div>
+<pre><code># Run Paper 7's exact verification suites and extend Suite 4/5 from |V| <= 5 to |V| = 6:
+python3 paper7/scripts/verify_pirashvili.py</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 5 -->
+        <article class="problem-card" id="prob-5" data-tier="paper" data-area="extensions">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#05</span>
+              <span class="tier-badge tier-paper">Paper-Scale &middot; 1–3 Months</span>
+              <span class="meta-tag">Paper 1 Rem. 6.2 &amp; Paper 2 Rem. 7.3</span>
+              <span class="meta-tag">Gallo–Videla (2026)</span>
+            </div>
+            <h3 class="problem-title">Complete Operator &amp; Cohomology Dictionary for Triangle-Free 3-Step Gallo–Videla Algebras</h3>
+            <p class="problem-hook">
+              Step beyond nilpotence class $2$: use $3 \times 3$ block matrices on trees, bipartite graphs, and high-girth graphs to uncover whether $2$-hop path-vicinal preorders govern derivations, biderivations, and Pirashvili splitting.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="note-strip">
+              <strong>Jacobi Subtlety to Track Cleanly:</strong> Even in a triangle-free graph, a length-$2$ path $u - v - w$ ($\{u,w\} \notin E$) satisfies the Jacobi identity $[u, e_{vw}] + [w, e_{uv}] = 0$, so each unordered $P_2$ path spans <em>one</em> canonical layer-$3$ basis vector $[u, e_{vw}] = [w, e_{vu}]$ (plus any backtrack brackets $[v, e_{uv}]$ depending on Gallo–Videla's exact quotient). What triangle-freeness eliminates are the <em>$3$-way cyclic triangle relations</em> $[u, e_{vw}] + [v, e_{wu}] + [w, e_{uv}] = 0$ that collapse three length-$2$ paths inside a $K_3$ down to dimension $2$.
+            </div>
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; High-Impact</div>
+                <p>
+                  All seven papers in this repository remain at nilpotence step $2$ (with Paper&nbsp;5 moving to ternary $3$-Lie brackets rather than step $3$). Both Paper&nbsp;1 (Remark&nbsp;6.2) and Paper&nbsp;2 (Remark&nbsp;7.3) explicitly pose extending the dictionary to the $3$-step nilpotent graph Lie algebras $\mathfrak{n}_G^{(3)} = V_k \oplus E_k \oplus P_2(G)_k$ of Gallo and Videla (2026, <code>arXiv:2610.33963</code>).
+                </p>
+                <ul>
+                  <li><strong>Operators:</strong> Does $\operatorname{Der}_0(\mathfrak{n}_G^{(3)})$ stay controlled by the $1$-hop vicinal preorder $\preceq_G$, or does a sharper <strong>$2$-hop path-vicinal preorder</strong> (comparing distance-$2$ neighborhoods / path-extension profiles) emerge?</li>
+                  <li><strong>Pirashvili splitting at step $3$:</strong> Cornulier (2016) proved $\delta_0$ can fail on $3$-step solvable and $7$-step nilpotent algebras. Does universal Pirashvili splitting ($\delta_0 = 0$) still hold on triangle-free $3$-step graph Lie algebras, or does a $C_4$ or $P_4$ break it?</li>
+                </ul>
+              </div>
+              <div>
+                <div class="subhead">Concrete Proof Blueprint</div>
+                <ul>
+                  <li><strong>Step 1 (Python census on trees &amp; bipartite graphs):</strong> Implement Gallo–Videla's $\mathfrak{n}_G^{(3)}$ structure table in 50 lines of Python (or feed it into <code>nilplie</code>) and compute $\dim \operatorname{Der}_0$, $\dim \operatorname{Der}$, $\dim \operatorname{Cent}$, $\dim \operatorname{GDer} - \dim \operatorname{QDer}$, and $\operatorname{rank}\,\delta_0^{\mathrm{triv}}$ across all trees on $n \le 7$ and $C_4, C_5, C_6, K_{m,n}$.</li>
+                  <li><strong>Step 2 ($3 \times 3$ block-matrix theorem):</strong> Parameterize $D \in \operatorname{Der}(\mathfrak{n}_G^{(3)})$ as a $3 \times 3$ block matrix on $V_k \oplus E_k \oplus P_2(G)_k$; read off the exact support condition on the $V \to V$ block $A$ and the grading-shift blocks $V \to E$, $V \to P_2$, $E \to P_2$.</li>
+                  <li><strong>Step 3 (Threshold / tree dichotomy):</strong> Identify the exact graph classes where $\operatorname{Der}_0(\mathfrak{n}_G^{(3)})$ is diagonal (antichain analog) or parabolic (threshold analog), and formalize the core $3 \times 3$ block theorem in zero-dependency Lean&nbsp;4.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Check Path Counts Live &amp; Start Coding</span>
+                <button type="button" class="copy-btn" data-copy="python3 paper1/scripts/verify_dimensions.py">Copy</button>
+              </div>
+<pre><code># Use paper1/scripts/verify_dimensions.py's sparse bracket solver as a 1-file template:
+python3 paper1/scripts/verify_dimensions.py
+# Swap make_bracket(n, edges) for the 3-step Gallo-Videla bracket on V + E + P2(G)
+# and test all triangle-free graphs on |V| <= 6!</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 6 -->
+        <article class="problem-card" id="prob-6" data-tier="paper" data-area="cohomology">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#06</span>
+              <span class="tier-badge tier-paper">Paper-Scale &middot; 1–3 Months</span>
+              <span class="meta-tag">Paper 7 Open Problem 3.4</span>
+              <span class="meta-tag">Characteristic 5 &middot; nilplie</span>
+            </div>
+            <h3 class="problem-title">Characteristic-5 Sharpness of Universal Degree-1 Pirashvili Splitting</h3>
+            <p class="problem-hook">
+              Paper&nbsp;7's antisymmetrizer $\Pi_2$ kills $\delta_1(\mathfrak{g}, M) = 0$ whenever $60 = 2^2 \cdot 3 \cdot 5$ is invertible, and a Petersen-graph flow rescues free $2$-step algebras over $\mathbb{F}_5$. Does any compressed $2$-step nilpotent Lie algebra break $\delta_1$ over $\mathbb{F}_5$?
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Dramatic</div>
+                <p>
+                  Paper&nbsp;7 (Theorem&nbsp;1.1) shows $\delta_1(\mathfrak{g}, M) = 0$ for every split $2$-step nilpotent Lie algebra $\mathfrak{g} = V \oplus W$ and every module $M$ when $60 \in R^\times$. Both prime factors $2$ and $3$ are sharp (broken on $\mathfrak{n}_{K_2 \sqcup K_1}/\mathbb{F}_2$ of dim $4$ and $\mathfrak{g}_{\mathrm{Fano}} \oplus \mathbb{F}_3 z$ of dim $15$).
+                </p>
+                <p>
+                  Over $\mathbb{F}_5$, however, the candidate relative $1$-cocycle $\psi_T$ built from a symmetric tensor $T : W \times W \times V \to \mathbb{F}_5$ (whose pullback to $\Lambda^5 V^*$ is totally alternating) is killed on free $2$-step nilpotent algebras $\mathfrak{f}_{n,2}/\mathbb{F}_5$ by an explicit constant-divergence Kirchhoff flow on the Petersen graph $KG(5,2)$ (Proposition&nbsp;3.3). Whether a <em>compressed</em> (non-free) quotient $\mathfrak{g} = V \oplus W$ over $\mathbb{F}_5$ obstructs that flow is Paper&nbsp;7's flagship Open Problem&nbsp;3.4.
+                </p>
+              </div>
+              <div>
+                <div class="subhead">Two-Pronged Attack Plan</div>
+                <ul>
+                  <li><strong>Computational hunt (if a counterexample exists):</strong> Search compressed $2$-step algebras $\mathfrak{g} = V \oplus W$ over $\mathbb{F}_5$ with $\dim V \ge 5$ (for instance, quotients of $\mathfrak{f}_{5,2}$ by $5$-dimensional or $4$-dimensional central ideals, $S_5$- or $A_5$-invariant compressions, or hypergraph/design quotients) where the flow constraint on $KG(5,2)$ loses edges and becomes unsolvable!</li>
+                  <li><strong>Universal proof (if $\delta_1 = 0$ holds in char $5$ too):</strong> Determine whether an alternate degree-weighted antisymmetrizer $\Pi_2'$ (with denominator dividing $12$, avoiding $5$) or an explicit cochain correction kills $\Omega_T$ on every compressed $2$-step algebra over $\mathbb{F}_5$.</li>
+                  <li><strong>Either outcome is a clean standalone paper</strong>—and a finite $\mathbb{F}_5$ counterexample can be immediately certified in Lean&nbsp;4 using Paper&nbsp;7's <code>PirashviliSplit</code> framework!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Inspect Paper 7's Petersen Flow &amp; Char-5 Probe</span>
+                <button type="button" class="copy-btn" data-copy="python3 paper7/scripts/verify_pirashvili.py">Copy</button>
+              </div>
+<pre><code># Suite 2 of verify_pirashvili.py implements the exact psi_T / Omega_T / Petersen-flow test over F_5:
+python3 paper7/scripts/verify_pirashvili.py
+# Perturb f_{5,2} by quotienting W = Lambda^2(F_5^5) by subspaces K and check d^3_CE(eta) = Omega_T!</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 7 -->
+        <article class="problem-card" id="prob-7" data-tier="paper" data-area="deformations">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#07</span>
+              <span class="tier-badge tier-paper">Paper-Scale &middot; 1–3 Months</span>
+              <span class="meta-tag">Builds on Papers 3 &amp; 6</span>
+              <span class="meta-tag">UCT Torsion &amp; Primes $p \ge 5$</span>
+            </div>
+            <h3 class="problem-title">Complete Weight-$-2$ Modular Anomaly Atlas &amp; Higher-Prime Stability</h3>
+            <p class="problem-hook">
+              Classify all leaf-free characteristic-$2$ anomalies and degree-$1$ weight-$-2$ obstructions—and settle whether any prime $p \ge 5$ can ever appear as torsion in $H^3_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2}(\mathbb{Z})$.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Compelling</div>
+                <p>
+                  Paper&nbsp;3 uncovered explicit modular jumps in $H^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-2}$ in characteristics $2$ (stars, paths, leaf-free graphs like $G_6^{\mathrm{EhMg}}$) and $3$ ($K_3: 6 \to 9$, $K_4: 10 \to 20$, $G_5^{\mathrm{D]w}}$). Paper&nbsp;6 proved universal linear integrability ($\operatorname{Sq} \equiv 0$) for every connected $\delta(G) \ge 2$ graph (away from $\operatorname{char} = 3$ triangles) and explained modular jumps as Universal Coefficient Theorem $\operatorname{Tor}$ classes coming from $H^3_{-2}(\mathbb{Z})$.
+                </p>
+                <p>
+                  Across all $1{,}252$ graphs on $|V| \le 7$, exact integer SNF in <code>nilplie</code> found <em>only</em> $2$-torsion and $3$-torsion—never $p \ge 5$! Two natural problems remain wide open:
+                </p>
+              </div>
+              <div>
+                <div class="subhead">Concrete Attack Plan</div>
+                <ul>
+                  <li><strong>Target A (Prime-$p \ge 5$ stability or first witness):</strong> Run <code>nilplie</code>'s fast sparse Markowitz SNF engine (<code>snf_invariants_sparse</code>) on the $12{,}346$ graphs at $|V| = 8$ (and structured $|V| \ge 9$ families like $K_{m,n}$, wheels, line graphs) to find the first $p \ge 5$ torsion invariant factor in $d^2_{-2}(\mathbb{Z})$—or prove a universal upper bound showing only primes $2, 3$ divide torsion of $H^3_{-2}(\mathbb{Z})$!</li>
+                  <li><strong>Target B (Leaf-free $\operatorname{char} 2$ &amp; $\delta(G) = 1$ classification):</strong> Extend Paper&nbsp;6's $\delta(G) \ge 2$ trichotomy to graphs with leaves (where Paper&nbsp;6's $P_4/\mathbb{F}_2$ non-liftable exhibit lives) and classify the combinatorial patterns (extending $G_6^{\mathrm{EhMg}}$) that produce leaf-free $\mathbb{F}_2$ weight-$-2$ jumps.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Inspect the $|V| \le 7$ UCT Torsion Census &amp; Paper 6 Suites</span>
+                <button type="button" class="copy-btn" data-copy="python3 paper6/scripts/verify_deformations.py">Copy</button>
+              </div>
+<pre><code># Reproduce Paper 6's 583-graph delta >= 2 sweep and UCT torsion witnesses:
+python3 paper6/scripts/verify_deformations.py
+# Then use nilplie's snf_invariants_sparse (200 ms on K_7!) to scan |V| = 8 graphs for p >= 5 torsion.</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 8 -->
+        <article class="problem-card" id="prob-8" data-tier="flagship" data-area="lattices">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#08</span>
+              <span class="tier-badge tier-flagship">Flagship Conjecture</span>
+              <span class="meta-tag">Paper 4 Conjecture 5.1</span>
+              <span class="meta-tag">Verified on 1,171+ Non-Threshold Graphs</span>
+            </div>
+            <h3 class="problem-title">The Threshold Flattening-Rigidity Conjecture over $\mathbb{Z}$</h3>
+            <p class="problem-hook">
+              Prove that a Dani–Mainkar graph Lie lattice $\mathfrak{n}_G(\mathbb{Z})$ is flattening-SNF rigid if and only if $G$ is a threshold graph—turning a non-closed parabolic orbit into a single concise mod-$p$ boundary point.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Exact Conjecture &amp; Status</div>
+                <p>
+                  Paper&nbsp;4 proved the $(\Leftarrow)$ direction in full generality: for <em>every</em> threshold graph $G$ on any $n \ge 1$ vertices, $\mathfrak{n}_G(\mathbb{Z})$ is flattening-SNF rigid. For $(\Rightarrow)$, Paper&nbsp;4 proved infinite all-power antichains for all three forbidden induced subgraphs $\{2K_2, P_4, C_4\}$, lifted them to $H \sqcup 2K_2$, resolved $C_5$, and computationally certified <strong>$980/980$</strong> non-threshold graphs with $\delta(G) \ge 1$ on $|V| \le 7$ plus <strong>$191/191$</strong> at $|V| = 8, m \le 8$ via <code>nilplie</code>.
+                </p>
+                <p>
+                  <strong>Conjecture (Paper&nbsp;4, Conj.&nbsp;5.1):</strong> For every finite simple graph $G$, $\mathfrak{n}_G(\mathbb{Z})$ is flattening-SNF rigid iff $G$ is threshold; moreover, every non-threshold $G$ admits a flattening-SNF-trivial $\mathbb{Z}$-form incomparable with $\mathfrak{n}_G(\mathbb{Z})$ under $\le_{\mathbb{Z}}$.
+                </p>
+              </div>
+              <div>
+                <div class="subhead">The Single Remaining Geometric Step</div>
+                <ul>
+                  <li><strong>What's already in hand:</strong> By Paper&nbsp;1's Parabolicity Theorem, $G$ is non-threshold iff $\operatorname{Stab}_{\mathrm{GL}_n}(W_G)$ is <em>not</em> parabolic, which already implies the orbit $\mathrm{GL}_n \cdot W_G \subseteq \operatorname{Gr}(m, \Lambda^2 V)$ is <strong>non-closed</strong>!</li>
+                  <li><strong>The missing lemma:</strong> Lift a $1$-parameter rational degeneration $g(p) \in \mathrm{GL}_n(\mathbb{Z}[1/p])$ (coming from an induced $2K_2, P_4,$ or $C_4$ inside $G$) to a <em>concise</em> boundary point over $\mathbb{F}_p$—i.e., ensure the saturated lattice keeps $\operatorname{SNF}(F_1) = (1^{n_{\ge 1}})$ while strictly changing the mod-$p$ slice-rank distribution or invertibility radical $\mathcal{N}$.</li>
+                  <li><strong>Intermediate milestone:</strong> Even proving Conjecture&nbsp;5.1 for all <strong>split graphs</strong>, all <strong>bipartite graphs</strong>, or all graphs containing an induced $2K_2$ (without requiring a disjoint union) would be a major publishable breakthrough!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Inspect Paper 4's Unified Family &amp; $|V| \le 6$ Witnesses</span>
+                <button type="button" class="copy-btn" data-copy="python3 paper4/scripts/verify_integral_forms.py">Copy</button>
+              </div>
+<pre><code># Run Paper 4's exact integer SNF & mod-2 witness generator across all 208 graphs (|V| <= 6):
+python3 paper4/scripts/verify_integral_forms.py</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 9 -->
+        <article class="problem-card" id="prob-9" data-tier="flagship" data-area="lattices">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#09</span>
+              <span class="tier-badge tier-flagship">Flagship Problem</span>
+              <span class="meta-tag">Paper 4 §5.3 &amp; Paper 5 Rem. 4.5</span>
+              <span class="meta-tag">Strassen Asymptotic Spectrum</span>
+            </div>
+            <h3 class="problem-title">Unequal-Power Asymptotic Tensor Restriction ($N \to M$) &amp; Order-4 Spectral Bounds</h3>
+            <p class="problem-hook">
+              Break past the equal-power ($N \to N$) barrier: separate twisted graph lattices and balanced $2 \mid 2$ hypergraph $3$-Lie lattices under unequal tensor powers $T_1^{\otimes N} \le T_2^{\otimes M}$ via Strassen's asymptotic spectrum $\Delta(\mathbb{F}_p)$.
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Deep</div>
+                <p>
+                  Papers&nbsp;4 and&nbsp;5 prove complete <em>equal-power</em> ($N \to N$) incomparability—using the invertibility radical $\mathcal{N}$ at order $3$ ($k=2$) and balanced $2 \mid 2$ compression-algebra dichotomies at order $4$ ($k=3$). As Paper&nbsp;5 (Remark&nbsp;4.5) explains cleanly, equal-power square-reducibility breaks when $M > N$ because rectangular projections $n^N \times n^M$ can recover full matrix algebras!
+                </p>
+                <p>
+                  At order $3$, Paper&nbsp;4 uses Strassen's upper support functionals $\zeta^\theta$ at $\theta = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ to rule out $L_{2K_2}(1)^{\otimes N} \le_{\mathbb{Z}} L_{2K_2}(p)^{\otimes M}$ for $N/M > \frac{3\log_2 3}{5} \approx 0.9510$. Extending this to $P_4, C_4, C_5$—and especially to Paper&nbsp;5's order-$4$ Tier-3 witnesses (<code>W13</code>, <code>W21</code>)—is completely open.
+                </p>
+              </div>
+              <div>
+                <div class="subhead">Concrete Research Targets</div>
+                <ul>
+                  <li><strong>Order $3$ ($P_4, C_4, C_5$):</strong> Compute Strassen support functionals $\zeta^\theta$, quantum functionals $F_\theta$, or degeneration-invariant spectral points in $\Delta(\overline{\mathbb{F}}_p)$ for $L_{P_4}(p), L_{C_4}(p), L_{C_5}(p)$ to separate their asymptotic restriction exponents $\omega(L_G(1), L_G(p))$.</li>
+                  <li><strong>Order $4$ (Paper 5's <code>W13</code>, <code>W21</code>):</strong> Construct an order-$4$ upper support functional or simultaneous two-cut asymptotic invariant (building on Paper&nbsp;5 Section&nbsp;5's joint two-cut Pareto frontier $\Phi_{C_1, C_2}$) that separates <code>W13</code> or <code>W21</code> under unequal powers $N \to M$.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Explore Paper 5's 2|2 Balanced Cut &amp; Pareto Frontier Tools</span>
+                <button type="button" class="copy-btn" data-copy="cd paper5/lean && lake build && lake env leanchecker --fresh Paper5Tier3Cert">Copy</button>
+              </div>
+<pre><code># Verify Paper 5's zero-dependency Tier-3 Lean 4 certificates (17 theorems, propext only):
+cd paper5/lean && lake build && lake env leanchecker --fresh Paper5Tier3Cert
+# And inspect nilplie's partition_rank.py for exact 2|2 cut-subspace & CaDiCaL Pareto frontiers.</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Problem 10 -->
+        <article class="problem-card" id="prob-10" data-tier="flagship" data-area="deformations">
+          <div class="problem-head">
+            <div class="problem-badges">
+              <span class="p-num">#10</span>
+              <span class="tier-badge tier-flagship">Flagship Problem</span>
+              <span class="meta-tag">Paper 6 Remark 5.3</span>
+              <span class="meta-tag">Higher Massey Obstructions</span>
+            </div>
+            <h3 class="problem-title">Do Order-$\ge 4$ Massey Obstructions Exist in Weight-$-1$ Graph Deformations?</h3>
+            <p class="problem-hook">
+              Paper&nbsp;6 found a $2$-entry $K_3$ cocycle carrying both mod-$3$ primary torsion and a universal order-$3$ Massey obstruction (rescued in $\mathbb{F}_5$ by the Witt algebra $W(1;\underline{1}) \oplus \mathbb{F}_5$), yet $12{,}284$ order-$3$-passing classes showed zero order-$4$ or order-$5$ obstructions!
+            </p>
+          </div>
+          <div class="problem-body">
+            <div class="problem-grid">
+              <div>
+                <div class="subhead">Why It's Open &amp; Intriguing</div>
+                <p>
+                  In filtered deformation theory of a $2$-step nilpotent Lie algebra $\mathfrak{n}_G$, a weight-$-1$ cocycle $\varphi_1 \in Z^2_{\mathrm{CE}}(\mathfrak{n}_G, \mathfrak{n}_G)_{-1}$ faces a tower of Maurer–Cartan obstructions: primary ($\operatorname{Sq}(\varphi_1) \in H^3_{-2}$), secondary / order-$3$ Massey ($[\varphi_1, \varphi_2]_{\mathrm{NR}} \in H^3_{-3}$), and higher orders $4, 5, \dots$ in $H^3_{-4}, H^3_{-5}, \dots$ (since weights can only drop to $-5$ on a $2$-step algebra, the formal series terminates automatically at finite order!).
+                </p>
+                <p>
+                  Paper&nbsp;6 (Remark&nbsp;5.3) probed $12{,}284$ order-$3$-passing classes across $K_3, P_4, C_4, \mathrm{paw}, K_4$ over $\mathbb{F}_{10007}$ and $\mathbb{F}_5$: <strong>every single one</strong> integrated at orders $4$ and $5$ with zero higher obstructions.
+                </p>
+              </div>
+              <div>
+                <div class="subhead">Concrete Attack Plan</div>
+                <ul>
+                  <li><strong>Option A (Find the first order-$4$ Massey witness):</strong> Note that a weight-$-4$ $3$-cocycle lives in $\Lambda^2 E^* \otimes V^* \to V$ or $\Lambda^3 E^* \to E$. Use <code>nilplie</code>'s exact Gerstenhaber / cohomology solver on graphs with rich $H^3_{-4}$ (e.g., $K_4$, $K_5$, $K_{3,3}$, or graphs with $m \ge 6$ edges) and non-zero $\varphi_3$ lifts to search for an order-$4$ Massey obstruction $[\varphi_1, \varphi_3]_{\mathrm{NR}} + \frac{1}{2}[\varphi_2, \varphi_2]_{\mathrm{NR}} \notin \operatorname{im} d^2_{-4}$.</li>
+                  <li><strong>Option B (Prove universal order-$3$ sufficiency):</strong> Determine whether weight-grading bounds on $\mathfrak{n}_G$ force $[\varphi_1, \varphi_3] + \frac{1}{2}[\varphi_2, \varphi_2]$ to lie automatically in $\operatorname{im} d^2_{-4}$ for certain graph families (e.g., triangle-free or threshold graphs), and map out all modular rescues analogous to $K_3/\mathbb{F}_5 \leadsto W(1;\underline{1}) \oplus \mathbb{F}_5$!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-header">
+                <span>Inspect Paper 6's Order-3 Massey &amp; Witt-Algebra Rescue</span>
+                <button type="button" class="copy-btn" data-copy="cd paper6/lean && lake build && lake env lean GraphDeform/Verify.lean">Copy</button>
+              </div>
+<pre><code># Build Paper 6's GraphDeform library (58 audited Lean 4 declarations) and check Witnesses.lean:
+cd paper6/lean && lake build && lake env lean GraphDeform/Verify.lean</code></pre>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Interactive Live Probe -->
+    <section id="mini-lab">
+      <h2>Live Frontier Probe: Test Four Open Problems on Any Graph</h2>
+      <p>
+        Click a preset graph below—or <strong>click any two vertices to toggle an edge</strong>—to watch the exact graph invariants controlling Problems&nbsp;#1, #4, #5, and&nbsp;#8 update live.
+      </p>
+
+      <div class="lab-shell" id="frontier-lab">
+        <div class="lab-head">
+          <span class="lab-title">Open-Problem Invariant Sandbox</span>
+          <span class="lab-sub">Zero-dependency exact graph probes &middot; Toggle edges to test boundary cases</span>
+        </div>
+        <div class="preset-bar" id="lab-presets"></div>
+        <div class="lab-body">
+          <div class="graph-box">
+            <svg id="lab-svg" width="244" height="244" viewBox="0 0 244 244" role="img" aria-label="Interactive graph editor"></svg>
+            <div class="graph-hint" id="lab-hint">Click a vertex, then another vertex, to toggle an edge.</div>
+          </div>
+          <div>
+            <div class="probe-grid" id="lab-probes"></div>
+            <div class="probe-status" id="lab-status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build on the Toolchain -->
+    <section id="toolchain">
+      <h2>Build on the Toolchain: <code>nilplie</code>, Zero-Dependency Lean 4 &amp; Censuses</h2>
+      <p>
+        If your strengths are in computational algebra, interactive theorem proving, SAT/FLINT engineering, or educational tooling, the infrastructure behind Papers&nbsp;1–7 is built to be forked and reused without Mathlib bloat or proprietary software.
+      </p>
+
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="pick-kicker">Exact Arithmetic &amp; Auto-Refutation</div>
+          <h3><code>nilplie</code> v0.8.0</h3>
+          <p>
+            Exact <code>python-flint</code> tensor core, sparse $\pm 1$ Markowitz SNF pre-reducer ($K_7$'s $9296 \times 5439$ matrix in $200\,\mathrm{ms}$), native GAP/Magma/Sage ingestion, CaDiCaL $\mathbb{F}_2$ SAT Pareto frontiers, and the <strong>Necropotence</strong> engine (<code>nilplie snipe</code>) that auto-refutes conjectures and emits standalone Lean&nbsp;4 certificates.
+          </p>
+          <a class="pick-link" href="https://github.com/rrtrytcg/nilplie">Explore rrtrytcg/nilplie &rarr;</a>
+        </div>
+
+        <div class="tool-card">
+          <div class="pick-kicker">Pure-Kernel Formal Verification</div>
+          <h3>7 Zero-Dependency Lean 4.36.0 Libraries</h3>
+          <p>
+            Over $238$ audited top-level declarations across <code>GraphLie</code>, <code>GraphLeibniz</code>, <code>GraphDeformations</code>, <code>GraphIntegralForms</code>, <code>Paper5Tier3Cert</code>, <code>GraphDeform</code>, and <code>PirashviliSplit</code>—zero Mathlib downloads, seconds-to-compile, clean-room replayed across 5 independent kernels with strict 3-axiom allowlists.
+          </p>
+          <a class="pick-link" href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/definition_audit.md">Inspect Lean-to-LaTeX Audit &rarr;</a>
+        </div>
+
+        <div class="tool-card">
+          <div class="pick-kicker">Open Data &amp; Interactive Pedagogy</div>
+          <h3>Frozen Censuses &amp; Textbook Companion</h3>
+          <p>
+            Complete exact censuses for all $208$ graphs ($|V| \le 6$), $1{,}044$ graphs ($|V|=7$), $12{,}346$ graphs ($|V|=8$), all $2{,}177$ $3$-uniform hypergraphs on $n \le 6$ (OEIS A000665), $42$ GAP/Magma/Sage witness bundles, plus the <a href="../textbook/">Interactive Textbook</a> and <a href="https://github.com/rrtrytcg/lie-algebras-from-zero"><code>lie-algebras-from-zero</code></a>.
+          </p>
+          <a class="pick-link" href="../textbook/">Open Interactive Textbook (Ch. 1) &rarr;</a>
+        </div>
+      </div>
+
+      <h3>Five Ready-Made Engineering &amp; Formalization Projects</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%;">ID</th>
+            <th style="width: 26%;">Project Idea</th>
+            <th style="width: 38%;">What You Build</th>
+            <th style="width: 30%;">Starting Asset</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>T1</strong></td>
+            <td><strong>Close Explicit Lean-to-LaTeX Scope Gaps</strong></td>
+            <td>
+              Each paper's scope table transparently documents prose-only results: e.g., Paper&nbsp;1's char-$0$ Levi decomposition &amp; exact cardinality formulas, Paper&nbsp;2's quotient cohomology dimensions, Paper&nbsp;4's $C_4$ radical lower bound &amp; $C_5$ rank-$2$ counts, Paper&nbsp;6's Step&nbsp;4 exhaustiveness, or Paper&nbsp;7's full alternation on $\mathfrak{h}_{2m+1}$. Formalize any item with zero Mathlib and strict 3-axiom compliance.
+            </td>
+            <td><code>definition_audit.md</code> &amp; Papers&nbsp;4–7 Lean scope tables</td>
+          </tr>
+          <tr>
+            <td><strong>T2</strong></td>
+            <td><strong>Run <code>nilplie snipe</code> on GAP <code>LieAlgDB</code></strong></td>
+            <td>
+              Plug <code>nilplie</code>'s native GAP/Magma structure-constant reader into de Graaf's classification of low-dimensional nilpotent Lie algebras ($\dim \le 7$) to systematically test Pirashvili $\delta_1$ over $\mathbb{F}_5$, Leger–Luks collapses, and flattening-SNF blindness beyond graph algebras—auto-generating Lean&nbsp;4 counterexample certificates.
+            </td>
+            <td><code>nilplie/ingestion.py</code> &amp; <code>nilplie snipe --verify-lean</code></td>
+          </tr>
+          <tr>
+            <td><strong>T3</strong></td>
+            <td><strong>Port the Zero-Dependency <code>TextbookBridge</code> Template</strong></td>
+            <td>
+              Reuse Paper&nbsp;6's <code>TextbookBridge.lean</code> (strict-alternation Lie axioms + coordinate equivalence + non-vacuity witness) and <code>Verify.lean</code> 3-axiom auditor to formalize a new nilpotent family: filiform algebras, $3$-step Gallo–Videla algebras, or $2$-step metabelian Lie algebras.
+            </td>
+            <td><code>paper6/lean/GraphDeform/TextbookBridge.lean</code></td>
+          </tr>
+          <tr>
+            <td><strong>T4</strong></td>
+            <td><strong>Scale the Exact SNF &amp; $3$-Hypergraph Censuses</strong></td>
+            <td>
+              Use <code>snf_invariants_sparse</code> to run an exact integral SNF torsion census of $d^2_{-2}(\mathbb{Z})$ across all $12{,}346$ graphs at $|V| = 8$ (searching for the first $p \ge 5$ torsion prime), or expand the $3$-uniform hypergraph $3$-Lie census into structured $n = 7$ classes (linear hypergraphs, Steiner systems, link-threshold families).
+            </td>
+            <td><code>nilplie</code> census datasets &amp; <code>snf_invariants_sparse</code></td>
+          </tr>
+          <tr>
+            <td><strong>T5</strong></td>
+            <td><strong>Author Interactive Chapters or Browser Explorers</strong></td>
+            <td>
+              Build Chapter&nbsp;2+ of the <a href="../textbook/">Interactive Textbook</a> (e.g., Pirashvili splitting &amp; <code>triangleLift</code> visualizer, complement duality $G \leftrightarrow \overline{G}$ Grassmannian explorer, or $3$-uniform hypergraph $2 \mid 2$ cut inspector) using the same accessible, colorblind-safe, zero-dependency HTML/SVG architecture.
+            </td>
+            <td><code>docs/textbook/index.html</code> &amp; <code>docs/index.html</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5-Minute Quick Start -->
+    <section id="quickstart">
+      <h2>5-Minute Quick-Start Kit</h2>
+      <p>
+        Everything runs locally with Python&nbsp;3 and Lean&nbsp;4.36.0—no Mathlib download and no paid CAS licenses required.
+      </p>
+
+      <div class="cmd-box">
+        <div class="cmd-header">
+          <span>1. Clone the Papers &amp; Zero-Dependency Lean 4 Workspace</span>
+          <button type="button" class="copy-btn" data-copy="git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
+cd dani-mainkar-graph-lie-algebras
+python3 paper1/scripts/verify_dimensions.py
+(cd paper1/lean && lake build && lake env lean GraphLie/Verify.lean)">Copy</button>
+        </div>
+<pre><code>git clone https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras.git
+cd dani-mainkar-graph-lie-algebras
+
+# Run Paper 1's zero-dependency exact sparse linear algebra cross-check (208 graphs):
+python3 paper1/scripts/verify_dimensions.py
+
+# Build and axiom-audit Paper 1's Lean 4.36.0 library from scratch (zero Mathlib):
+(cd paper1/lean && lake build && lake env lean GraphLie/Verify.lean)</code></pre>
+      </div>
+
+      <div class="cmd-box">
+        <div class="cmd-header">
+          <span>2. Install nilplie &amp; Run Your First Automated Conjecture Probe</span>
+          <button type="button" class="copy-btn" data-copy="git clone https://github.com/rrtrytcg/nilplie.git
+cd nilplie && pip install -e &quot;.[dev]&quot;
+nilplie doctor
+nilplie snipe --domain graphs --expr &quot;dim_QCent == dim_Comm&quot; --primes 2,3 --out RefuteQCent.lean --verify-lean">Copy</button>
+        </div>
+<pre><code>git clone https://github.com/rrtrytcg/nilplie.git
+cd nilplie && pip install -e ".[dev]"
+
+# Verify FLINT / Lean / SAT environment & reproduce the char-2 QCent != Comm refutation in seconds:
+nilplie doctor
+nilplie snipe --domain graphs --expr "dim_QCent == dim_Comm" --primes 2,3 --out RefuteQCent.lean --verify-lean</code></pre>
+      </div>
+    </section>
+
+    <div class="callout">
+      <strong>Using This Page for a Thesis, Seminar, or Paper?</strong>
+      All code and Lean&nbsp;4 formalizations are <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/blob/main/LICENSE">MIT-licensed</a> and all manuscripts are <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>. You are very welcome to pick up any problem above for a Master's thesis, PhD chapter, undergraduate capstone, or pull request—and feel free to email <a href="mailto:julienmenet57@gmail.com">julienmenet57@gmail.com</a> or open a GitHub issue if you want pointers, extra census scripts, or feedback on a draft!
+    </div>
+
+    <footer>
+      <strong>Julien Menet</strong> &middot; Independent researcher, Singapore &middot;
+      <a href="mailto:julienmenet57@gmail.com">julienmenet57@gmail.com</a> &middot;
+      <a href="../">Overview &amp; Invariant Calculator</a> &middot;
+      <a href="../textbook/">Interactive Textbook (Ch. 1)</a> &middot;
+      <a href="https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras">GitHub</a> &middot;
+      <a href="https://github.com/rrtrytcg/nilplie">nilplie</a>
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Filter Bar ----------
+    const filterState = { tier: "all", area: "all" };
+    const cards = Array.from(document.querySelectorAll(".problem-card"));
+    const countEl = document.getElementById("visible-count");
+
+    function applyFilters() {
+      let visible = 0;
+      for (const c of cards) {
+        const matchTier = filterState.tier === "all" || c.dataset.tier === filterState.tier;
+        const matchArea = filterState.area === "all" || c.dataset.area === filterState.area;
+        const show = matchTier && matchArea;
+        c.classList.toggle("hidden", !show);
+        if (show) visible++;
+      }
+      countEl.textContent = `Showing ${visible} of ${cards.length}`;
+    }
+
+    document.querySelectorAll("[data-filter-tier]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter-tier]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterState.tier = btn.dataset.filterTier;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll("[data-filter-area]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter-area]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterState.area = btn.dataset.filterArea;
+        applyFilters();
+      });
+    });
+
+    // ---------- Copy Buttons ----------
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = "Copied";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 1500);
+        } catch {
+          btn.textContent = "Select & Copy";
+        }
+      });
+    });
+
+    // ---------- Live Frontier Probe ----------
+    function circleCoords(n, r = 84, cx = 122, cy = 122, offset = -Math.PI / 2) {
+      return Array.from({ length: n }, (_, i) => [
+        cx + r * Math.cos(offset + (2 * Math.PI * i) / n),
+        cy + r * Math.sin(offset + (2 * Math.PI * i) / n),
+      ]);
+    }
+
+    const PRESETS = [
+      { id: "K2", label: "K₂", n: 2, edges: [[0,1]], pos: [[64,122],[180,122]] },
+      { id: "P3", label: "P₃", n: 3, edges: [[0,1],[1,2]], pos: [[42,142],[122,82],[202,142]] },
+      { id: "K3", label: "K₃", n: 3, edges: [[0,1],[1,2],[0,2]], pos: circleCoords(3, 74) },
+      { id: "P4", label: "P₄", n: 4, edges: [[0,1],[1,2],[2,3]], pos: [[34,142],[92,102],[152,142],[210,102]] },
+      { id: "S3", label: "S₃ (Star)", n: 4, edges: [[0,1],[0,2],[0,3]], pos: [[122,122], ...circleCoords(3, 82)] },
+      { id: "2K2", label: "2K₂", n: 4, edges: [[0,1],[2,3]], pos: [[62,64],[182,64],[182,180],[62,180]] },
+      { id: "C4", label: "C₄", n: 4, edges: [[0,1],[1,2],[2,3],[3,0]], pos: circleCoords(4, 76, 122, 122, -Math.PI/4) },
+      { id: "Paw", label: "Paw", n: 4, edges: [[0,1],[1,2],[0,2],[2,3]], pos: [[54,84],[54,160],[132,122],[202,122]] },
+      { id: "C5", label: "C₅", n: 5, edges: [[0,1],[1,2],[2,3],[3,4],[4,0]], pos: circleCoords(5, 82) },
+      {
+        id: "Petersen", label: "Petersen", n: 10,
+        edges: [[0,1],[1,2],[2,3],[3,4],[4,0],[5,7],[7,9],[9,6],[6,8],[8,5],[0,5],[1,6],[2,7],[3,8],[4,9]],
+        pos: [...circleCoords(5, 94), ...circleCoords(5, 46)]
+      }
+    ];
+
+    let labState = { id: "P4", n: 4, edges: new Set(), pos: [], selected: null };
+    function edgeKey(u, v) { return u < v ? `${u}-${v}` : `${v}-${u}`; }
+
+    function loadPreset(p) {
+      labState.id = p.id;
+      labState.n = p.n;
+      labState.edges = new Set(p.edges.map(([u, v]) => edgeKey(u, v)));
+      labState.pos = p.pos.map(([x, y]) => [x, y]);
+      labState.selected = null;
+      renderLab();
+    }
+
+    function findForbiddenNonThreshold(n, adj) {
+      // Check all 4-subsets for induced 2K2, P4, or C4
+      for (let a = 0; a < n; a++) {
+        for (let b = a + 1; b < n; b++) {
+          for (let c = b + 1; c < n; c++) {
+            for (let d = c + 1; d < n; d++) {
+              const vs = [a, b, c, d];
+              const degs = vs.map(u => vs.filter(v => v !== u && adj[u].has(v)).length).sort((x, y) => x - y);
+              const sig = degs.join(",");
+              if (sig === "1,1,1,1") return { type: "2K₂", verts: vs };
+              if (sig === "1,1,2,2") return { type: "P₄", verts: vs };
+              if (sig === "2,2,2,2") return { type: "C₄", verts: vs };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function computeLab() {
+      const n = labState.n;
+      const adj = Array.from({ length: n }, () => new Set());
+      for (const k of labState.edges) {
+        const [u, v] = k.split("-").map(Number);
+        adj[u].add(v);
+        adj[v].add(u);
+      }
+      const m = labState.edges.size;
+      const degs = adj.map(s => s.size);
+      const leaves = degs.filter(d => d === 1).length;
+      const iso = degs.filter(d => d === 0).length;
+
+      // Triangles
+      let triangles = 0;
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++)
+          if (adj[i].has(j))
+            for (let k = j + 1; k < n; k++)
+              if (adj[i].has(k) && adj[j].has(k)) triangles++;
+
+      // Induced K2 + K1 (for Paper 7 F_2 rank delta_1_{-5})
+      let inducedK2K1 = 0;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          for (let k = j + 1; k < n; k++) {
+            const eCount = (adj[i].has(j) ? 1 : 0) + (adj[i].has(k) ? 1 : 0) + (adj[j].has(k) ? 1 : 0);
+            if (eCount === 1) inducedK2K1++;
+          }
+        }
+      }
+
+      // Length-2 paths (unordered P2 centered at v): sum_v C(deg(v), 2)
+      const p2Paths = degs.reduce((acc, d) => acc + (d * (d - 1)) / 2, 0);
+      // Independent P2 classes modulo 3-way triangle Jacobi cycles (1 cycle per triangle on distinct paths)
+      // On triangle-free graphs, every unordered P2 path is free of 3-way cyclic relations.
+      const forbidden = findForbiddenNonThreshold(n, adj);
+
+      // Vicinal preorder size & upper sets (for Bider^alt vs Bider^+ over F_2)
+      let vle = 0;
+      let sumU = 0;
+      let sumUC2 = 0;
+      for (let w = 0; w < n; w++) {
+        let uw = 0;
+        for (let u = 0; u < n; u++) {
+          let ok = true;
+          for (const x of adj[w]) if (x !== u && !adj[u].has(x)) { ok = false; break; }
+          if (ok) { vle++; uw++; }
+        }
+        sumU += uw;
+        sumUC2 += (uw * (uw - 1)) / 2;
+      }
+      const biderAlt = sumUC2 + ((n * (n - 1)) / 2) * m;
+      const biderSym = sumUC2 + sumU + ((n * (n + 1)) / 2) * m;
+
+      return { n, m, leaves, iso, triangles, inducedK2K1, p2Paths, forbidden, vle, biderAlt, biderSym };
+    }
+
+    function renderLab() {
+      const bar = document.getElementById("lab-presets");
+      bar.innerHTML = "";
+      for (const p of PRESETS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "preset-btn" + (labState.id === p.id ? " active" : "");
+        b.textContent = p.label;
+        b.onclick = () => loadPreset(p);
+        bar.appendChild(b);
+      }
+
+      // Draw SVG
+      const svg = document.getElementById("lab-svg");
+      svg.innerHTML = "";
+      for (const k of labState.edges) {
+        const [u, v] = k.split("-").map(Number);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", labState.pos[u][0]);
+        line.setAttribute("y1", labState.pos[u][1]);
+        line.setAttribute("x2", labState.pos[v][0]);
+        line.setAttribute("y2", labState.pos[v][1]);
+        line.setAttribute("stroke", "#4a607a");
+        line.setAttribute("stroke-width", "2.2");
+        svg.appendChild(line);
+      }
+
+      const degs = Array(labState.n).fill(0);
+      for (const k of labState.edges) {
+        const [u, v] = k.split("-").map(Number);
+        degs[u]++; degs[v]++;
+      }
+
+      for (let i = 0; i < labState.n; i++) {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.style.cursor = "pointer";
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", labState.pos[i][0]);
+        c.setAttribute("cy", labState.pos[i][1]);
+        c.setAttribute("r", labState.n >= 8 ? "10.5" : "12.5");
+        const isSel = labState.selected === i;
+        const isLeaf = degs[i] === 1;
+        c.setAttribute("fill", isSel ? "#1e6b7b" : (isLeaf ? "#9a4a12" : "#1b365d"));
+        c.setAttribute("stroke", isSel ? "#9e2a2b" : "#ffffff");
+        c.setAttribute("stroke-width", isSel ? "3" : "2");
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("x", labState.pos[i][0]);
+        txt.setAttribute("y", labState.pos[i][1] + 4);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("fill", "#ffffff");
+        txt.setAttribute("font-size", labState.n >= 8 ? "10" : "11");
+        txt.setAttribute("font-family", "system-ui, sans-serif");
+        txt.setAttribute("font-weight", "700");
+        txt.textContent = i;
+        g.appendChild(c);
+        g.appendChild(txt);
+        g.onclick = () => {
+          if (labState.selected === null) {
+            labState.selected = i;
+          } else if (labState.selected === i) {
+            labState.selected = null;
+          } else {
+            const k = edgeKey(labState.selected, i);
+            if (labState.edges.has(k)) labState.edges.delete(k);
+            else labState.edges.add(k);
+            labState.id = "custom";
+            labState.selected = null;
+          }
+          renderLab();
+        };
+        svg.appendChild(g);
+      }
+
+      const d = computeLab();
+      const probes = [
+        {
+          kicker: "Problem #1 · F₂ Leger–Luks Split",
+          val: `QCent − Comm = ${d.leaves}`,
+          desc: `${d.leaves} leaf vert${d.leaves === 1 ? "ex" : "ices"} (highlighted amber). Biderᵃˡᵗ = ${d.biderAlt} vs. Bider⁺ = ${d.biderSym} over F₂.`
+        },
+        {
+          kicker: "Problem #4 · F₂ Pirashvili Ranks",
+          val: `rk δ₀ = ${d.m},  rk δ₁,₋₅ = ${d.inducedK2K1}`,
+          desc: `|E| = ${d.m} edges and ${d.inducedK2K1} induced K₂ ⊔ K₁ subgraphs (Paper 7 Thm. 1.3(ii)).`
+        },
+        {
+          kicker: "Problem #5 · 3-Step Gallo–Videla",
+          val: `${d.p2Paths} P₂ paths · ${d.triangles} K₃`,
+          desc: d.triangles === 0
+            ? "Triangle-free: zero 3-way cyclic Jacobi relations among length-2 paths!"
+            : `${d.triangles} triangle${d.triangles > 1 ? "s" : ""} inject${d.triangles === 1 ? "s" : ""} 3-way cyclic Jacobi relations into layer 3.`
+        },
+        {
+          kicker: "Problem #8 · Threshold Z-Rigidity",
+          val: d.forbidden ? `Non-threshold (${d.forbidden.type})` : "Threshold (Z-Rigid)",
+          desc: d.forbidden
+            ? `Induced ${d.forbidden.type} on {${d.forbidden.verts.join(", ")}} ⇒ non-closed GLₙ orbit (Conj. 5.1).`
+            : "No induced 2K₂, P₄, or C₄ ⇒ flattening-SNF rigid over ℤ (Paper 4 Thm. 3.6)."
+        }
+      ];
+
+      document.getElementById("lab-probes").innerHTML = probes.map(p => `
+        <div class="probe-tile">
+          <div class="probe-kicker">${p.kicker}</div>
+          <div class="probe-val">${p.val}</div>
+          <div class="probe-desc">${p.desc}</div>
+        </div>
+      `).join("");
+
+      const pills = [];
+      if (d.leaves > 0) pills.push([`F₂ QCent ≠ Comm (+${d.leaves} leaf modes)`, "warn"]);
+      else pills.push(["Leaf-free ⇒ F₂ QCent = Comm", "good"]);
+      if (d.triangles === 0) pills.push(["Eligible for Problem #5 (triangle-free 3-step)", "good"]);
+      else pills.push(["Has triangles (non-trivial 3-step Jacobi cycles)", ""]);
+      if (d.vle === d.n) pills.push(["Vicinal antichain (|≼| = n)", "good"]);
+      if (d.forbidden) pills.push([`Conjecture 5.1 target (witness ${d.forbidden.type})`, "warn"]);
+
+      document.getElementById("lab-status").innerHTML = pills
+        .map(([txt, cls]) => `<span class="status-pill ${cls}">${txt}</span>`)
+        .join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPreset(PRESETS[3]); // Start on P_4 (shows leaf split, K2+K1, triangle-free, AND non-threshold!)
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

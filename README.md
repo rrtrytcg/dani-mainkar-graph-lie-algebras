@@ -6,7 +6,7 @@
 ![License](https://img.shields.io/badge/License-MIT_%2F_CC--BY--4.0-4A607A)
 [![Interactive Article](https://img.shields.io/badge/Read_Online-Interactive_Article_%2B_Calculator-1E6B7B)](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
 
-> **Read the interactive overview & live Graph Lie Algebra calculator:** [rrtrytcg.github.io/dani-mainkar-graph-lie-algebras](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/)
+> **Read the interactive overview & live Graph Lie Algebra calculator:** [rrtrytcg.github.io/dani-mainkar-graph-lie-algebras](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/) · **Grad students & researchers:** [Open Problems & Research Ideas](https://rrtrytcg.github.io/dani-mainkar-graph-lie-algebras/ideas/)
 
 Research papers, self-contained **zero-dependency Lean 4.36.0** formalizations (no Mathlib required), and exact sparse linear algebra / integer Smith Normal Form verification scripts for $2$-step nilpotent **Dani–Mainkar graph Lie algebras** $`\mathfrak{n}_G = V_k \oplus E_k`$ and their integral lattices $`\mathfrak{n}_G(\mathbb{Z})`$ associated with finite simple graphs $G = (V, E)$.
 
