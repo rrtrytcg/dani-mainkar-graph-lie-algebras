@@ -1,6 +1,8 @@
 # Paper 5 — Balanced 2|2 Cut Obstructions, Shifted Borel-Iwasawa Rigidity, and All-Power Border-Restriction Dichotomies for 3-Uniform Hypergraph 3-Lie Lattices
 
-Draft One built Day-1 MESHUGAH with zero-dependency Lean 4.36.0 multi-kernel certificates and `FACT-OR-FICTION-1.0` semantic boundary auditing from inception.
+Zenodo Concept DOI: [`10.5281/zenodo.25484413`](https://doi.org/10.5281/zenodo.25484413) (Version 2.0: [`10.5281/zenodo.25894500`](https://doi.org/10.5281/zenodo.25894500); Version 1: [`10.5281/zenodo.25484414`](https://doi.org/10.5281/zenodo.25484414))
+
+Built Day-1 MESHUGAH with zero-dependency Lean 4.36.0 multi-kernel certificates and `FACT-OR-FICTION-1.0` semantic boundary auditing from inception.
 
 ## Layout
 

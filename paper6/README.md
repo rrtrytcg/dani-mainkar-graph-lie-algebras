@@ -1,6 +1,6 @@
 # Paper 6 — Filtered Lie Algebras, Higher Obstructions, and Modular Non-Liftable Deformations of Dani–Mainkar Graph Lie Algebras
 
-Zenodo Concept DOI: [`10.5281/zenodo.25484661`](https://doi.org/10.5281/zenodo.25484661) (Version 1: [`10.5281/zenodo.25484662`](https://doi.org/10.5281/zenodo.25484662))
+Zenodo Concept DOI: [`10.5281/zenodo.25484661`](https://doi.org/10.5281/zenodo.25484661) (Version 2.0: [`10.5281/zenodo.25894355`](https://doi.org/10.5281/zenodo.25894355); Version 1: [`10.5281/zenodo.25484662`](https://doi.org/10.5281/zenodo.25484662))
 
 ## Layout
 
