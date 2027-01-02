@@ -294,7 +294,7 @@ def invertibility_radical_dim(slices, p):
     m = len(slices)
     good = invertible_slice_set(slices, p)
     if not good:
-        return m
+        return m, 0
     x0 = next(iter(good))
     rad = []
     for x in good:

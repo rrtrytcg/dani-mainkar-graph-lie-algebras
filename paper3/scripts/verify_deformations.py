@@ -460,7 +460,9 @@ def main():
             char2_jumps += 1
             min_deg = min(len(inv["adj"][v]) for v in range(n))
             if min_deg >= 2:
-                delta2_char2_anomalies.append((n, edges, h2_m2_p, h2_m2_2))
+                delta2_char2_anomalies.append(
+                    (n, edges, h2_m2_p, h2_m2_2, h2_m2_3, h2_m2_5, h2_m2_7)
+                )
         if h2_m2_3 != h2_m2_p:
             char3_jumps += 1
         if h2_m2_5 != h2_m2_p:
@@ -486,9 +488,13 @@ def main():
     print(f"      char = 5 jumps vs F_10007 : {char5_jumps}/208")
     print(f"      char = 7 jumps vs F_10007 : {char7_jumps}/208")
     assert char5_jumps == 0 and char7_jumps == 0, "Unexpected char 5 or 7 jump!"
-    for (dn, dedges, dp, d2) in delta2_char2_anomalies:
+    for (dn, dedges, dp, d2, d3, d5, d7) in delta2_char2_anomalies:
         print(f"      -> min-deg >= 2 char-2 anomaly: n={dn}, m={len(dedges)}, "
-              f"dim(F_10007)={dp}, dim(F_2)={d2}, edges={dedges}")
+              f"dim(F_10007)={dp}, dim(F_2)={d2}, dim(F_3)={d3}, dim(F_5)={d5}, dim(F_7)={d7}, edges={dedges}")
+    # Explicit five-prime assertion on the 8-edge leaf-free graph from Section 7 Remark
+    leaf_free_8 = [(0, 1), (0, 3), (0, 4), (0, 5), (1, 3), (1, 5), (2, 3), (2, 4)]
+    lf8_dims = {p_val: cached_neg2(6, leaf_free_8, p_val) for p_val in [2, 3, 5, 7, 10007]}
+    assert lf8_dims == {2: 1, 3: 3, 5: 0, 7: 0, 10007: 0}, f"Unexpected 8-edge leaf-free dims: {lf8_dims}"
 
     # 5. Benchmark families & large graphs (K_n, P_n, C_n, S_r, Petersen P, L(K_5) = Pbar)
     print("[5/6] Benchmark families & Petersen / L(K_5) verification:")

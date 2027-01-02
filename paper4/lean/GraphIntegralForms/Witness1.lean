@@ -7,7 +7,6 @@ Verifies:
 - Exact rational equivalence `(A ⊗ A ⊗ (A/4))(T1) = T2` (cleared by factor 4 over Z)
 - Trivial flattening SNFs `[1, 1]` on all three legs for both `T1` and `T2`
 - Mod-2 collapse `T2 mod 2 = W`
-- Invertibility radical separation over any field of characteristic 2 (`N(T1) = {0}` vs `N(T2) ≠ {0}`)
 -/
 
 namespace GraphIntegralForms
