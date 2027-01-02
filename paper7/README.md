@@ -1,5 +1,7 @@
 # Paper 7 — Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras
 
+**Zenodo Concept DOI:** [`10.5281/zenodo.25509815`](https://doi.org/10.5281/zenodo.25509815) (latest Version 2.0 DOI: [`10.5281/zenodo.25895187`](https://doi.org/10.5281/zenodo.25895187))
+
 Self-contained LaTeX manuscript, zero-dependency Lean 4.36.0 formalization (`PirashviliSplit`), and exact-arithmetic Python verification suite (`verify_pirashvili.py`) for Paper 7.
 
 ## Contents
