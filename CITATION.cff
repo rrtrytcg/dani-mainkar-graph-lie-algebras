@@ -7,11 +7,12 @@ authors:
     given-names: Julien
     email: julienmenet57@gmail.com
     affiliation: "Independent researcher, Singapore"
+    orcid: "https://orcid.org/0009-0004-7610-0611"
 repository-code: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras"
 license: MIT
-version: "1.3.0"
-date-released: "2026-12-17"
+version: "1.5.0"
+date-released: "2027-01-02"
 keywords:
   - "Dani-Mainkar graph Lie algebras"
   - "2-step nilpotent Lie algebras"
@@ -48,7 +49,11 @@ references:
         given-names: Julien
     year: 2026
     month: 12
-    url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper2"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.33761"
+        description: "arXiv preprint (math.CO)"
+    url: "https://arxiv.org/abs/2612.33761"
   - type: article
     title: "Complement Duality, Rigidity, Exact Integrability, and Modular Anomalies in Deformations of Graph Lie Algebras"
     authors:
@@ -56,7 +61,8 @@ references:
         given-names: Julien
     year: 2026
     month: 12
-    url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper3"
+    doi: "10.5281/zenodo.25474215"
+    url: "https://doi.org/10.5281/zenodo.25474215"
   - type: article
     title: "Flattening-SNF Rigidity, Integral Complement Duality, and Equal-Power Tensor Incomparability for Dani–Mainkar Graph Lie Lattices"
     authors:
@@ -64,4 +70,41 @@ references:
         given-names: Julien
     year: 2026
     month: 12
-    url: "https://github.com/rrtrytcg/dani-mainkar-graph-lie-algebras/tree/main/paper4"
+    doi: "10.5281/zenodo.25474364"
+    url: "https://doi.org/10.5281/zenodo.25474364"
+  - type: article
+    title: "Balanced 2|2 Cut Obstructions, Shifted Borel–Iwasawa Rigidity, and All-Power Border-Restriction Dichotomies for 3-Uniform Hypergraph 3-Lie Lattices"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25484413"
+    url: "https://doi.org/10.5281/zenodo.25484413"
+  - type: article
+    title: "Filtered Lie Algebras, Higher Obstructions, and Modular Non-Liftable Deformations of Dani–Mainkar Graph Lie Algebras"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25484661"
+    url: "https://doi.org/10.5281/zenodo.25484661"
+  - type: article
+    title: "Universal Degree-1 Pirashvili Splitting for 2-Step Nilpotent Lie Algebras and Prime Obstructions on Heisenberg and Graph Algebras"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25509815"
+    url: "https://doi.org/10.5281/zenodo.25509815"
+  - type: article
+    title: "Nilpotent Spectral Geometry of Infinite Ladders"
+    authors:
+      - family-names: Menet
+        given-names: Julien
+    year: 2027
+    month: 1
+    doi: "10.5281/zenodo.25888805"
+    url: "https://doi.org/10.5281/zenodo.25888805"

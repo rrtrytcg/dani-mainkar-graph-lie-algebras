@@ -1,0 +1,121 @@
+{
+  "protocol": "HUMANIZER-1.1",
+  "elapsed_ms": 1801,
+  "passed": true,
+  "expository_findings_count": 0,
+  "expository_findings": [],
+  "invariance_gate": {
+    "passed": true,
+    "pre_path": "c:\\Games\\LIE math\\paper8\\audit\\humanizer\\pre_humanize_baseline\\nilpotent_spectral_geometry_infinite_ladders.pre.tex",
+    "post_path": "c:\\Games\\LIE math\\paper8\\paper\\nilpotent_spectral_geometry_infinite_ladders.tex",
+    "pre_display_count": 6,
+    "post_display_count": 6,
+    "promoted_displays_added": 0,
+    "added_prose_delta": {
+      "strategy_blocks": [
+        {
+          "scope": "proof:thm:nilpotent-ladders",
+          "line": 323,
+          "kind": "signposted_strategy",
+          "text": "\\emph{Strategy.} We use explicit $2$-colorings and modular arithmetic to verify triangle-freeness and isolate every strict vicinal relation $w \\prec_G u$ to degree-$2$ boundary vertices (or false twins on $M_6$). Induced $C_4$ and $2K_2$ witnesses settle non-thresholdness, and substituting the exact counts $(n, m, |\\!\\preceq_G\\!|)$ into~\\eqref{eq:grassmann-codim} and~\\eqref{eq:pirashvili-f2} yields the closed-form polynomials."
+        },
+        {
+          "scope": "proof:thm:spectral-geometry",
+          "line": 533,
+          "kind": "signposted_strategy",
+          "text": "\\emph{Strategy.} We factor $\\GL_2^+(F)$ into positive affine maps and $x \\mapsto -1/x$ to prove invariance of $\\omega$, and reduce $E_3^{k,0}$ to independent $k$-sets via $d_2^{k-2,1}$. We then establish the even-parity identity $\\chi_C(d_2^{1,2}\\alpha) \\in 2\\ZZ$ together with disjoint-center orthogonality $\\chi_{C'}(\\zeta_C) = 0$. Finally, pointwise-finite sums upgrade finite-claw torsion to $\\prod_{\\ZZ\\times\\{0,1\\}}\\ZZ/2\\ZZ$ on $L_\\infty$."
+        },
+        {
+          "scope": "proof:thm:towers",
+          "line": 615,
+          "kind": "signposted_strategy",
+          "text": "\\emph{Strategy.} We reduce Mittag-Leffler towers to surjective stable-image sub-towers via telescoping partial sums, and construct the Milnor connecting map directly on cocycle lifts. For the $p$-adic obstruction, an elementary $(p^2-1)$-recurrence rules out $\\Delta x = b$ on $T_p$. Finally, extending symmetric Leibniz $2$-cochains by zero outside induced subgraphs yields the split retraction."
+        }
+      ],
+      "anchor_blocks": [],
+      "notation_rows": [
+        {
+          "table_line": 351,
+          "symbol": "Convention",
+          "description": "Specification",
+          "scope": ""
+        },
+        {
+          "table_line": 351,
+          "symbol": "Graph brackets",
+          "description": "All graphs are loopless and simple; $\\nG = V_R \\oplus E_R$ is strictly alternating ($[x,x]=0$) with $E_R$ central.",
+          "scope": ""
+        },
+        {
+          "table_line": 351,
+          "symbol": "Coordinates",
+          "description": "Ladder vertices are indexed $(i, a) \\in \\text{rung} \\times \\{0,1\\}$; in Section~\\ref{sec:pladder}, $[1,2]\\times[1,L]$ orders $a \\le b$ and $i \\le j$.",
+          "scope": ""
+        },
+        {
+          "table_line": 351,
+          "symbol": "Finite-field proxy",
+          "description": "Exact matrix ranks in Table~\\ref{tab:spectral} and Proposition~\\ref{prop:adjoint-tower} are computed over $\\FF_{10007}$ (and $\\FF_2, \\FF_3, \\FF_5$ where stated).",
+          "scope": ""
+        },
+        {
+          "table_line": 351,
+          "symbol": "Lean vs.\\ prose scope",
+          "description": "Section~\\ref{sec:lean} specifies every theorem proved in Lean~4 versus prose-only or Python-verified.",
+          "scope": ""
+        }
+      ]
+    },
+    "checks": [
+      {
+        "name": "pure_ascii",
+        "passed": true,
+        "summary": "0 non-ASCII bytes in humanized .tex (arXiv pdfLaTeX-ready).",
+        "details": []
+      },
+      {
+        "name": "locked_statements_100pct",
+        "passed": true,
+        "summary": "All 6/6 locked statements (theorem, proposition, lemma, corollary, definition, conjecture) survived 100% verbatim.",
+        "details": []
+      },
+      {
+        "name": "alpha_map_capture_and_inline_consistency",
+        "passed": true,
+        "summary": "Validated 0 proof-local alpha-map scope(s): 0 statement shadows, 0 symbol captures, 100% inline+display rename consistency.",
+        "details": []
+      },
+      {
+        "name": "structure_counters_refs_bib",
+        "passed": true,
+        "summary": "0 numbering shifts (6 sections, 2 numbered equations, 4 numbered table(s), 18 bibitems, 0 dangling refs).",
+        "details": []
+      },
+      {
+        "name": "displayed_identities_100pct",
+        "passed": true,
+        "summary": "All 6 pre-humanized display blocks (11 atomic clauses) survived 100% intact; post has 6 display blocks (11 clauses).",
+        "details": []
+      },
+      {
+        "name": "lean_cross_references",
+        "passed": true,
+        "summary": "All 7/7 \\texttt{...} tokens preserved, and 0 Lean declaration(s) verified in InfiniteLadders_all.lean.",
+        "details": []
+      },
+      {
+        "name": "added_prose_delta_audit",
+        "passed": true,
+        "summary": "Extracted & audited added prose delta: 3 roadmap/lead-in block(s), 0 concrete anchor(s), 5 notation row(s).",
+        "details": []
+      },
+      {
+        "name": "tectonic_compile_gate",
+        "passed": true,
+        "summary": "tectonic compiled nilpotent_spectral_geometry_infinite_ladders.pdf (249,154 bytes) with 0 warnings and 0 overfull/bad boxes.",
+        "details": []
+      }
+    ],
+    "ledger_line_updates": []
+  }
+}

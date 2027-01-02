@@ -1,0 +1,137 @@
+{
+  "protocol": "HUMANIZER-1.1",
+  "target": "c:\\Games\\LIE math\\paper8\\audit\\humanizer\\pre_humanize_baseline\\nilpotent_spectral_geometry_infinite_ladders.pre.tex",
+  "elapsed_ms": 61,
+  "passed": false,
+  "findings_count": 14,
+  "findings": [
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-em-dash-cadence",
+      "severity": "ERROR",
+      "line": 128,
+      "scope": "abstract",
+      "message": "Prose em-dash ('---') parenthetical detected (6 total > cap 0): 'We develop a unified algebraic, spectral, and homological study of finite, M\\\"obius, prism'.",
+      "suggestion": "Replace mid-sentence '---' parentheticals with parentheses (...), a colon, or a separate sentence."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-hype-adverb",
+      "severity": "ERROR",
+      "line": 140,
+      "scope": "section:1",
+      "message": "LLM telltale phrase 'remarkably' detected in prose.",
+      "suggestion": "Delete the evaluative adverb and let the mathematical statement carry the weight (Serre / Archiv style)."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-em-dash-cadence",
+      "severity": "ERROR",
+      "line": 140,
+      "scope": "section:1",
+      "message": "Prose em-dash ('---') parenthetical detected (6 total > cap 0): 'Ladder graphs sit at the exact crossroads of all three themes\u2014and, remarkably, at a fourth'.",
+      "suggestion": "Replace mid-sentence '---' parentheticals with parentheses (...), a colon, or a separate sentence."
+    },
+    {
+      "pillar": "D",
+      "rule_id": "mega-paragraph-density",
+      "severity": "ERROR",
+      "line": 319,
+      "scope": "proof:thm:nilpotent-ladders",
+      "message": "Unbroken proof block in 'thm:nilpotent-ladders' spans ~8.6 rendered lines (823 glyphs, 36 inline math spans; cap is 10.5 lines / 30 spans).",
+      "suggestion": "Decompress into explicit \\textbf{Claim} / \\textbf{Case} paragraphs and promote load-bearing equations or inequalities to centered \\[ ... \\] displays."
+    },
+    {
+      "pillar": "R",
+      "rule_id": "missing-proof-roadmap",
+      "severity": "ERROR",
+      "line": 319,
+      "scope": "proof:thm:nilpotent-ladders",
+      "message": "Long/multi-part proof of 'thm:nilpotent-ladders' (~26.6 rendered lines, multi_block=False) requires an explicit '\\emph{Strategy.}' roadmap paragraph.",
+      "suggestion": "Prepend a 2-4 sentence '\\emph{Strategy.}' paragraph explaining the proof's game plan before introducing local variables or ':= ' binders."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-em-dash-cadence",
+      "severity": "ERROR",
+      "line": 321,
+      "scope": "proof:thm:nilpotent-ladders",
+      "message": "Prose em-dash ('---') parenthetical detected (6 total > cap 0): 'For~(i), $L_N$, $L_\\infty^+$, and $L_\\infty$ admit the explicit $2$-coloring $(i, a) \\maps'.",
+      "suggestion": "Replace mid-sentence '---' parentheticals with parentheses (...), a colon, or a separate sentence."
+    },
+    {
+      "pillar": "D",
+      "rule_id": "mega-paragraph-density",
+      "severity": "ERROR",
+      "line": 326,
+      "scope": "proof:thm:nilpotent-ladders",
+      "message": "Unbroken proof block in 'thm:nilpotent-ladders' spans ~7.6 rendered lines (728 glyphs, 35 inline math spans; cap is 10.5 lines / 30 spans).",
+      "suggestion": "Decompress into explicit \\textbf{Claim} / \\textbf{Case} paragraphs and promote load-bearing equations or inequalities to centered \\[ ... \\] displays."
+    },
+    {
+      "pillar": "R",
+      "rule_id": "missing-proof-roadmap",
+      "severity": "ERROR",
+      "line": 502,
+      "scope": "proof:thm:spectral-geometry",
+      "message": "Long/multi-part proof of 'thm:spectral-geometry' (~33.6 rendered lines, multi_block=False) requires an explicit '\\emph{Strategy.}' roadmap paragraph.",
+      "suggestion": "Prepend a 2-4 sentence '\\emph{Strategy.}' paragraph explaining the proof's game plan before introducing local variables or ':= ' binders."
+    },
+    {
+      "pillar": "D",
+      "rule_id": "jammed-inline-formula",
+      "severity": "ERROR",
+      "line": 507,
+      "scope": "proof:thm:spectral-geometry",
+      "message": "Load-bearing formula '$(d_2^{1,2}\\alpha)(v, l_a, l_b; e_c) = \\alpha(l_b, [v, l_a], e_c) - \\alph...' (86 rendered glyphs, 122 TeX chars) is jammed inline in 'thm:spectral-geometry'.",
+      "suggestion": "Promote this formula to a centered \\[ ... \\] display for visual breathing room."
+    },
+    {
+      "pillar": "R",
+      "rule_id": "missing-proof-roadmap",
+      "severity": "ERROR",
+      "line": 578,
+      "scope": "proof:thm:towers",
+      "message": "Long/multi-part proof of 'thm:towers' (~25.1 rendered lines, multi_block=False) requires an explicit '\\emph{Strategy.}' roadmap paragraph.",
+      "suggestion": "Prepend a 2-4 sentence '\\emph{Strategy.}' paragraph explaining the proof's game plan before introducing local variables or ':= ' binders."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-hype-adverb",
+      "severity": "ERROR",
+      "line": 604,
+      "scope": "section:5",
+      "message": "LLM telltale phrase 'Remarkably' detected in prose.",
+      "suggestion": "Delete the evaluative adverb and let the mathematical statement carry the weight (Serre / Archiv style)."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-em-dash-cadence",
+      "severity": "ERROR",
+      "line": 628,
+      "scope": "table:tab:adjoint-tower",
+      "message": "Prose em-dash ('---') parenthetical detected (6 total > cap 0): '$L_3$ & $244$ & $42$ & $202$ & $196$ & $196$ & --- & $6 \\;(= 4\\cdot 3 - 6)$ \\\\'.",
+      "suggestion": "Replace mid-sentence '---' parentheticals with parentheses (...), a colon, or a separate sentence."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-em-dash-cadence",
+      "severity": "ERROR",
+      "line": 629,
+      "scope": "table:tab:adjoint-tower",
+      "message": "Prose em-dash ('---') parenthetical detected (6 total > cap 0): '$L_4$ & $512$ & $80$ & $432$ & $422$ & --- & --- & $10 \\;(= 4\\cdot 4 - 6)$ \\\\'.",
+      "suggestion": "Replace mid-sentence '---' parentheticals with parentheses (...), a colon, or a separate sentence."
+    },
+    {
+      "pillar": "B",
+      "rule_id": "ai-prose-em-dash-cadence",
+      "severity": "ERROR",
+      "line": 630,
+      "scope": "table:tab:adjoint-tower",
+      "message": "Prose em-dash ('---') parenthetical detected (6 total > cap 0): '$L_5$ & $872$ & $130$ & $742$ & --- & --- & --- & --- \\\\'.",
+      "suggestion": "Replace mid-sentence '---' parentheticals with parentheses (...), a colon, or a separate sentence."
+    }
+  ],
+  "bindings_count": 7,
+  "notation_table_latex": "\\begin{center}\n\\footnotesize\n\\begin{tabular}{@{}lll@{}}\n\\toprule\nSymbol & Mathematical role & Scope \\\\\n\\midrule\n$F$ & field & Sec.~4 \\\\\n$G$ & vector subspace & Sec.~2, Sec.~4 \\\\\n$L_2$ & vector subspace & Sec.~2 \\\\\n$R$ & ring & Sec.~3 \\\\\n$T$ & vector subspace & Sec.~5 \\\\\n$W_L$ & vector subspace & Sec.~3 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}"
+}

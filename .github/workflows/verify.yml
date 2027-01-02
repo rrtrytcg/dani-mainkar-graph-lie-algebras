@@ -96,6 +96,15 @@ jobs:
           lake env leanchecker --fresh PirashviliSplit
           lake env lean PirashviliSplit/Verify.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 18
 
+      - name: Build & audit Paper 8 (InfiniteLadders — 48 headline declarations)
+        working-directory: paper8/lean
+        run: |
+          set -euo pipefail
+          lake clean
+          lake build
+          lake env leanchecker --fresh InfiniteLadders
+          lake env lean InfiniteLadders/Verify.lean 2>&1 | python3 ../../.github/scripts/audit_axioms.py 48
+
   python-verification:
     name: Exact Sparse Linear Algebra Cross-Checks
     runs-on: ubuntu-latest
@@ -127,6 +136,9 @@ jobs:
 
       - name: Run Paper 7 exact Pirashvili splitting & obstruction verification
         run: python3 paper7/scripts/verify_pirashvili.py
+
+      - name: Run Paper 8 exact infinite ladders spectral & tower verification
+        run: python3 paper8/scripts/verify_infinite_ladders.py
 
       - name: Check TeX label/ref/cite & LF-digest inventory (tracked Papers 1-6)
         run: |

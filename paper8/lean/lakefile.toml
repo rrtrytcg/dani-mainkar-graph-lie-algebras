@@ -1,0 +1,6 @@
+name = "InfiniteLadders"
+version = "0.1.0"
+defaultTargets = ["InfiniteLadders"]
+
+[[lean_lib]]
+name = "InfiniteLadders"
